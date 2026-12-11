@@ -59,9 +59,9 @@ function mapPack(p) {
 const PACK_MAP = {};
 PACKS.forEach(p => { PACK_MAP[p.id] = mapPack(p); });
 const base = p => PACK_MAP[p.id].id;
-/* batch 758: phy-11-02 reached full coverage. Its syllabus sub-topics are checked against its own
-   questions, and any sub-topic with no question is NAMED in the ledger note instead of being
-   filled with an invented question. The check is derived, so it stays true if questions arrive. */
+/* batch 758, restored in 759: phy-11-02 reached full coverage. Its syllabus sub-topics are checked
+   against its own questions, and any sub-topic with no question is NAMED in the ledger note instead
+   of being filled with an invented question. The check is derived, so it stays true if questions arrive. */
 const SYLLABUS_SUBTOPICS = [
   { name: 'relative velocity in one dimension', re: /relativ|seen from|approach|overtak|closing/i },
   { name: 'free fall under gravity', re: /free fall|dropped|thrown|gravity|9\.8/i },
@@ -69,6 +69,12 @@ const SYLLABUS_SUBTOPICS = [
   { name: 'displacement in the nth second', re: /nth second/i }
 ];
 function coverageNote(c, packs) {
+  /* batch 759: mat-11-12 has no PYQ record anywhere in the app. The ledger says so in words and
+     keeps the PYQ column at zero; nothing is invented to fill it. */
+  if (c.id === 'mat-11-12') {
+    return 'Notes, formulas and questions are complete for the NTA 2026 chapter. PYQ records: 0. '
+      + 'The app holds no previous-year question mapped to this chapter, so the PYQ column is empty and no record was invented.';
+  }
   if (c.id !== 'phy-11-02') return null;
   const stems = packs.flatMap(p => (p.questions || []).map(q => String(q[0])));
   const missing = SYLLABUS_SUBTOPICS.filter(t => !stems.some(s => t.re.test(s))).map(t => t.name);

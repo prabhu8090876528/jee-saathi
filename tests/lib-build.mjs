@@ -56,8 +56,27 @@ export function loadBuild(ROOT, PAGE) {
   let code = codeParts.join('\n');
   if (packsText) code = code.replace(packsText, '');
 
+  /* the coverage ledger the app ships, wherever it lives */
+  let ledger = null, ledgerFrom = null;
+  const LKEY = 'window.__COVERAGE_LEDGER=';
+  for (const f of holders) {
+    const at = f.text.indexOf(LKEY);
+    if (at < 0) continue;
+    const start = at + LKEY.length;
+    let d = 0, inS = false, es = false, end = -1;
+    for (let k = start; k < f.text.length; k++) {
+      const c = f.text[k];
+      if (inS) { if (es) es = false; else if (c === '\\') es = true; else if (c === '"') inS = false; continue; }
+      if (c === '"') { inS = true; continue; }
+      if (c === '{') d++; else if (c === '}') { d--; if (d === 0) { end = k + 1; break; } }
+    }
+    if (end < 0) continue;
+    try { ledger = JSON.parse(f.text.slice(start, end)); ledgerFrom = f.rel; break; } catch (e) {}
+  }
+
   return {
     ROOT, PAGE, pageExists, pageText, scripts, splitScripts,
+    ledger, ledgerFrom,
     packs, packsFrom, code,
     isSplit: splitScripts.length > 0,
     packsInSplitFile: !!(packsFrom && packsFrom.startsWith('app/')),
