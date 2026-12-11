@@ -1,0 +1,452 @@
+[
+ {
+  "id": "quadratic-s1",
+  "topic": "Solving and factorising",
+  "stem": "The roots of x² − 7x + 12 = 0 are:",
+  "options": [
+   "2 and 6",
+   "1 and 12",
+   "−3 and −4",
+   "3 and 4"
+  ],
+  "answer": 3,
+  "hint1": "Look for two numbers with product 12 and sum 7.",
+  "hint2": "Try the factor pairs of 12: (1, 12), (2, 6), (3, 4). Which pair adds to 7?",
+  "solution": "x² − 7x + 12 = (x − 3)(x − 4), so x = 3 or x = 4.",
+  "distractors": [
+   "A: product is 12 but sum is 8",
+   "B: product is 12 but sum is 13",
+   "C: signs reversed, these give sum −7"
+  ],
+  "hinglish": "x² − 7x + 12 = 0 ke roots kya hain?",
+  "hint1_hi": "Aise do numbers dhundo jinka product 12 aur sum 7 ho.",
+  "hint2_hi": "12 ke factor pairs try karo: (1, 12), (2, 6), (3, 4). Kiska sum 7 hai?",
+  "solution_hi": "x² − 7x + 12 = (x − 3)(x − 4), to x = 3 ya x = 4.",
+  "options_hi": [
+   "2 and 6",
+   "1 and 12",
+   "−3 and −4",
+   "3 and 4"
+  ]
+ },
+ {
+  "id": "quadratic-s2",
+  "topic": "Solving and factorising",
+  "stem": "The roots of 2x² − 3x − 2 = 0 are:",
+  "options": [
+   "1 and −2",
+   "2 and −1/2",
+   "−2 and 1/2",
+   "3/2 and 2"
+  ],
+  "answer": 1,
+  "hint1": "Try factorising 2x² − 3x − 2 into two brackets.",
+  "hint2": "Split the middle term: −3x = −4x + x, then group the terms.",
+  "solution": "2x² − 3x − 2 = (2x + 1)(x − 2). So x = −1/2 or x = 2.",
+  "distractors": [
+   "A: x = 1 gives 2 − 3 − 2 = −3, not 0",
+   "C: signs reversed",
+   "D: x = 3/2 gives 4.5 − 4.5 − 2 = −2, not 0"
+  ],
+  "hinglish": "2x² − 3x − 2 = 0 ke roots kya hain?",
+  "hint1_hi": "2x² − 3x − 2 ko do brackets me todne ki koshish karo.",
+  "hint2_hi": "Beech ka term todo: −3x = −4x + x, phir terms ko group karo.",
+  "solution_hi": "2x² − 3x − 2 = (2x + 1)(x − 2). To x = −1/2 ya x = 2.",
+  "options_hi": [
+   "1 and −2",
+   "2 and −1/2",
+   "−2 and 1/2",
+   "3/2 and 2"
+  ]
+ },
+ {
+  "id": "quadratic-s3",
+  "topic": "Solving and factorising",
+  "stem": "Using the quadratic formula, the roots of x² − 2x − 2 = 0 are:",
+  "options": [
+   "−1 ± √3",
+   "2 ± √3",
+   "1 ± √3",
+   "1 ± √2"
+  ],
+  "answer": 2,
+  "hint1": "Use x = [−b ± √(b² − 4ac)] / 2a with a = 1, b = −2, c = −2.",
+  "hint2": "b² − 4ac = 4 + 8 = 12, and √12 = 2√3.",
+  "solution": "x = [2 ± √12]/2 = [2 ± 2√3]/2 = 1 ± √3.",
+  "distractors": [
+   "A: uses −b with the wrong sign",
+   "B: forgets to divide 2 by 2",
+   "D: uses b² − 4ac = 8 instead of 12"
+  ],
+  "hinglish": "Quadratic formula se x² − 2x − 2 = 0 ke roots kya hain?",
+  "hint1_hi": "x = [−b ± √(b² − 4ac)] / 2a use karo, a = 1, b = −2, c = −2.",
+  "hint2_hi": "b² − 4ac = 4 + 8 = 12, aur √12 = 2√3.",
+  "solution_hi": "x = [2 ± √12]/2 = [2 ± 2√3]/2 = 1 ± √3.",
+  "options_hi": [
+   "−1 ± √3",
+   "2 ± √3",
+   "1 ± √3",
+   "1 ± √2"
+  ]
+ },
+ {
+  "id": "quadratic-s4",
+  "topic": "Solving and factorising",
+  "stem": "The roots of x² + 2x − 15 = 0 are:",
+  "options": [
+   "3 and 5",
+   "−3 and −5",
+   "3 and −5",
+   "−3 and 5"
+  ],
+  "answer": 2,
+  "hint1": "Factorise: find p and q with product −15 and sum +2, so that x² + 2x − 15 = (x + p)(x + q).",
+  "hint2": "The roots are the x-values that make each bracket zero, so they are −p and −q, not p and q.",
+  "solution": "x² + 2x − 15 = (x − 3)(x + 5), so x = 3 or x = −5.",
+  "distractors": [
+   "A: product is +15, not −15",
+   "B: product is +15, not −15",
+   "D: these are the roots of x² − 2x − 15 = 0 (middle sign read backwards); also the p and q themselves, not the roots"
+  ],
+  "hinglish": "x² + 2x − 15 = 0 ke roots kya hain?",
+  "hint1_hi": "Factorise karo: aise p aur q dhundo jinka product −15 aur sum +2 ho, taki x² + 2x − 15 = (x + p)(x + q) ho.",
+  "hint2_hi": "Roots wo x hain jo har bracket ko zero banate hain, isliye roots −p aur −q hain, p aur q nahi.",
+  "solution_hi": "x² + 2x − 15 = (x − 3)(x + 5), to x = 3 ya x = −5.",
+  "options_hi": [
+   "3 and 5",
+   "−3 and −5",
+   "3 and −5",
+   "−3 and 5"
+  ]
+ },
+ {
+  "id": "quadratic-d1",
+  "topic": "Discriminant and nature of roots",
+  "stem": "The discriminant of x² − 6x + 9 = 0 is:",
+  "options": [
+   "18",
+   "−36",
+   "0",
+   "36"
+  ],
+  "answer": 2,
+  "hint1": "Discriminant D = b² − 4ac.",
+  "hint2": "Here a = 1, b = −6, c = 9.",
+  "solution": "D = 36 − 4 x 1 x 9 = 36 − 36 = 0, so the roots are real and equal.",
+  "distractors": [
+   "A: uses 2ac instead of 4ac",
+   "B: sign error on the whole expression",
+   "D: forgets to subtract 4ac"
+  ],
+  "hinglish": "x² − 6x + 9 = 0 ka discriminant kya hai?",
+  "hint1_hi": "Discriminant D = b² − 4ac.",
+  "hint2_hi": "Yahan a = 1, b = −6, c = 9.",
+  "solution_hi": "D = 36 − 4 x 1 x 9 = 36 − 36 = 0, to roots real aur equal hain.",
+  "options_hi": [
+   "18",
+   "−36",
+   "0",
+   "36"
+  ]
+ },
+ {
+  "id": "quadratic-d2",
+  "topic": "Discriminant and nature of roots",
+  "stem": "For which value of k does x² + kx + 9 = 0 have equal roots (k > 0)?",
+  "options": [
+   "3",
+   "6",
+   "9",
+   "18"
+  ],
+  "answer": 1,
+  "hint1": "Equal roots need discriminant zero.",
+  "hint2": "D = k² − 4 x 1 x 9 = k² − 36.",
+  "solution": "k² − 36 = 0, so k = ±6. With k > 0, k = 6.",
+  "distractors": [
+   "A: sets k² = 9",
+   "C: sets k = c",
+   "D: sets k² = 4 x 81"
+  ],
+  "hinglish": "k ki kis value par x² + kx + 9 = 0 ke roots equal honge (k > 0)?",
+  "hint1_hi": "Equal roots ke liye discriminant zero hona chahiye.",
+  "hint2_hi": "D = k² − 4 x 1 x 9 = k² − 36.",
+  "solution_hi": "k² − 36 = 0, to k = ±6. k > 0 hai, isliye k = 6.",
+  "options_hi": [
+   "3",
+   "6",
+   "9",
+   "18"
+  ]
+ },
+ {
+  "id": "quadratic-d3",
+  "topic": "Discriminant and nature of roots",
+  "stem": "The number of distinct real roots of 2x² − 4x + 5 = 0 is:",
+  "options": [
+   "3",
+   "1",
+   "2",
+   "0"
+  ],
+  "answer": 3,
+  "hint1": "Compute the discriminant and look at its sign.",
+  "hint2": "D = 16 − 40.",
+  "solution": "D = (−4)² − 4 x 2 x 5 = 16 − 40 = −24 < 0, so there are no real roots.",
+  "distractors": [
+   "A: a quadratic never has three roots",
+   "B: needs D = 0",
+   "C: needs D > 0"
+  ],
+  "hinglish": "2x² − 4x + 5 = 0 ke distinct real roots kitne hain?",
+  "hint1_hi": "Discriminant nikalo aur uska sign dekho.",
+  "hint2_hi": "D = 16 − 40.",
+  "solution_hi": "D = (−4)² − 4 x 2 x 5 = 16 − 40 = −24 < 0, to koi real root nahi hai.",
+  "options_hi": [
+   "3",
+   "1",
+   "2",
+   "0"
+  ]
+ },
+ {
+  "id": "quadratic-p1",
+  "topic": "Sum, product and building equations",
+  "stem": "For 3x² − 9x + 6 = 0, the sum and product of the roots are:",
+  "options": [
+   "3 and 6",
+   "−3 and 2",
+   "9 and 6",
+   "3 and 2"
+  ],
+  "answer": 3,
+  "hint1": "Use sum = −b/a and product = c/a.",
+  "hint2": "Here a = 3, b = −9, c = 6.",
+  "solution": "Sum = −(−9)/3 = 3 and product = 6/3 = 2.",
+  "distractors": [
+   "A: uses c instead of c/a",
+   "B: wrong sign on the sum",
+   "C: uses −b and c without dividing by a"
+  ],
+  "hinglish": "3x² − 9x + 6 = 0 ke roots ka sum aur product kya hai?",
+  "hint1_hi": "Sum = −b/a aur product = c/a use karo.",
+  "hint2_hi": "Yahan a = 3, b = −9, c = 6.",
+  "solution_hi": "Sum = −(−9)/3 = 3 aur product = 6/3 = 2.",
+  "options_hi": [
+   "3 and 6",
+   "−3 and 2",
+   "9 and 6",
+   "3 and 2"
+  ]
+ },
+ {
+  "id": "quadratic-p2",
+  "topic": "Sum, product and building equations",
+  "stem": "A monic quadratic has roots 3 and −4. The equation is:",
+  "options": [
+   "x² − 7x − 12 = 0",
+   "x² + x − 12 = 0",
+   "x² − x − 12 = 0",
+   "x² + x + 12 = 0"
+  ],
+  "answer": 1,
+  "hint1": "A monic quadratic is x² − (sum)x + (product) = 0.",
+  "hint2": "Sum = 3 + (−4) = −1 and product = −12.",
+  "solution": "x² − (−1)x + (−12) = x² + x − 12 = 0. Check: (x − 3)(x + 4) = x² + x − 12.",
+  "distractors": [
+   "A: uses 3 − (−4) as the sum",
+   "C: sign error on the sum",
+   "D: sign error on the product"
+  ],
+  "hinglish": "Ek monic quadratic ke roots 3 aur −4 hain. Equation kya hai?",
+  "hint1_hi": "Monic quadratic x² − (sum)x + (product) = 0 hota hai.",
+  "hint2_hi": "Sum = 3 + (−4) = −1 aur product = −12.",
+  "solution_hi": "x² − (−1)x + (−12) = x² + x − 12 = 0. Check: (x − 3)(x + 4) = x² + x − 12.",
+  "options_hi": [
+   "x² − 7x − 12 = 0",
+   "x² + x − 12 = 0",
+   "x² − x − 12 = 0",
+   "x² + x + 12 = 0"
+  ]
+ },
+ {
+  "id": "quadratic-p3",
+  "topic": "Sum, product and building equations",
+  "stem": "If α and β are the roots of x² − 5x + 3 = 0, then α² + β² equals:",
+  "options": [
+   "31",
+   "25",
+   "19",
+   "13"
+  ],
+  "answer": 2,
+  "hint1": "Write α² + β² using the sum and product.",
+  "hint2": "α² + β² = (α + β)² − 2αβ.",
+  "solution": "α + β = 5 and αβ = 3. α² + β² = 25 − 6 = 19.",
+  "distractors": [
+   "A: adds 2αβ instead of subtracting",
+   "B: that is (α + β)² only",
+   "D: gives 25 − 12, using 4αβ"
+  ],
+  "hinglish": "Agar α aur β, x² − 5x + 3 = 0 ke roots hain, to α² + β² kitna hoga?",
+  "hint1_hi": "α² + β² ko sum aur product me likho.",
+  "hint2_hi": "α² + β² = (α + β)² − 2αβ.",
+  "solution_hi": "α + β = 5 aur αβ = 3. α² + β² = 25 − 6 = 19.",
+  "options_hi": [
+   "31",
+   "25",
+   "19",
+   "13"
+  ]
+ },
+ {
+  "id": "quadratic-p4",
+  "topic": "Sum, product and building equations",
+  "stem": "One root of x² − 8x + k = 0 is 3. The value of k is:",
+  "options": [
+   "15",
+   "24",
+   "9",
+   "−15"
+  ],
+  "answer": 0,
+  "hint1": "A root satisfies the equation. Substitute x = 3.",
+  "hint2": "9 − 24 + k = 0.",
+  "solution": "Substituting x = 3: 9 − 24 + k = 0, so k = 15. Check: the other root is 8 − 3 = 5 and 3 x 5 = 15.",
+  "distractors": [
+   "B: uses 3 x 8",
+   "C: sets k = 3²",
+   "D: sign error"
+  ],
+  "hinglish": "x² − 8x + k = 0 ka ek root 3 hai. k ki value kya hai?",
+  "hint1_hi": "Root equation ko satisfy karta hai. x = 3 daalo.",
+  "hint2_hi": "9 − 24 + k = 0.",
+  "solution_hi": "x = 3 daalne par: 9 − 24 + k = 0, to k = 15. Check: doosra root 8 − 3 = 5 aur 3 x 5 = 15.",
+  "options_hi": [
+   "15",
+   "24",
+   "9",
+   "−15"
+  ]
+ },
+ {
+  "id": "quadratic-g1",
+  "topic": "Graph, vertex and inequalities",
+  "stem": "The vertex of y = x² − 6x + 5 is:",
+  "options": [
+   "(3, −4)",
+   "(6, 5)",
+   "(3, 4)",
+   "(−3, −4)"
+  ],
+  "answer": 0,
+  "hint1": "The vertex x-coordinate is −b/(2a).",
+  "hint2": "x = 3. Substitute it to find y.",
+  "solution": "x = 6/2 = 3. y = 9 − 18 + 5 = −4. The vertex is (3, −4).",
+  "distractors": [
+   "B: uses b and c directly",
+   "C: sign error in y",
+   "D: sign error in x"
+  ],
+  "hinglish": "y = x² − 6x + 5 ka vertex kya hai?",
+  "hint1_hi": "Vertex ka x-coordinate −b/(2a) hota hai.",
+  "hint2_hi": "x = 3. y nikalne ke liye ise daalo.",
+  "solution_hi": "x = 6/2 = 3. y = 9 − 18 + 5 = −4. Vertex (3, −4) hai.",
+  "options_hi": [
+   "(3, −4)",
+   "(6, 5)",
+   "(3, 4)",
+   "(−3, −4)"
+  ]
+ },
+ {
+  "id": "quadratic-g2",
+  "topic": "Graph, vertex and inequalities",
+  "stem": "The minimum value of y = x² − 4x + 7 is:",
+  "options": [
+   "3",
+   "7",
+   "−3",
+   "4"
+  ],
+  "answer": 0,
+  "hint1": "The parabola opens upward, so the minimum is at the vertex.",
+  "hint2": "Complete the square: x² − 4x = (x − 2)² − 4, so x² − 4x + 7 = (x − 2)² + ?",
+  "solution": "x² − 4x + 7 = (x − 2)² + 3. A square is at least 0, so the minimum is 3 at x = 2.",
+  "distractors": [
+   "B: reads the constant term as the minimum",
+   "C: sign error",
+   "D: gives the x-coordinate of the vertex squared"
+  ],
+  "hinglish": "y = x² − 4x + 7 ki minimum value kya hai?",
+  "hint1_hi": "Parabola upar ki taraf khulta hai, isliye minimum vertex par hota hai.",
+  "hint2_hi": "Square complete karo: x² − 4x = (x − 2)² − 4, to x² − 4x + 7 = (x − 2)² + ?",
+  "solution_hi": "x² − 4x + 7 = (x − 2)² + 3. Square kam se kam 0 hota hai, to minimum 3 hai (x = 2 par).",
+  "options_hi": [
+   "3",
+   "7",
+   "−3",
+   "4"
+  ]
+ },
+ {
+  "id": "quadratic-g3",
+  "topic": "Graph, vertex and inequalities",
+  "stem": "The solution of x² − 5x − 6 < 0 is:",
+  "options": [
+   "x < −1 or x > 6",
+   "−1 < x < 6",
+   "−6 < x < 1",
+   "x < −6 or x > 1"
+  ],
+  "answer": 1,
+  "hint1": "Factorise first. Then ask where the parabola is below the x-axis.",
+  "hint2": "Find p and q with product −6 and sum −5, so it factorises as (x + p)(x + q). The roots are −p and −q. The parabola opens upward, so think about where it is negative.",
+  "solution": "x² − 5x − 6 = (x − 6)(x + 1) < 0. The parabola opens upward, so it is negative between the roots: −1 < x < 6.",
+  "distractors": [
+   "A: that solves the > 0 case",
+   "C: roots with the signs reversed",
+   "D: the > 0 case with the signs reversed"
+  ],
+  "hinglish": "x² − 5x − 6 < 0 ka solution kya hai?",
+  "hint1_hi": "Pehle factorise karo. Phir dekho parabola x-axis ke neeche kahan hai.",
+  "hint2_hi": "Aise p aur q dhundo jinka product −6 aur sum −5 ho, taki factorise hokar (x + p)(x + q) bane. Roots −p aur −q hain. Parabola upar khulta hai, isliye socho wo kahan negative hai.",
+  "solution_hi": "x² − 5x − 6 = (x − 6)(x + 1) < 0. Parabola upar khulta hai, isliye wo roots ke beech negative hai: −1 < x < 6.",
+  "options_hi": [
+   "x < −1 or x > 6",
+   "−1 < x < 6",
+   "−6 < x < 1",
+   "x < −6 or x > 1"
+  ]
+ },
+ {
+  "id": "quadratic-g4",
+  "topic": "Graph, vertex and inequalities",
+  "stem": "The solution of x² − 4 ≥ 0 is:",
+  "options": [
+   "x ≤ −2 or x ≥ 2",
+   "x ≥ 4",
+   "−2 ≤ x ≤ 2",
+   "x ≥ 2"
+  ],
+  "answer": 0,
+  "hint1": "Factorise x² − 4.",
+  "hint2": "(x − 2)(x + 2) ≥ 0.",
+  "solution": "(x − 2)(x + 2) ≥ 0. The parabola opens upward, so it is non-negative outside the roots: x ≤ −2 or x ≥ 2.",
+  "distractors": [
+   "B: treats the inequality like x ≥ 4",
+   "C: that is the ≤ 0 case",
+   "D: forgets the negative side"
+  ],
+  "hinglish": "x² − 4 ≥ 0 ka solution kya hai?",
+  "hint1_hi": "x² − 4 ko factorise karo.",
+  "hint2_hi": "(x − 2)(x + 2) ≥ 0.",
+  "solution_hi": "(x − 2)(x + 2) ≥ 0. Parabola upar khulta hai, isliye wo roots ke bahar non-negative hota hai: x ≤ −2 ya x ≥ 2.",
+  "options_hi": [
+   "x ≤ −2 or x ≥ 2",
+   "x ≥ 4",
+   "−2 ≤ x ≤ 2",
+   "x ≥ 2"
+  ]
+ }
+]

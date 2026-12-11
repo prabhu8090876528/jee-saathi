@@ -1,0 +1,332 @@
+{
+ "projectile-motion": {
+  "qs": [
+   {
+    "q": "A vector of magnitude 10 makes 30\u00b0 with the x axis. Its x component is:",
+    "options": [
+     "5",
+     "5\u221a3 = 8.66",
+     "10",
+     "0"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "At the highest point of a projectile, which component of velocity is zero?",
+    "options": [
+     "Horizontal component",
+     "Vertical component",
+     "Both components",
+     "Neither"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "A ball is thrown at 20 m/s at 30\u00b0. Taking g = 10 m/s\u00b2, the time of flight is:",
+    "options": [
+     "1 s",
+     "2 s",
+     "4 s",
+     "0.5 s"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "newton-laws": {
+  "qs": [
+   {
+    "q": "A 5 kg block rests on a smooth 37\u00b0 incline (sin 37\u00b0 = 0.6, cos 37\u00b0 = 0.8, g = 10 m/s\u00b2). The component of weight along the slope is:",
+    "options": [
+     "50 N",
+     "40 N",
+     "30 N",
+     "24 N"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "The same 2 kg block slides down the smooth 30\u00b0 incline. Its acceleration is:",
+    "options": [
+     "5 m/s\u00b2",
+     "10 m/s\u00b2",
+     "8.66 m/s\u00b2",
+     "0.5 m/s\u00b2"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "work-energy-power": {
+  "qs": [
+   {
+    "q": "A constant force of 12 N pushes a 4 kg block 3 m along the direction of the force. The work done is:",
+    "options": [
+     "48 J",
+     "36 J",
+     "12 J",
+     "144 J"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "The 2 kg block starts from rest and 100 J of work is done on it. Its final speed is:",
+    "options": [
+     "10 m/s",
+     "50 m/s",
+     "100 m/s",
+     "7.07 m/s"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A machine does 100 J of work in 4 s. Its average power is:",
+    "options": [
+     "400 W",
+     "25 W",
+     "50 W",
+     "4 W"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "relative-motion-1d": {
+  "qs": [
+   {
+    "q": "A car moves at 72 km/h and another at 54 km/h in the same direction. The speed of the first relative to the second, in m/s, is:",
+    "options": [
+     "5 m/s",
+     "18 m/s",
+     "126 m/s",
+     "1.8 m/s"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Two trains 200 km apart approach each other at 60 km/h and 40 km/h. They meet after:",
+    "options": [
+     "3.33 h",
+     "2 h",
+     "5 h",
+     "100 h"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "A car at 72 km/h overtakes another at 54 km/h. How long does it take to close a 50 m gap?",
+    "options": [
+     "10 s",
+     "2.5 s",
+     "1.43 s",
+     "3.33 s"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "uniform-circular": {
+  "qs": [
+   {
+    "q": "A body moves in a circle of radius 3 m at a constant speed of 6 m/s. Its centripetal acceleration is:",
+    "options": [
+     "12 m/s\u00b2",
+     "2 m/s\u00b2",
+     "108 m/s\u00b2",
+     "0.5 m/s\u00b2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A body moves on a circle of radius 0.5 m with angular speed 4 rad/s. Its centripetal acceleration is:",
+    "options": [
+     "8 m/s\u00b2",
+     "2 m/s\u00b2",
+     "4 m/s\u00b2",
+     "32 m/s\u00b2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A body completes one circle in 4 s. Its frequency is:",
+    "options": [
+     "0.25 Hz",
+     "4 Hz",
+     "1.57 Hz",
+     "0.16 Hz"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "friction": {
+  "qs": [
+   {
+    "q": "A 10 kg block rests on a horizontal floor with \u03bc = 0.3. Take g = 10 m/s\u00b2. The kinetic friction force is:",
+    "options": [
+     "30 N",
+     "100 N",
+     "3 N",
+     "24 N"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "The coefficient of static friction between a block and a plane is 1/\u221a3. The angle of repose is:",
+    "options": [
+     "30\u00b0",
+     "60\u00b0",
+     "45\u00b0",
+     "0.577\u00b0"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A block slides down a 30\u00b0 incline with \u03bc = 0.2. Take g = 10 m/s\u00b2. Its acceleration is:",
+    "options": [
+     "3.27 m/s\u00b2",
+     "5 m/s\u00b2",
+     "1.73 m/s\u00b2",
+     "6.73 m/s\u00b2"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "momentum-collisions": {
+  "qs": [
+   {
+    "q": "A 4 kg body moves at 5 m/s. Its momentum is:",
+    "options": [
+     "20 kg m/s",
+     "50 J",
+     "1.25 kg m/s",
+     "100 kg m/s"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A constant force of 10 N acts on a body for 3 s. The change in momentum is:",
+    "options": [
+     "30 N s",
+     "3.33 N s",
+     "13 N s",
+     "90 N s"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A 2 kg ball at 6 m/s hits an identical ball at rest in a perfectly elastic head-on collision. The second ball moves off at:",
+    "options": [
+     "6 m/s",
+     "3 m/s",
+     "0 m/s",
+     "12 m/s"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "kin-distance-displacement": {
+  "qs": [
+   {
+    "q": "A person walks 5 m east, then 3 m west. The displacement is:",
+    "options": [
+     "2 m east",
+     "8 m east",
+     "2 m west",
+     "15 m"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A runner covers 100 m in 20 s. The average speed is:",
+    "options": [
+     "5 m/s",
+     "2000 m/s",
+     "0.2 m/s",
+     "20 m/s"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A car goes 30 m east then 40 m west in 10 s. The magnitude of its average velocity is:",
+    "options": [
+     "1 m/s",
+     "7 m/s",
+     "10 m",
+     "0.14 m/s"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "kin-uniform-acceleration": {
+  "qs": [
+   {
+    "q": "A body starts with u = 5 m/s and accelerates at 3 m/s\u00b2 for 4 s. Its final velocity is:",
+    "options": [
+     "17 m/s",
+     "12 m/s",
+     "53 m/s",
+     "5 m/s"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A body starts from rest with a = 4 m/s\u00b2. The distance covered in 3 s is:",
+    "options": [
+     "18 m",
+     "36 m",
+     "12 m",
+     "6 m"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A body has u = 10 m/s, a = 2 m/s\u00b2 and covers s = 24 m. Its final velocity is:",
+    "options": [
+     "14 m/s",
+     "196 m/s",
+     "24 m/s",
+     "58 m/s"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "kin-graphs": {
+  "qs": [
+   {
+    "q": "The slope of a position-time graph gives:",
+    "options": [
+     "Velocity",
+     "Acceleration",
+     "Distance",
+     "Force"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A velocity-time graph rises from 0 to 20 m/s in 10 s. The distance covered is:",
+    "options": [
+     "100 m",
+     "200 m",
+     "20 m",
+     "10 m"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "A car moves at a constant 8 m/s for 5 s. The distance covered is:",
+    "options": [
+     "40 m",
+     "13 m",
+     "1.6 m",
+     "8 m"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

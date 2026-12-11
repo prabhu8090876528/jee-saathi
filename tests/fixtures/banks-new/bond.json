@@ -1,0 +1,72 @@
+[
+ {
+  "id": "bond-n1",
+  "topic": "original",
+  "stem": "In HCN (H–C≡N), the steric number on the carbon and its hybridization are:",
+  "options": [
+   "3 and sp²",
+   "4 and sp³",
+   "2 and sp²",
+   "2 and sp"
+  ],
+  "answer": 3,
+  "hint1": "Count only the σ bonds and lone pairs on that carbon.",
+  "solution": "Carbon forms one σ bond to H and one to N with no lone pair, so the steric number is 2 and the carbon is sp (linear, 180°)."
+ },
+ {
+  "id": "bond-n2",
+  "topic": "original",
+  "stem": "In the Lewis structure of NO₂⁻ the nitrogen has one lone pair, one single and one double bond to oxygen. Its formal charge is:",
+  "options": [
+   "0",
+   "+1",
+   "−1",
+   "+2"
+  ],
+  "answer": 0,
+  "hint1": "Formal charge counts half of the bonding electrons, not all of them.",
+  "solution": "FC = valence electrons − lone-pair electrons − half the bonding electrons = 5 − 2 − 6/2 = 0."
+ },
+ {
+  "id": "bond-n3",
+  "topic": "original",
+  "stem": "CO₂ and SO₂ each have three atoms. Which statement is correct?",
+  "options": [
+   "Both are linear and non-polar.",
+   "CO₂ is bent and polar; SO₂ is linear and non-polar.",
+   "CO₂ is linear and non-polar; SO₂ is bent and polar.",
+   "Both are bent and polar."
+  ],
+  "answer": 2,
+  "hint1": "Count the lone pairs on the central atom of each molecule before comparing.",
+  "solution": "Carbon has two σ bonds and no lone pair, so CO₂ is sp and linear and its two dipoles cancel. Sulfur has two σ bonds and one lone pair, so SO₂ is bent and its dipoles add up, making it polar."
+ },
+ {
+  "id": "bond-n4",
+  "topic": "original",
+  "stem": "Comparing O₂ and O₂⁺, which has the higher bond order and by how much?",
+  "options": [
+   "O₂, by 0.5",
+   "O₂⁺, by 0.5",
+   "They are equal.",
+   "O₂⁺, by 1.0"
+  ],
+  "answer": 1,
+  "hint1": "An electron removed from O₂ leaves an antibonding orbital, not a bonding one.",
+  "solution": "O₂ has 8 bonding and 4 antibonding electrons, so BO = (8 − 4)/2 = 2. O₂⁺ has 8 bonding and 3 antibonding, so BO = (8 − 3)/2 = 2.5, higher by 0.5."
+ },
+ {
+  "id": "bond-n5",
+  "topic": "original",
+  "stem": "In NH₄⁺ the formal charge on nitrogen is +1. What does that tell you?",
+  "options": [
+   "The nitrogen atom really carries a charge of +1.",
+   "Nitrogen has lost one proton.",
+   "Nitrogen has gained one electron.",
+   "Formal charge is bookkeeping from the electron count; the ion's +1 is spread over the whole ion."
+  ],
+  "answer": 3,
+  "hint1": "Formal charge counts electrons around one atom; the ion's charge belongs to the whole ion.",
+  "solution": "FC = 5 − 0 − 8/2 = +1 is a bookkeeping result. The ion's actual +1 charge is spread over the whole NH₄⁺ ion, and no proton has been lost."
+ }
+]

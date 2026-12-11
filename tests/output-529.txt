@@ -1,0 +1,276 @@
+PASS  the page renders at #notes-forces :: Forces & free-body thinking
+PASS  the route shows only this sample, with no stray app panel above it :: ["sample"]
+PASS  no page errors :: none
+PASS  the page shows one card per pack formula card :: 5 vs 5
+PASS  every formula string is the pack card text, character for character :: all match
+PASS  every card name is the pack card name :: all match
+PASS  every condition line is the pack condition, character for character :: all match
+PASS  every use line is the pack worked use :: all match
+PASS  every symbol of every formula is listed :: []
+PASS  no symbol is listed that is not in the pack formula :: []
+PASS  every card carries formula, symbols, condition and use
+PASS  no line on the page is over 24 words :: none
+PASS  the banner says private preview, not adopted
+PASS  the Coach line is unchanged
+PASS  no "AI" appears except in the Coach line
+PASS  the page touches no storage :: 0
+PASS  390 px: no horizontal overflow :: {"h":false,"c":false}
+PASS  every control is at least 44 px :: 0 small
+PASS  the page has no interactive control that could trap focus :: 0 focusable
+PASS  only candidate.html mentions the file, and only as a script tag :: candidate.html
+
+TOTAL 20  PASS 20  FAIL 0
+PASS  360x640: the sample renders with no horizontal scroll :: {"page":true,"h1":"Motion in a straight line","hScroll":false,"contentScroll":false,"cards":8}
+PASS  360x640: no page errors and no console errors :: none
+PASS  390x844: the sample renders with no horizontal scroll :: {"page":true,"h1":"Motion in a straight line","hScroll":false,"contentScroll":false,"cards":8}
+PASS  390x844: no page errors and no console errors :: none
+PASS  1280x800: the sample renders with no horizontal scroll :: {"page":true,"h1":"Motion in a straight line","hScroll":false,"contentScroll":false,"cards":8}
+PASS  1280x800: no page errors and no console errors :: none
+PASS  two diagrams are present :: 2
+PASS  both diagrams are exposed as images with a resolvable text alternative :: [{"role":"img","resolved":2,"t":"Sign-convention number l"},{"role":"img","resolved":2,"t":"Velocity–time graph for "}]
+PASS  both diagrams have a visible caption too :: 151,118
+PASS  the approved short format shows eight cards :: Average velocity | Average speed | Velocity after time t | Displacement after t | No-time relation | Displacement in the nth second | Free fall | Braking to rest
+PASS  the five Motion-pack formula cards are unchanged in the app :: v̄ = Δx / Δt | speed̄ = distance / Δt | v = u + at | s = ut + ½at² | v² = u² + 2as
+PASS  four of the pack formulas appear verbatim on the page (average speed is worded "total distance / total time" in the approved text) :: v̄ = Δx / Δt | total distance / total time | v = u + at | s = ut + ½at² | v² = u² + 2as | sₙ = u + a(2n − 1)/2 | a = g ≈ 9.8 m/s² down | s = u² / (2|a|)
+PASS  every card carries the approved Use / Note / Watch rows :: Use|Note|Watch
+PASS  the first five worked uses are the pack's own uses :: Δx = −6 m in 3 s → v̄ = −2 m/s | 8 m in 4 s → 2 m/s | u = 4, a = −2, t = 3 → v = −2 m/s | u = 4, a = −2, t = 3 → s = 3 m | u = 4, a = −2, s = 4 → v = 0
+PASS  the card names start with the pack's five names in order :: Average velocity | Average speed | Velocity after time t | Displacement after t | No-time relation
+PASS  the worked example is still question 17, with 26 m distance and +2 m displacement :: Motion · question 17Route 0 → +3 → −1 → 0 m, three times. Then 0 → +2 m. Positiv
+PASS  the page states it is a private preview sample
+PASS  no app file links to #notes-sample :: none
+PASS  #formulas: rendered text is unchanged from the 513 baseline :: 9d37b57afa48325c vs 9d37b57afa48325c
+PASS  #notebook: rendered text is unchanged from the 513 baseline :: 72200495f154a65f vs 72200495f154a65f
+PASS  #revision: rendered text is unchanged from the 513 baseline :: 000642ea2b65a5db vs 000642ea2b65a5db
+PASS  #learn: rendered text is unchanged from the 513 baseline :: ec0fad213cc3b1ad vs ec0fad213cc3b1ad
+PASS  #today: rendered text is unchanged from the 513 baseline :: d7d77a683a7a0dd0 vs d7d77a683a7a0dd0
+PASS  #practice: rendered text is unchanged from the 513 baseline :: fb2d58c501492d93 vs fb2d58c501492d93
+PASS  #ai-hub: rendered text is unchanged from the 513 baseline :: c6f3934b6822d45f vs c6f3934b6822d45f
+
+TOTAL 25  PASS 25  FAIL 0
+PASS  malformed record: 40 flushes over 40 simulated minutes make at most 2 remote push calls :: 2 push calls
+PASS  malformed record: the record is still queued and listed as permission-denied :: pending 1, failures [{"id":"k","reason":"permission-denied"}]
+PASS  malformed record: notifyAuthChanged() retries it exactly once :: retried 1, 2 push calls
+PASS  malformed record: retryParked() retries exactly the parked records, once :: parked before 1, retried 1, 2 push calls
+PASS  malformed record: enqueue of a newer version retries it and clears the parking :: 1 push calls, parked 0
+PASS  oversize record: 40 flushes over 40 simulated minutes make at most 2 remote push calls :: 2 push calls
+PASS  oversize record: the record is still queued and listed as permission-denied :: pending 1, failures [{"id":"k","reason":"permission-denied"}]
+PASS  oversize record: notifyAuthChanged() retries it exactly once :: retried 1, 2 push calls
+PASS  oversize record: retryParked() retries exactly the parked records, once :: parked before 1, retried 1, 2 push calls
+PASS  oversize record: enqueue of a newer version retries it and clears the parking :: 1 push calls, parked 0
+PASS  permissionDenied flag: 40 flushes over 40 simulated minutes make at most 2 remote push calls :: 2 push calls
+PASS  permissionDenied flag: the record is still queued and listed as permission-denied :: pending 1, failures [{"id":"k","reason":"permission-denied"}]
+PASS  permissionDenied flag: notifyAuthChanged() retries it exactly once :: retried 1, 1 push calls
+PASS  permissionDenied flag: retryParked() retries exactly the parked records, once :: parked before 0, retried 0, 0 push calls
+PASS  permissionDenied flag: enqueue of a newer version retries it and clears the parking :: 1 push calls, parked 0
+PASS  not signed in: 40 flushes over 40 simulated minutes make at most 2 remote push calls :: 2 push calls
+PASS  not signed in: the record is still queued and listed as permission-denied :: pending 1, failures [{"id":"k","reason":"permission-denied"}]
+PASS  not signed in: notifyAuthChanged() retries it exactly once :: retried 1, 1 push calls
+PASS  not signed in: retryParked() retries exactly the parked records, once :: parked before 0, retried 0, 0 push calls
+PASS  not signed in: enqueue of a newer version retries it and clears the parking :: 1 push calls, parked 0
+PASS  an unresolvable conflict is attempted three times inside one pass :: 3 resolver calls, 2 push calls, [{"id":"focus:2026-11-29","reason":"conflict-unresolved"}]
+PASS  after parking it makes 0 further remote calls over 12 passes :: 0 calls over 12 passes
+PASS  it stays queued and listed as conflict-unresolved :: [{"id":"focus:2026-11-29","reason":"conflict-unresolved"}]
+PASS  a pull that brings a changed stored clock un-parks a conflict-unresolved record :: parked 0
+PASS  a flush that resolves all stale conflicts and leaves nothing pending returns ok:true :: {"mock":true,"ok":true,"stale":1,"denied":0,"cleared":2,"sent":3,"accepted":2,"pending":0,"parked":0,"kept":0,"failures":[],"nextAt":0}
+PASS  a parked record does not block a healthy one :: ok=true, good stored={"v":"good"}, live 0
+PASS  the parked record is still visible as a failure :: [{"id":"bad","reason":"permission-denied"}]
+PASS  a flush whose only problems are parked records returns ok:true with sent:0 and lists them :: {"mock":true,"ok":true,"sent":0,"accepted":0,"acceptedIds":[],"pending":0,"parked":1,"kept":1,"failures":[{"id":"bad","reason":"permission-d
+
+TOTAL 28  PASS 28  FAIL 0
+PASS  the same input twice gives byte-identical steps
+PASS  every task kind is reachable from a plain task sentence :: revise,notes,pyq,numericals,formulas,mock,doubts,reading,lab,other
+PASS  every kind gives 3 to 8 steps at every level :: []
+PASS  the step minutes are positive and add up
+PASS  level 5 gives more steps than level 1 :: {"n1":3,"n5":7,"avg1":8.333333333333334,"avg5":5.714285714285714}
+PASS  level 5 gives shorter steps than level 1 :: {"n1":3,"n5":7,"avg1":8.333333333333334,"avg5":5.714285714285714}
+PASS  the unrecognised path is its own kind with a generic plan :: {"id":"other","n":5}
+PASS  the estimate range always has low <= high :: [[20,33],[26,42],[32,52],[40,65],[52,85],[64,104],[60,98],[78,127],[96,156]]
+PASS  the estimate grows with the size :: [26,52,78]
+PASS  the estimate grows with the level :: [40,52,64]
+PASS  the estimate shows its formula in one line :: minutes ≈ 25 × 2 × 1.00 = 50, shown as 0.8× to 1.3×
+PASS  the page shows 3 to 8 steps :: 5
+PASS  the shown minutes add up to the shown total :: [7,7,7,7,5] = 33
+PASS  the page names the template it used :: revise
+PASS  the fixed-template line is visible under the result
+PASS  an unrecognised task says so and still gives a generic plan :: {"kind":"other","label":"Template: Unrecognised task","steps":5}
+PASS  no page errors :: none
+PASS  checking a step marks it done
+PASS  editing a step changes its text
+PASS  moving a step down swaps it with the next one :: [["Edited step text","Do the easiest three problems"],["Do the easiest three problems","Edited step text"]]
+PASS  moving it back up restores the order
+PASS  adding a step adds exactly one :: 5 -> 6
+PASS  removing a step removes exactly one :: 6 -> 5
+PASS  the shown total still equals the sum after edits :: {"mins":[9,9,9,10,5],"total":42}
+PASS  the one-at-a-time view starts at step 0 :: 0
+PASS  Done moves to the next step
+PASS  Skip drops the current step and moves on :: {"n":4,"now":"1"}
+PASS  when every step is done the view says "All steps done"
+PASS  no streak or points language appears
+PASS  with the flag false the page makes 0 fetch / XHR / WebSocket / sendBeacon / asset calls :: []
+PASS  the paper button is disabled in this build
+PASS  the visible line says paper search is not connected
+PASS  with the flag false the adapter returns {ok:false, code:"network-off"} :: {"ok":false,"code":"network-off","message":"Paper search is not connected in this private build."}
+PASS  the module flag is false :: false
+PASS  the adapter would call the OpenAlex works endpoint with select and per-page 10 :: https://api.openalex.org/works?search=projectile%20motion&select=id%2Ctitle%2Cpublication_year%2Cdoi%2Ccited_by_count&per-page=10&page=1
+PASS  the adapter maps the MOCK fixture to {title, year, doi, citations} :: {"title":"Students’ ideas about projectile motion","year":2019,"doi":"https://doi.org/10.1000/mock.1","citations":42}
+PASS  an error is reported as network-error :: {"ok":false,"code":"network-error","message":"offline"}
+PASS  an empty result set is ok with 0 rows :: {"ok":true,"mock":true,"count":0,"results":[]}
+PASS  a 429 is reported as rate-limited :: {"ok":false,"code":"rate-limited","message":"The service asked us to slow down."}
+PASS  an empty query is refused before any call :: {"ok":false,"code":"empty-query","message":"Type what you are looking for."}
+PASS  no "AI" appears except the three allowed strings :: none
+PASS  the banner says private preview, not adopted, local tools, no AI
+PASS  the three "What works today" lines are exactly as specified
+PASS  "Not saved yet in this preview" appears exactly once :: 1
+PASS  the Coach line is unchanged
+PASS  no persistence is used
+PASS  no other file links to #hub-tools-sample (only the one script tag) :: candidate.html
+PASS  candidate.html references the file only as a script tag
+PASS  390 px: no horizontal overflow :: {"h":false,"c":false}
+PASS  every control is at least 44 px tall and wide :: []
+PASS  Tab reaches every control on the page :: 31 stops for 31 controls
+
+TOTAL 51  PASS 51  FAIL 0
+PASS  every synced field is split into records :: 12 records: attempts:motion-26, recall:motion-26:0, reflections:motion-26, edits:n1, focus:2026-11-29, tasks:t1
+PASS  the unsynced fields are not in the record set :: none present
+PASS  the OUT list is exactly what the report will state :: timer,lastPack,version,schemaVersion,catalogSHA256
+PASS  diff on a fresh device reports every record as new :: 12
+PASS  a fresh device that pulls gets every record :: 12
+PASS  the merge keeps the device-local fields untouched :: {"remaining":1500,"duration":1500,"running":false,"end":0}
+PASS  a first pull reports a conflict only for the one record both sides already held (revision:root) :: ["revision:root"]
+PASS  a diff after a merge reports only records waiting for a push, and nothing once they are confirmed :: 1 waiting, 0 after confirming
+PASS  200 seeded runs: duplicate delivery changes nothing (idempotent) :: 0 failures
+PASS  200 seeded runs: a different delivery order converges to the same state :: 0 failures
+PASS  a removal produces a tombstone record :: {"id":"tasks:t1","deleted":true}
+PASS  an older edit loses to the tombstone :: []
+PASS  a newer edit beats the tombstone and the record returns :: [{"id":"t1","text":"Revise motion again","date":"2026-11-30","done":true}]
+PASS  both texts survive a concurrent note edit :: ["A version of the note","B version of the note"]
+PASS  no device label is written: the union is deterministic and symmetric :: ["2026-11-29","2026-11-29"]
+PASS  the history stays within the app's 5-entry limit :: 2
+PASS  every entry is within the app's text limit
+PASS  a full history stays at 5 entries after a merge :: 5
+PASS  KNOWN LIMIT: a concurrent attempt edit loses the other device's increments (2 attempts, not 5) :: {"total":4,"correct":2,"lastCorrect":false,"due":"2026-12-01","interval":1,"choice":1}
+PASS  the losing edit is reported as a conflict :: ["attempts:motion-26"]
+PASS  focus keeps the larger value even when the newer clock carries the smaller one :: 40
+PASS  queue under "offline": never drops a record and never writes the state from a failed pull :: kept 12, first=offline, state unchanged=true
+PASS  queue under "offline": a later flush reports a result :: {"mock":true,"ok":true,"sent":12,"accepted":12,"acceptedIds":["attempts:motion-26","recall
+PASS  queue under "quotaError": never drops a record and never writes the state from a failed pull :: kept 12, first=quota, state unchanged=true
+PASS  queue under "quotaError": a later flush reports a result :: {"mock":true,"ok":true,"sent":12,"accepted":12,"acceptedIds":["attempts:motion-26","recall
+PASS  queue under "permissionDenied": never drops a record and never writes the state from a failed pull :: kept 12, first=ok, state unchanged=true
+PASS  queue under "permissionDenied": a later flush reports a result :: {"mock":true,"ok":true,"sent":0,"accepted":0,"acceptedIds":[],"pending":0,"parked":12,"kep
+PASS  queue under "partialBatchFailure": never drops a record and never writes the state from a failed pull :: kept 12, first=rejected, state unchanged=true
+PASS  queue under "partialBatchFailure": a later flush reports a result :: {"mock":true,"ok":false,"code":"rejected","kept":12,"pending":12,"parked":0,"nextAt":10010
+PASS  queue under "duplicateDelivery": never drops a record and never writes the state from a failed pull :: kept 0, first=ok, state unchanged=true
+PASS  queue under "duplicateDelivery": a later flush reports a result :: {"mock":true,"ok":true,"sent":0,"accepted":0,"acceptedIds":[],"pending":0,"parked":0,"kept
+PASS  queue under "reorderedDelivery": never drops a record and never writes the state from a failed pull :: kept 0, first=ok, state unchanged=true
+PASS  queue under "reorderedDelivery": a later flush reports a result :: {"mock":true,"ok":true,"sent":0,"accepted":0,"acceptedIds":[],"pending":0,"parked":0,"kept
+PASS  the queue backs off, refuses an early flush, then succeeds :: r1=offline r2=backoff r3=true pending=0
+PASS  rules: an unauthenticated write is denied :: unauthenticated
+PASS  rules: another user's path is denied :: other-user
+PASS  rules: an unknown field is denied :: unknown-fields:evil
+PASS  rules: an oversize document is denied :: oversize
+PASS  rules: the owner with a clean payload is allowed
+PASS  rules: a path outside users/{uid}/records is denied :: path-not-allowed
+PASS  the rules draft is default-deny and names the per-user path
+PASS  the rules draft says it is a draft validated only in a local emulator, never deployed
+PASS  the rules draft refuses deletes and demands a newer clock
+
+TOTAL 43  PASS 43  FAIL 0
+PASS  seq: the scope text states the real question count (20) :: with 20 original questions
+PASS  work: the scope text states the real question count (20) :: with 20 original questions
+PASS  bond: the scope text states the real question count (20) :: with 20 original questions
+PASS  no scope text still says "15 original questions"
+PASS  the catalogue counts 252 question resources :: 252
+PASS  the catalogue counts 696 resources :: 696
+PASS  the manifest pins 696 resources :: 696
+PASS  the manifest identity digest matches its own resource count :: 696:5210a640
+PASS  the baseline counts 696 resources :: 696
+PASS  the pins cover 772 entries :: 772
+PASS  pack-content holds all 252 questions :: 252
+PASS  every new question has a two-clue English and Hinglish help set
+PASS  no new pack-content entry is flagged as a PYQ or exam-style
+PASS  the 45 older bank questions are byte-identical to their fixtures :: 45/45
+PASS  the 15 new questions equal their fixtures (60/60 in total with the 45 older ones) :: 15/15 new · 60/60 overall
+PASS  the 20 Permutations & combinations questions equal their fixture :: 20/20
+PASS  the new pack has 5 note pages and 6 formula cards
+PASS  the new pack states what it does not cover and says "Not a full chapter"
+PASS  the new pack calls itself original practice and denies being a PYQ or an exam prediction :: Original practice
+PASS  eleven packs are catalogued and every one has a chapter id :: 11
+PASS  the baseline pack list has eleven ids :: 11
+PASS  the 21 Thermodynamics questions equal their fixture :: 21/21
+PASS  the Thermodynamics pack has 5 note pages and 6 formula cards
+PASS  its scope lists what is not covered and says "Not a full chapter"
+PASS  the library no longer types "76 original questions"
+PASS  the question total in the copy is derived, not typed
+PASS  the pack cards derive their question count
+
+TOTAL 27  PASS 27  FAIL 0
+PASS  control: the untampered build opens the quiz :: seq-0
+PASS  the tampered build really differs from the original
+PASS  a one-character edit to pack-content solution.en is refused, naming resource and field :: Blocked: full content drift: JEE SAATHI:work:question:15 solutionEnPack 
+PASS  every pack-content question pins its English solution twice (question array and pack-content) :: 252 pinned
+PASS  the two English solutions are identical for all 252 (no intentional differences) :: 252/252 equal
+PASS  the test copy really has no full-pins block
+PASS  practice refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  practice/session refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  practice/results refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  review refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  mistakes refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  search refuses with the same message :: Blocked: full content pins are missing
+PASS  starting a quiz is refused with a message, not a thrown error :: Blocked: full content pins are missing
+
+TOTAL 13  PASS 13  FAIL 0
+PASS  the hidden #sync-mock screen mounts
+PASS  the MOCK banner is visible and says nothing leaves the device :: MOCK sync, test only. No account, no cloud. Nothing leaves this device.
+PASS  the screen has the seven controls :: edit-a,edit-b,offline,sync-a,sync-b,conflicts
+PASS  the records table is rendered :: 3
+PASS  no horizontal scroll at 390 px
+PASS  the table lists records before any edit :: 3 rows: RecordA clockB clockSame | practiceMeta:root——same | revision:root——same
+PASS  after Edit A, Edit B, Sync A, Sync B no row says "differs" :: attempts:motion-26@4000/0@4000/0same | edits:note-1@15000/0@15000/0same | focus:2026-11-29@4000/0@4000/0same | practiceMeta:root@4000/0@4000/0same | revision:root@4000/0@4000/0same
+PASS  sync B pulls A's records: the table grows :: 3 -> 6 (B synced. 0 conflict(s).)
+PASS  while offline a sync is refused and the change stays queued :: B pull failed (offline); the local copy is unchanged.
+PASS  back online both devices sync again :: A synced. 0 conflict(s).
+PASS  the conflicts control answers without error
+PASS  the real study store is byte-identical before and after :: before null / after null
+PASS  no new storage key was created :: []
+PASS  no request left the local origin :: none
+PASS  no console or page errors :: none
+PASS  a merged state passes the app's own validate() :: both states valid
+
+TOTAL 16  PASS 16  FAIL 0
+PASS  all 15 new note pages render with a title, a worked use and a trap, no overflow and no raw markup :: 15 pages clean
+PASS  the three packs show 4–6 formula cards each, each with conditions, units and a worked use :: 16 cards
+PASS  the Formulas empty state is no longer reachable for these packs
+PASS  every pack’s Notes, Formulas and Practice tabs still render :: 27 tabs
+PASS  search finds the new notes and formulas :: 6 terms found
+PASS  the six existing packs’ tabs are byte-identical between 480 and 483 :: 18 tabs
+
+page errors: (none)
+
+TOTAL 6  PASS 6  FAIL 0
+PASS  the untampered build opens the quiz
+PASS  one character in stemHi: the build differs from the original
+PASS  one character in stemHi → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 stemHi
+PASS  one character in one optionsHi entry: the build differs from the original
+PASS  one character in one optionsHi entry → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 optionsHi
+PASS  one character in clue en 1: the build differs from the original
+PASS  one character in clue en 1 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesEn
+PASS  one character in clue en 2: the build differs from the original
+PASS  one character in clue en 2 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesEn
+PASS  one character in clue hi 1: the build differs from the original
+PASS  one character in clue hi 1 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesHi
+PASS  one character in clue hi 2: the build differs from the original
+PASS  one character in clue hi 2 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesHi
+PASS  one character in solution.hi: the build differs from the original
+PASS  one character in solution.hi → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 solutionHi
+PASS  one character in conditions.en: the build differs from the original
+PASS  one character in conditions.en → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 conditionsEn
+PASS  the answer key changed in the pack data: the build differs from the original
+PASS  the answer key changed in the pack data → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 answer
+PASS  two options swapped: the build differs from the original
+PASS  two options swapped → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 options
+PASS  the baseline pin for one question dropped: the build differs from the original
+PASS  the baseline pin for one question dropped → refused, naming the field :: Blocked: reviewed boundary refused: baseline: descriptor resource identities are incomplete
+PASS  a one-character stem edit is still refused (now naming the field) :: Blocked: full content drift: JEE SAATHI:seq:question:0 stem
+PASS  a dropped baseline entry is still refused :: Blocked: reviewed boundary refused: baseline: descriptor resource identities are incomplet
+
+TOTAL 25  PASS 25  FAIL 0

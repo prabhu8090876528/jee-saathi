@@ -1,0 +1,438 @@
+{
+ "id": "probability",
+ "subject": "Maths",
+ "code": "M16",
+ "title": "Probability: extension",
+ "subtitle": "DRAFT ONLY — not adopted, not reviewed by a teacher.",
+ "status": "DRAFT — content for review, not loaded by the app",
+ "scope": "Random experiments and the sample space, equally likely outcomes, the complement, the addition rule, mutually exclusive and independent events, counting outcomes, selections without replacement, and the bounds on a probability. NOT covered: conditional probability, Bayes' theorem, the binomial distribution, random variables and their distributions.",
+ "shape": {
+  "sections": "[title, body, example, note]",
+  "formulas": "[name, formula, when, units, worked use]",
+  "questions": "[stem, [four options], answer index (0-based), hint, solution]"
+ },
+ "sections": [
+  [
+   "Random experiments and sample space",
+   "An experiment is random when its outcome cannot be predicted with certainty. The set of all possible outcomes is the sample space, and an event is a subset of it.",
+   "One die gives the sample space {1, 2, 3, 4, 5, 6}.",
+   "Outcomes are listed so that exactly one of them occurs."
+  ],
+  [
+   "Equally likely outcomes",
+   "When every outcome of a finite sample space is equally likely, the probability of an event is the number of outcomes in it divided by the total number of outcomes.",
+   "A fair die gives P(even) = 3/6 = 1/2.",
+   "The die or coin is fair; a biased one needs its own probabilities."
+  ],
+  [
+   "The complement",
+   "The event not happening has probability 1 minus the probability that it happens, because the two together cover the sample space.",
+   "If P(A) = 0.35 then P(not A) = 0.65.",
+   "A and its complement are mutually exclusive and exhaustive."
+  ],
+  [
+   "Addition rule",
+   "For any two events, the probability of either happening is the sum of their probabilities minus the probability that both happen, because the overlap is counted twice.",
+   "P(A) = 0.4, P(B) = 0.5 and P(both) = 0.2 give P(either) = 0.7.",
+   "The probabilities are for the same experiment."
+  ],
+  [
+   "Mutually exclusive events",
+   "Two events are mutually exclusive when they cannot happen together, so the probability of both is zero and the addition rule loses its last term.",
+   "With P(A) = 0.4 and P(B) = 0.5 exclusive, P(either) = 0.9.",
+   "Exclusivity is a property of the pair of events, not of either alone."
+  ],
+  [
+   "Independent events",
+   "Two events are independent when one happening does not change the probability of the other, so the probability of both is the product.",
+   "Independent events with probabilities 0.3 and 0.4 happen together with probability 0.12.",
+   "Independence is not the same as being mutually exclusive."
+  ],
+  [
+   "Counting outcomes",
+   "When outcomes are built in stages, the number of outcomes is the product of the counts at each stage, and probabilities are ratios of counts.",
+   "Two coins give four equally likely outcomes: HH, HT, TH, TT.",
+   "The outcomes counted must be equally likely for the ratio to be the probability."
+  ],
+  [
+   "Selections without replacement",
+   "Drawing without replacement changes the sample space after each draw, so the second draw is counted from the reduced set.",
+   "Two reds from 4 red and 6 green: C(4,2)/C(10,2) = 6/45.",
+   "The draws are without replacement unless stated otherwise."
+  ],
+  [
+   "Reading a probability",
+   "Every probability lies between 0 and 1, the probability of the whole sample space is 1, and the probability of an impossible event is 0.",
+   "A probability of 1.2 or of −0.3 signals an arithmetic error.",
+   "The bounds are a check, not a method."
+  ]
+ ],
+ "formulas": [
+  [
+   "Classical probability",
+   "P(E) = favourable outcomes / total outcomes",
+   "Equally likely outcomes.",
+   "no unit",
+   "die: P(even) = 3/6"
+  ],
+  [
+   "Complement",
+   "P(A′) = 1 − P(A)",
+   "Any event.",
+   "no unit",
+   "P(A) = 0.35 → 0.65"
+  ],
+  [
+   "Addition rule",
+   "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+   "Any two events.",
+   "no unit",
+   "0.4 + 0.5 − 0.2 = 0.7"
+  ],
+  [
+   "Mutually exclusive",
+   "P(A ∩ B) = 0, so P(A ∪ B) = P(A) + P(B)",
+   "The two cannot both happen.",
+   "no unit",
+   "0.4 + 0.5 = 0.9"
+  ],
+  [
+   "Independent events",
+   "P(A ∩ B) = P(A) P(B)",
+   "Independence.",
+   "no unit",
+   "0.3 × 0.4 = 0.12"
+  ],
+  [
+   "Union of independent events",
+   "P(A ∪ B) = P(A) + P(B) − P(A)P(B)",
+   "Independence.",
+   "no unit",
+   "0.5 + 0.3 − 0.15 = 0.65"
+  ],
+  [
+   "At least one",
+   "P(at least one) = 1 − P(none)",
+   "Complement is easier.",
+   "no unit",
+   "two coins: 1 − 1/4 = 3/4"
+  ],
+  [
+   "Two dice, a given sum",
+   "count the ordered pairs giving that sum, over 36",
+   "Fair dice.",
+   "no unit",
+   "sum 7 → 6/36"
+  ],
+  [
+   "Two dice, a doublet",
+   "6/36",
+   "Fair dice.",
+   "no unit",
+   "1/6"
+  ],
+  [
+   "Cards, one draw",
+   "count the cards of that kind over 52",
+   "A standard pack.",
+   "no unit",
+   "king → 4/52"
+  ],
+  [
+   "Drawing without replacement",
+   "P = C(good, r) / C(total, r)",
+   "Selection, unordered.",
+   "no unit",
+   "2 reds from 4 of 10 → 6/45"
+  ],
+  [
+   "Exactly k successes in n trials",
+   "C(n, k) p^k (1−p)^(n−k)",
+   "Independent trials with the same p.",
+   "no unit",
+   "3 coins, 2 heads → 3/8"
+  ],
+  [
+   "Bounds",
+   "0 ≤ P(E) ≤ 1",
+   "Any event.",
+   "no unit",
+   "a check on every answer"
+  ],
+  [
+   "Probability of the sample space",
+   "P(S) = 1",
+   "Exhaustive outcomes.",
+   "no unit",
+   "the whole die"
+  ],
+  [
+   "Impossible event",
+   "P(∅) = 0",
+   "Cannot happen.",
+   "no unit",
+   "a 7 on one die"
+  ],
+  [
+   "Sum of probabilities of outcomes",
+   "add to 1 for a complete list",
+   "Mutually exclusive outcomes.",
+   "no unit",
+   "die: 6 × 1/6 = 1"
+  ]
+ ],
+ "questions": [
+  [
+   "A fair die is rolled once. The probability of getting an even number is:",
+   [
+    "1/2",
+    "1/3",
+    "2/3",
+    "1/6"
+   ],
+   0,
+   "Count the even faces and divide by the number of faces.",
+   "3/6 = 1/2."
+  ],
+  [
+   "A fair coin is tossed twice. The probability of getting two heads is:",
+   [
+    "1/2",
+    "1/4",
+    "1/3",
+    "3/4"
+   ],
+   1,
+   "List the four equally likely outcomes of two tosses.",
+   "1/4."
+  ],
+  [
+   "Two fair dice are thrown. The probability that the sum is 7 is:",
+   [
+    "1/9",
+    "1/6",
+    "5/36",
+    "1/12"
+   ],
+   1,
+   "Count the ordered pairs that give the sum, then divide by 36.",
+   "6/36 = 1/6."
+  ],
+  [
+   "If P(A) = 0.35, then P(not A) is:",
+   [
+    "0.35",
+    "0.55",
+    "1.35",
+    "0.65"
+   ],
+   3,
+   "The event and its complement together cover everything.",
+   "1 − 0.35 = 0.65."
+  ],
+  [
+   "For two events, P(A) = 0.4, P(B) = 0.5 and P(A ∩ B) = 0.2. The value of P(A ∪ B) is:",
+   [
+    "0.9",
+    "0.7",
+    "0.3",
+    "0.1"
+   ],
+   1,
+   "The addition rule removes the double-counted overlap.",
+   "0.4 + 0.5 − 0.2 = 0.7."
+  ],
+  [
+   "If A and B are mutually exclusive with P(A) = 0.4 and P(B) = 0.5, then P(A ∪ B) is:",
+   [
+    "0.1",
+    "0.7",
+    "1",
+    "0.9"
+   ],
+   3,
+   "Exclusive events cannot happen together, so the overlap term vanishes.",
+   "0.4 + 0.5 = 0.9."
+  ],
+  [
+   "One card is drawn from a standard pack of 52. The probability that it is a king is:",
+   [
+    "1/52",
+    "1/13",
+    "4/13",
+    "1/4"
+   ],
+   1,
+   "Count the kings and divide by the number of cards.",
+   "4/52 = 1/13."
+  ],
+  [
+   "One card is drawn from a standard pack. The probability that it is a red card is:",
+   [
+    "1/4",
+    "13/52",
+    "1/2",
+    "1/13"
+   ],
+   2,
+   "Half the pack is red.",
+   "26/52 = 1/2."
+  ],
+  [
+   "Two independent events have probabilities 0.3 and 0.4. The probability that both happen is:",
+   [
+    "0.7",
+    "0.1",
+    "0.58",
+    "0.12"
+   ],
+   3,
+   "Independence lets you multiply.",
+   "0.3 × 0.4 = 0.12."
+  ],
+  [
+   "Three fair coins are tossed. The probability of exactly two heads is:",
+   [
+    "3/8",
+    "1/8",
+    "1/2",
+    "3/4"
+   ],
+   0,
+   "Count the outcomes with exactly two heads out of the eight.",
+   "3/8."
+  ],
+  [
+   "A fair die is rolled. The probability of getting a number greater than 4 is:",
+   [
+    "1/3",
+    "1/6",
+    "1/2",
+    "2/3"
+   ],
+   0,
+   "Count the faces above 4.",
+   "2/6 = 1/3."
+  ],
+  [
+   "One card is drawn from a standard pack. The probability that it is an ace or a king is:",
+   [
+    "1/13",
+    "8/13",
+    "1/26",
+    "2/13"
+   ],
+   3,
+   "The two kinds of card cannot both be drawn, so add the counts.",
+   "8/52 = 2/13."
+  ],
+  [
+   "Two fair dice are thrown. The probability of getting a doublet is:",
+   [
+    "1/6",
+    "1/12",
+    "1/36",
+    "1"
+   ],
+   0,
+   "A doublet means both dice show the same number.",
+   "6/36 = 1/6."
+  ],
+  [
+   "A bag has 3 red and 2 blue balls. One ball is drawn at random. The probability that it is red is:",
+   [
+    "3/5",
+    "2/5",
+    "1/2",
+    "3/2"
+   ],
+   0,
+   "Divide the red count by the total count.",
+   "3/5."
+  ],
+  [
+   "If P(A) = 1/3 and P(B) = 1/2 with A and B independent, then P(A ∩ B) is:",
+   [
+    "5/6",
+    "1/5",
+    "2/3",
+    "1/6"
+   ],
+   3,
+   "Independence means the joint probability is the product.",
+   "1/3 × 1/2 = 1/6."
+  ],
+  [
+   "If A and B are mutually exclusive with P(A) = 0.6 and P(B) = 0.5, then P(A ∩ B) is:",
+   [
+    "1.1",
+    "0.1",
+    "0",
+    "0.3"
+   ],
+   2,
+   "Exclusivity is exactly the statement that the overlap is empty.",
+   "P(A ∩ B) = 0."
+  ],
+  [
+   "Two fair coins are tossed. The probability of getting at least one head is:",
+   [
+    "1/2",
+    "3/4",
+    "1/4",
+    "1"
+   ],
+   1,
+   "'At least one' is easiest as one minus none.",
+   "1 − 1/4 = 3/4."
+  ],
+  [
+   "One card is drawn from a standard pack. The probability that it is a face card (jack, queen or king) is:",
+   [
+    "1/13",
+    "12/13",
+    "3/13",
+    "1/4"
+   ],
+   2,
+   "Count the face cards of all four suits.",
+   "12/52 = 3/13."
+  ],
+  [
+   "Two fair dice are thrown. The probability that the sum is at least 10 is:",
+   [
+    "1/12",
+    "1/9",
+    "1/6",
+    "5/36"
+   ],
+   2,
+   "List the pairs giving 10, 11 and 12 and add their counts.",
+   "6/36 = 1/6."
+  ],
+  [
+   "A bag has 4 red and 6 green balls. Two balls are drawn without replacement. The probability that both are red is:",
+   [
+    "4/25",
+    "2/15",
+    "1/5",
+    "8/45"
+   ],
+   1,
+   "Count the ways to choose two reds over the ways to choose any two.",
+   "6/45 = 2/15."
+  ],
+  [
+   "If P(A) = 0.5 and P(B) = 0.3 with A and B independent, then P(A ∪ B) is:",
+   [
+    "0.8",
+    "0.15",
+    "0.65",
+    "0.5"
+   ],
+   2,
+   "Use the union rule with the product in place of the overlap.",
+   "0.5 + 0.3 − 0.15 = 0.65."
+  ]
+ ]
+}

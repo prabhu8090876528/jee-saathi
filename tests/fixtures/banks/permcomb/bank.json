@@ -1,0 +1,502 @@
+[
+ {
+  "id": "permcomb-q1",
+  "topic": "Permutations",
+  "stem": "How many 4-letter arrangements can be made from the letters of TRAIN, without repeating any letter?",
+  "options": [
+   "120",
+   "20",
+   "625",
+   "24"
+  ],
+  "answer": 0,
+  "hint1": "The order of the letters matters here, so this is a permutation.",
+  "hint2": "Four places taken from five letters: 5 × 4 × 3 × 2.",
+  "solution": "5P4 = 5!/(5 − 4)! = 5 × 4 × 3 × 2 = 120.",
+  "hinglish": "TRAIN ke letters se 4-letter arrangements kitne banenge, koi letter repeat nahi hoga?",
+  "options_hi": [
+   "120",
+   "20",
+   "625",
+   "24"
+  ],
+  "hint1_hi": "Yahan letters ka order matter karta hai, isliye ye permutation hai.",
+  "hint2_hi": "Paanch letters se chaar places: 5 × 4 × 3 × 2.",
+  "solution_hi": "5P4 = 5!/(5 − 4)! = 5 × 4 × 3 × 2 = 120."
+ },
+ {
+  "id": "permcomb-q2",
+  "topic": "Combinations",
+  "stem": "A committee of 3 is to be chosen from 8 people. How many different committees are possible?",
+  "options": [
+   "336",
+   "56",
+   "24",
+   "168"
+  ],
+  "answer": 1,
+  "hint1": "A committee has no named posts, so the order of the three does not matter.",
+  "hint2": "Choose 3 from 8 without arranging them.",
+  "solution": "8C3 = 8!/(3! 5!) = 56.",
+  "hinglish": "8 logon mein se 3 ki committee chunni hai. Kitni different committees ban sakti hain?",
+  "options_hi": [
+   "336",
+   "56",
+   "24",
+   "168"
+  ],
+  "hint1_hi": "Committee mein koi post nahi hota, isliye teenon ka order matter nahi karta.",
+  "hint2_hi": "8 mein se 3 bina arrange kiye chuno.",
+  "solution_hi": "8C3 = 8!/(3! 5!) = 56."
+ },
+ {
+  "id": "permcomb-q3",
+  "topic": "Permutations",
+  "stem": "How many 3-digit numbers can be formed from the digits 1 to 9 if no digit is repeated?",
+  "options": [
+   "729",
+   "84",
+   "504",
+   "648"
+  ],
+  "answer": 2,
+  "hint1": "Three places are filled one after another, and a used digit cannot come back.",
+  "hint2": "Nine choices, then eight, then seven.",
+  "solution": "9 × 8 × 7 = 504, which is 9P3.",
+  "hinglish": "Digits 1 se 9 tak se 3-digit numbers kitne banenge agar koi digit repeat na ho?",
+  "options_hi": [
+   "729",
+   "84",
+   "504",
+   "648"
+  ],
+  "hint1_hi": "Teen places ek ke baad ek bharti hain, aur use hua digit wapas nahi aata.",
+  "hint2_hi": "Nau choices, phir aath, phir saat.",
+  "solution_hi": "9 × 8 × 7 = 504, yaani 9P3."
+ },
+ {
+  "id": "permcomb-q4",
+  "topic": "Circular arrangements",
+  "stem": "In how many ways can 6 people sit around a round table?",
+  "options": [
+   "720",
+   "60",
+   "24",
+   "120"
+  ],
+  "answer": 3,
+  "hint1": "In a circle, rotating everybody gives the same arrangement.",
+  "hint2": "Fix one person and arrange the remaining five.",
+  "solution": "(6 − 1)! = 5! = 120.",
+  "hinglish": "6 log ek round table ke around kitne tarikon se baith sakte hain?",
+  "options_hi": [
+   "720",
+   "60",
+   "24",
+   "120"
+  ],
+  "hint1_hi": "Circle mein sabko ghumane par wahi arrangement milti hai.",
+  "hint2_hi": "Ek vyakti ko fix karo aur baaki paanch ko arrange karo.",
+  "solution_hi": "(6 − 1)! = 5! = 120."
+ },
+ {
+  "id": "permcomb-q5",
+  "topic": "Arrangements with identical objects",
+  "stem": "How many distinct arrangements are there of the letters of the word BANANA?",
+  "options": [
+   "60",
+   "720",
+   "120",
+   "30"
+  ],
+  "answer": 0,
+  "hint1": "Some letters appear more than once, so identical copies must not be counted as different.",
+  "hint2": "Six letters with three A's and two N's.",
+  "solution": "6!/(3! 2!) = 720/12 = 60.",
+  "hinglish": "BANANA ke letters se kitne distinct arrangements banenge?",
+  "options_hi": [
+   "60",
+   "720",
+   "120",
+   "30"
+  ],
+  "hint1_hi": "Kuch letters ek se zyada baar aate hain, isliye same copies ko different nahi ginte.",
+  "hint2_hi": "Chhe letters jismein teen A aur do N hain.",
+  "solution_hi": "6!/(3! 2!) = 720/12 = 60."
+ },
+ {
+  "id": "permcomb-q6",
+  "topic": "Combinations",
+  "stem": "From 7 boys and 5 girls, a team of 4 is to be chosen with exactly 2 girls. In how many ways can this be done?",
+  "options": [
+   "495",
+   "210",
+   "105",
+   "420"
+  ],
+  "answer": 1,
+  "hint1": "Choose the girls and the boys separately, then multiply.",
+  "hint2": "2 girls from 5 and 2 boys from 7.",
+  "solution": "5C2 × 7C2 = 10 × 21 = 210.",
+  "hinglish": "7 ladke aur 5 ladkiyon mein se 4 ki team chunni hai jismein theek 2 ladkiyan hon. Kitne tarike hain?",
+  "options_hi": [
+   "495",
+   "210",
+   "105",
+   "420"
+  ],
+  "hint1_hi": "Ladkiyan aur ladke alag-alag chuno, phir multiply karo.",
+  "hint2_hi": "5 mein se 2 ladkiyan aur 7 mein se 2 ladke.",
+  "solution_hi": "5C2 × 7C2 = 10 × 21 = 210."
+ },
+ {
+  "id": "permcomb-q7",
+  "topic": "Selections with conditions",
+  "stem": "From 5 men and 4 women, how many committees of 3 can be formed with at least one woman?",
+  "options": [
+   "84",
+   "40",
+   "74",
+   "80"
+  ],
+  "answer": 2,
+  "hint1": "Count every committee of 3 and remove the ones with no woman at all.",
+  "hint2": "The total is 9C3 and the all-men committees are 5C3.",
+  "solution": "9C3 − 5C3 = 84 − 10 = 74.",
+  "hinglish": "5 purush aur 4 mahilaon mein se 3 ki kitni committees ban sakti hain jismein kam se kam ek mahila ho?",
+  "options_hi": [
+   "84",
+   "40",
+   "74",
+   "80"
+  ],
+  "hint1_hi": "Teen ki sab committees gino aur jismein koi mahila nahi unhe hatao.",
+  "hint2_hi": "Total 9C3 hai aur sab-purush committees 5C3.",
+  "solution_hi": "9C3 − 5C3 = 84 − 10 = 74."
+ },
+ {
+  "id": "permcomb-q8",
+  "topic": "Permutations",
+  "stem": "A 4-digit PIN is made from the digits 0 to 9, repetition allowed, and the first digit cannot be 0. How many PINs are possible?",
+  "options": [
+   "10000",
+   "5040",
+   "4536",
+   "9000"
+  ],
+  "answer": 3,
+  "hint1": "The first place has fewer choices than the others.",
+  "hint2": "Nine choices for the first place, ten for each of the remaining three.",
+  "solution": "9 × 10 × 10 × 10 = 9000.",
+  "hinglish": "4-digit PIN digits 0 se 9 tak se banta hai, repetition allowed hai, aur pehla digit 0 nahi ho sakta. Kitne PINs banenge?",
+  "options_hi": [
+   "10000",
+   "5040",
+   "4536",
+   "9000"
+  ],
+  "hint1_hi": "Pehle place par baaki places se kam choices hain.",
+  "hint2_hi": "Pehle place ke liye nau choices, baaki teen ke liye das-das.",
+  "solution_hi": "9 × 10 × 10 × 10 = 9000."
+ },
+ {
+  "id": "permcomb-q9",
+  "topic": "Arrangements with identical objects",
+  "stem": "How many distinct arrangements are there of the letters of the word COMMITTEE?",
+  "options": [
+   "45360",
+   "362880",
+   "90720",
+   "181440"
+  ],
+  "answer": 0,
+  "hint1": "Three letters repeat twice each, so divide by those factorials.",
+  "hint2": "Nine letters with M, T and E each appearing twice.",
+  "solution": "9!/(2! 2! 2!) = 362880/8 = 45360.",
+  "hinglish": "COMMITTEE ke letters se kitne distinct arrangements banenge?",
+  "options_hi": [
+   "45360",
+   "362880",
+   "90720",
+   "181440"
+  ],
+  "hint1_hi": "Teen letters do-do baar aate hain, isliye unke factorials se divide karo.",
+  "hint2_hi": "Nau letters jismein M, T aur E dono do baar hain.",
+  "solution_hi": "9!/(2! 2! 2!) = 362880/8 = 45360."
+ },
+ {
+  "id": "permcomb-q10",
+  "topic": "Selections with conditions",
+  "stem": "From 6 boys and 5 girls, a team of 5 is chosen with at least 2 girls. In how many ways can this be done?",
+  "options": [
+   "462",
+   "381",
+   "200",
+   "75"
+  ],
+  "answer": 1,
+  "hint1": "Start from every team of 5 and subtract the teams that break the condition.",
+  "hint2": "Remove the teams with 0 girls and with exactly 1 girl.",
+  "solution": "11C5 − 6C5 − 5C1 × 6C4 = 462 − 6 − 75 = 381.",
+  "hinglish": "6 ladke aur 5 ladkiyon mein se 5 ki team chunni hai jismein kam se kam 2 ladkiyan hon. Kitne tarike hain?",
+  "options_hi": [
+   "462",
+   "381",
+   "200",
+   "75"
+  ],
+  "hint1_hi": "Paanch ki sab teams se shuru karo aur jo condition todti hain unhe ghatao.",
+  "hint2_hi": "0 ladkiyan wali aur theek 1 ladki wali teams hatao.",
+  "solution_hi": "11C5 − 6C5 − 5C1 × 6C4 = 462 − 6 − 75 = 381."
+ },
+ {
+  "id": "permcomb-q11",
+  "topic": "Circular arrangements",
+  "stem": "4 men and 4 women are to sit around a round table with men and women alternating. In how many ways can they be seated?",
+  "options": [
+   "576",
+   "288",
+   "144",
+   "40320"
+  ],
+  "answer": 2,
+  "hint1": "In a circle you may fix one person, which removes the rotations.",
+  "hint2": "Fix one man, arrange the other three men and then the four women.",
+  "solution": "3! × 4! = 6 × 24 = 144.",
+  "hinglish": "4 purush aur 4 mahilayen round table ke around baithni hain, purush-mahila alternate. Kitne tarike hain?",
+  "options_hi": [
+   "576",
+   "288",
+   "144",
+   "40320"
+  ],
+  "hint1_hi": "Circle mein ek vyakti ko fix kar sakte hain, jisse rotations hat jaati hain.",
+  "hint2_hi": "Ek purush fix karo, baaki teen purush aur chaar mahilayen arrange karo.",
+  "solution_hi": "3! × 4! = 6 × 24 = 144."
+ },
+ {
+  "id": "permcomb-q12",
+  "topic": "Dividing into groups",
+  "stem": "Twelve students are divided into three unlabelled groups of 4 each. How many divisions are possible?",
+  "options": [
+   "34650",
+   "17325",
+   "495",
+   "5775"
+  ],
+  "answer": 3,
+  "hint1": "The groups are not labelled, so swapping whole groups does not give a new division.",
+  "hint2": "Divide by 4! for each group and by 3! for the unlabelled groups.",
+  "solution": "12!/(4! 4! 4! 3!) = 5775.",
+  "hinglish": "Barah students ko 4-4 ke teen unlabelled groups mein baantna hai. Kitne divisions banenge?",
+  "options_hi": [
+   "34650",
+   "17325",
+   "495",
+   "5775"
+  ],
+  "hint1_hi": "Groups labelled nahi hain, isliye poore groups ko aapas mein badalne se naya division nahi banta.",
+  "hint2_hi": "Har group ke liye 4! se aur unlabelled groups ke liye 3! se divide karo.",
+  "solution_hi": "12!/(4! 4! 4! 3!) = 5775."
+ },
+ {
+  "id": "permcomb-q13",
+  "topic": "Combinations",
+  "stem": "If nC2 = 45, what is n?",
+  "options": [
+   "10",
+   "9",
+   "11",
+   "45"
+  ],
+  "answer": 0,
+  "hint1": "Write nC2 in terms of n and solve the quadratic.",
+  "hint2": "n(n − 1)/2 = 45.",
+  "solution": "n(n − 1)/2 = 45 gives n² − n − 90 = 0, so n = 10 (the negative root is rejected).",
+  "hinglish": "Agar nC2 = 45 hai to n kya hai?",
+  "options_hi": [
+   "10",
+   "9",
+   "11",
+   "45"
+  ],
+  "hint1_hi": "nC2 ko n ke roop mein likho aur quadratic solve karo.",
+  "hint2_hi": "n(n − 1)/2 = 45.",
+  "solution_hi": "n(n − 1)/2 = 45 se n² − n − 90 = 0, isliye n = 10 (negative root chhod denge)."
+ },
+ {
+  "id": "permcomb-q14",
+  "topic": "Permutations",
+  "stem": "How many 4-letter arrangements of the letters of EQUATION start with a vowel, with no letter repeated?",
+  "options": [
+   "1680",
+   "1050",
+   "210",
+   "840"
+  ],
+  "answer": 1,
+  "hint1": "The first letter must come from the vowels, then the rest from what is left.",
+  "hint2": "EQUATION has 5 vowels; after fixing the first letter, arrange 3 of the remaining 7.",
+  "solution": "5 × 7P3 = 5 × 210 = 1050.",
+  "hinglish": "EQUATION ke letters se 4-letter arrangements kitne banenge jo vowel se shuru hon aur koi letter repeat na ho?",
+  "options_hi": [
+   "1680",
+   "1050",
+   "210",
+   "840"
+  ],
+  "hint1_hi": "Pehla letter vowels mein se hoga, baaki bache hue letters se.",
+  "hint2_hi": "EQUATION mein 5 vowels hain; pehla fix karne ke baad baaki 7 mein se 3 arrange karo.",
+  "solution_hi": "5 × 7P3 = 5 × 210 = 1050."
+ },
+ {
+  "id": "permcomb-q15",
+  "topic": "Selections with conditions",
+  "stem": "From 10 people, in how many ways can a committee of 4 be formed that always includes a particular person?",
+  "options": [
+   "210",
+   "120",
+   "84",
+   "504"
+  ],
+  "answer": 2,
+  "hint1": "The particular person takes one seat without a choice.",
+  "hint2": "Three more people are chosen from the remaining nine.",
+  "solution": "9C3 = 9!/(3! 6!) = 84.",
+  "hinglish": "10 logon mein se 4 ki committee kitne tarikon se banegi jismein ek khaas vyakti hamesha ho?",
+  "options_hi": [
+   "210",
+   "120",
+   "84",
+   "504"
+  ],
+  "hint1_hi": "Khaas vyakti ek seat bina choice ke le leta hai.",
+  "hint2_hi": "Baaki nau mein se teen aur log chuno.",
+  "solution_hi": "9C3 = 9!/(3! 6!) = 84."
+ },
+ {
+  "id": "permcomb-q16",
+  "topic": "Combinations",
+  "stem": "A team of 3 is chosen from 6 players and then one of the three is made captain. How many outcomes are possible?",
+  "options": [
+   "20",
+   "120",
+   "216",
+   "60"
+  ],
+  "answer": 3,
+  "hint1": "Choose the team first, then choose the captain from that team.",
+  "hint2": "Multiply the number of teams by the number of captains each team can have.",
+  "solution": "6C3 × 3 = 20 × 3 = 60.",
+  "hinglish": "6 players mein se 3 ki team chunni hai aur phir unmein se ek captain banega. Kitne outcomes hain?",
+  "options_hi": [
+   "20",
+   "120",
+   "216",
+   "60"
+  ],
+  "hint1_hi": "Pehle team chuno, phir us team se captain chuno.",
+  "hint2_hi": "Teams ki sankhya ko har team ke captains se multiply karo.",
+  "solution_hi": "6C3 × 3 = 20 × 3 = 60."
+ },
+ {
+  "id": "permcomb-q17",
+  "topic": "Arrangements with identical objects",
+  "stem": "How many distinct arrangements are there of the letters of MISSISSIPPI?",
+  "options": [
+   "34650",
+   "39916800",
+   "3465",
+   "69300"
+  ],
+  "answer": 0,
+  "hint1": "Four S's, four I's and two P's all repeat.",
+  "hint2": "Eleven letters with repeat groups of 4, 4 and 2.",
+  "solution": "11!/(4! 4! 2!) = 39916800/1152 = 34650.",
+  "hinglish": "MISSISSIPPI ke letters se kitne distinct arrangements banenge?",
+  "options_hi": [
+   "34650",
+   "39916800",
+   "3465",
+   "69300"
+  ],
+  "hint1_hi": "Chaar S, chaar I aur do P repeat hote hain.",
+  "hint2_hi": "Gyarah letters jismein 4, 4 aur 2 ke repeat groups hain.",
+  "solution_hi": "11!/(4! 4! 2!) = 39916800/1152 = 34650."
+ },
+ {
+  "id": "permcomb-q18",
+  "topic": "Circular arrangements",
+  "stem": "Five people sit around a round table that has one clearly marked chair. In how many ways can they be seated?",
+  "options": [
+   "24",
+   "120",
+   "60",
+   "720"
+  ],
+  "answer": 1,
+  "hint1": "A marked chair fixes the starting point, so rotations now count as different.",
+  "hint2": "With a fixed reference, this is the same as arranging five people in a line.",
+  "solution": "5! = 120, because the marked chair removes the usual rotation symmetry.",
+  "hinglish": "Paanch log ek round table ke around baithte hain jismein ek chair saaf taur par marked hai. Kitne tarike hain?",
+  "options_hi": [
+   "24",
+   "120",
+   "60",
+   "720"
+  ],
+  "hint1_hi": "Marked chair starting point fix kar deta hai, isliye ab rotations different ginti hain.",
+  "hint2_hi": "Fixed reference ke saath ye paanch logon ko line mein arrange karne jaisa hai.",
+  "solution_hi": "5! = 120, kyunki marked chair rotation symmetry hata deta hai."
+ },
+ {
+  "id": "permcomb-q19",
+  "topic": "Dividing into groups",
+  "stem": "Twelve students are split into three labelled groups A, B and C of 4 each. How many ways are there?",
+  "options": [
+   "5775",
+   "495",
+   "34650",
+   "103950"
+  ],
+  "answer": 2,
+  "hint1": "Labelled groups are not interchangeable, so do not divide by the number of groups.",
+  "hint2": "Divide by 4! for each group but not by 3!.",
+  "solution": "12!/(4! 4! 4!) = 34650.",
+  "hinglish": "Barah students ko teen labelled groups A, B aur C mein 4-4 karke baantna hai. Kitne tarike hain?",
+  "options_hi": [
+   "5775",
+   "495",
+   "34650",
+   "103950"
+  ],
+  "hint1_hi": "Labelled groups interchangeable nahi hain, isliye groups ki sankhya se divide mat karo.",
+  "hint2_hi": "Har group ke liye 4! se divide karo, par 3! se nahi.",
+  "solution_hi": "12!/(4! 4! 4!) = 34650."
+ },
+ {
+  "id": "permcomb-q20",
+  "topic": "Selections with conditions",
+  "stem": "From 4 men and 3 women, how many committees of 3 can be formed with at least one man?",
+  "options": [
+   "35",
+   "18",
+   "12",
+   "34"
+  ],
+  "answer": 3,
+  "hint1": "Count every committee of 3 and remove the one with no man.",
+  "hint2": "The total is 7C3 and the all-women committee is 3C3.",
+  "solution": "7C3 − 3C3 = 35 − 1 = 34.",
+  "hinglish": "4 purush aur 3 mahilaon mein se 3 ki kitni committees ban sakti hain jismein kam se kam ek purush ho?",
+  "options_hi": [
+   "35",
+   "18",
+   "12",
+   "34"
+  ],
+  "hint1_hi": "Teen ki sab committees gino aur jismein koi purush nahi use hatao.",
+  "hint2_hi": "Total 7C3 hai aur sab-mahila committee 3C3.",
+  "solution_hi": "7C3 − 3C3 = 35 − 1 = 34."
+ }
+]

@@ -1,0 +1,452 @@
+[
+ {
+  "id": "work-w1",
+  "topic": "Work done by a force",
+  "stem": "A constant force of 10 N acts at 60° to the horizontal and moves a block 5 m along the horizontal floor. The work done by the force is:",
+  "options": [
+   "25 J",
+   "43.3 J",
+   "−25 J",
+   "50 J"
+  ],
+  "answer": 0,
+  "hint1": "Work is W = F d cos θ, where θ is the angle between the force and the displacement.",
+  "hint2": "Here F = 10 N, d = 5 m, θ = 60°, and cos 60° = 1/2.",
+  "solution": "W = 10 × 5 × cos 60° = 50 × 1/2 = 25 J.",
+  "distractors": [
+   "B: uses sin 60° instead of cos 60°",
+   "C: gets the sign wrong; the force has a component along the motion, so the work is positive",
+   "D: forgets cos θ"
+  ],
+  "hinglish": "10 N ka constant force horizontal se 60° par lagta hai aur ek block ko horizontal floor par 5 m khiskata hai. Force ka kiya hua work kitna hai?",
+  "hint1_hi": "Work W = F d cos θ hota hai, jahan θ force aur displacement ke beech ka angle hai.",
+  "hint2_hi": "Yahan F = 10 N, d = 5 m, θ = 60° aur cos 60° = 1/2.",
+  "solution_hi": "W = 10 × 5 × cos 60° = 50 × 1/2 = 25 J.",
+  "options_hi": [
+   "25 J",
+   "43.3 J",
+   "−25 J",
+   "50 J"
+  ]
+ },
+ {
+  "id": "work-w2",
+  "topic": "Work done by a force",
+  "stem": "A 2 kg block is lifted vertically through 5 m at constant speed. Taking g = 10 m/s², the work done by gravity is:",
+  "options": [
+   "−10 J",
+   "−20 J",
+   "100 J",
+   "−100 J"
+  ],
+  "answer": 3,
+  "hint1": "Gravity pulls down while the block moves up, so the angle between them is 180°.",
+  "hint2": "The weight is mg = 20 N and the displacement is 5 m.",
+  "solution": "W = mg × h × cos 180° = 20 × 5 × (−1) = −100 J.",
+  "distractors": [
+   "A: uses m × h, forgets g",
+   "B: uses only mg and forgets the height",
+   "C: that is the work done by the lifter; gravity does negative work"
+  ],
+  "hinglish": "2 kg ke block ko constant speed se 5 m seedha upar uthaya jaata hai. g = 10 m/s² lo. Gravity ka kiya hua work kitna hai?",
+  "hint1_hi": "Gravity neeche kheenchti hai aur block upar jaata hai, isliye dono ke beech 180° ka angle hai.",
+  "hint2_hi": "Weight mg = 20 N hai aur displacement 5 m hai.",
+  "solution_hi": "W = mg × h × cos 180° = 20 × 5 × (−1) = −100 J.",
+  "options_hi": [
+   "−10 J",
+   "−20 J",
+   "100 J",
+   "−100 J"
+  ]
+ },
+ {
+  "id": "work-w3",
+  "topic": "Work done by a force",
+  "stem": "A force F = 2x newtons acts on a body, where x is in metres. The work done from x = 0 to x = 4 m is:",
+  "options": [
+   "8 J",
+   "32 J",
+   "64 J",
+   "16 J"
+  ],
+  "answer": 3,
+  "hint1": "For a force that changes with position, work is the area under the F-x graph.",
+  "hint2": "The graph is a straight line from F = 0 at x = 0 to F = 8 N at x = 4 m, so the area is a triangle.",
+  "solution": "Area = (1/2) × base × height = (1/2) × 4 × 8 = 16 J.",
+  "distractors": [
+   "A: reads only the final force, 8 N, as the work",
+   "B: takes the area as a rectangle, 4 × 8",
+   "C: squares the numbers, treating work as F²"
+  ],
+  "hinglish": "Ek body par F = 2x newton ka force lagta hai, jahan x metre me hai. x = 0 se x = 4 m tak work kitna hai?",
+  "hint1_hi": "Position ke saath badalte force ke liye work F-x graph ke neeche ka area hota hai.",
+  "hint2_hi": "Graph x = 0 par F = 0 se x = 4 m par F = 8 N tak seedhi line hai, to area triangle hai.",
+  "solution_hi": "Area = (1/2) × base × height = (1/2) × 4 × 8 = 16 J.",
+  "options_hi": [
+   "8 J",
+   "32 J",
+   "64 J",
+   "16 J"
+  ]
+ },
+ {
+  "id": "work-w4",
+  "topic": "Work done by a force",
+  "stem": "A body moving in a circle at constant speed is acted on by a centripetal force. The work done by that force in one complete revolution is:",
+  "options": [
+   "2πrF",
+   "zero",
+   "πrF",
+   "Fr"
+  ],
+  "answer": 1,
+  "hint1": "The centripetal force always points to the centre; the velocity is along the tangent.",
+  "hint2": "The force is perpendicular to the displacement at every instant.",
+  "solution": "W = F d cos 90° = 0 for every small step, so the total work is zero.",
+  "distractors": [
+   "A: multiplies the force by the circumference, ignoring the angle",
+   "C: the same slip with half the circumference",
+   "D: multiplies force by radius, which is not the work here since the displacement is always perpendicular to the force"
+  ],
+  "hinglish": "Ek body constant speed se gol ghoomti hai aur us par centripetal force lagta hai. Ek poore chakkar me us force ka kiya hua work kitna hai?",
+  "hint1_hi": "Centripetal force hamesha centre ki taraf hota hai aur velocity tangent ki taraf.",
+  "hint2_hi": "Force har pal displacement ke perpendicular hota hai.",
+  "solution_hi": "Har chhote step par W = F d cos 90° = 0, to kul work zero hai.",
+  "options_hi": [
+   "2πrF",
+   "zero",
+   "πrF",
+   "Fr"
+  ]
+ },
+ {
+  "id": "work-k1",
+  "topic": "Kinetic energy and the work-energy theorem",
+  "stem": "A 2 kg body moves at 3 m/s. Its kinetic energy is:",
+  "options": [
+   "9 J",
+   "3 J",
+   "18 J",
+   "6 J"
+  ],
+  "answer": 0,
+  "hint1": "Kinetic energy is KE = (1/2) m v².",
+  "hint2": "Square the speed first to get v², then multiply by half the mass.",
+  "solution": "KE = (1/2) × 2 × 9 = 9 J.",
+  "distractors": [
+   "B: that is just the speed",
+   "C: forgets the 1/2",
+   "D: that is momentum m v, not energy"
+  ],
+  "hinglish": "2 kg ka ek body 3 m/s se chal raha hai. Uski kinetic energy kitni hai?",
+  "hint1_hi": "Kinetic energy KE = (1/2) m v² hoti hai.",
+  "hint2_hi": "Pehle speed ka square karke v² nikalo, phir aadhe mass se guna karo.",
+  "solution_hi": "KE = (1/2) × 2 × 9 = 9 J.",
+  "options_hi": [
+   "9 J",
+   "3 J",
+   "18 J",
+   "6 J"
+  ]
+ },
+ {
+  "id": "work-k2",
+  "topic": "Kinetic energy and the work-energy theorem",
+  "stem": "A 1000 kg car speeds up from 10 m/s to 20 m/s. The net work done on it is:",
+  "options": [
+   "200 000 J",
+   "150 000 J",
+   "50 000 J",
+   "300 000 J"
+  ],
+  "answer": 1,
+  "hint1": "By the work-energy theorem, net work = change in kinetic energy.",
+  "hint2": "Compute (1/2) m (v² − u²), using the squares of the two speeds.",
+  "solution": "W = (1/2) × 1000 × (400 − 100) = 500 × 300 = 150 000 J.",
+  "distractors": [
+   "A: uses only the final kinetic energy",
+   "C: squares the change in speed, (1/2) m (20 − 10)²",
+   "D: forgets the 1/2"
+  ],
+  "hinglish": "1000 kg ki car 10 m/s se 20 m/s tak tez hoti hai. Us par kiya gaya net work kitna hai?",
+  "hint1_hi": "Work-energy theorem ke hisaab se net work = kinetic energy ka change.",
+  "hint2_hi": "(1/2) m (v² − u²) nikalo, dono speeds ke square lekar.",
+  "solution_hi": "W = (1/2) × 1000 × (400 − 100) = 500 × 300 = 150 000 J.",
+  "options_hi": [
+   "200 000 J",
+   "150 000 J",
+   "50 000 J",
+   "300 000 J"
+  ]
+ },
+ {
+  "id": "work-k3",
+  "topic": "Kinetic energy and the work-energy theorem",
+  "stem": "If the speed of a body is doubled, its kinetic energy becomes:",
+  "options": [
+   "16 times",
+   "4 times",
+   "8 times",
+   "2 times"
+  ],
+  "answer": 1,
+  "hint1": "Kinetic energy depends on the square of the speed.",
+  "hint2": "If v becomes 2v, write the new kinetic energy in terms of the old one and compare the two factors.",
+  "solution": "KE = (1/2) m v² goes to (1/2) m (2v)² = 4 × (1/2) m v², so it becomes 4 times.",
+  "distractors": [
+   "A: that is 2⁴",
+   "C: that is the factor for a cube law, 2³",
+   "D: assumes KE is proportional to v"
+  ],
+  "hinglish": "Agar kisi body ki speed double kar di jaye, to uski kinetic energy kitni ho jaati hai?",
+  "hint1_hi": "Kinetic energy speed ke square par depend karti hai.",
+  "hint2_hi": "Agar v, 2v ban jaaye, to nayi kinetic energy ko purani ke terms mein likho aur dono factors compare karo.",
+  "solution_hi": "KE = (1/2) m v², (1/2) m (2v)² = 4 × (1/2) m v² ho jaata hai, yaani 4 guna.",
+  "options_hi": [
+   "16 times",
+   "4 times",
+   "8 times",
+   "2 times"
+  ]
+ },
+ {
+  "id": "work-p1",
+  "topic": "Potential energy, springs and conservation",
+  "stem": "A 3 kg body is at a height of 10 m. Taking g = 10 m/s², its gravitational potential energy relative to the ground is:",
+  "options": [
+   "150 J",
+   "100 J",
+   "30 J",
+   "300 J"
+  ],
+  "answer": 3,
+  "hint1": "Gravitational potential energy is U = m g h.",
+  "hint2": "Multiply all three: m = 3, g = 10, h = 10.",
+  "solution": "U = 3 × 10 × 10 = 300 J.",
+  "distractors": [
+   "A: puts in a 1/2, which belongs to kinetic energy",
+   "B: g × h only, forgets the mass",
+   "C: m × g only, forgets the height"
+  ],
+  "hinglish": "3 kg ka ek body 10 m ki oonchai par hai. g = 10 m/s² lo. Ground ke hisaab se uski gravitational potential energy kitni hai?",
+  "hint1_hi": "Gravitational potential energy U = m g h hoti hai.",
+  "hint2_hi": "Teeno ko guna karo: m = 3, g = 10, h = 10.",
+  "solution_hi": "U = 3 × 10 × 10 = 300 J.",
+  "options_hi": [
+   "150 J",
+   "100 J",
+   "30 J",
+   "300 J"
+  ]
+ },
+ {
+  "id": "work-p2",
+  "topic": "Potential energy, springs and conservation",
+  "stem": "A ball is dropped from rest from a height of 20 m. Ignoring air, its speed just before hitting the ground is (g = 10 m/s²):",
+  "options": [
+   "400 m/s",
+   "20 m/s",
+   "40 m/s",
+   "14 m/s"
+  ],
+  "answer": 1,
+  "hint1": "Use conservation of energy: m g h turns into (1/2) m v².",
+  "hint2": "The mass cancels, so v² = 2 g h.",
+  "solution": "v² = 2 × 10 × 20 = 400, so v = 20 m/s.",
+  "distractors": [
+   "A: that is v², not v",
+   "C: doubles the right answer",
+   "D: uses v² = g h instead of 2 g h"
+  ],
+  "hinglish": "Ek ball 20 m ki oonchai se rest se girayi jaati hai. Hawa ko ignore karo. Zameen se takrane se theek pehle uski speed kitni hai? (g = 10 m/s²)",
+  "hint1_hi": "Energy conservation use karo: m g h badal kar (1/2) m v² ban jaata hai.",
+  "hint2_hi": "Mass cancel ho jaata hai, to v² = 2 g h.",
+  "solution_hi": "v² = 2 × 10 × 20 = 400, to v = 20 m/s.",
+  "options_hi": [
+   "400 m/s",
+   "20 m/s",
+   "40 m/s",
+   "14 m/s"
+  ]
+ },
+ {
+  "id": "work-p3",
+  "topic": "Potential energy, springs and conservation",
+  "stem": "A spring of constant 200 N/m is compressed by 0.1 m. The energy stored in it is:",
+  "options": [
+   "20 J",
+   "10 J",
+   "1 J",
+   "2 J"
+  ],
+  "answer": 2,
+  "hint1": "Spring energy is U = (1/2) k x².",
+  "hint2": "Convert first: x = 0.1 m, so x² = 0.01.",
+  "solution": "U = (1/2) × 200 × 0.01 = 1 J.",
+  "distractors": [
+   "A: that is the force k x = 20 N, not an energy",
+   "B: uses (1/2) k x with no square",
+   "D: forgets the 1/2, k x² = 2"
+  ],
+  "hinglish": "200 N/m constant wali spring ko 0.1 m dabaya jaata hai. Usme store hui energy kitni hai?",
+  "hint1_hi": "Spring energy U = (1/2) k x² hoti hai.",
+  "hint2_hi": "Pehle convert karo: x = 0.1 m, to x² = 0.01.",
+  "solution_hi": "U = (1/2) × 200 × 0.01 = 1 J.",
+  "options_hi": [
+   "20 J",
+   "10 J",
+   "1 J",
+   "2 J"
+  ]
+ },
+ {
+  "id": "work-e1",
+  "topic": "Power",
+  "stem": "A motor lifts a 50 kg load through 10 m in 20 s at constant speed. Taking g = 10 m/s², its useful power is:",
+  "options": [
+   "25 W",
+   "500 W",
+   "250 W",
+   "2500 W"
+  ],
+  "answer": 2,
+  "hint1": "Power is work done divided by time.",
+  "hint2": "The work done against gravity is m g h = 50 × 10 × 10 = 5000 J.",
+  "solution": "P = 5000 J / 20 s = 250 W.",
+  "distractors": [
+   "A: uses m g / t, forgets the height",
+   "B: divides 5000 J by 10, mixing the height with the time",
+   "D: divides 5000 J by 2, a slip with the numbers"
+  ],
+  "hinglish": "Ek motor 50 kg ka load 10 m tak 20 s me constant speed se uthati hai. g = 10 m/s² lo. Uski useful power kitni hai?",
+  "hint1_hi": "Power matlab work ko time se bhaag do.",
+  "hint2_hi": "Gravity ke khilaf work m g h = 50 × 10 × 10 = 5000 J hai.",
+  "solution_hi": "P = 5000 J / 20 s = 250 W.",
+  "options_hi": [
+   "25 W",
+   "500 W",
+   "250 W",
+   "2500 W"
+  ]
+ },
+ {
+  "id": "work-e2",
+  "topic": "Power",
+  "stem": "A car engine exerts a constant driving force of 2000 N while the car moves at a steady 15 m/s. The power delivered is:",
+  "options": [
+   "30 kW",
+   "3 kW",
+   "0.13 kW",
+   "300 kW"
+  ],
+  "answer": 0,
+  "hint1": "When force and velocity are along the same line, P = F v.",
+  "hint2": "F = 2000 N and v = 15 m/s.",
+  "solution": "P = 2000 × 15 = 30 000 W = 30 kW.",
+  "distractors": [
+   "B: a factor-of-ten slip, 3 kW",
+   "C: divides F by v instead of multiplying",
+   "D: a factor-of-ten slip the other way, 300 kW"
+  ],
+  "hinglish": "Car ka engine 2000 N ka constant driving force lagata hai jab car 15 m/s ki steady speed se chal rahi hai. Deliver hui power kitni hai?",
+  "hint1_hi": "Jab force aur velocity ek hi line me ho, to P = F v hota hai.",
+  "hint2_hi": "F = 2000 N aur v = 15 m/s.",
+  "solution_hi": "P = 2000 × 15 = 30 000 W = 30 kW.",
+  "options_hi": [
+   "30 kW",
+   "3 kW",
+   "0.13 kW",
+   "300 kW"
+  ]
+ },
+ {
+  "id": "work-c1",
+  "topic": "Collisions",
+  "stem": "On a smooth horizontal surface, a ball moving at 4 m/s hits an identical ball at rest in a perfectly elastic head-on collision. Just after the collision the second ball moves at:",
+  "options": [
+   "2 m/s",
+   "8 m/s",
+   "4 m/s",
+   "0 m/s"
+  ],
+  "answer": 2,
+  "hint1": "Write both conservation laws for the two balls after the collision: momentum and kinetic energy, with equal masses.",
+  "hint2": "With equal masses, the two conservation laws give v1 + v2 = u and v1² + v2² = u², where u is the first ball's initial speed. One solution of that pair is the no-collision case, so reject it and keep the other.",
+  "solution": "Check: momentum m × 4 = 0 + m × 4, and kinetic energy (1/2) m 16 = 0 + (1/2) m 16, so both are conserved. The second ball moves at 4 m/s.",
+  "distractors": [
+   "A: that is the common speed after a perfectly inelastic collision",
+   "B: more than the incoming speed, which would break energy conservation",
+   "D: that is the speed of the first ball after the collision"
+  ],
+  "hinglish": "4 m/s se chalti ek ball ek identical aur rest wali ball se perfectly elastic head-on takraati hai. Takrane ke theek baad doosri ball kis speed se chalti hai?",
+  "hint1_hi": "Collision ke baad dono balls ke liye dono conservation laws likho: momentum aur kinetic energy, equal masses ke saath.",
+  "hint2_hi": "Barabar masses ke saath dono conservation laws se v1 + v2 = u aur v1² + v2² = u² milte hain, jahan u pehli ball ki shuruaati speed hai. Is pair ka ek solution bina takkar wala case hai, isliye use reject karke doosra rakho.",
+  "solution_hi": "Check: momentum m × 4 = 0 + m × 4 aur kinetic energy (1/2) m 16 = 0 + (1/2) m 16, to dono conserve hain. Doosri ball 4 m/s se chalti hai.",
+  "options_hi": [
+   "2 m/s",
+   "8 m/s",
+   "4 m/s",
+   "0 m/s"
+  ]
+ },
+ {
+  "id": "work-c2",
+  "topic": "Collisions",
+  "stem": "On a smooth horizontal surface, a 2 kg body moving at 6 m/s collides with a 4 kg body at rest and they stick together. Their common speed is:",
+  "options": [
+   "6 m/s",
+   "3 m/s",
+   "2 m/s",
+   "4 m/s"
+  ],
+  "answer": 2,
+  "hint1": "Momentum is conserved when the net external impulse on the pair is negligible.",
+  "hint2": "Total momentum before is 2 × 6 = 12 kg m/s, and the combined mass is 6 kg.",
+  "solution": "12 = 6 v, so v = 2 m/s.",
+  "distractors": [
+   "A: forgets that the mass has increased",
+   "B: halves the speed as if the masses were equal",
+   "D: confuses the speed with the mass of the second body"
+  ],
+  "hinglish": "6 m/s se chalta 2 kg ka body rest wale 4 kg ke body se takraata hai aur dono chipak jaate hain. Unki common speed kitni hai?",
+  "hint1_hi": "Har collision me momentum conserve hota hai.",
+  "hint2_hi": "Pehle ka total momentum 2 × 6 = 12 kg m/s hai aur combined mass 6 kg hai.",
+  "solution_hi": "12 = 6 v, to v = 2 m/s.",
+  "options_hi": [
+   "6 m/s",
+   "3 m/s",
+   "2 m/s",
+   "4 m/s"
+  ]
+ },
+ {
+  "id": "work-c3",
+  "topic": "Collisions",
+  "stem": "On a smooth horizontal surface, a 2 kg body moving at 6 m/s collides with a 4 kg body at rest and they stick together. The kinetic energy converted in the collision is:",
+  "options": [
+   "24 J",
+   "36 J",
+   "12 J",
+   "48 J"
+  ],
+  "answer": 0,
+  "hint1": "First find the common speed from momentum, then compare the kinetic energy before and after.",
+  "hint2": "Momentum: 2 × 6 = 6 v gives v = 2 m/s. Before: (1/2) × 2 × 36 = 36 J.",
+  "solution": "Before: (1/2) × 2 × 36 = 36 J. After: (1/2) × 6 × 4 = 12 J, so 24 J of kinetic energy is converted to other forms.",
+  "distractors": [
+   "B: that is the kinetic energy at the start",
+   "C: that is the kinetic energy left, not the loss",
+   "D: doubles the correct loss"
+  ],
+  "hinglish": "6 m/s se chalta 2 kg ka body rest wale 4 kg ke body se takraata hai aur dono chipak jaate hain. Collision me kinetic energy ka loss kitna hai?",
+  "hint1_hi": "Pehle momentum se common speed nikalo, phir pehle aur baad ki kinetic energy compare karo.",
+  "hint2_hi": "Momentum: 2 × 6 = 6 v se v = 2 m/s. Pehle: (1/2) × 2 × 36 = 36 J.",
+  "solution_hi": "Baad me = (1/2) × 6 × 4 = 12 J, to loss 36 − 12 = 24 J.",
+  "options_hi": [
+   "24 J",
+   "36 J",
+   "12 J",
+   "48 J"
+  ]
+ }
+]

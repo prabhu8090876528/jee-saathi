@@ -1,0 +1,438 @@
+{
+ "id": "trigfunc",
+ "subject": "Maths",
+ "code": "M03",
+ "title": "Trigonometric functions: extension",
+ "subtitle": "DRAFT ONLY — not adopted, not reviewed by a teacher.",
+ "status": "DRAFT — content for review, not loaded by the app",
+ "scope": "Angles and the radian measure, the three ratios and their signs, the standard values, the Pythagorean and reciprocal identities, the sum and difference formulae, the double-angle formulae, general solutions, periodicity and reduction to the first quadrant. NOT covered: the graphs in detail, inverse trigonometric functions, solution of triangles, and trigonometric equations with mixed arguments.",
+ "shape": {
+  "sections": "[title, body, example, note]",
+  "formulas": "[name, formula, when, units, worked use]",
+  "questions": "[stem, [four options], answer index (0-based), hint, solution]"
+ },
+ "sections": [
+  [
+   "Angles and the radian measure",
+   "Angles are measured in degrees or radians, with 180° equal to π radians. An arc of length l on a circle of radius r subtends an angle l/r in radians.",
+   "90° is π/2 and 60° is π/3.",
+   "Radians are the natural unit for the calculus formulae."
+  ],
+  [
+   "The three ratios and their signs",
+   "In a right triangle the sine is opposite over hypotenuse, the cosine is adjacent over hypotenuse and the tangent is opposite over adjacent. Their signs follow the quadrant, remembered by the ASTC pattern.",
+   "sin 30° = 1/2 and cos 60° = 1/2.",
+   "The angle is measured from the positive x-axis in the standard position."
+  ],
+  [
+   "Standard values",
+   "The values at 0°, 30°, 45°, 60° and 90° should be known, since every other value reduces to them.",
+   "sin 45° = 1/√2 and tan 60° = √3.",
+   "The exact values are for the standard angles; others need a formula or a calculator."
+  ],
+  [
+   "Pythagorean and reciprocal identities",
+   "The squares of sine and cosine add to one, and dividing that identity by either square gives the two relations involving tangent, cotangent, secant and cosecant.",
+   "sin²θ + cos²θ = 1, and dividing by cos²θ gives 1 + tan²θ = sec²θ.",
+   "The identity holds for every angle where both sides are defined."
+  ],
+  [
+   "Sum and difference formulae",
+   "The sine and cosine of a sum or difference are built from the sines and cosines of the parts, and the tangent follows by division.",
+   "sin(A + B) = sin A cos B + cos A sin B.",
+   "The angles are in radians or degrees consistently."
+  ],
+  [
+   "Double angle formulae",
+   "Putting A = B in the sum formulae gives the double-angle results, including the three forms of cos 2A.",
+   "cos 2A = 1 − 2 sin²A is the form that removes the cosine.",
+   "Choose the form of cos 2A that matches what you want to eliminate."
+  ],
+  [
+   "General solutions",
+   "A trigonometric equation has infinitely many solutions; the general solution writes them all with an integer parameter.",
+   "sin θ = 0 has θ = nπ; cos θ = 0 has θ = (2n + 1)π/2.",
+   "The parameter runs over the integers; a stated range restricts it."
+  ],
+  [
+   "Graphs and periodicity",
+   "Sine and cosine repeat every 2π and tangent every π, so a shift of one period leaves the value unchanged.",
+   "sin(θ + 2π) = sin θ.",
+   "The period of sin(kθ) is 2π/k."
+  ],
+  [
+   "Reduction to the first quadrant",
+   "An angle outside the first quadrant is reduced to its reference angle, and the sign is then fixed by the quadrant.",
+   "sin 150° = sin 30° = 1/2, because 150° is in the second quadrant where sine is positive.",
+   "The reference angle is measured from the nearest x-axis."
+  ]
+ ],
+ "formulas": [
+  [
+   "Degree–radian relation",
+   "180° = π radians",
+   "Any angle.",
+   "no unit",
+   "60° = π/3"
+  ],
+  [
+   "Arc length",
+   "l = r θ with θ in radians",
+   "A circle of radius r.",
+   "same as r",
+   "r = 2, θ = 1.5 → l = 3"
+  ],
+  [
+   "Pythagorean identity",
+   "sin²θ + cos²θ = 1",
+   "All angles.",
+   "no unit",
+   "sin θ = 3/5 → cos θ = 4/5"
+  ],
+  [
+   "Tangent from sine and cosine",
+   "tan θ = sin θ / cos θ",
+   "cos θ ≠ 0.",
+   "no unit",
+   "sin = 3/5, cos = 4/5 → 3/4"
+  ],
+  [
+   "Secant identity",
+   "1 + tan²θ = sec²θ",
+   "cos θ ≠ 0.",
+   "no unit",
+   "tan θ = 3/4 → sec θ = 5/4"
+  ],
+  [
+   "Sum of two angles",
+   "sin(A + B) = sin A cos B + cos A sin B",
+   "Any A and B.",
+   "no unit",
+   "sin 75° from 45° + 30°"
+  ],
+  [
+   "Difference of two angles",
+   "cos(A − B) = cos A cos B + sin A sin B",
+   "Any A and B.",
+   "no unit",
+   "cos 15° from 45° − 30°"
+  ],
+  [
+   "Double angle, sine",
+   "sin 2A = 2 sin A cos A",
+   "Any A.",
+   "no unit",
+   "sin A = 1/2, cos A = √3/2 → √3/2"
+  ],
+  [
+   "Double angle, cosine",
+   "cos 2A = 1 − 2 sin²A = 2 cos²A − 1",
+   "Any A.",
+   "no unit",
+   "sin A = 1/2 → cos 2A = 1/2"
+  ],
+  [
+   "Double angle, tangent",
+   "tan 2A = 2 tan A / (1 − tan²A)",
+   "1 − tan²A ≠ 0.",
+   "no unit",
+   "tan A = 1 → tan 2A undefined"
+  ],
+  [
+   "General solution of sin θ = 0",
+   "θ = nπ",
+   "n an integer.",
+   "radians",
+   "0, π, 2π, …"
+  ],
+  [
+   "General solution of cos θ = 0",
+   "θ = (2n + 1)π/2",
+   "n an integer.",
+   "radians",
+   "π/2, 3π/2, …"
+  ],
+  [
+   "General solution of sin θ = sin α",
+   "θ = nπ + (−1)^n α",
+   "n an integer.",
+   "radians",
+   "sin θ = 1/2 → π/6, 5π/6, …"
+  ],
+  [
+   "Period of sin(kθ)",
+   "2π/k",
+   "k ≠ 0.",
+   "radians",
+   "sin 3θ has period 2π/3"
+  ],
+  [
+   "Reference angle",
+   "reduce to the acute angle from the x-axis, then fix the sign",
+   "Any quadrant.",
+   "no unit",
+   "sin 150° = 1/2"
+  ],
+  [
+   "Standard values",
+   "sin 30° = 1/2, cos 30° = √3/2, tan 45° = 1",
+   "Standard angles.",
+   "no unit",
+   "tan 60° = √3"
+  ]
+ ],
+ "questions": [
+  [
+   "The value of sin 30° + cos 60° is:",
+   [
+    "1/2",
+    "3/2",
+    "1",
+    "0"
+   ],
+   2,
+   "Use the standard values of the two angles.",
+   "1/2 + 1/2 = 1."
+  ],
+  [
+   "If sin θ = 3/5 and θ lies in the first quadrant, then cos θ is:",
+   [
+    "3/4",
+    "5/4",
+    "2/5",
+    "4/5"
+   ],
+   3,
+   "Use the Pythagorean identity and fix the sign by the quadrant.",
+   "cos θ = 4/5."
+  ],
+  [
+   "For the same angle (sin θ = 3/5, first quadrant), tan θ is:",
+   [
+    "4/3",
+    "3/5",
+    "3/4",
+    "5/3"
+   ],
+   2,
+   "The tangent is the sine over the cosine.",
+   "3/4."
+  ],
+  [
+   "The value of sin 45° × cos 45° is:",
+   [
+    "1/2",
+    "1/4",
+    "1",
+    "√2"
+   ],
+   0,
+   "Both factors equal 1/√2.",
+   "(1/√2)(1/√2) = 1/2."
+  ],
+  [
+   "The value of tan 60° is:",
+   [
+    "1/√3",
+    "1",
+    "√3/2",
+    "√3"
+   ],
+   3,
+   "Use the standard value at 60°.",
+   "√3."
+  ],
+  [
+   "The value of sin 150° is:",
+   [
+    "−1/2",
+    "√3/2",
+    "−√3/2",
+    "1/2"
+   ],
+   3,
+   "Reduce to the reference angle and fix the sign by the quadrant.",
+   "sin 150° = sin 30° = 1/2."
+  ],
+  [
+   "The value of cos 120° is:",
+   [
+    "1/2",
+    "−1/2",
+    "−√3/2",
+    "√3/2"
+   ],
+   1,
+   "Reduce to the reference angle and fix the sign.",
+   "cos 120° = −cos 60° = −1/2."
+  ],
+  [
+   "If sin θ = 1/2, then cos 2θ is:",
+   [
+    "0",
+    "−1/2",
+    "1/2",
+    "1"
+   ],
+   2,
+   "Use the double-angle form that contains only the sine.",
+   "1 − 2(1/4) = 1/2."
+  ],
+  [
+   "If tan θ = 3/4 with θ acute, then sec θ is:",
+   [
+    "4/5",
+    "5/3",
+    "5/4",
+    "3/5"
+   ],
+   2,
+   "Use the secant identity and fix the sign by the quadrant.",
+   "sec θ = 5/4."
+  ],
+  [
+   "The value of sin 75° is:",
+   [
+    "(√6 − √2)/4",
+    "(√6 + √2)/4",
+    "(√3 + 1)/2",
+    "1/2"
+   ],
+   1,
+   "Write 75° as 45° + 30° and use the sum formula.",
+   "(√2/2)(√3/2) + (√2/2)(1/2) = (√6 + √2)/4."
+  ],
+  [
+   "The value of cos 15° is:",
+   [
+    "(√6 + √2)/4",
+    "(√6 − √2)/4",
+    "(√3 − 1)/2",
+    "1/2"
+   ],
+   0,
+   "Write 15° as 45° − 30° and use the difference formula.",
+   "(√6 + √2)/4."
+  ],
+  [
+   "The general solution of sin θ = 0 is:",
+   [
+    "θ = nπ",
+    "θ = 2nπ",
+    "θ = (2n+1)π/2",
+    "θ = nπ/2"
+   ],
+   0,
+   "The sine vanishes at every multiple of π.",
+   "θ = nπ with n an integer."
+  ],
+  [
+   "The general solution of cos θ = 0 is:",
+   [
+    "θ = nπ",
+    "θ = (2n+1)π/2",
+    "θ = 2nπ",
+    "θ = nπ/4"
+   ],
+   1,
+   "The cosine vanishes at the odd multiples of π/2.",
+   "θ = (2n + 1)π/2."
+  ],
+  [
+   "The value of sin²30° + cos²30° is:",
+   [
+    "0",
+    "1/2",
+    "2",
+    "1"
+   ],
+   3,
+   "This is the Pythagorean identity at one angle.",
+   "1."
+  ],
+  [
+   "The period of the function sin 3θ is:",
+   [
+    "2π",
+    "2π/3",
+    "3π",
+    "π/3"
+   ],
+   1,
+   "A factor k inside the sine divides the period.",
+   "2π/3."
+  ],
+  [
+   "The value of sin(90° − θ) is:",
+   [
+    "sin θ",
+    "−cos θ",
+    "tan θ",
+    "cos θ"
+   ],
+   3,
+   "The sine of the complement is the cosine of the angle.",
+   "sin(90° − θ) = cos θ."
+  ],
+  [
+   "If cos θ = 1/2 with θ acute, then θ is:",
+   [
+    "60°",
+    "30°",
+    "45°",
+    "90°"
+   ],
+   0,
+   "Look up which standard angle has this cosine.",
+   "θ = 60°."
+  ],
+  [
+   "The value of 2 sin 15° cos 15° is:",
+   [
+    "1/2",
+    "1",
+    "√3/2",
+    "1/4"
+   ],
+   0,
+   "Recognise the double-angle pattern.",
+   "sin 30° = 1/2."
+  ],
+  [
+   "If tan A = 1 with A acute, then tan 2A is:",
+   [
+    "1",
+    "undefined",
+    "0",
+    "2"
+   ],
+   1,
+   "Use the double-angle formula for the tangent.",
+   "The tangent of 2A is undefined because 2A = 90°."
+  ],
+  [
+   "If sin θ + cos θ = √2 with θ acute, then θ is:",
+   [
+    "30°",
+    "45°",
+    "60°",
+    "90°"
+   ],
+   1,
+   "The maximum of sin θ + cos θ is √2, reached at one angle.",
+   "√2 sin(θ + 45°) = √2 gives θ + 45° = 90°, so θ = 45°."
+  ],
+  [
+   "The value of cos²45° − sin²45° is:",
+   [
+    "1",
+    "1/2",
+    "0",
+    "−1"
+   ],
+   2,
+   "Both squares equal 1/2, or recognise cos 2A.",
+   "0."
+  ]
+ ]
+}

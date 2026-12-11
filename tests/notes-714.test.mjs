@@ -1,0 +1,147 @@
+/* Batch 714b — the two layout fixes + NCERT and Definitions tabs. */
+import puppeteer from 'puppeteer-core';
+import { serve } from './server.mjs';
+import fs from 'fs'; import os from 'os'; import path from 'path';
+const ROOT=process.argv[2]; const PAGE=process.argv[3]||'candidate.html'; const TAG=process.argv[4]||'build';
+const { srv, port } = await serve(ROOT);
+const b=await puppeteer.launch({executablePath:'/usr/local/bin/chromium',headless:true,userDataDir:fs.mkdtempSync(path.join(os.tmpdir(),'n714b-')),args:['--no-sandbox','--disable-dev-shm-usage']});
+let pass=0,fail=0; const check=(ok,l)=>{console.log(`${ok?'PASS':'FAIL'}  ${l}`);ok?pass++:fail++;};
+const p=await b.newPage(); await p.setViewport({width:390,height:900});
+if(process.env.FAKE_NOW){const __t=process.env.FAKE_NOW;await p.evaluateOnNewDocument((iso)=>{
+  const fixed=new Date(iso).getTime();
+  const RealDate=Date;
+  class FakeDate extends RealDate{ constructor(...a){ if(a.length===0) super(fixed); else super(...a); }
+    static now(){ return fixed; } }
+  window.Date=FakeDate;
+},__t);}
+await p.evaluateOnNewDocument(()=>{try{localStorage.setItem('jee-saathi-onboarding-v1',JSON.stringify({done:true,skipped:true,year:2028,cls:'11',at:'x'}));}catch(e){}});
+const URL=`http://127.0.0.1:${port}/${PAGE}`;
+const open=async(tab)=>{await p.goto(`${URL}#notebook`,{waitUntil:'domcontentloaded'});
+  await p.evaluate(async()=>{if(window.__dataReady){try{await window.__dataReady;}catch(e){}}}).catch(()=>{});
+  await new Promise(r=>setTimeout(r,3400));
+  if(tab){await p.evaluate((t)=>{const x=document.querySelector('[data-notes-tab="'+t+'"]'); if(x)x.click();},tab); await new Promise(r=>setTimeout(r,900));}};
+await open();
+const tabs=await p.evaluate(()=>[...document.querySelectorAll('[data-notes-tab]')].map(x=>({t:x.getAttribute('data-notes-tab'),h:Math.round(x.getBoundingClientRect().height)})));
+check(tabs.map(t=>t.t).join(',')==='notes,formulas,derivations,reactions,ncert,definitions,diagram,conceptmap,mindmap,comparison,commonmistakes,handwritten,pdf', `the thirteen Notes tabs are present, in order (${tabs.map(t=>t.t).join(',')})`);
+check(tabs.every(t=>t.h>=44), `every tab is at least 44 px (${tabs.map(t=>t.h).join(',')})`);
+check(await p.evaluate(()=>/YOUR OWN WORDS/.test(document.body.innerText)), 'the Notes tab is unchanged');
+// LAYOUT FIX (a)
+await p.evaluate(()=>{state.derivations=[{id:'dv1',title:'A fairly long derivation title that wraps',chapterId:'motion',steps:['a','b','c'],made:today()}]; save();});
+await open('derivations');
+const row=await p.evaluate(()=>{const r=document.querySelector('[data-deriv-row]'); if(!r) return null;
+  const t=r.querySelector('[data-deriv-title]'), m=r.querySelector('[data-deriv-meta]');
+  const btns=[...r.querySelectorAll('button')].map(x=>Math.round(x.getBoundingClientRect().height));
+  return {hasTitle:!!t, titleOwnLine: t && m ? Math.round(t.getBoundingClientRect().bottom)<=Math.round(m.getBoundingClientRect().top)+1 : false, btns};});
+check(row && row.hasTitle && row.titleOwnLine, '(a) the title is on its own line above the meta line');
+check(row && row.btns.length>=3 && row.btns.every(h=>h>=44), `(a) Open / Edit / Delete are 44 px high (${row&&row.btns.join(',')})`);
+// LAYOUT FIX (b)
+await p.evaluate(()=>{state.notes=[{id:'f1',title:'v = u + at',body:'velocity',pack:'motion',updated:new Date().toISOString(),type:'Formula',topic:'',kind:'formula'}];
+  state.reactions=[{id:'r1',name:'A to B',from:'A',to:'B',reagent:'R',note:'',chapterId:'motion'}]; save();});
+await open('formulas');
+const sizes=await p.evaluate(()=>{const f=document.querySelector('[data-formula-group] h3');return f?getComputedStyle(f).fontSize:'';});
+await open('reactions');
+const rs=await p.evaluate(()=>{const h=document.querySelector('[data-reaction] h3');return h?getComputedStyle(h).fontSize:'';});
+check(sizes!=='' && sizes===rs, `(b) the formula group heading matches the reaction card heading (${sizes} vs ${rs})`);
+// NCERT
+await open('ncert');
+check(await p.evaluate(()=>/No NCERT lines yet\./.test(document.body.innerText)), 'the NCERT empty state is shown');
+const addNcert=async(chap,line,note)=>p.evaluate((a)=>{
+  const f=document.querySelector('[data-ncert-form]');
+  f.querySelector('[name=chapterId]').value=a.chap; f.querySelector('[name=line]').value=a.line;
+  f.querySelector('[name=note]').value=a.note; f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));},{chap,line,note});
+await addNcert('motion','A body moves with constant acceleration.','from the chapter I read');
+await new Promise(r=>setTimeout(r,800));
+await addNcert('motion','Velocity changes at a steady rate.','');
+await new Promise(r=>setTimeout(r,800));
+await addNcert('mole','One mole holds a fixed number of particles.','');
+await new Promise(r=>setTimeout(r,900));
+const nc=await p.evaluate(()=>[...document.querySelectorAll('[data-ncert]')].map(x=>x.innerText.replace(/\n/g,' | ')));
+check(nc.length===3, `three NCERT lines are listed (${nc.length})`);
+check(/Line 1 \(pasted by you\)/.test(nc[0]), `the first card reads "Line 1 (pasted by you)" — ${nc[0].slice(0,60)}`);
+check(/Your note: from the chapter I read/.test(nc[0]), 'the note line is shown');
+await p.evaluate(()=>{document.querySelector('[data-ncert-edit]').click();});
+await new Promise(r=>setTimeout(r,600));
+await p.evaluate(()=>{const f=document.querySelector('[data-ncert-form]'); f.querySelector('[name=line]').value='Edited line';
+  f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));});
+await new Promise(r=>setTimeout(r,900));
+check(await p.evaluate(()=>state.ncertLines.some(x=>x.line==='Edited line')), 'Edit changes the line');
+await p.evaluate(()=>{document.querySelector('[data-ncert-del]').click();});
+await new Promise(r=>setTimeout(r,400));
+check(await p.evaluate(()=>/Confirm delete/.test(document.querySelector('[data-ncert-del]').textContent)), 'the first delete tap asks for confirmation');
+await p.evaluate(()=>{document.querySelector('[data-ncert-del]').click();});
+await new Promise(r=>setTimeout(r,800));
+check(await p.evaluate(()=>state.ncertLines.length===2), 'the second tap deletes');
+await p.evaluate(()=>{const f=document.querySelector('[data-ncert-form]'); f.querySelector('[name=line]').value='   ';
+  f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));});
+await new Promise(r=>setTimeout(r,700));
+check(await p.evaluate(()=>/Paste a line first/.test(document.body.innerText)), 'an empty line is rejected');
+await p.evaluate(()=>{state.ncertLines=[]; for(let i=0;i<300;i++) state.ncertLines.push({id:'n'+i,chapterId:'',line:'L'+i,note:'',made:today()}); save(); renderContent();});
+await new Promise(r=>setTimeout(r,900));
+await addNcert('','One too many','');
+await new Promise(r=>setTimeout(r,800));
+check(await p.evaluate(()=>state.ncertLines.length===300), 'the 301st line is refused');
+// DEFINITIONS
+await p.evaluate(()=>{state.definitions=[]; state.ncertLines=[]; save();});
+await open('definitions');
+check(await p.evaluate(()=>/No definitions yet\./.test(document.body.innerText)), 'the definitions empty state is shown');
+const addDef=async(term,meaning)=>p.evaluate((a)=>{
+  const f=document.querySelector('[data-def-form]');
+  f.querySelector('[name=term]').value=a.term; f.querySelector('[name=meaning]').value=a.meaning;
+  f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));},{term,meaning});
+await addDef('Velocity','Rate of change of displacement');
+await new Promise(r=>setTimeout(r,700));
+await addDef('Acceleration','Rate of change of velocity');
+await new Promise(r=>setTimeout(r,700));
+await addDef('Momentum','Mass times velocity');
+await new Promise(r=>setTimeout(r,900));
+const order=await p.evaluate(()=>[...document.querySelectorAll('[data-definition] h3')].map(h=>h.textContent.trim()));
+check(order.join(',')==='Acceleration,Momentum,Velocity', `definitions are sorted A to Z (${order.join(',')})`);
+// SEARCH — typed, list-only re-render
+await p.click('[data-def-search]');
+await p.keyboard.type('rate');
+await new Promise(r=>setTimeout(r,700));
+let hits=await p.evaluate(()=>[...document.querySelectorAll('[data-definition] h3')].map(h=>h.textContent.trim()));
+check(hits.length===2 && hits.indexOf('Velocity')>=0 && hits.indexOf('Acceleration')>=0, `typing "rate" leaves only the matching cards (${hits.join(',')})`);
+check(await p.evaluate(()=>document.activeElement && document.activeElement.hasAttribute('data-def-search')), 'the search box keeps focus while the list filters');
+await p.evaluate(()=>{const s=document.querySelector('[data-def-search]'); s.value='zzz'; s.dispatchEvent(new Event('input',{bubbles:true}));});
+await new Promise(r=>setTimeout(r,600));
+check(await p.evaluate(()=>/No match/.test(document.body.innerText)), '"No match" shows for a query with no hits');
+await p.evaluate(()=>{const s=document.querySelector('[data-def-search]'); s.value=''; s.dispatchEvent(new Event('input',{bubbles:true}));});
+await new Promise(r=>setTimeout(r,600));
+check(await p.evaluate(()=>document.querySelectorAll('[data-definition]').length===3), 'clearing the query brings every card back');
+await p.evaluate(()=>{const s=document.querySelector('[data-def-search]'); s.value='mass times'; s.dispatchEvent(new Event('input',{bubbles:true}));});
+await new Promise(r=>setTimeout(r,600));
+hits=await p.evaluate(()=>[...document.querySelectorAll('[data-definition] h3')].map(h=>h.textContent.trim()));
+check(hits.length===1 && hits[0]==='Momentum', `a query matching only a meaning filters too (${hits.join(',')})`);
+await p.evaluate(()=>{const s=document.querySelector('[data-def-search]'); s.value=''; s.dispatchEvent(new Event('input',{bubbles:true}));});
+await new Promise(r=>setTimeout(r,600));
+await p.evaluate(()=>{document.querySelector('[data-def-edit]').click();});
+await new Promise(r=>setTimeout(r,600));
+await p.evaluate(()=>{const f=document.querySelector('[data-def-form]'); f.querySelector('[name=meaning]').value='Edited meaning';
+  f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));});
+await new Promise(r=>setTimeout(r,900));
+check(await p.evaluate(()=>state.definitions.some(x=>x.meaning==='Edited meaning')), 'Edit changes the meaning');
+await p.evaluate(()=>{document.querySelector('[data-def-del]').click();});
+await new Promise(r=>setTimeout(r,300));
+await p.evaluate(()=>{document.querySelector('[data-def-del]').click();});
+await new Promise(r=>setTimeout(r,800));
+check(await p.evaluate(()=>state.definitions.length===2), 'two-tap delete removes a definition');
+await p.evaluate(()=>{state.definitions=[]; for(let i=0;i<300;i++) state.definitions.push({id:'d'+i,term:'T'+i,meaning:'M'+i,chapterId:''}); save(); renderContent();});
+await new Promise(r=>setTimeout(r,900));
+await addDef('One more','Meaning');
+await new Promise(r=>setTimeout(r,800));
+check(await p.evaluate(()=>state.definitions.length===300), 'the 301st definition is refused');
+// escaping + backups
+await p.evaluate(()=>{state.definitions=[{id:'h1',term:'<b>bold</b>',meaning:'<script>alert(1)</script>',chapterId:''}];
+  state.ncertLines=[{id:'h2',chapterId:'',line:'<i>line</i>',note:'<script>x</script>',made:today()}]; save(); renderContent();});
+await new Promise(r=>setTimeout(r,700));
+await p.evaluate(()=>{const x=document.querySelector('[data-notes-tab="definitions"]'); if(x)x.click();});
+await new Promise(r=>setTimeout(r,900));
+check(await p.evaluate(()=>{const c=document.querySelector('[data-definition]');return c && c.textContent.indexOf('<b>bold</b>')>=0 && !c.querySelector('b')}), 'HTML in a term is shown as text');
+check(await p.evaluate(()=>!document.querySelector('[data-definition] script')), 'a script tag is not executed');
+check(await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(state));delete o.ncertLines;delete o.definitions;const v=validate(o);
+  return Array.isArray(v.ncertLines)&&v.ncertLines.length===0&&Array.isArray(v.definitions)&&v.definitions.length===0}), 'an old backup without the new keys loads them empty');
+check(await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(state));const v=validate(o);return v.definitions.length===1&&v.ncertLines.length===1}), 'a backup round-trips both keys');
+console.log(`\n${TAG} TOTAL ${pass+fail}  PASS ${pass}  FAIL ${fail}`);
+await b.close(); srv.close();
+process.exit(fail?1:0);

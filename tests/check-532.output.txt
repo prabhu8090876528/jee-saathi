@@ -1,0 +1,31 @@
+question  key  computed        option text at that key              result
+p1q1      A    2               2 m/s right                               PASS
+p1q2      B    2               2 m/s to the left                         PASS
+p1q3      C    2               2 m/s right                               PASS
+p2q1      D    10              10 N                                      PASS
+p2q2      A    15              15 N                                      PASS
+p2q3      B    5               5 N                                       PASS
+p3q1      C    8               8 N                                       PASS
+p3q2      D    12              12 N                                      PASS
+p4q1      A    2               2 m/s²                                    PASS
+p4q2      B    48              48 N                                      PASS
+p4q3      C    24              24 N                                      PASS
+p5q1      D    16              16 N                                      PASS
+p5q2      A    2               2 m/s²                                    PASS
+p5q3      B    0.7500          0.75                                      PASS
+p6q1      C    rolling         Rolling friction                          PASS
+p6q2      D    deformation     The surfaces do not slide past each othe  PASS
+p7q1      A    18              18 N towards the centre                   PASS
+p7q2      B    10              10 m/s                                    PASS
+p7q3      C    30              30 m/s                                    PASS
+p7q4      D    20              20 m/s                                    PASS
+p8q1      A    600             600 N                                     PASS
+p8q2      B    400             400 N                                     PASS
+p8q3      C    0               0 N                                       PASS
+
+1+2. solved vs key text: PASS 23  FAIL 0
+3.   option-letter mentions in any stem, hint, solution or record text: 0
+4.   key distribution A/B/C/D: 6/6/6/5  (of 23)
+     spread is 6/6/6/5 or better: true
+
+TOTAL 23  PASS 23  FAIL 0

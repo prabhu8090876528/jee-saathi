@@ -1,0 +1,79 @@
+PASS  the untampered build opens the quiz
+PASS  one character in stemHi: the build differs from the original
+PASS  one character in stemHi → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 stemHi
+PASS  one character in one optionsHi entry: the build differs from the original
+PASS  one character in one optionsHi entry → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 optionsHi
+PASS  one character in clue en 1: the build differs from the original
+PASS  one character in clue en 1 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesEn
+PASS  one character in clue en 2: the build differs from the original
+PASS  one character in clue en 2 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesEn
+PASS  one character in clue hi 1: the build differs from the original
+PASS  one character in clue hi 1 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesHi
+PASS  one character in clue hi 2: the build differs from the original
+PASS  one character in clue hi 2 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesHi
+PASS  one character in solution.hi: the build differs from the original
+PASS  one character in solution.hi → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 solutionHi
+PASS  one character in conditions.en: the build differs from the original
+PASS  one character in conditions.en → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 conditionsEn
+PASS  the answer key changed in the pack data: the build differs from the original
+PASS  the answer key changed in the pack data → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 answer
+PASS  two options swapped: the build differs from the original
+PASS  two options swapped → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 options
+PASS  the baseline pin for one question dropped: the build differs from the original
+PASS  the baseline pin for one question dropped → refused, naming the field :: Blocked: reviewed boundary refused: baseline: descriptor resource identities are incomplete
+PASS  a one-character stem edit is still refused (now naming the field) :: Blocked: full content drift: JEE SAATHI:seq:question:0 stem
+PASS  a dropped baseline entry is still refused :: Blocked: reviewed boundary refused: baseline: descriptor resource identities are incomplet
+
+TOTAL 25  PASS 25  FAIL 0
+PASS  360x640: the sample renders with no horizontal scroll :: {"page":true,"h1":"Motion in a straight line","hScroll":false,"contentScroll":false,"cards":8}
+PASS  360x640: no page errors and no console errors :: none
+PASS  390x844: the sample renders with no horizontal scroll :: {"page":true,"h1":"Motion in a straight line","hScroll":false,"contentScroll":false,"cards":8}
+PASS  390x844: no page errors and no console errors :: none
+PASS  1280x800: the sample renders with no horizontal scroll :: {"page":true,"h1":"Motion in a straight line","hScroll":false,"contentScroll":false,"cards":8}
+PASS  1280x800: no page errors and no console errors :: none
+PASS  two diagrams are present :: 2
+PASS  both diagrams are exposed as images with a resolvable text alternative :: [{"role":"img","resolved":2,"t":"Sign-convention number l"},{"role":"img","resolved":2,"t":"Velocity–time graph for "}]
+PASS  both diagrams have a visible caption too :: 151,118
+PASS  the approved short format shows eight cards :: Average velocity | Average speed | Velocity after time t | Displacement after t | No-time relation | Displacement in the nth second | Free fall | Braking to rest
+PASS  the five Motion-pack formula cards are unchanged in the app :: v̄ = Δx / Δt | speed̄ = distance / Δt | v = u + at | s = ut + ½at² | v² = u² + 2as
+PASS  four of the pack formulas appear verbatim on the page (average speed is worded "total distance / total time" in the approved text) :: v̄ = Δx / Δt | total distance / total time | v = u + at | s = ut + ½at² | v² = u² + 2as | sₙ = u + a(2n − 1)/2 | a = g ≈ 9.8 m/s² down | s = u² / (2|a|)
+PASS  every card carries the approved Use / Note / Watch rows :: Use|Note|Watch
+PASS  the first five worked uses are the pack's own uses :: Δx = −6 m in 3 s → v̄ = −2 m/s | 8 m in 4 s → 2 m/s | u = 4, a = −2, t = 3 → v = −2 m/s | u = 4, a = −2, t = 3 → s = 3 m | u = 4, a = −2, s = 4 → v = 0
+PASS  the card names start with the pack's five names in order :: Average velocity | Average speed | Velocity after time t | Displacement after t | No-time relation
+PASS  the worked example is still question 17, with 26 m distance and +2 m displacement :: Motion · question 17Route 0 → +3 → −1 → 0 m, three times. Then 0 → +2 m. Positiv
+PASS  the page states it is a private preview sample
+PASS  no app file links to #notes-sample :: none
+FAIL  #formulas: rendered text is unchanged from the 513 baseline :: c8221414f379819d vs be128a5e0e589a97
+PASS  #notebook: rendered text is unchanged from the 513 baseline :: 72200495f154a65f vs 72200495f154a65f
+PASS  #revision: rendered text is unchanged from the 513 baseline :: 000642ea2b65a5db vs 000642ea2b65a5db
+FAIL  #learn: rendered text is unchanged from the 513 baseline :: 3c242e4b9c5ab06d vs 9b2092c50fc2b97b
+PASS  #today: rendered text is unchanged from the 513 baseline :: eac75c91c2a0cd62 vs eac75c91c2a0cd62
+PASS  #practice: rendered text is unchanged from the 513 baseline :: ac8b998a36c178f6 vs ac8b998a36c178f6
+FAIL  #ai-hub: rendered text is unchanged from the 513 baseline :: 00fb55b944e7bf3f vs 88cea9bf6ca2aa4b
+
+TOTAL 25  PASS 22  FAIL 3
+PASS  Today shows a "study next" suggestion
+PASS  it offers 5 questions from that chapter
+PASS  a daily plan is shown with a done count
+PASS  the plan has 3 to 4 tickable tasks (3)
+PASS  with no date set it invents no countdown
+PASS  ticking a task updates the done count
+PASS  the countdown shows days left for a set date
+PASS  the 5-question round starts through startQuiz (4 option controls)
+PASS  the revise section reads the recorded attempts
+
+TOTAL 9  PASS 9  FAIL 0
+PASS  Physics shows 16 chapters (16)
+PASS  Chemistry tab re-renders its own chapter list (11)
+PASS  Maths tab re-renders its own chapter list (10)
+PASS  the ticked chapter shows a checked state
+PASS  the question count changes on a tick (0 -> 23)
+PASS  a round starts from Physics (4 option controls)
+PASS  a round starts from Chemistry (4 option controls)
+PASS  a round starts from Maths (4 option controls)
+
+TOTAL 8  PASS 8  FAIL 0
+checked 757 question hints across 37 packs
+mismatches now: forcelaw-1, forcelaw-7, forcelaw-9, grav-13, rotext-6
+
+TOTAL 1  PASS 1  FAIL 0

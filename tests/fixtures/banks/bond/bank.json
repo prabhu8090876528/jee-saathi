@@ -1,0 +1,452 @@
+[
+ {
+  "id": "bond-l1",
+  "topic": "Lewis structures, formal charge and resonance",
+  "stem": "The total number of valence electrons to show in the Lewis structure of the carbonate ion, CO₃²⁻, is:",
+  "options": [
+   "24",
+   "26",
+   "18",
+   "22"
+  ],
+  "answer": 0,
+  "hint1": "Add the valence electrons of every atom, then adjust for the charge.",
+  "hint2": "C has 4, each O has 6, and a 2− charge adds 2 electrons.",
+  "solution": "4 + 3 × 6 + 2 = 24.",
+  "distractors": [
+   "B: adds the 2− charge twice, 4 + 18 + 4",
+   "C: counts only the three oxygen atoms",
+   "D: forgets the extra 2 electrons from the 2− charge"
+  ],
+  "hinglish": "Carbonate ion CO₃²⁻ ke Lewis structure me dikhane ke liye total valence electrons kitne hain?",
+  "hint1_hi": "Har atom ke valence electrons jodo, phir charge ke hisaab se adjust karo.",
+  "hint2_hi": "C ke 4, har O ke 6, aur 2− charge se 2 electrons aur jude.",
+  "solution_hi": "4 + 3 × 6 + 2 = 24.",
+  "options_hi": [
+   "24",
+   "26",
+   "18",
+   "22"
+  ]
+ },
+ {
+  "id": "bond-l2",
+  "topic": "Lewis structures, formal charge and resonance",
+  "stem": "The formal charge on nitrogen in the ammonium ion, NH₄⁺, is:",
+  "options": [
+   "0",
+   "+4",
+   "−1",
+   "+1"
+  ],
+  "answer": 3,
+  "hint1": "Formal charge = valence electrons − non-bonding electrons − (1/2) bonding electrons.",
+  "hint2": "N has 5 valence electrons, no lone pair in NH₄⁺, and 4 bonds (8 bonding electrons).",
+  "solution": "FC = 5 − 0 − (1/2) × 8 = +1.",
+  "distractors": [
+   "A: assumes N is neutral, as in NH₃ (5 − 2 − 3)",
+   "B: counts the four N–H bonds as +4 charge, ignoring the electrons that N itself supplies",
+   "C: counts a lone pair that is not there"
+  ],
+  "hinglish": "Ammonium ion NH₄⁺ me nitrogen par formal charge kitna hai?",
+  "hint1_hi": "Formal charge = valence electrons − non-bonding electrons − (1/2) bonding electrons.",
+  "hint2_hi": "N ke 5 valence electrons hain, NH₄⁺ me koi lone pair nahi hai, aur 4 bonds (8 bonding electrons) hain.",
+  "solution_hi": "FC = 5 − 0 − (1/2) × 8 = +1.",
+  "options_hi": [
+   "0",
+   "+4",
+   "−1",
+   "+1"
+  ]
+ },
+ {
+  "id": "bond-l3",
+  "topic": "Lewis structures, formal charge and resonance",
+  "stem": "The average C–O bond order in the carbonate ion, CO₃²⁻ (three equivalent resonance structures), is:",
+  "options": [
+   "1",
+   "1.5",
+   "2",
+   "1.33"
+  ],
+  "answer": 3,
+  "hint1": "Bond order is the total number of bonds divided by the number of C–O links.",
+  "hint2": "Each resonance form has 4 bonds shared over 3 C–O links (two single, one double).",
+  "solution": "Bond order = 4/3 ≈ 1.33.",
+  "distractors": [
+   "A: takes the single bond only",
+   "B: that is the value for a two-structure case such as ozone or NO₂⁻",
+   "C: takes the double bond of one structure only"
+  ],
+  "hinglish": "Carbonate ion CO₃²⁻ (teen equivalent resonance structures) me average C–O bond order kitna hai?",
+  "hint1_hi": "Bond order matlab total bonds ko C–O links ki sankhya se bhaag do.",
+  "hint2_hi": "Har resonance form me 4 bonds 3 C–O links me bante hain (do single, ek double).",
+  "solution_hi": "Bond order = 4/3 ≈ 1.33.",
+  "options_hi": [
+   "1",
+   "1.5",
+   "2",
+   "1.33"
+  ]
+ },
+ {
+  "id": "bond-l4",
+  "topic": "Lewis structures, formal charge and resonance",
+  "stem": "The number of sigma (σ) and pi (π) bonds in ethene, C₂H₄, is:",
+  "options": [
+   "6 σ and 0 π",
+   "5 σ and 1 π",
+   "4 σ and 2 π",
+   "3 σ and 3 π"
+  ],
+  "answer": 1,
+  "hint1": "Every single bond is one σ bond. A double bond is one σ plus one π.",
+  "hint2": "C₂H₄ has four C–H bonds and one C=C double bond.",
+  "solution": "σ: 4 (C–H) + 1 (C=C) = 5. π: 1 (C=C). So 5 σ and 1 π.",
+  "distractors": [
+   "A: counts the C=C as two σ bonds and no π, which gives 6 σ and 0 π",
+   "C: counts the double bond as two π bonds",
+   "D: splits the six bonds of C₂H₄ into 3 σ and 3 π, but only the second bond of a double bond is π"
+  ],
+  "hinglish": "Ethene C₂H₄ me sigma (σ) aur pi (π) bonds ki sankhya kitni hai?",
+  "hint1_hi": "Har single bond ek σ bond hota hai. Double bond ek σ aur ek π hota hai.",
+  "hint2_hi": "C₂H₄ me char C–H bonds aur ek C=C double bond hai.",
+  "solution_hi": "σ: 4 (C–H) + 1 (C=C) = 5. π: 1 (C=C). To 5 σ aur 1 π.",
+  "options_hi": [
+   "6 σ and 0 π",
+   "5 σ and 1 π",
+   "4 σ and 2 π",
+   "3 σ and 3 π"
+  ]
+ },
+ {
+  "id": "bond-s1",
+  "topic": "Shapes and hybridization",
+  "stem": "The shape of the NH₃ molecule is:",
+  "options": [
+   "tetrahedral",
+   "bent",
+   "trigonal planar",
+   "trigonal pyramidal"
+  ],
+  "answer": 3,
+  "hint1": "Count the bond pairs and lone pairs on nitrogen: that gives the electron geometry.",
+  "hint2": "N has three bond pairs and one lone pair, so four electron pairs arranged tetrahedrally.",
+  "solution": "The lone pair is not part of the shape of the atoms, so the molecule is trigonal pyramidal.",
+  "distractors": [
+   "A: that is the electron geometry, not the molecular shape",
+   "B: would need two lone pairs on N",
+   "C: would need no lone pair on N"
+  ],
+  "hinglish": "NH₃ molecule ka shape kya hai?",
+  "hint1_hi": "Nitrogen par bond pairs aur lone pairs gino: isse electron geometry milti hai.",
+  "hint2_hi": "N par teen bond pairs aur ek lone pair hain, to char electron pairs tetrahedral tarah se hain.",
+  "solution_hi": "Lone pair atoms ke shape ka hissa nahi hota, isliye molecule trigonal pyramidal hai.",
+  "options_hi": [
+   "tetrahedral",
+   "bent",
+   "trigonal planar",
+   "trigonal pyramidal"
+  ]
+ },
+ {
+  "id": "bond-s2",
+  "topic": "Shapes and hybridization",
+  "stem": "The hybridization of the carbon atom in CO₂ is:",
+  "options": [
+   "sp²",
+   "sp³d",
+   "sp",
+   "sp³"
+  ],
+  "answer": 2,
+  "hint1": "Count the regions of electron density (bonded atoms plus lone pairs) around carbon.",
+  "hint2": "Carbon in CO₂ is double-bonded to two oxygens and has no lone pair, so it has two regions.",
+  "solution": "Two regions of electron density means sp hybridization, and the molecule is linear.",
+  "distractors": [
+   "A: needs three regions",
+   "B: needs five regions",
+   "D: needs four regions"
+  ],
+  "hinglish": "CO₂ me carbon atom ka hybridization kya hai?",
+  "hint1_hi": "Carbon ke aaspaas electron density ke regions (bonded atoms plus lone pairs) gino.",
+  "hint2_hi": "CO₂ me carbon do oxygen se double-bonded hai aur uspar lone pair nahi, to do regions hain.",
+  "solution_hi": "Do regions ka matlab sp hybridization hai, aur molecule linear hai.",
+  "options_hi": [
+   "sp²",
+   "sp³d",
+   "sp",
+   "sp³"
+  ]
+ },
+ {
+  "id": "bond-s3",
+  "topic": "Shapes and hybridization",
+  "stem": "The bond angle in H₂O (about 104.5°) is smaller than the tetrahedral angle of 109.5° mainly because:",
+  "options": [
+   "the two hydrogen atoms repel each other strongly",
+   "oxygen is a bigger atom than hydrogen",
+   "lone pair-bond pair repulsion is greater than bond pair-bond pair repulsion",
+   "oxygen is sp² hybridized"
+  ],
+  "answer": 2,
+  "hint1": "Oxygen in water has four electron pairs, which sit roughly tetrahedrally.",
+  "hint2": "Two of those pairs are lone pairs. Compare how lone pairs and bond pairs repel.",
+  "solution": "Lone pairs sit closer to the nucleus and repel more than bond pairs, so they squeeze the H–O–H angle below 109.5°.",
+  "distractors": [
+   "A: the H atoms do not repel enough to explain it; it is the lone pairs",
+   "B: size of the atoms is not the cause of the squeeze",
+   "D: oxygen in water is sp³, not sp²"
+  ],
+  "hinglish": "H₂O ka bond angle (lagbhag 104.5°) tetrahedral angle 109.5° se chhota hai, mukhya kaaran kya hai?",
+  "hint1_hi": "Water me oxygen ke char electron pairs hain, jo lagbhag tetrahedral tarah se baithte hain.",
+  "hint2_hi": "Inme do pairs lone pairs hain. Dekho lone pairs aur bond pairs kaise repel karte hain.",
+  "solution_hi": "Lone pairs nucleus ke paas hote hain aur bond pairs se zyada repel karte hain, isliye H–O–H angle 109.5° se neeche dab jaata hai.",
+  "options_hi": [
+   "the two hydrogen atoms repel each other strongly",
+   "oxygen is a bigger atom than hydrogen",
+   "lone pair-bond pair repulsion is greater than bond pair-bond pair repulsion",
+   "oxygen is sp² hybridized"
+  ]
+ },
+ {
+  "id": "bond-s4",
+  "topic": "Shapes and hybridization",
+  "stem": "The molecular shape of XeF₂ is:",
+  "options": [
+   "trigonal planar",
+   "linear",
+   "T-shaped",
+   "bent"
+  ],
+  "answer": 1,
+  "hint1": "Count the electron pairs on Xe: bond pairs plus lone pairs.",
+  "hint2": "Xe has 8 valence electrons, and 2 of them are used in bonds to the two F atoms. Work out how many lone pairs are left, then place all the pairs in the trigonal bipyramid with the lone pairs in the least crowded positions.",
+  "solution": "Five pairs give a trigonal bipyramid, with the three lone pairs in the equatorial plane and the two F atoms on the axis, so XeF₂ is linear.",
+  "distractors": [
+   "A: has three bond pairs and no lone pair",
+   "C: needs three bond pairs and two lone pairs, as in ClF₃",
+   "D: needs two bond pairs and one or two lone pairs on the central atom, as in SO₂ or H₂O"
+  ],
+  "hinglish": "XeF₂ ka molecular shape kya hai?",
+  "hint1_hi": "Xe par electron pairs gino: bond pairs plus lone pairs.",
+  "hint2_hi": "Xe ke 8 valence electrons hain, aur do F atoms ke bonds me 2 lage hain. Dekho kitne lone pairs bache, phir saare pairs ko trigonal bipyramid me rakho, lone pairs sabse kam bheed wali positions me.",
+  "solution_hi": "Paanch pairs trigonal bipyramid dete hain, teen lone pairs equatorial plane me aur do F axis par, isliye XeF₂ linear hai.",
+  "options_hi": [
+   "trigonal planar",
+   "linear",
+   "T-shaped",
+   "bent"
+  ]
+ },
+ {
+  "id": "bond-s5",
+  "topic": "Shapes and hybridization",
+  "stem": "The molecular shape of SF₄ is:",
+  "options": [
+   "see-saw",
+   "square pyramidal",
+   "square planar",
+   "tetrahedral"
+  ],
+  "answer": 0,
+  "hint1": "Find the steric number: bonded atoms plus lone pairs on sulfur.",
+  "hint2": "S has 6 valence electrons. Four go to bonds, leaving one lone pair, so there are five electron pairs.",
+  "solution": "Five electron pairs form a trigonal bipyramid. The lone pair takes an equatorial position, so SF₄ is see-saw.",
+  "distractors": [
+   "B: needs six pairs with one lone pair, as in BrF₅",
+   "C: needs six pairs with two lone pairs, as in XeF₄",
+   "D: needs four pairs and no lone pair"
+  ],
+  "hinglish": "SF₄ ka molecular shape kya hai?",
+  "hint1_hi": "Steric number nikalo: sulfur par bonded atoms plus lone pairs.",
+  "hint2_hi": "S ke 6 valence electrons hain. Char bonds me gaye, to ek lone pair bacha, yaani paanch electron pairs.",
+  "solution_hi": "Paanch electron pairs trigonal bipyramid banate hain. Lone pair equatorial position leta hai, isliye SF₄ see-saw hai.",
+  "options_hi": [
+   "see-saw",
+   "square pyramidal",
+   "square planar",
+   "tetrahedral"
+  ]
+ },
+ {
+  "id": "bond-m1",
+  "topic": "Molecular orbitals, bond order and magnetism",
+  "stem": "The bond order of the superoxide ion, O₂⁻, from molecular orbital theory is:",
+  "options": [
+   "1",
+   "2.5",
+   "1.5",
+   "2"
+  ],
+  "answer": 2,
+  "hint1": "Bond order = (bonding electrons − antibonding electrons) / 2.",
+  "hint2": "O₂⁻ has 17 electrons in total. Filling the MO diagram puts 10 in bonding and 7 in antibonding orbitals (the 1s pairs cancel, so valence electrons alone give 8 and 5).",
+  "solution": "Bond order = (10 − 7)/2 = 1.5, the same as (8 − 5)/2 with valence electrons only.",
+  "distractors": [
+   "A: that is the peroxide ion, O₂²⁻",
+   "B: that is O₂⁺",
+   "D: that is O₂"
+  ],
+  "hinglish": "Molecular orbital theory ke hisaab se superoxide ion O₂⁻ ka bond order kitna hai?",
+  "hint1_hi": "Bond order = (bonding electrons − antibonding electrons) / 2.",
+  "hint2_hi": "O₂⁻ me kul 17 electrons hain. MO diagram bharne par 10 bonding aur 7 antibonding me jaate hain (1s pairs cancel ho jaate hain, isliye sirf valence electrons se 8 aur 5 aate hain).",
+  "solution_hi": "Bond order = (10 − 7)/2 = 1.5, wahi jo valence electrons se (8 − 5)/2 deta hai.",
+  "options_hi": [
+   "1",
+   "2.5",
+   "1.5",
+   "2"
+  ]
+ },
+ {
+  "id": "bond-m2",
+  "topic": "Molecular orbitals, bond order and magnetism",
+  "stem": "Which of these species is paramagnetic?",
+  "options": [
+   "N₂",
+   "O₂",
+   "F₂",
+   "CO"
+  ],
+  "answer": 1,
+  "hint1": "Paramagnetic means at least one unpaired electron in the molecular orbital diagram.",
+  "hint2": "Fill the MO diagram in order and check whether the last electrons sit alone in degenerate π* orbitals.",
+  "solution": "O₂ has 16 electrons; the last two occupy the two π* orbitals one each, so it has two unpaired electrons.",
+  "distractors": [
+   "A: all electrons paired",
+   "C: all electrons paired; the π* are full",
+   "D: isoelectronic with N₂, all paired"
+  ],
+  "hinglish": "In species me se kaun paramagnetic hai?",
+  "hint1_hi": "Paramagnetic ka matlab MO diagram me kam se kam ek unpaired electron.",
+  "hint2_hi": "MO diagram order me bharo aur dekho ki aakhri electrons degenerate π* orbitals me akele baithte hain ya nahi.",
+  "solution_hi": "O₂ me 16 electrons hain; aakhri do electrons do π* orbitals me ek-ek baithte hain, isliye do unpaired electrons hain.",
+  "options_hi": [
+   "N₂",
+   "O₂",
+   "F₂",
+   "CO"
+  ]
+ },
+ {
+  "id": "bond-p1",
+  "topic": "Polarity, bond properties and intermolecular forces",
+  "stem": "Which of these molecules has polar bonds but is non-polar overall?",
+  "options": [
+   "CO₂",
+   "HCl",
+   "H₂O",
+   "NH₃"
+  ],
+  "answer": 0,
+  "hint1": "A molecule is non-polar overall when the bond dipoles cancel each other.",
+  "hint2": "That needs a symmetric shape. Check the shapes of all four.",
+  "solution": "CO₂ is linear, so the two C=O dipoles point in opposite directions and cancel.",
+  "distractors": [
+   "B: a single polar bond, so it is polar",
+   "C: bent, dipoles add",
+   "D: pyramidal, dipoles add"
+  ],
+  "hinglish": "In molecules me kiske bonds polar hain lekin molecule overall non-polar hai?",
+  "hint1_hi": "Molecule overall non-polar tab hota hai jab bond dipoles ek doosre ko cancel kar dein.",
+  "hint2_hi": "Iske liye symmetric shape chahiye. Chaaron ke shapes check karo.",
+  "solution_hi": "CO₂ linear hai, isliye do C=O dipoles ulti disha me hote hain aur cancel ho jaate hain.",
+  "options_hi": [
+   "CO₂",
+   "HCl",
+   "H₂O",
+   "NH₃"
+  ]
+ },
+ {
+  "id": "bond-p2",
+  "topic": "Polarity, bond properties and intermolecular forces",
+  "stem": "Which of HF, HCl, HBr and HI has the highest boiling point?",
+  "options": [
+   "HI",
+   "HF",
+   "HBr",
+   "HCl"
+  ],
+  "answer": 1,
+  "hint1": "Compare the intermolecular forces, not only the molar masses.",
+  "hint2": "Check which of these molecules has hydrogen bonded to a very small, very electronegative atom, and think about what that does to the attraction between molecules.",
+  "solution": "HF molecules hydrogen-bond with one another, so HF boils far higher than the others even though HI is the heaviest.",
+  "distractors": [
+   "A: strongest dispersion forces of the other three, but no hydrogen bonding",
+   "C: no hydrogen bonding",
+   "D: no hydrogen bonding, and weakest dispersion forces of the four"
+  ],
+  "hinglish": "HF, HCl, HBr aur HI me kiska boiling point sabse zyada hai?",
+  "hint1_hi": "Sirf molar mass nahi, intermolecular forces compare karo.",
+  "hint2_hi": "Dekho in molecules me kis me hydrogen bahut chhote, bahut electronegative atom se juda hai, aur socho ki isse molecules ke beech attraction par kya asar padta hai.",
+  "solution_hi": "HF molecules ek doosre se hydrogen bond banate hain, isliye HF ka boiling point baaki se kaafi zyada hai, jabki HI sabse bhaari hai.",
+  "options_hi": [
+   "HI",
+   "HF",
+   "HBr",
+   "HCl"
+  ]
+ },
+ {
+  "id": "bond-p3",
+  "topic": "Polarity, bond properties and intermolecular forces",
+  "stem": "Which of these compounds has the most ionic character?",
+  "options": [
+   "NaCl",
+   "KBr",
+   "CsF",
+   "LiI"
+  ],
+  "answer": 2,
+  "hint1": "Ionic character grows with the difference in electronegativity.",
+  "hint2": "For each compound, compare the electronegativity of the metal with that of the non-metal, and find the pair with the largest difference.",
+  "solution": "The biggest electronegativity difference is between Cs and F, so CsF is the most ionic.",
+  "distractors": [
+   "A: smaller difference than Cs and F",
+   "B: smaller difference than Cs and F",
+   "D: small cation and large anion, so it is polarised and more covalent (Fajans)"
+  ],
+  "hinglish": "In compounds me kiska ionic character sabse zyada hai?",
+  "hint1_hi": "Ionic character electronegativity ke difference ke saath badhta hai.",
+  "hint2_hi": "Har compound me metal aur non-metal ki electronegativity compare karo, aur sabse bade difference wali pair dhoondho.",
+  "solution_hi": "Sabse bada electronegativity difference Cs aur F me hai, isliye CsF sabse zyada ionic hai.",
+  "options_hi": [
+   "NaCl",
+   "KBr",
+   "CsF",
+   "LiI"
+  ]
+ },
+ {
+  "id": "bond-p4",
+  "topic": "Polarity, bond properties and intermolecular forces",
+  "stem": "In which of these molecules is the carbon-carbon bond shortest?",
+  "options": [
+   "C₂H₂ (ethyne)",
+   "all the same",
+   "C₂H₆ (ethane)",
+   "C₂H₄ (ethene)"
+  ],
+  "answer": 0,
+  "hint1": "More shared electron pairs between two atoms pull them closer.",
+  "hint2": "Compare the bond order of C–C in each molecule.",
+  "solution": "Ethyne has a triple bond (order 3), ethene a double (2), ethane a single (1). The higher the order, the shorter the bond.",
+  "distractors": [
+   "B: the bond orders differ, so the lengths differ",
+   "C: single bond, the longest of the three",
+   "D: double bond, longer than a triple"
+  ],
+  "hinglish": "In molecules me kiska carbon-carbon bond sabse chhota hai?",
+  "hint1_hi": "Do atoms ke beech zyada shared electron pairs unhe paas kheenchte hain.",
+  "hint2_hi": "Har molecule me C–C ka bond order compare karo.",
+  "solution_hi": "Ethyne me triple bond (order 3), ethene me double (2), ethane me single (1). Bond order jitna zyada, bond utna chhota.",
+  "options_hi": [
+   "C₂H₂ (ethyne)",
+   "all the same",
+   "C₂H₆ (ethane)",
+   "C₂H₄ (ethene)"
+  ]
+ }
+]

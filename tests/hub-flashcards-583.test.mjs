@@ -1,0 +1,17 @@
+import { open, tally } from './hub-a-common.mjs';
+import { autoWait } from './wait-data.mjs';
+const ROOT = process.argv[2] || '/scratch/work/v';
+const t = tally(); const { p, go, done } = await open(ROOT);
+await p.select('#h583-flash-pick', 'motion'); await new Promise(r => setTimeout(r, 500));
+t.check(await p.$('[data-h583-flip]') !== null, 'a chapter selection builds flip cards');
+await p.click('[data-h583-flip]'); await new Promise(r => setTimeout(r, 300));
+const flipped = await p.evaluate(() => !/Tap to flip/.test(document.querySelector('[data-h583-tool="flash"]').innerText));
+t.check(flipped, 'tapping a card flips it to the back');
+await p.click('[data-h583-known]'); await new Promise(r => setTimeout(r, 400));
+const known = await p.evaluate(() => /Known: 1/.test(document.querySelector('[data-h583-tool="flash"]').innerText));
+t.check(known, 'marking a card known updates the count');
+await go();
+const after = await p.evaluate(() => { const el = document.querySelector('[data-h583-tool="flash"]'); return el ? el.innerText : ''; });
+t.check(/Known: 1/.test(after), 'the known mark survives a reload');
+t.check(await p.$('[data-h583-next]') !== null && await p.$('[data-h583-prev]') !== null, 'next and previous controls exist');
+const code = t.end(); await done(); process.exit(code);

@@ -1,0 +1,154 @@
+PASS  the page renders at #notes-forces :: Forces & free-body thinking
+PASS  the route shows only this sample, with no stray app panel above it :: ["sample"]
+PASS  no page errors :: none
+PASS  the page shows one card per pack formula card :: 5 vs 5
+PASS  every formula string is the pack card text, character for character :: all match
+PASS  every card name is the pack card name :: all match
+PASS  every condition line is the pack condition, character for character :: all match
+PASS  every use line is the pack worked use :: all match
+PASS  the friction symbol lines say relative slipping, not motion
+PASS  the accelerating-train short point is on the page
+PASS  every symbol of every formula is listed :: []
+PASS  no symbol is listed that is not in the pack formula :: []
+PASS  every card carries formula, symbols, condition and use
+PASS  no line on the page is over 24 words :: none
+PASS  the banner says private preview, not adopted
+PASS  the Coach line is unchanged
+PASS  no "AI" appears except in the Coach line
+PASS  the page touches no storage :: 0
+PASS  390 px: no horizontal overflow :: {"h":false,"c":false}
+PASS  every control is at least 44 px :: 0 small
+PASS  the page has no interactive control that could trap focus :: 0 focusable
+PASS  only candidate.html mentions the file, and only as a script tag :: candidate.html
+
+TOTAL 22  PASS 22  FAIL 0
+question   result   computed vs key
+p1q1       PASS     2 vs key "2 m/s right"
+p1q2       PASS     2 vs key "2 m/s to the left"
+p1q3       PASS     2 vs key "2 m/s right"
+p2q1       PASS     10 vs key "10 N"
+p2q2       PASS     15 vs key "15 N"
+p2q3       PASS     5 vs key "5 N"
+p3q1       PASS     8 vs key "8 N"
+p3q2       PASS     12 vs key "12 N"
+p4q1       PASS     2 vs key "2 m/s²"
+p4q2       PASS     48 vs key "48 N"
+p4q3       PASS     24 vs key "24 N"
+p5q1       PASS     16 vs key "16 N"
+p5q2       PASS     2 vs key "2 m/s²"
+p5q3       PASS     0.7500 vs key "0.75"
+p6q1       PASS     rolling vs key "Rolling friction"
+p6q2       PASS     deformation vs key "The surfaces do not slide past each other; the loss is from deformation"
+p7q1       PASS     18 vs key "18 N towards the centre"
+p7q2       PASS     10 vs key "10 m/s"
+p7q3       PASS     30 vs key "30 m/s"
+p7q4       PASS     20 vs key "20 m/s"
+p8q1       PASS     600 vs key "600 N"
+p8q2       PASS     400 vs key "400 N"
+p8q3       PASS     0 vs key "0 N"
+
+TOTAL 23  PASS 23  FAIL 0
+PASS  360x640: the sample renders with no horizontal scroll :: {"page":true,"h1":"Motion in a straight line","hScroll":false,"contentScroll":false,"cards":8}
+PASS  360x640: no page errors and no console errors :: none
+PASS  390x844: the sample renders with no horizontal scroll :: {"page":true,"h1":"Motion in a straight line","hScroll":false,"contentScroll":false,"cards":8}
+PASS  390x844: no page errors and no console errors :: none
+PASS  1280x800: the sample renders with no horizontal scroll :: {"page":true,"h1":"Motion in a straight line","hScroll":false,"contentScroll":false,"cards":8}
+PASS  1280x800: no page errors and no console errors :: none
+PASS  two diagrams are present :: 2
+PASS  both diagrams are exposed as images with a resolvable text alternative :: [{"role":"img","resolved":2,"t":"Sign-convention number l"},{"role":"img","resolved":2,"t":"Velocity–time graph for "}]
+PASS  both diagrams have a visible caption too :: 151,118
+PASS  the approved short format shows eight cards :: Average velocity | Average speed | Velocity after time t | Displacement after t | No-time relation | Displacement in the nth second | Free fall | Braking to rest
+PASS  the five Motion-pack formula cards are unchanged in the app :: v̄ = Δx / Δt | speed̄ = distance / Δt | v = u + at | s = ut + ½at² | v² = u² + 2as
+PASS  four of the pack formulas appear verbatim on the page (average speed is worded "total distance / total time" in the approved text) :: v̄ = Δx / Δt | total distance / total time | v = u + at | s = ut + ½at² | v² = u² + 2as | sₙ = u + a(2n − 1)/2 | a = g ≈ 9.8 m/s² down | s = u² / (2|a|)
+PASS  every card carries the approved Use / Note / Watch rows :: Use|Note|Watch
+PASS  the first five worked uses are the pack's own uses :: Δx = −6 m in 3 s → v̄ = −2 m/s | 8 m in 4 s → 2 m/s | u = 4, a = −2, t = 3 → v = −2 m/s | u = 4, a = −2, t = 3 → s = 3 m | u = 4, a = −2, s = 4 → v = 0
+PASS  the card names start with the pack's five names in order :: Average velocity | Average speed | Velocity after time t | Displacement after t | No-time relation
+PASS  the worked example is still question 17, with 26 m distance and +2 m displacement :: Motion · question 17Route 0 → +3 → −1 → 0 m, three times. Then 0 → +2 m. Positiv
+PASS  the page states it is a private preview sample
+PASS  no app file links to #notes-sample :: none
+PASS  #formulas: rendered text is unchanged from the 513 baseline :: 9d37b57afa48325c vs 9d37b57afa48325c
+PASS  #notebook: rendered text is unchanged from the 513 baseline :: 72200495f154a65f vs 72200495f154a65f
+PASS  #revision: rendered text is unchanged from the 513 baseline :: 000642ea2b65a5db vs 000642ea2b65a5db
+PASS  #learn: rendered text is unchanged from the 513 baseline :: ec0fad213cc3b1ad vs ec0fad213cc3b1ad
+PASS  #today: rendered text is unchanged from the 513 baseline :: d7d77a683a7a0dd0 vs d7d77a683a7a0dd0
+PASS  #practice: rendered text is unchanged from the 513 baseline :: fb2d58c501492d93 vs fb2d58c501492d93
+PASS  #ai-hub: rendered text is unchanged from the 513 baseline :: c6f3934b6822d45f vs c6f3934b6822d45f
+
+TOTAL 25  PASS 25  FAIL 0
+PASS  seq: the scope text states the real question count (20) :: with 20 original questions
+PASS  work: the scope text states the real question count (20) :: with 20 original questions
+PASS  bond: the scope text states the real question count (20) :: with 20 original questions
+PASS  no scope text still says "15 original questions"
+PASS  the catalogue counts 252 question resources :: 252
+PASS  the catalogue counts 696 resources :: 696
+PASS  the manifest pins 696 resources :: 696
+PASS  the manifest identity digest matches its own resource count :: 696:5210a640
+PASS  the baseline counts 696 resources :: 696
+PASS  the pins cover 772 entries :: 772
+PASS  pack-content holds all 252 questions :: 252
+PASS  every new question has a two-clue English and Hinglish help set
+PASS  no new pack-content entry is flagged as a PYQ or exam-style
+PASS  the 45 older bank questions are byte-identical to their fixtures :: 45/45
+PASS  the 15 new questions equal their fixtures (60/60 in total with the 45 older ones) :: 15/15 new · 60/60 overall
+PASS  the 20 Permutations & combinations questions equal their fixture :: 20/20
+PASS  the new pack has 5 note pages and 6 formula cards
+PASS  the new pack states what it does not cover and says "Not a full chapter"
+PASS  the new pack calls itself original practice and denies being a PYQ or an exam prediction :: Original practice
+PASS  eleven packs are catalogued and every one has a chapter id :: 11
+PASS  the baseline pack list has eleven ids :: 11
+PASS  the 21 Thermodynamics questions equal their fixture :: 21/21
+PASS  the Thermodynamics pack has 5 note pages and 6 formula cards
+PASS  its scope lists what is not covered and says "Not a full chapter"
+PASS  the library no longer types "76 original questions"
+PASS  the question total in the copy is derived, not typed
+PASS  the pack cards derive their question count
+
+TOTAL 27  PASS 27  FAIL 0
+PASS  control: the untampered build opens the quiz :: seq-0
+PASS  the tampered build really differs from the original
+PASS  a one-character edit to pack-content solution.en is refused, naming resource and field :: Blocked: full content drift: JEE SAATHI:work:question:15 solutionEnPack 
+PASS  every pack-content question pins its English solution twice (question array and pack-content) :: 252 pinned
+PASS  the two English solutions are identical for all 252 (no intentional differences) :: 252/252 equal
+PASS  the test copy really has no full-pins block
+PASS  practice refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  practice/session refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  practice/results refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  review refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  mistakes refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  search refuses with the same message :: Blocked: full content pins are missing
+PASS  starting a quiz is refused with a message, not a thrown error :: Blocked: full content pins are missing
+
+TOTAL 13  PASS 13  FAIL 0
+PASS  the old build wrote a real study record (topics, an attempt, a doubt) :: {"topics":["motion-distance","motion-signs"],"attempts":["motion-0"]}
+PASS  the study record is identical after loading the new build :: {"studied":["motion-distance","motion-signs"],"doubts":["motion-0"],"attempts":["motion-0"],"bookmarks":[],"notes":[],"recall":{},"edits":{},"banner":
+PASS  no storage warning appeared
+PASS  every stored key survived, and no record was rewritten :: 1 keys
+
+TOTAL 4  PASS 4  FAIL 0
+PASS  the untampered build opens the quiz
+PASS  one character in stemHi: the build differs from the original
+PASS  one character in stemHi → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 stemHi
+PASS  one character in one optionsHi entry: the build differs from the original
+PASS  one character in one optionsHi entry → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 optionsHi
+PASS  one character in clue en 1: the build differs from the original
+PASS  one character in clue en 1 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesEn
+PASS  one character in clue en 2: the build differs from the original
+PASS  one character in clue en 2 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesEn
+PASS  one character in clue hi 1: the build differs from the original
+PASS  one character in clue hi 1 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesHi
+PASS  one character in clue hi 2: the build differs from the original
+PASS  one character in clue hi 2 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesHi
+PASS  one character in solution.hi: the build differs from the original
+PASS  one character in solution.hi → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 solutionHi
+PASS  one character in conditions.en: the build differs from the original
+PASS  one character in conditions.en → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 conditionsEn
+PASS  the answer key changed in the pack data: the build differs from the original
+PASS  the answer key changed in the pack data → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 answer
+PASS  two options swapped: the build differs from the original
+PASS  two options swapped → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 options
+PASS  the baseline pin for one question dropped: the build differs from the original
+PASS  the baseline pin for one question dropped → refused, naming the field :: Blocked: reviewed boundary refused: baseline: descriptor resource identities are incomplete
+PASS  a one-character stem edit is still refused (now naming the field) :: Blocked: full content drift: JEE SAATHI:seq:question:0 stem
+PASS  a dropped baseline entry is still refused :: Blocked: reviewed boundary refused: baseline: descriptor resource identities are incomplet
+
+TOTAL 25  PASS 25  FAIL 0

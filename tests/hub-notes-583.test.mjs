@@ -1,0 +1,16 @@
+import { open, tally } from './hub-a-common.mjs';
+const ROOT = process.argv[2] || '/scratch/work/v';
+const t = tally(); const { p, go, done } = await open(ROOT);
+await p.select('#h583-notes-pick', 'motion'); await new Promise(r => setTimeout(r, 500));
+t.check(await p.$('#h583-note-text') !== null, 'a chapter selection shows its short notes and a note box');
+await p.type('#h583-note-text', 'my own recall line');
+await p.click('[data-h583-note-add]'); await new Promise(r => setTimeout(r, 400));
+const has = await p.evaluate(() => /my own recall line/.test(document.querySelector('[data-h583-tool="notes"]').innerText));
+t.check(has, 'saving a note adds it to the chapter');
+await go();
+const after = await p.evaluate(() => document.querySelector('[data-h583-tool="notes"]') ? document.querySelector('[data-h583-tool="notes"]').innerText : '');
+t.check(/my own recall line/.test(after), 'the note survives a reload');
+await p.click('[data-h583-note-del]'); await new Promise(r => setTimeout(r, 400));
+const gone = await p.evaluate(() => !/my own recall line/.test(document.querySelector('[data-h583-tool="notes"]').innerText));
+t.check(gone, 'deleting the note removes it');
+const code = t.end(); await done(); process.exit(code);

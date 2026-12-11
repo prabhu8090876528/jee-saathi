@@ -1,0 +1,18 @@
+PASS  all 252 existing pack-content question records are byte-identical
+PASS  the only new pack-content records are the 23 forcelaw ones :: forcelaw-0,forcelaw-1,forcelaw-2
+PASS  every existing pack-content pack row is identical
+PASS  the pilot-content block is byte-identical
+PASS  all 696 existing manifest resource rows are byte-identical
+PASS  the only new manifest rows belong to forcelaw :: 53 rows
+PASS  every one of the 772 existing review-pins is identical
+PASS  the only new review-pins belong to forcelaw :: 76 added
+PASS  every existing full-pin is identical
+PASS  the only new full-pins are the 23 forcelaw ones :: 23 pins
+PASS  every existing PACKS entry is identical
+PASS  exactly one pack was added :: 11 -> 12
+
+TOTAL 12  PASS 12  FAIL 0
+
+learn page title      : Laws of motion: extension
+membership(ext chapter): ok=true  single=23
+boundary refusal      : null

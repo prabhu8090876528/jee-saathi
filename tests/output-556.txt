@@ -1,0 +1,210 @@
+ 3  computed unnilbium  key unnilbium  PASS
+ 5  computed group 14 → 17  key group 17  PASS
+ 4  computed block s  key the s block  PASS
+17  computed block p  key the p block  PASS
+ 1  3.2 modern periodic law is by atomic number  | key: atomic number
+ 2  3.2 Mendeleev gaps predicted properties  | key: predicted the properties of elements not yet discovered
+ 6  3.5 radius falls across a period  | key: falls from lithium to fluorine
+ 7  3.5 radius rises down a group  | key: rises down the group
+ 8  3.5 cation smaller than its atom  | key: it has fewer electrons for the same nuclear charge
+ 9  3.5 N > O in period 2 (half-filled 2p)  | key: nitrogen has a half-filled 2p subshell
+10  3.5 Be > B in period 2 (filled 2s)  | key: beryllium has a filled 2s subshell
+11  3.5 ionisation enthalpy falls down a group  | key: falls down the group
+12  3.5 Cl more negative than F (crowded 2p)  | key: the small fluorine atom is crowded, so the added electron is repelled more
+13  3.5 electronegativity falls down a group  | key: falls down the group
+14  3.5 electronegativity rises across a period  | key: rises from carbon to fluorine
+15  3.5 valence from the hydride (CH4, H2O)  | key: 4 and 2
+16  3.5 metallic character falls across a period  | key: sodium loses its single 3s electron more easily
+18  3.5 isoelectronic ions: larger Z is smaller  | key: the nuclear charge is larger
+19  3.5 Mg > Al in period 3 (filled 3s)  | key: magnesium has a filled 3s subshell
+20  3.5 radius rises down a group  | key: chlorine's outer electrons are in a higher shell
+21  3.5 electronegativity rises across a period  | key: chlorine has a larger nuclear charge for the same shell
+
+TOTAL 21  PASS 21  FAIL 0
+ 1  computed 7.000e+1  expected 70 J  key 70 J  PASS
+ 2  computed -2.000e+2  expected −200 J  key −200 J  PASS
+ 3  computed 1.000e+2  expected 100 J  key 100 J  PASS
+ 4  computed 8.310e+0  expected 8.31  key 8.31 J/K  PASS
+ 5  computed 6.000e+2  expected 600 J  key 600 J  PASS
+ 6  computed -9.200e+1  expected −92 kJ  key −92 kJ  PASS
+ 7  computed -4.000e+1  expected −40 kJ  key −40 kJ  PASS
+10  computed 3.333e+2  expected +333 J/K  key +333 J/K  PASS
+16  computed 4.300e-2  expected about 0  key +0.4 kJ/mol  PASS
+17  computed 1.250e+2  expected 125 J  key 125 J  PASS
+18  computed 2.080e+2  expected 208 J  key 208 J  PASS
+19  computed 4.000e+2  expected 400 K  key 400 K  PASS
+ 8  5.5 ΔH>0, ΔS>0 → spontaneous above ΔH/ΔS  | key: above the temperature T = ΔH/ΔS
+ 9  5.5 ΔH<0, ΔS<0 → spontaneous below ΔH/ΔS  | key: below the temperature T = ΔH/ΔS
+11  5.5 ΔG = 0 at equilibrium  | key: ΔG is zero
+12  5.3 bomb calorimeter → ΔU  | key: ΔU at constant volume
+13  5.1 enthalpy is a state function  | key: a state function
+14  5.4 bond breaking is endothermic  | key: absorbs energy
+15  5.5 entropy rises with freedom of motion  | key: a solid melts to a liquid
+20  5.4 ΔH(f) of an element is zero  | key: zero
+21  5.5 second law: total entropy rises  | key: positive
+
+TOTAL 21  PASS 21  FAIL 0
+PASS  seq: the scope text states the real question count (20) :: with 20 original questions
+PASS  work: the scope text states the real question count (20) :: with 20 original questions
+PASS  bond: the scope text states the real question count (20) :: with 20 original questions
+PASS  no scope text still says "15 original questions"
+PASS  the catalogue counts 610 question resources :: 610
+PASS  the catalogue counts 1487 resources :: 1487
+PASS  the manifest pins 1487 resources :: 1487
+PASS  the manifest identity digest matches its own resource count :: 1487:176c66b0
+PASS  the baseline counts 1487 resources :: 1487
+PASS  the pins cover 1921 entries :: 1921
+PASS  pack-content holds all 610 questions :: 610
+PASS  every new question has a two-clue English and Hinglish help set
+PASS  no new pack-content entry is flagged as a PYQ or exam-style
+PASS  the 45 older bank questions are byte-identical to their fixtures :: 45/45
+PASS  the 15 new questions equal their fixtures (60/60 in total with the 45 older ones) :: 15/15 new · 60/60 overall
+PASS  the 20 Permutations & combinations questions equal their fixture :: 20/20
+PASS  the new pack has 5 note pages and 6 formula cards
+PASS  the new pack states what it does not cover and says "Not a full chapter"
+PASS  the new pack calls itself original practice and denies being a PYQ or an exam prediction :: Original practice
+PASS  twenty-seven packs are catalogued and every one has a chapter id :: 27
+PASS  the baseline pack list has twenty-seven ids :: 27
+PASS  the 21 Thermodynamics questions equal their fixture :: 21/21
+PASS  the Thermodynamics pack has 5 note pages and 6 formula cards
+PASS  its scope lists what is not covered and says "Not a full chapter"
+PASS  the library no longer types "76 original questions"
+PASS  the question total in the copy is derived, not typed
+PASS  the pack cards derive their question count
+
+TOTAL 27  PASS 27  FAIL 0
+PASS  work-12 stem keeps the smooth-surface clause :: On a smooth horizontal surface, a ball moving at 4
+PASS  work-13 stem keeps the smooth-surface clause :: On a smooth horizontal surface, a 2 kg body moving
+PASS  work-14 stem keeps the smooth-surface clause :: On a smooth horizontal surface, a 2 kg body moving
+PASS  work-13 hint states the negligible-impulse condition :: Momentum is conserved when the net external impulse on the p
+PASS  the collisions page title no longer says "not always energy" :: Collisions keep momentum when external impulse is negligible
+PASS  the collisions page body has no "in every collision" or "always leaves"
+PASS  the collisions page body says the total energy is not lost
+PASS  the collisions page body ties the converted kinetic energy to relative motion
+PASS  the page-5 worked example carries the surface condition :: On a smooth horizontal surface, a 2 kg body at 6 m
+PASS  the sticking-collision card condition states the impulse condition :: Perfectly inelastic, along one line; net external impulse on the pair is negligible.
+PASS  the forcelaw gun stem says it is free to recoil on a smooth surface :: A 5 kg gun, free to recoil on a smooth horizontal surface, fires a 0.0
+PASS  the forcelaw gun Hinglish stem carries the same clause :: Ek 5 kg ki gun smooth horizontal surface par free 
+PASS  the forcelaw gun clue tier 1 stays number-free :: Before firing the gun and the bullet are at rest, so their total momentum is zero.
+
+TOTAL 13  PASS 13  FAIL 0
+PASS  no clue tier 2 contains the key option text :: 50 clues checked
+PASS  no clue tier 2 is a copy of the solution :: none
+PASS  every clue is a complete sentence :: none
+PASS  every record has exactly two tiers in both languages :: 25 of 25
+PASS  worken Hinglish tiers carry the same numbers as their English tiers :: 15 records checked
+
+TOTAL 5  PASS 5  FAIL 0
+PASS  both packs are present in pack-content :: 337 records
+PASS  no English field of any kinext or forcelaw record contains a Hinglish marker word :: 1011 fields checked
+PASS  clues.en and clues.hi each have exactly two tiers :: all records
+PASS  every record carries a Hinglish clue pair distinct from its English pair :: 337 records
+PASS  no Hinglish clue is empty :: none
+
+TOTAL 5  PASS 5  FAIL 0
+PASS  no Cyrillic, CJK, Hangul or Arabic character in forcelaw or kinext content :: 10489 strings checked
+PASS  every kinext section or solution that says "relative" names the observer :: 2 checked
+PASS  the corrupt Hinglish word is gone :: 0 hits
+PASS  kinext still has 25 questions with 4 options each and a valid key
+
+TOTAL 4  PASS 4  FAIL 0
+PASS  control: the untampered build opens the quiz :: seq-0
+PASS  the tampered build really differs from the original
+PASS  a one-character edit to pack-content solution.en is refused, naming resource and field :: Blocked: full content drift: JEE SAATHI:work:question:15 solutionEnPack 
+PASS  every pack-content question pins its English solution twice (question array and pack-content) :: 610 pinned
+PASS  the two English solutions are identical for all 610 (no intentional differences) :: 610/610 equal
+PASS  the test copy really has no full-pins block
+PASS  practice refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  practice/session refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  practice/results refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  review refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  mistakes refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  search refuses with the same message :: Blocked: full content pins are missing
+PASS  starting a quiz is refused with a message, not a thrown error :: Blocked: full content pins are missing
+
+TOTAL 13  PASS 13  FAIL 0
+PASS  no forcelaw string has an underscore between letters :: 414 strings checked
+PASS  no forcelaw string has a caret :: none
+PASS  the momentum cards use words and subscripts, not underscores :: Σp before = Σp after | m₁v₁ = − m₂v₂
+PASS  the tension and rolling cards carry the new text
+PASS  the gun/bullet card says what 1 and 2 mean :: Both start at rest; no external impulse along the barrel. 1 
+PASS  the tension card says what m₂ is :: Smooth surface; tension is the only horizontal force on the 
+
+TOTAL 6  PASS 6  FAIL 0
+PASS  the untampered build opens the quiz
+PASS  one character in stemHi: the build differs from the original
+PASS  one character in stemHi → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 stemHi
+PASS  one character in one optionsHi entry: the build differs from the original
+PASS  one character in one optionsHi entry → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 optionsHi
+PASS  one character in clue en 1: the build differs from the original
+PASS  one character in clue en 1 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesEn
+PASS  one character in clue en 2: the build differs from the original
+PASS  one character in clue en 2 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesEn
+PASS  one character in clue hi 1: the build differs from the original
+PASS  one character in clue hi 1 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesHi
+PASS  one character in clue hi 2: the build differs from the original
+PASS  one character in clue hi 2 → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 cluesHi
+PASS  one character in solution.hi: the build differs from the original
+PASS  one character in solution.hi → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 solutionHi
+PASS  one character in conditions.en: the build differs from the original
+PASS  one character in conditions.en → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 conditionsEn
+PASS  the answer key changed in the pack data: the build differs from the original
+PASS  the answer key changed in the pack data → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 answer
+PASS  two options swapped: the build differs from the original
+PASS  two options swapped → refused, naming the field :: Blocked: full content drift: JEE SAATHI:work:question:15 options
+PASS  the baseline pin for one question dropped: the build differs from the original
+PASS  the baseline pin for one question dropped → refused, naming the field :: Blocked: reviewed boundary refused: baseline: descriptor resource identities are incomplete
+PASS  a one-character stem edit is still refused (now naming the field) :: Blocked: full content drift: JEE SAATHI:seq:question:0 stem
+PASS  a dropped baseline entry is still refused :: Blocked: reviewed boundary refused: baseline: descriptor resource identities are incomplet
+
+TOTAL 25  PASS 25  FAIL 0
+PASS  360x640: the sample renders with no horizontal scroll :: {"page":true,"h1":"Motion in a straight line","hScroll":false,"contentScroll":false,"cards":8}
+PASS  360x640: no page errors and no console errors :: none
+PASS  390x844: the sample renders with no horizontal scroll :: {"page":true,"h1":"Motion in a straight line","hScroll":false,"contentScroll":false,"cards":8}
+PASS  390x844: no page errors and no console errors :: none
+PASS  1280x800: the sample renders with no horizontal scroll :: {"page":true,"h1":"Motion in a straight line","hScroll":false,"contentScroll":false,"cards":8}
+PASS  1280x800: no page errors and no console errors :: none
+PASS  two diagrams are present :: 2
+PASS  both diagrams are exposed as images with a resolvable text alternative :: [{"role":"img","resolved":2,"t":"Sign-convention number l"},{"role":"img","resolved":2,"t":"Velocity–time graph for "}]
+PASS  both diagrams have a visible caption too :: 151,118
+PASS  the approved short format shows eight cards :: Average velocity | Average speed | Velocity after time t | Displacement after t | No-time relation | Displacement in the nth second | Free fall | Braking to rest
+PASS  the five Motion-pack formula cards are unchanged in the app :: v̄ = Δx / Δt | speed̄ = distance / Δt | v = u + at | s = ut + ½at² | v² = u² + 2as
+PASS  four of the pack formulas appear verbatim on the page (average speed is worded "total distance / total time" in the approved text) :: v̄ = Δx / Δt | total distance / total time | v = u + at | s = ut + ½at² | v² = u² + 2as | sₙ = u + a(2n − 1)/2 | a = g ≈ 9.8 m/s² down | s = u² / (2|a|)
+PASS  every card carries the approved Use / Note / Watch rows :: Use|Note|Watch
+PASS  the first five worked uses are the pack's own uses :: Δx = −6 m in 3 s → v̄ = −2 m/s | 8 m in 4 s → 2 m/s | u = 4, a = −2, t = 3 → v = −2 m/s | u = 4, a = −2, t = 3 → s = 3 m | u = 4, a = −2, s = 4 → v = 0
+PASS  the card names start with the pack's five names in order :: Average velocity | Average speed | Velocity after time t | Displacement after t | No-time relation
+PASS  the worked example is still question 17, with 26 m distance and +2 m displacement :: Motion · question 17Route 0 → +3 → −1 → 0 m, three times. Then 0 → +2 m. Positiv
+PASS  the page states it is a private preview sample
+PASS  no app file links to #notes-sample :: none
+PASS  #formulas: rendered text is unchanged from the 513 baseline :: 10d179f4515e16ed vs 10d179f4515e16ed
+PASS  #notebook: rendered text is unchanged from the 513 baseline :: 72200495f154a65f vs 72200495f154a65f
+PASS  #revision: rendered text is unchanged from the 513 baseline :: 000642ea2b65a5db vs 000642ea2b65a5db
+PASS  #learn: rendered text is unchanged from the 513 baseline :: 28b3b42eeaf652f6 vs 28b3b42eeaf652f6
+PASS  #today: rendered text is unchanged from the 513 baseline :: 3aedb3d2fd287b14 vs 3aedb3d2fd287b14
+PASS  #practice: rendered text is unchanged from the 513 baseline :: fb2d58c501492d93 vs fb2d58c501492d93
+PASS  #ai-hub: rendered text is unchanged from the 513 baseline :: c6f3934b6822d45f vs c6f3934b6822d45f
+
+TOTAL 25  PASS 25  FAIL 0
+=== A. the trust anchor still refuses the old numbers ===
+PASS  a manifest with 696 resources is refused :: Actions withheld: 1 retained item(s) changed at runtime (catalog identity refused: catalog identity drift: private bank manifest must pin exactly 1487
+PASS  a manifest with 11 packs is refused :: Actions withheld: 1 retained item(s) changed at runtime (catalog identity refused: catalog identity drift: manifest must pin exactly 27 packs).
+PASS  a manifest with 75 chapters is refused :: Actions withheld: 1 retained item(s) changed at runtime (catalog identity refused: catalog identity drift: manifest must pin exactly 91 chapters).
+
+=== B. tampers on the kinext pack ===
+PASS  tamper: one word of a stem → refused :: Actions withheld: 1 retained item(s) changed at runtime (full content drift: JEE SAATHI:kinext:question:0 stem).
+PASS  tamper: one option → refused :: Actions withheld: 1 retained item(s) changed at runtime (full content drift: JEE SAATHI:kinext:question:1 options).
+PASS  tamper: the key → refused :: Actions withheld: 1 retained item(s) changed at runtime (full content drift: JEE SAATHI:kinext:question:2 answer).
+PASS  tamper: a clue → refused :: Actions withheld: 1 retained item(s) changed at runtime (full content drift: JEE SAATHI:kinext:question:3 cluesEn).
+PASS  tamper: the solution → refused :: Actions withheld: 1 retained item(s) changed at runtime (full content drift: JEE SAATHI:kinext:question:4 solutionEnPack).
+PASS  tamper: the stemHi → refused :: Actions withheld: 1 retained item(s) changed at runtime (full content drift: JEE SAATHI:kinext:question:5 stemHi).
+PASS  tamper: a review-pin → refused :: Actions withheld: 1 retained item(s) changed at runtime (content drift on JEE SAATHI:kinext:page:0).
+PASS  tamper: a removed full-pin → refused :: Actions withheld: 1 retained item(s) changed at runtime (full content drift: the full-content pin block itself was altered).
+PASS  control: the untampered build opens kinext-0 :: {"ok":true,"qid":"kinext-0"}
+
+TOTAL 12  PASS 12  FAIL 0
+PASS  the old build wrote a real study record (topics, an attempt, a doubt) :: {"topics":["motion-distance","motion-signs"],"attempts":["motion-0"]}
+PASS  the study record is identical after loading the new build :: {"studied":["motion-distance","motion-signs"],"doubts":["motion-0"],"attempts":["motion-0"],"bookmarks":[],"notes":[],"recall":{},"edits":{},"banner":
+PASS  no storage warning appeared
+PASS  every stored key survived, and no record was rewritten :: 1 keys
+
+TOTAL 4  PASS 4  FAIL 0

@@ -1,0 +1,452 @@
+[
+ {
+  "id": "atom-c1",
+  "topic": "Counting particles in atoms and ions",
+  "stem": "A chloride ion 35Cl- has Z = 17 and mass number 35. Its protons, neutrons and electrons are:",
+  "options": [
+   "17, 17, 18",
+   "18, 17, 18",
+   "17, 18, 17",
+   "17, 18, 18"
+  ],
+  "answer": 3,
+  "hint1": "Protons = Z. Neutrons = mass number - Z. The minus sign means extra electrons.",
+  "hint2": "Neutrons = 35 - 17. For electrons, start from the neutral count and adjust for the 1- charge.",
+  "solution": "Protons = 17. Neutrons = 35 - 17 = 18. The ion has charge 1-, so electrons = 17 + 1 = 18.",
+  "distractors": [
+   "A: keeps neutrons equal to Z (17) instead of 35 - 17",
+   "B: swaps the proton and neutron counts",
+   "C: uses 17 electrons, which is the neutral atom"
+  ],
+  "hinglish": "Chloride ion 35Cl- me Z = 17 aur mass number 35 hai. Uske protons, neutrons aur electrons kitne hain?",
+  "hint1_hi": "Protons = Z. Neutrons = mass number - Z. Minus sign ka matlab extra electron.",
+  "hint2_hi": "Neutrons = 35 - 17. Electrons ke liye neutral count se shuru karo aur 1- charge ke hisaab se adjust karo.",
+  "solution_hi": "Protons = 17. Neutrons = 35 - 17 = 18. Ion ka charge 1- hai, isliye electrons = 17 + 1 = 18.",
+  "options_hi": [
+   "17, 17, 18",
+   "18, 17, 18",
+   "17, 18, 17",
+   "17, 18, 18"
+  ]
+ },
+ {
+  "id": "atom-c2",
+  "topic": "Counting particles in atoms and ions",
+  "stem": "A species has 13 protons and 10 electrons. Its charge is:",
+  "options": [
+   "2+",
+   "3+",
+   "3-",
+   "13+"
+  ],
+  "answer": 1,
+  "hint1": "Compare the number of protons with the number of electrons.",
+  "hint2": "Charge = protons - electrons, in units of e.",
+  "solution": "Charge = 13 - 10 = +3, so the species is 3+.",
+  "distractors": [
+   "A: miscounts the proton-electron difference",
+   "C: reverses the sign",
+   "D: takes the proton count as the charge"
+  ],
+  "hinglish": "Ek species me 13 protons aur 10 electrons hain. Uska charge kya hai?",
+  "hint1_hi": "Protons aur electrons ki sankhya compare karo.",
+  "hint2_hi": "Charge = protons - electrons (e ki units me).",
+  "solution_hi": "Charge = 13 - 10 = +3, to species 3+ hai.",
+  "options_hi": [
+   "2+",
+   "3+",
+   "3-",
+   "13+"
+  ]
+ },
+ {
+  "id": "atom-c3",
+  "topic": "Counting particles in atoms and ions",
+  "stem": "Aluminium has Z = 13. The number of electrons in an Al3+ ion is:",
+  "options": [
+   "3",
+   "16",
+   "10",
+   "13"
+  ],
+  "answer": 2,
+  "hint1": "A neutral atom has as many electrons as protons. A positive charge means electrons were lost.",
+  "hint2": "Neutral Al has 13 electrons. Al3+ has lost 3.",
+  "solution": "Neutral Al has 13 electrons. Al3+ has lost 3 of them, so it has 13 - 3 = 10 electrons.",
+  "distractors": [
+   "A: gives the charge, not the electron count",
+   "B: adds 3 instead of removing 3",
+   "D: counts the neutral atom"
+  ],
+  "hinglish": "Aluminium ka Z = 13 hai. Al3+ ion me electrons kitne hote hain?",
+  "hint1_hi": "Neutral atom me electrons = protons. Positive charge ka matlab electrons nikal gaye.",
+  "hint2_hi": "Neutral Al me 13 electrons hote hain. Al3+ me 3 kam hote hain.",
+  "solution_hi": "Neutral Al me 13 electrons hote hain. Al3+ me 3 nikal gaye, isliye 13 - 3 = 10 electrons.",
+  "options_hi": [
+   "3",
+   "16",
+   "10",
+   "13"
+  ]
+ },
+ {
+  "id": "atom-c5",
+  "topic": "Counting particles in atoms and ions",
+  "stem": "Carbon-14 has Z = 6. The number of neutrons in a 14C atom is:",
+  "options": [
+   "14",
+   "20",
+   "8",
+   "6"
+  ],
+  "answer": 2,
+  "hint1": "The mass number is written as the superscript.",
+  "hint2": "Neutrons = mass number - atomic number.",
+  "solution": "Neutrons = 14 - 6 = 8.",
+  "distractors": [
+   "A: gives the mass number",
+   "B: adds instead of subtracts",
+   "D: gives the proton count"
+  ],
+  "hinglish": "Carbon-14 ka Z = 6 hai. 14C atom me neutrons kitne hain?",
+  "hint1_hi": "Mass number superscript me likha hota hai.",
+  "hint2_hi": "Neutrons = mass number - atomic number.",
+  "solution_hi": "Neutrons = 14 - 6 = 8.",
+  "options_hi": [
+   "14",
+   "20",
+   "8",
+   "6"
+  ]
+ },
+ {
+  "id": "atom-i1",
+  "topic": "Isotopes, isobars and average mass",
+  "stem": "Which pair are isotopes of the same element?",
+  "options": [
+   "Z = 8, A = 16 and Z = 9, A = 19",
+   "Z = 11, A = 23 and Z = 12, A = 24",
+   "Z = 6, A = 12 and Z = 6, A = 14",
+   "Z = 18, A = 40 and Z = 20, A = 40"
+  ],
+  "answer": 2,
+  "hint1": "Isotopes belong to the same element. What does that fix?",
+  "hint2": "Same element means same Z. Isotopes differ in mass number only.",
+  "solution": "Isotopes have the same Z and different A. Only option C has the same Z = 6 for both, with A = 12 and 14.",
+  "distractors": [
+   "A: both Z and A differ",
+   "B: both Z and A differ",
+   "D: same A, different Z, so these are isobars"
+  ],
+  "hinglish": "Kaun si jodi ek hi element ke isotopes hai?",
+  "hint1_hi": "Isotopes ek hi element ke hote hain. Isse kya fix hota hai?",
+  "hint2_hi": "Same element ka matlab same Z. Isotopes sirf mass number me alag hote hain.",
+  "solution_hi": "Isotopes me Z same aur A alag hota hai. Sirf option C me dono ka Z = 6 hai, A = 12 aur 14 ke saath.",
+  "options_hi": [
+   "Z = 8, A = 16 and Z = 9, A = 19",
+   "Z = 11, A = 23 and Z = 12, A = 24",
+   "Z = 6, A = 12 and Z = 6, A = 14",
+   "Z = 18, A = 40 and Z = 20, A = 40"
+  ]
+ },
+ {
+  "id": "atom-i2",
+  "topic": "Isotopes, isobars and average mass",
+  "stem": "40Ar has Z = 18 and 40Ca has Z = 20. These two atoms are best described as:",
+  "options": [
+   "Isotopes",
+   "Isobars",
+   "Isotones",
+   "Isoelectronic ions"
+  ],
+  "answer": 1,
+  "hint1": "Compare their mass numbers and their atomic numbers.",
+  "hint2": "Same mass number with different atomic numbers is the definition you need.",
+  "solution": "Both have A = 40 but Z = 18 and Z = 20. Same mass number with different Z means isobars.",
+  "distractors": [
+   "A: isotopes have the same Z",
+   "C: isotones have the same neutron number; here 22 and 20 differ",
+   "D: no charges are given"
+  ],
+  "hinglish": "40Ar ka Z = 18 aur 40Ca ka Z = 20 hai. Ye do atoms sabse sahi kya kahlaate hain?",
+  "hint1_hi": "Unke mass numbers aur atomic numbers compare karo.",
+  "hint2_hi": "Same mass number aur alag atomic number, yehi definition chahiye.",
+  "solution_hi": "Dono ka A = 40 hai lekin Z = 18 aur 20. Same mass number aur alag Z ka matlab isobars.",
+  "options_hi": [
+   "Isotopes",
+   "Isobars",
+   "Isotones",
+   "Isoelectronic ions"
+  ]
+ },
+ {
+  "id": "atom-i3",
+  "topic": "Isotopes, isobars and average mass",
+  "stem": "Chlorine has two isotopes: 35 u with 75% abundance and 37 u with 25% abundance. The average atomic mass is:",
+  "options": [
+   "35.0 u",
+   "36.0 u",
+   "36.5 u",
+   "35.5 u"
+  ],
+  "answer": 3,
+  "hint1": "Average mass is a weighted average, not a plain average.",
+  "hint2": "Weight each mass by its abundance as a fraction, then add.",
+  "solution": "Average = 0.75 x 35 + 0.25 x 37 = 26.25 + 9.25 = 35.5 u.",
+  "distractors": [
+   "A: uses only the lighter isotope",
+   "B: plain average of 35 and 37",
+   "C: weights the heavier isotope at 75%"
+  ],
+  "hinglish": "Chlorine ke do isotopes hain: 35 u (75% abundance) aur 37 u (25% abundance). Average atomic mass kya hai?",
+  "hint1_hi": "Average mass weighted average hota hai, simple average nahi.",
+  "hint2_hi": "Har mass ko uski abundance (fraction me) se multiply karo, phir jodo.",
+  "solution_hi": "Average = 0.75 x 35 + 0.25 x 37 = 26.25 + 9.25 = 35.5 u.",
+  "options_hi": [
+   "35.0 u",
+   "36.0 u",
+   "36.5 u",
+   "35.5 u"
+  ]
+ },
+ {
+  "id": "atom-i4",
+  "topic": "Isotopes, isobars and average mass",
+  "stem": "A metal has isotopes of mass 24 u, 25 u and 26 u with abundances 79%, 10% and 11%. The average atomic mass is closest to:",
+  "options": [
+   "24.0 u",
+   "25.0 u",
+   "25.3 u",
+   "24.3 u"
+  ],
+  "answer": 3,
+  "hint1": "Use a weighted average with all three isotopes.",
+  "hint2": "Multiply each mass by its abundance fraction and add the three terms.",
+  "solution": "Average = 0.79 x 24 + 0.10 x 25 + 0.11 x 26 = 18.96 + 2.50 + 2.86 = 24.32 u, about 24.3 u.",
+  "distractors": [
+   "A: the lightest mass alone",
+   "B: plain average of the three masses",
+   "C: weights the heavy isotopes too much"
+  ],
+  "hinglish": "Ek metal ke isotopes 24 u, 25 u aur 26 u hain, abundance 79%, 10% aur 11%. Average atomic mass kis ke sabse paas hai?",
+  "hint1_hi": "Teeno isotopes ke saath weighted average lo.",
+  "hint2_hi": "Har mass ko abundance fraction se multiply karke teeno terms jodo.",
+  "solution_hi": "Average = 0.79 x 24 + 0.10 x 25 + 0.11 x 26 = 18.96 + 2.50 + 2.86 = 24.32 u, yaani lagbhag 24.3 u.",
+  "options_hi": [
+   "24.0 u",
+   "25.0 u",
+   "25.3 u",
+   "24.3 u"
+  ]
+ },
+ {
+  "id": "atom-s1",
+  "topic": "Shells, subshells and orbitals",
+  "stem": "The maximum number of electrons in the n = 3 shell is:",
+  "options": [
+   "32",
+   "18",
+   "8",
+   "9"
+  ],
+  "answer": 1,
+  "hint1": "There is a formula in n for the capacity of a shell.",
+  "hint2": "Capacity = 2n squared.",
+  "solution": "Capacity = 2 x 3 x 3 = 18 electrons.",
+  "distractors": [
+   "A: that is the n = 4 shell capacity",
+   "C: that is the n = 2 shell capacity",
+   "D: counts orbitals, not electrons"
+  ],
+  "hinglish": "n = 3 shell me maximum kitne electrons ho sakte hain?",
+  "hint1_hi": "Shell ki capacity ka n me ek formula hota hai.",
+  "hint2_hi": "Capacity = 2n ka square.",
+  "solution_hi": "Capacity = 2 x 3 x 3 = 18 electrons.",
+  "options_hi": [
+   "32",
+   "18",
+   "8",
+   "9"
+  ]
+ },
+ {
+  "id": "atom-s2",
+  "topic": "Shells, subshells and orbitals",
+  "stem": "The number of orbitals in a subshell with l = 2 is:",
+  "options": [
+   "7",
+   "3",
+   "5",
+   "2"
+  ],
+  "answer": 2,
+  "hint1": "For a given l, m takes integer values from -l to +l.",
+  "hint2": "Count the values from -2 to +2.",
+  "solution": "m = -2, -1, 0, +1, +2, which is 5 values. A subshell has 2l + 1 = 5 orbitals.",
+  "distractors": [
+   "A: that is l = 3, the f subshell",
+   "B: that is l = 1, the p subshell",
+   "D: counts l itself"
+  ],
+  "hinglish": "l = 2 wale subshell me orbitals kitne hote hain?",
+  "hint1_hi": "Diye hue l ke liye m, -l se +l tak integer values leta hai.",
+  "hint2_hi": "-2 se +2 tak values ginti karo.",
+  "solution_hi": "m = -2, -1, 0, +1, +2, yaani 5 values. Subshell me 2l + 1 = 5 orbitals hote hain.",
+  "options_hi": [
+   "7",
+   "3",
+   "5",
+   "2"
+  ]
+ },
+ {
+  "id": "atom-s3",
+  "topic": "Shells, subshells and orbitals",
+  "stem": "The number of subshells in the n = 3 shell is:",
+  "options": [
+   "3",
+   "9",
+   "2",
+   "5"
+  ],
+  "answer": 0,
+  "hint1": "For a given n, l runs from 0 up to a maximum value.",
+  "hint2": "l takes the values 0 to n - 1.",
+  "solution": "For n = 3, l = 0, 1, 2, which is 3 subshells (3s, 3p, 3d).",
+  "distractors": [
+   "B: counts orbitals (n squared)",
+   "C: forgets the d subshell",
+   "D: counts the orbitals of the d subshell"
+  ],
+  "hinglish": "n = 3 shell me subshells kitne hote hain?",
+  "hint1_hi": "Diye hue n ke liye l, 0 se ek maximum value tak jaata hai.",
+  "hint2_hi": "l ki values 0 se n - 1 tak hoti hain.",
+  "solution_hi": "n = 3 ke liye l = 0, 1, 2, yaani 3 subshells (3s, 3p, 3d).",
+  "options_hi": [
+   "3",
+   "9",
+   "2",
+   "5"
+  ]
+ },
+ {
+  "id": "atom-s4",
+  "topic": "Shells, subshells and orbitals",
+  "stem": "The total number of orbitals in the n = 3 shell is:",
+  "options": [
+   "9",
+   "6",
+   "18",
+   "3"
+  ],
+  "answer": 0,
+  "hint1": "Add the orbitals of every subshell of n = 3.",
+  "hint2": "Subshells 3s, 3p and 3d hold 1, 3 and 5 orbitals.",
+  "solution": "Orbitals = 1 + 3 + 5 = 9, which equals n squared.",
+  "distractors": [
+   "B: leaves out the d subshell",
+   "C: counts electrons",
+   "D: counts subshells"
+  ],
+  "hinglish": "n = 3 shell me kul orbitals kitne hote hain?",
+  "hint1_hi": "n = 3 ke saare subshells ke orbitals jodo.",
+  "hint2_hi": "3s, 3p aur 3d me 1, 3 aur 5 orbitals hote hain.",
+  "solution_hi": "Orbitals = 1 + 3 + 5 = 9, jo n ke square ke barabar hai.",
+  "options_hi": [
+   "9",
+   "6",
+   "18",
+   "3"
+  ]
+ },
+ {
+  "id": "atom-e1",
+  "topic": "Electron configuration and unpaired electrons",
+  "stem": "The electron configuration of a neutral sodium atom (Z = 11) is:",
+  "options": [
+   "1s2 2s2 2p6 3s1",
+   "1s2 2s2 2p6 3p1",
+   "1s2 2s2 2p5 3s2",
+   "1s2 2s2 2p6 3s2"
+  ],
+  "answer": 0,
+  "hint1": "A neutral atom has 11 electrons. Fill the subshells in order of energy.",
+  "hint2": "Fill 1s, 2s, 2p, then 3s. Count to 11.",
+  "solution": "1s2 uses 2, 2s2 uses 2 more (4), 2p6 uses 6 more (10). The eleventh electron goes to 3s, giving 1s2 2s2 2p6 3s1.",
+  "distractors": [
+   "B: puts the last electron in 3p, which is higher than 3s",
+   "C: gives 2p5 and 3s2, which breaks the filling order",
+   "D: has 12 electrons"
+  ],
+  "hinglish": "Neutral sodium atom (Z = 11) ka electron configuration kya hai?",
+  "hint1_hi": "Neutral atom me 11 electrons hote hain. Energy ke order me subshells bharo.",
+  "hint2_hi": "1s, 2s, 2p, phir 3s bharo. 11 tak ginti karo.",
+  "solution_hi": "1s2 me 2, 2s2 me 2 aur (4), 2p6 me 6 aur (10). Gyarahwa electron 3s me jaata hai, to 1s2 2s2 2p6 3s1.",
+  "options_hi": [
+   "1s2 2s2 2p6 3s1",
+   "1s2 2s2 2p6 3p1",
+   "1s2 2s2 2p5 3s2",
+   "1s2 2s2 2p6 3s2"
+  ]
+ },
+ {
+  "id": "atom-e2",
+  "topic": "Electron configuration and unpaired electrons",
+  "stem": "A neutral nitrogen atom (Z = 7) has how many unpaired electrons in its ground state?",
+  "options": [
+   "2",
+   "3",
+   "1",
+   "0"
+  ],
+  "answer": 1,
+  "hint1": "Write the configuration first: the 2p subshell has three orbitals.",
+  "hint2": "Hund's rule: electrons occupy separate orbitals of a subshell before pairing.",
+  "solution": "Configuration 1s2 2s2 2p3. The three 2p electrons go into three different orbitals with parallel spins, so there are 3 unpaired electrons.",
+  "distractors": [
+   "A: miscounts 2p3 as if it were 2p2 or 2p4",
+   "C: pairs two of the 2p electrons",
+   "D: treats all electrons as paired"
+  ],
+  "hinglish": "Neutral nitrogen atom (Z = 7) ki ground state me kitne unpaired electrons hote hain?",
+  "hint1_hi": "Pehle configuration likho: 2p subshell me teen orbitals hote hain.",
+  "hint2_hi": "Hund ka rule: subshell ke alag alag orbitals me pehle ek ek electron jaata hai, phir pairing hoti hai.",
+  "solution_hi": "Configuration 1s2 2s2 2p3. Teeno 2p electrons teen alag orbitals me parallel spin ke saath jaate hain, isliye 3 unpaired electrons hain.",
+  "options_hi": [
+   "2",
+   "3",
+   "1",
+   "0"
+  ]
+ },
+ {
+  "id": "atom-e3",
+  "topic": "Electron configuration and unpaired electrons",
+  "stem": "The Mg2+ ion (Z = 12) has the same number of electrons as which neutral atom?",
+  "options": [
+   "Ne (Z = 10)",
+   "Mg (Z = 12)",
+   "Na (Z = 11)",
+   "Ar (Z = 18)"
+  ],
+  "answer": 0,
+  "hint1": "First find the number of electrons in Mg2+.",
+  "hint2": "Mg2+ has lost two electrons from the neutral atom.",
+  "solution": "Mg2+ has 12 - 2 = 10 electrons. Neutral Ne has Z = 10, so 10 electrons.",
+  "distractors": [
+   "B: neutral Mg has 12 electrons",
+   "C: neutral Na has 11 electrons",
+   "D: neutral Ar has 18 electrons"
+  ],
+  "hinglish": "Mg2+ ion (Z = 12) me utne hi electrons hain jitne kis neutral atom me hote hain?",
+  "hint1_hi": "Pehle Mg2+ me electrons ki sankhya nikalo.",
+  "hint2_hi": "Mg2+ ne neutral atom se do electrons kho diye hain.",
+  "solution_hi": "Mg2+ me 12 - 2 = 10 electrons hain. Neutral Ne ka Z = 10 hai, to usme 10 electrons hote hain.",
+  "options_hi": [
+   "Ne (Z = 10)",
+   "Mg (Z = 12)",
+   "Na (Z = 11)",
+   "Ar (Z = 18)"
+  ]
+ }
+]

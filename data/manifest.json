@@ -1,0 +1,41 @@
+{
+ "generatedBy": "tools/build-data.mjs",
+ "files": [
+  {
+   "id": "review-source",
+   "file": "data/review-source.json",
+   "bytes": 4650027
+  },
+  {
+   "id": "full-pins",
+   "file": "data/full-pins.json",
+   "bytes": 567379
+  },
+  {
+   "id": "review-pins",
+   "file": "data/review-pins.json",
+   "bytes": 203984
+  },
+  {
+   "id": "pilot-content",
+   "file": "data/pilot-content.json",
+   "bytes": 86509
+  },
+  {
+   "id": "pack-content",
+   "file": "data/pack-content.json",
+   "bytes": 1431084
+  },
+  {
+   "id": "pyq2026",
+   "file": "data/pyq2026.json",
+   "bytes": 177893
+  },
+  {
+   "id": "pyq2025",
+   "file": "data/pyq2025.json",
+   "bytes": 227077
+  }
+ ],
+ "total": 7343953
+}

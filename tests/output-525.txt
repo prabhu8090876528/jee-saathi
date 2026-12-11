@@ -1,0 +1,173 @@
+PASS  a newer record is accepted
+PASS  a stale write is refused with the one denial code a real store returns :: {"ok":false,"mock":true,"code":"permission-denied","message":"MOCK write refused (stale-clock).","accepted":[],"ignored"
+PASS  the stored record is still the newer one :: {"v":"new"}
+PASS  an equal clock is not accepted as newer either :: {"ok":true,"mock":true,"accepted":[],"ignored":["k"],"rejected":[],"cursor":1,"partial":false}
+PASS  two devices writing the same record at once end with one winner on the remote :: {"wall":300,"counter":0,"deviceId":"B"}
+PASS  the loser cannot overwrite the winner later
+PASS  a stale-clock refusal is reported as a conflict, not as a permission failure :: {"mock":true,"ok":false,"code":"permission-denied","stale":1,"denied":0,"cleared":2,"resolved":0,"failures":[],"kept":1,"pending":1,"nextAt":1002}
+PASS  the stale conflict recovers within the bound and nothing is left pending :: pending 0, failures []
+PASS  the device holds the larger value (the documented max-focus semantic) :: 40
+PASS  genuine refusal (permissionDenied flag): never reported as a stale conflict and nothing is dropped :: permission-denied: stale=0, kept=3
+PASS  genuine refusal (permissionDenied flag): no tight loop — the second flush is in backoff :: permission-denied
+PASS  genuine refusal (not signed in): never reported as a stale conflict and nothing is dropped :: permission-denied: stale=0, kept=3
+PASS  genuine refusal (not signed in): no tight loop — the second flush is in backoff :: permission-denied
+PASS  genuine refusal (quota switch): never reported as a stale conflict and nothing is dropped :: quota: stale=0, kept=3
+PASS  genuine refusal (quota switch): no tight loop — the second flush is in backoff :: quota
+PASS  a malformed record is refused (unknown field) :: {"ok":false,"mock":true,"code":"permission-denied","message":"MOCK write refused (malformed).","accepted":[],"
+PASS  an oversize record is refused :: {"ok":false,"mock":true,"code":"permission-denied","message":"MOCK write refused (oversize).","accepted":[],"i
+PASS  a tombstone (hash null) is accepted, so deletions can sync :: {"ok":true,"mock":true,"accepted":["k3"],"ignored":[],"rejected":[],"cursor":1,"partial":f
+PASS  a record that keeps losing ends in "conflict-unresolved" and stays queued :: [{"id":"focus:2026-11-29","reason":"conflict-unresolved"}] pending 1
+PASS  the queue never loops forever: at most one unresolved event per flush pass, never a tight loop :: 3 unresolved events over 6 flushes, 3 log entries
+
+TOTAL 20  PASS 20  FAIL 0
+PASS  every synced field is split into records :: 12 records: attempts:motion-26, recall:motion-26:0, reflections:motion-26, edits:n1, focus:2026-11-29, tasks:t1
+PASS  the unsynced fields are not in the record set :: none present
+PASS  the OUT list is exactly what the report will state :: timer,lastPack,version,schemaVersion,catalogSHA256
+PASS  diff on a fresh device reports every record as new :: 12
+PASS  a fresh device that pulls gets every record :: 12
+PASS  the merge keeps the device-local fields untouched :: {"remaining":1500,"duration":1500,"running":false,"end":0}
+PASS  a first pull reports a conflict only for the one record both sides already held (revision:root) :: ["revision:root"]
+PASS  a diff after a merge reports only records waiting for a push, and nothing once they are confirmed :: 1 waiting, 0 after confirming
+PASS  200 seeded runs: duplicate delivery changes nothing (idempotent) :: 0 failures
+PASS  200 seeded runs: a different delivery order converges to the same state :: 0 failures
+PASS  a removal produces a tombstone record :: {"id":"tasks:t1","deleted":true}
+PASS  an older edit loses to the tombstone :: []
+PASS  a newer edit beats the tombstone and the record returns :: [{"id":"t1","text":"Revise motion again","date":"2026-11-30","done":true}]
+PASS  both texts survive a concurrent note edit :: ["A version of the note","B version of the note"]
+PASS  no device label is written: the union is deterministic and symmetric :: ["2026-11-29","2026-11-29"]
+PASS  the history stays within the app's 5-entry limit :: 2
+PASS  every entry is within the app's text limit
+PASS  a full history stays at 5 entries after a merge :: 5
+PASS  KNOWN LIMIT: a concurrent attempt edit loses the other device's increments (2 attempts, not 5) :: {"total":4,"correct":2,"lastCorrect":false,"due":"2026-12-01","interval":1,"choice":1}
+PASS  the losing edit is reported as a conflict :: ["attempts:motion-26"]
+PASS  focus keeps the larger value even when the newer clock carries the smaller one :: 40
+PASS  queue under "offline": never drops a record and never writes the state from a failed pull :: kept 12, first=offline, state unchanged=true
+PASS  queue under "offline": a later flush reports a result :: {"mock":true,"ok":true,"sent":12,"accepted":12,"acceptedIds":["attempts:motion-26","recall
+PASS  queue under "quotaError": never drops a record and never writes the state from a failed pull :: kept 12, first=quota, state unchanged=true
+PASS  queue under "quotaError": a later flush reports a result :: {"mock":true,"ok":true,"sent":12,"accepted":12,"acceptedIds":["attempts:motion-26","recall
+PASS  queue under "permissionDenied": never drops a record and never writes the state from a failed pull :: kept 12, first=permission-denied, state unchanged=true
+PASS  queue under "permissionDenied": a later flush reports a result :: {"mock":true,"ok":true,"sent":12,"accepted":12,"acceptedIds":["attempts:motion-26","recall
+PASS  queue under "partialBatchFailure": never drops a record and never writes the state from a failed pull :: kept 12, first=rejected, state unchanged=true
+PASS  queue under "partialBatchFailure": a later flush reports a result :: {"mock":true,"ok":false,"code":"rejected","kept":12,"pending":12,"nextAt":100200,"failures
+PASS  queue under "duplicateDelivery": never drops a record and never writes the state from a failed pull :: kept 0, first=ok, state unchanged=true
+PASS  queue under "duplicateDelivery": a later flush reports a result :: {"mock":true,"ok":true,"sent":0,"pending":0,"failures":[]}
+PASS  queue under "reorderedDelivery": never drops a record and never writes the state from a failed pull :: kept 0, first=ok, state unchanged=true
+PASS  queue under "reorderedDelivery": a later flush reports a result :: {"mock":true,"ok":true,"sent":0,"pending":0,"failures":[]}
+PASS  the queue backs off, refuses an early flush, then succeeds :: r1=offline r2=backoff r3=true pending=0
+PASS  rules: an unauthenticated write is denied :: unauthenticated
+PASS  rules: another user's path is denied :: other-user
+PASS  rules: an unknown field is denied :: unknown-fields:evil
+PASS  rules: an oversize document is denied :: oversize
+PASS  rules: the owner with a clean payload is allowed
+PASS  rules: a path outside users/{uid}/records is denied :: path-not-allowed
+PASS  the rules draft is default-deny and names the per-user path
+PASS  the rules draft says it is a draft validated only in a local emulator, never deployed
+PASS  the rules draft refuses deletes and demands a newer clock
+
+TOTAL 43  PASS 43  FAIL 0
+PASS  REGRESSION 1: after the pull over an unpushed revert the record is pending and stamped fresh :: {"id":"tasks:u1","deviceId":"B","clock":{"wall":1002,"counter":1,"deviceId":"B"},"hash":"9c3edd77:55","deleted":false,"dirty":true}
+PASS  REGRESSION 1: the revert reaches A and both devices hold done:false :: [{"id":"u1","text":"x","date":"2026-11-29","done":false}]
+PASS  REGRESSION 2 (focus): a raise-then-restore converges (max keeps 70) :: [{"2026-11-29":70},{"2026-11-29":70}]
+PASS  REGRESSION 3 (notes): an edit reverted to the earlier text converges :: [[{"id":"n1","title":"T","body":"first","pack":"motion","updated":"2026-11-29"}],[{"id":"n1","title":"T","body":"first","pack":"motion","updated":"2026-11-29"}]]
+PASS  REGRESSION 4 (bookmarks): add, remove, add back converges :: [["m:1"],["m:1"]]
+PASS  REGRESSION 5 (task delete then restore, same id): converges with the task back :: [[{"id":"u1","text":"x","date":"2026-11-29","done":false}],[{"id":"u1","text":"x","date":"2026-11-29","done":false}]]
+PASS  REGRESSION 6 (task edited on both devices at once): both devices agree :: [[{"id":"u1","text":"y","date":"2026-11-29","done":false}],[{"id":"u1","text":"y","date":"2026-11-29","done":false}]]
+PASS  delete on A, edit on B, restore on A: both devices agree, and the restore survives :: [[{"id":"u1","text":"x","date":"2026-11-29","done":true}],[{"id":"u1","text":"x","date":"2026-11-29","done":true}]]
+PASS  the later clock wins over the tombstone, and the record is a normal edit again :: {"id":"u1","text":"x","date":"2026-11-29","done":true}
+PASS  a revert to an already-pushed value is pushed again with a new clock :: [{"id":"focus:2026-11-29","value":5,"clock":{"wall":1020,"counter":0,"deviceId":"A"},"hash":"300ca0d0:1","deleted":false}]
+
+TOTAL 10  PASS 10  FAIL 0
+PASS  REGRESSION (523): seed 95 with 3 devices and duplicate + reordered delivery converges :: converged=true still-changing-after-8-rounds=false
+PASS  REGRESSION (523): seed 136 with 3 devices and duplicate + reordered delivery converges :: converged=true still-changing-after-8-rounds=false
+PASS  2 devices, duplicate+reorder=false, attempts excluded: 300 seeds converge :: 0/300 diverged; 0 still changing after 8 rounds
+PASS  3 devices, duplicate+reorder=false, attempts excluded: 300 seeds converge :: 0/300 diverged; 0 still changing after 8 rounds
+PASS  3 devices, duplicate+reorder=true, attempts excluded: 300 seeds converge :: 0/300 diverged; 0 still changing after 8 rounds
+PASS  3 devices, duplicate+reorder, attempts INCLUDED: convergence count stated truthfully :: 0/300 diverged with attempts included — attempts is the documented aggregate limit, so a concurrent attempt edit loses the other device's increments
+
+TOTAL 6  PASS 6  FAIL 0
+PASS  fuzz through the mock remote — 2 devices, 2000 runs x 50 ops: all converge and settle :: 0/2000 diverged; 0 unsettled
+PASS  fuzz through the mock remote — 3 devices, 2000 runs x 50 ops: all converge and settle :: 0/2000 diverged; 0 unsettled
+PASS  fuzz through the mock remote — 3 devices, delayed and duplicated delivery, 2000 runs x 50 ops: all converge and settle :: 0/2000 diverged; 0 unsettled
+
+TOTAL 3  PASS 3  FAIL 0
+PASS  fuzz with attempts INCLUDED, 2000 runs: 0/2000 diverged, 0 unsettled
+      attempts is the documented aggregate limit (totals only, so a concurrent attempt edit loses one side's increments)
+
+TOTAL 1  PASS 1  FAIL 0
+PASS  REGRESSION 1 (focus): after three rounds both devices hold the same value :: A=30 B=30
+PASS  REGRESSION 1 (focus): the converged value is the larger one (30) :: 30
+PASS  REGRESSION 1 (focus): the metadata in effect agrees
+PASS  REGRESSION 2 (edits): both devices hold byte-identical edit histories :: [{"text":"a text","at":"2026-11-29"},{"text":"b text","at":"2026-11-29"}]
+PASS  REGRESSION 2 (edits): both texts survive, with no duplicate :: ["a text","b text"]
+PASS  REGRESSION 2 (edits): no "from another device" label is left behind :: ["2026-11-29","2026-11-29"]
+PASS  REGRESSION 2 (edits): the metadata in effect agrees
+PASS  mergeValue is commutative, associative and idempotent :: all cases pass
+PASS  mergeValue keeps the newest 5 entries and the text limit :: 5
+PASS  300 seeded runs (150 with 2 devices, 150 with 3, 40 operations each): final states are byte-identical on every device :: 300 runs, 0 diverged
+PASS  the same runs: the metadata in effect is identical on every device :: 0 diverged
+PASS  the same runs: merging the same batch again changes nothing (idempotent) :: 0 failures
+PASS  the same runs: a shuffled delivery order gives the same result :: 0 failures
+
+TOTAL 13  PASS 13  FAIL 0
+PASS  the hidden #sync-mock screen mounts
+PASS  the MOCK banner is visible and says nothing leaves the device :: MOCK sync, test only. No account, no cloud. Nothing leaves this device.
+PASS  the screen has the seven controls :: edit-a,edit-b,offline,sync-a,sync-b,conflicts
+PASS  the records table is rendered :: 3
+PASS  no horizontal scroll at 390 px
+PASS  the table lists records before any edit :: 3 rows: RecordA clockB clockSame | practiceMeta:root——same | revision:root——same
+PASS  after Edit A, Edit B, Sync A, Sync B no row says "differs" :: attempts:motion-26@4000/0@4000/0same | edits:note-1@15000/0@15000/0same | focus:2026-11-29@4000/0@4000/0same | practiceMeta:root@4000/0@4000/0same | revision:root@4000/0@4000/0same
+PASS  sync B pulls A's records: the table grows :: 3 -> 6 (B synced. 0 conflict(s).)
+PASS  while offline a sync is refused and the change stays queued :: B pull failed (offline); the local copy is unchanged.
+PASS  back online both devices sync again :: A synced. 0 conflict(s).
+PASS  the conflicts control answers without error
+PASS  the real study store is byte-identical before and after :: before null / after null
+PASS  no new storage key was created :: []
+PASS  no request left the local origin :: none
+PASS  no console or page errors :: none
+PASS  a merged state passes the app's own validate() :: both states valid
+
+TOTAL 16  PASS 16  FAIL 0
+PASS  seq: the scope text states the real question count (20) :: with 20 original questions
+PASS  work: the scope text states the real question count (20) :: with 20 original questions
+PASS  bond: the scope text states the real question count (20) :: with 20 original questions
+PASS  no scope text still says "15 original questions"
+PASS  the catalogue counts 252 question resources :: 252
+PASS  the catalogue counts 696 resources :: 696
+PASS  the manifest pins 696 resources :: 696
+PASS  the manifest identity digest matches its own resource count :: 696:5210a640
+PASS  the baseline counts 696 resources :: 696
+PASS  the pins cover 772 entries :: 772
+PASS  pack-content holds all 252 questions :: 252
+PASS  every new question has a two-clue English and Hinglish help set
+PASS  no new pack-content entry is flagged as a PYQ or exam-style
+PASS  the 45 older bank questions are byte-identical to their fixtures :: 45/45
+PASS  the 15 new questions equal their fixtures (60/60 in total with the 45 older ones) :: 15/15 new · 60/60 overall
+PASS  the 20 Permutations & combinations questions equal their fixture :: 20/20
+PASS  the new pack has 5 note pages and 6 formula cards
+PASS  the new pack states what it does not cover and says "Not a full chapter"
+PASS  the new pack calls itself original practice and denies being a PYQ or an exam prediction :: Original practice
+PASS  eleven packs are catalogued and every one has a chapter id :: 11
+PASS  the baseline pack list has eleven ids :: 11
+PASS  the 21 Thermodynamics questions equal their fixture :: 21/21
+PASS  the Thermodynamics pack has 5 note pages and 6 formula cards
+PASS  its scope lists what is not covered and says "Not a full chapter"
+PASS  the library no longer types "76 original questions"
+PASS  the question total in the copy is derived, not typed
+PASS  the pack cards derive their question count
+
+TOTAL 27  PASS 27  FAIL 0
+PASS  control: the untampered build opens the quiz :: seq-0
+PASS  the tampered build really differs from the original
+PASS  a one-character edit to pack-content solution.en is refused, naming resource and field :: Blocked: full content drift: JEE SAATHI:work:question:15 solutionEnPack 
+PASS  every pack-content question pins its English solution twice (question array and pack-content) :: 252 pinned
+PASS  the two English solutions are identical for all 252 (no intentional differences) :: 252/252 equal
+PASS  the test copy really has no full-pins block
+PASS  practice refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  practice/session refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  practice/results refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  review refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  mistakes refuses with "Blocked: full content pins are missing" :: Practice unavailable Blocked: full content pins are missing Back to Pr
+PASS  search refuses with the same message :: Blocked: full content pins are missing
+PASS  starting a quiz is refused with a message, not a thrown error :: Blocked: full content pins are missing
+
+TOTAL 13  PASS 13  FAIL 0

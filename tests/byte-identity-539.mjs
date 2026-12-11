@@ -1,0 +1,32 @@
+/* Batch 539 — byte-identity: adding kinext must not change anything that existed before.
+ * node tests/byte-identity-539.mjs <old.html> <new.html> */
+import fs from 'fs';
+const [oldFile, newFile] = process.argv.slice(2);
+const oldH = fs.readFileSync(oldFile, 'utf8'), newH = fs.readFileSync(newFile, 'utf8');
+const block = (h, id) => JSON.parse(h.match(new RegExp('<script id="' + id + '" type="application/json">([\\s\\S]*?)</script>'))[1]);
+const packs = (h) => { const i = h.indexOf('const PACKS = ['); const st = h.indexOf('[', i); let d = 0, en = -1; for (let k = st; k < h.length; k++) { if (h[k] === '[') d++; else if (h[k] === ']') { d--; if (d === 0) { en = k + 1; break; } } } return JSON.parse(h.slice(st, en)); };
+const a = { pc: block(oldH, 'pack-content'), pil: block(oldH, 'pilot-content'), rs: block(oldH, 'review-source'), rp: block(oldH, 'review-pins'), fp: block(oldH, 'full-pins'), packs: packs(oldH) };
+const b = { pc: block(newH, 'pack-content'), pil: block(newH, 'pilot-content'), rs: block(newH, 'review-source'), rp: block(newH, 'review-pins'), fp: block(newH, 'full-pins'), packs: packs(newH) };
+const rows = []; const ok = (n, p, d) => { rows.push(p); console.log((p ? 'PASS  ' : 'FAIL  ') + n + (d ? ' :: ' + d : '')); };
+const oldQ = Object.keys(a.pc.questions);
+ok('all ' + oldQ.length + ' existing pack-content records are byte-identical', oldQ.every(id => JSON.stringify(a.pc.questions[id]) === JSON.stringify(b.pc.questions[id])), '');
+const newQ = Object.keys(b.pc.questions).filter(id => !a.pc.questions[id]);
+ok('the only new pack-content records are the kinext, units and worken ones', newQ.length === 84 && newQ.every(id => ['kinext-','units-','worken-','rotext-'].some(x => id.startsWith(x))), newQ.length + ' records');
+ok('every existing pack-content pack row is identical', Object.keys(a.pc.packs).every(id => JSON.stringify(a.pc.packs[id]) === JSON.stringify(b.pc.packs[id])), '');
+ok('the pilot-content block is byte-identical', JSON.stringify(a.pil) === JSON.stringify(b.pil), '');
+const byId = new Map(b.rs.manifest.resources.map(r => [r.id, r]));
+ok('all ' + a.rs.manifest.resources.length + ' existing manifest rows are byte-identical', a.rs.manifest.resources.every(r => JSON.stringify(byId.get(r.id)) === JSON.stringify(r)), '');
+const addedRes = b.rs.manifest.resources.filter(r => !a.rs.manifest.resources.some(o => o.id === r.id));
+ok('the only new manifest rows belong to an extension pack', addedRes.length > 0 && addedRes.every(r => ['kinext','units','worken','rotext'].includes(r.packId)), addedRes.length + ' rows');
+const oldRp = a.rp.pins, newRp = b.rp.pins;
+ok('all ' + Object.keys(oldRp).length + ' existing review-pins are identical', Object.keys(oldRp).every(k => newRp[k] === oldRp[k]), '');
+const addedRp = Object.keys(newRp).filter(k => !(k in oldRp));
+ok('the only new review-pins belong to an extension pack', addedRp.length > 0 && addedRp.every(k => ['kinext','units','worken','rotext'].some(x => k.indexOf(x) >= 0)), addedRp.length + ' added');
+ok('every existing full-pin is identical', Object.keys(a.fp.pins).every(k => JSON.stringify(a.fp.pins[k]) === JSON.stringify(b.fp.pins[k])), '');
+const addedFp = Object.keys(b.fp.pins).filter(k => !a.fp.pins[k]);
+ok('the only new full-pins are the kinext, units and worken ones', addedFp.length === 84 && addedFp.every(k => [':kinext:',':units:',':worken:',':rotext:'].some(x => k.includes(x))), addedFp.length + ' pins');
+ok('every existing PACKS entry is identical', a.packs.every(p => JSON.stringify(b.packs.find(x => x.id === p.id)) === JSON.stringify(p)), '');
+ok('exactly four packs were added', b.packs.length === a.packs.length + 4, a.packs.length + ' -> ' + b.packs.length);
+const fails = rows.filter(x => !x).length;
+console.log(`\nTOTAL ${rows.length}  PASS ${rows.length - fails}  FAIL ${fails}`);
+process.exit(fails ? 1 : 0);

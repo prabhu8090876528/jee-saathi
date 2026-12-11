@@ -1,0 +1,94 @@
+=== pack-content ===
+total question records: 252
+packs with records: 11
+  motion: 46
+  atom: 21
+  forces: 21
+  mole: 21
+  quadratic: 21
+  thermo: 21
+  trig: 21
+  bond: 20
+  permcomb: 20
+  seq: 20
+  work: 20
+sum check: 252
+
+=== the inline PACKS array ===
+packs: 11
+  motion: 46 question(s), 5 formula card(s), 5 section(s)
+  forces: 6 question(s), 5 formula card(s), 5 section(s)
+  mole: 6 question(s), 5 formula card(s), 5 section(s)
+  atom: 6 question(s), 4 formula card(s), 5 section(s)
+  trig: 6 question(s), 6 formula card(s), 5 section(s)
+  quadratic: 6 question(s), 5 formula card(s), 5 section(s)
+  seq: 20 question(s), 5 formula card(s), 5 section(s)
+  work: 20 question(s), 6 formula card(s), 5 section(s)
+  bond: 20 question(s), 5 formula card(s), 5 section(s)
+  permcomb: 20 question(s), 6 formula card(s), 5 section(s)
+  thermo: 21 question(s), 6 formula card(s), 5 section(s)
+total questions in PACKS: 177
+total in pack-content but not in PACKS: 75
+
+=== review-source.manifest.resources ===
+total resource rows: 696
+  extension-page: 22
+  formula: 58
+  page: 55
+  question: 252
+  unreviewed-archive-section: 309
+manifest identityDigest: 696:5210a640
+
+=== the shape of one pack-content question record ===
+keys: sourceSHA256, level, conditions, stemHi, optionsHi, clues, solution, tags, difficultyReason, originId
+clues tiers in the record: 2
+solution languages: en, hi
+levels used in the app: ["foundation"]
+
+=== what the 23 drafted questions would still need ===
+drafted records: 23
+keys present in the draft: clues, conditions, difficultyReason, level, optionsHi, originId, solution, sourceSHA256, stemHi, tags
+record keys the draft does not carry at all: none
+records with sourceSHA256 left null: 0
+
+written to tests/parse-counts-532.output.txt
+question  key  computed        option text at that key              result
+p1q1      A    2               2 m/s right                               PASS
+p1q2      B    2               2 m/s to the left                         PASS
+p1q3      C    2               2 m/s right                               PASS
+p2q1      D    10              10 N                                      PASS
+p2q2      A    15              15 N                                      PASS
+p2q3      B    5               5 N                                       PASS
+p3q1      C    8               8 N                                       PASS
+p3q2      D    12              12 N                                      PASS
+p4q1      A    2               2 m/s²                                    PASS
+p4q2      B    48              48 N                                      PASS
+p4q3      C    24              24 N                                      PASS
+p5q1      D    16              16 N                                      PASS
+p5q2      A    2               2 m/s²                                    PASS
+p5q3      B    0.7500          0.75                                      PASS
+p6q1      C    rolling         Rolling friction                          PASS
+p6q2      D    deformation     The surfaces do not slide past each othe  PASS
+p7q1      A    18              18 N towards the centre                   PASS
+p7q2      B    10              10 m/s                                    PASS
+p7q3      C    30              30 m/s                                    PASS
+p7q4      D    20              20 m/s                                    PASS
+p8q1      A    600             600 N                                     PASS
+p8q2      B    400             400 N                                     PASS
+p8q3      C    0               0 N                                       PASS
+
+1+2. solved vs key text: PASS 23  FAIL 0
+3.   option-letter mentions in any stem, hint, solution or record text: 0
+4.   key distribution A/B/C/D: 6/6/6/5  (of 23)
+     spread is 6/6/6/5 or better: true
+
+TOTAL 23  PASS 23  FAIL 0
+key distribution BEFORE  A/B/C/D: 6/6/6/5
+key distribution AFTER   A/B/C/D: 6/6/6/5
+questions reordered: 0 of 23
+stems given sin/cos values: 0
+every question still has 4 options: true
+every key still in range: true
+hint/solution mentioning an option letter: 0
+
+(dry run — pass --write to save)

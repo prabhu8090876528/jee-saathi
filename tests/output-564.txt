@@ -1,0 +1,61 @@
+PASS  the Hub offers a timed mock
+PASS  the mock shows a countdown
+PASS  the mock shows question position
+PASS  submitting shows a result screen
+PASS  the result shows the score and time per question
+PASS  attempts were recorded through the app's own store (5)
+PASS  a forced time-out ends the mock and says so
+
+TOTAL 7  PASS 7  FAIL 0
+PASS  the Hub shows a formula sheet panel
+PASS  the sheet offers a print action
+PASS  hydrocarb shows its 16 formula cards (16)
+PASS  the sheet shows real formula text
+PASS  relfunc shows its 16 cards (16)
+PASS  the Hub shows the streak panel
+PASS  a three-day streak is reported
+PASS  weekly progress is shown against the goal
+PASS  a new weekly goal is applied
+
+TOTAL 9  PASS 9  FAIL 0
+FAIL  Today shows a "study next" suggestion
+FAIL  it offers 5 questions from that chapter
+FAIL  a daily plan is shown with a done count
+PASS  the plan has 3 to 4 tickable tasks (3)
+FAIL  with no date set it invents no countdown
+PASS  ticking a task updates the done count
+PASS  the countdown shows days left for a set date
+PASS  the 5-question round starts through startQuiz (4 option controls)
+PASS  the revise section reads the recorded attempts
+
+TOTAL 9  PASS 5  FAIL 4
+PASS  the Hub shows a tools section labelled as working without AI
+PASS  no AI claim is added
+PASS  the goal is split into steps including the first-5-minutes step (3 steps)
+PASS  a step can be ticked
+PASS  a planner task is added with its minutes
+PASS  the planner shows a total time
+PASS  the Hub countdown shows days left for a set date
+PASS  the tools persist in their own local key
+PASS  no outbound request was made (0)
+
+TOTAL 9  PASS 9  FAIL 0
+PASS  the builder replaces the Motion-only practice screen
+PASS  subject tabs are present
+PASS  the "limited bank" sentence is gone
+PASS  a chapter checklist is shown (16 chapters for Physics)
+PASS  Chemistry shows its chapters (11)
+PASS  ticking one chapter selects its questions
+PASS  the round starts with the chosen pack
+PASS  options are shown (4 controls)
+PASS  the key and solution are reachable after choosing
+PASS  Maths shows its chapters (7)
+PASS  a Maths round starts and shows options (4 controls)
+PASS  two chapters can be mixed in one round
+
+TOTAL 12  PASS 12  FAIL 0
+PASS  first load at #practice shows no Blocked message
+PASS  first load at #today shows no Blocked message
+PASS  first load at #learn shows no Blocked message
+
+TOTAL 3  PASS 3  FAIL 0

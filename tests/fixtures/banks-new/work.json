@@ -1,0 +1,72 @@
+[
+ {
+  "id": "work-n1",
+  "topic": "original",
+  "stem": "A 20 N push acts along the floor on a 4 kg block while 8 N of friction opposes it. Over 3 m, the net work on the block is:",
+  "options": [
+   "60 J",
+   "36 J",
+   "24 J",
+   "84 J"
+  ],
+  "answer": 1,
+  "hint1": "The net work uses the resultant of every force along the motion.",
+  "solution": "Net force along the motion = 20 − 8 = 12 N, so the net work is W = 12 × 3 = 36 J."
+ },
+ {
+  "id": "work-n2",
+  "topic": "original",
+  "stem": "A 0.5 kg ball moving at 8 m/s is brought to rest in 0.2 s. The magnitude of the average power of the stopping force is:",
+  "options": [
+   "16 W",
+   "3.2 W",
+   "160 W",
+   "80 W"
+  ],
+  "answer": 3,
+  "hint1": "Stopping work equals the kinetic energy lost; power also needs the time.",
+  "solution": "ΔK = ½ × 0.5 × 8² = 16 J, so the magnitude of the average power is 16 / 0.2 = 80 W. The stopping force's own power is negative (−80 W), because that force opposes the motion."
+ },
+ {
+  "id": "work-n3",
+  "topic": "original",
+  "stem": "A 0.2 kg block is pressed against a spring of constant 500 N/m, compressing it 0.1 m, then released on a smooth floor. Its speed when it leaves the spring is:",
+  "options": [
+   "5 m/s",
+   "2.5 m/s",
+   "25 m/s",
+   "0.5 m/s"
+  ],
+  "answer": 0,
+  "hint1": "The stored spring energy becomes kinetic energy; the mass then fixes the speed.",
+  "solution": "½kx² = ½ × 500 × 0.1² = 2.5 J = ½ × 0.2 × v², so v² = 25 and v = 5 m/s."
+ },
+ {
+  "id": "work-n4",
+  "topic": "original",
+  "stem": "A 2 kg body is released from rest at a height of 5 m and slides down a smooth ramp to the ground. Its speed at the bottom is (g = 10 m/s²):",
+  "options": [
+   "5 m/s",
+   "50 m/s",
+   "10 m/s",
+   "14 m/s"
+  ],
+  "answer": 2,
+  "hint1": "Only the drop in height matters; all of it becomes kinetic energy.",
+  "solution": "mgh = ½mv², so v = √(2gh) = √(2 × 10 × 5) = 10 m/s."
+ },
+ {
+  "id": "work-n5",
+  "topic": "original",
+  "stem": "An engine applies a constant 3000 N while the car speeds up from 10 m/s to 20 m/s. Its power at the instant the car is at 10 m/s is:",
+  "options": [
+   "15 kW",
+   "30 kW",
+   "45 kW",
+   "60 kW"
+  ],
+  "answer": 1,
+  "hint1": "At an instant, power is the force times the speed at that instant.",
+  "solution": "P = F·v = 3000 × 10 = 30 000 W = 30 kW at that instant. At 20 m/s the same force would give 60 kW, so the average over the interval is not the answer."
+ }
+]

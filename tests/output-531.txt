@@ -1,0 +1,50 @@
+question   result   computed vs key
+p1q1       PASS     2 vs key "2 m/s right"
+p1q2       PASS     2 vs key "2 m/s to the left"
+p1q3       PASS     2 vs key "2 m/s right"
+p2q1       PASS     10 vs key "10 N"
+p2q2       PASS     15 vs key "15 N"
+p2q3       PASS     5 vs key "5 N"
+p3q1       PASS     8 vs key "8 N"
+p3q2       PASS     12 vs key "12 N"
+p4q1       PASS     2 vs key "2 m/s²"
+p4q2       PASS     48 vs key "48 N"
+p4q3       PASS     24 vs key "24 N"
+p5q1       PASS     16 vs key "16 N"
+p5q2       PASS     2 vs key "2 m/s²"
+p5q3       PASS     0.7500 vs key "0.75"
+p6q1       PASS     rolling vs key "Rolling friction"
+p6q2       PASS     deformation vs key "The surfaces do not slide past each other; the loss is from deformation"
+p7q1       PASS     18 vs key "18 N towards the centre"
+p7q2       PASS     10 vs key "10 m/s"
+p7q3       PASS     30 vs key "30 m/s"
+p7q4       PASS     20 vs key "20 m/s"
+p8q1       PASS     600 vs key "600 N"
+p8q2       PASS     400 vs key "400 N"
+p8q3       PASS     0 vs key "0 N"
+
+TOTAL 23  PASS 23  FAIL 0
+PASS  the page renders at #notes-forces :: Forces & free-body thinking
+PASS  the route shows only this sample, with no stray app panel above it :: ["sample"]
+PASS  no page errors :: none
+PASS  the page shows one card per pack formula card :: 5 vs 5
+PASS  every formula string is the pack card text, character for character :: all match
+PASS  every card name is the pack card name :: all match
+PASS  every condition line is the pack condition, character for character :: all match
+PASS  every use line is the pack worked use :: all match
+PASS  the friction symbol lines say relative slipping, not motion
+PASS  the accelerating-train short point is on the page
+PASS  every symbol of every formula is listed :: []
+PASS  no symbol is listed that is not in the pack formula :: []
+PASS  every card carries formula, symbols, condition and use
+PASS  no line on the page is over 24 words :: none
+PASS  the banner says private preview, not adopted
+PASS  the Coach line is unchanged
+PASS  no "AI" appears except in the Coach line
+PASS  the page touches no storage :: 0
+PASS  390 px: no horizontal overflow :: {"h":false,"c":false}
+PASS  every control is at least 44 px :: 0 small
+PASS  the page has no interactive control that could trap focus :: 0 focusable
+PASS  only candidate.html mentions the file, and only as a script tag :: candidate.html
+
+TOTAL 22  PASS 22  FAIL 0

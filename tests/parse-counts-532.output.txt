@@ -1,0 +1,52 @@
+=== pack-content ===
+total question records: 252
+packs with records: 11
+  motion: 46
+  atom: 21
+  forces: 21
+  mole: 21
+  quadratic: 21
+  thermo: 21
+  trig: 21
+  bond: 20
+  permcomb: 20
+  seq: 20
+  work: 20
+sum check: 252
+
+=== the inline PACKS array ===
+packs: 11
+  motion: 46 question(s), 5 formula card(s), 5 section(s)
+  forces: 6 question(s), 5 formula card(s), 5 section(s)
+  mole: 6 question(s), 5 formula card(s), 5 section(s)
+  atom: 6 question(s), 4 formula card(s), 5 section(s)
+  trig: 6 question(s), 6 formula card(s), 5 section(s)
+  quadratic: 6 question(s), 5 formula card(s), 5 section(s)
+  seq: 20 question(s), 5 formula card(s), 5 section(s)
+  work: 20 question(s), 6 formula card(s), 5 section(s)
+  bond: 20 question(s), 5 formula card(s), 5 section(s)
+  permcomb: 20 question(s), 6 formula card(s), 5 section(s)
+  thermo: 21 question(s), 6 formula card(s), 5 section(s)
+total questions in PACKS: 177
+total in pack-content but not in PACKS: 75
+
+=== review-source.manifest.resources ===
+total resource rows: 696
+  extension-page: 22
+  formula: 58
+  page: 55
+  question: 252
+  unreviewed-archive-section: 309
+manifest identityDigest: 696:5210a640
+
+=== the shape of one pack-content question record ===
+keys: sourceSHA256, level, conditions, stemHi, optionsHi, clues, solution, tags, difficultyReason, originId
+clues tiers in the record: 2
+solution languages: en, hi
+levels used in the app: ["foundation"]
+
+=== what the 23 drafted questions would still need ===
+drafted records: 23
+keys present in the draft: clues, conditions, difficultyReason, level, optionsHi, originId, solution, sourceSHA256, stemHi, tags
+record keys the draft does not carry at all: none
+records with sourceSHA256 left null: 0

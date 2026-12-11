@@ -1,0 +1,438 @@
+{
+ "id": "binomial",
+ "subject": "Maths",
+ "code": "M08",
+ "title": "Binomial theorem: extension",
+ "subtitle": "DRAFT ONLY — not adopted, not reviewed by a teacher.",
+ "status": "DRAFT — content for review, not loaded by the app",
+ "scope": "The binomial expansion and its general term, binomial coefficients and their symmetry, finding a particular term, the middle term for even and odd exponents, the term independent of x, and the sums of coefficients obtained by putting x = 1 and x = −1. NOT covered: the general term for a non-integer or negative index, the greatest term and greatest coefficient, binomial approximations, and series summation by integration.",
+ "shape": {
+  "sections": "[title, body, example, note]",
+  "formulas": "[name, formula, when, units, worked use]",
+  "questions": "[stem, [four options], answer index (0-based), hint, solution]"
+ },
+ "sections": [
+  [
+   "The binomial expansion",
+   "For a positive integer n, (a + b)^n expands into n + 1 terms, the general term being C(n, r) a^(n−r) b^r with r running from 0 to n.",
+   "(a + b)³ = a³ + 3a²b + 3ab² + b³, four terms.",
+   "n is a positive integer; the coefficients are the binomial coefficients."
+  ],
+  [
+   "Binomial coefficients and Pascal's triangle",
+   "The coefficient of the r-th term is C(n, r), read from Pascal's triangle or computed as n!/(r!(n−r)!). The coefficients are symmetric: C(n, r) = C(n, n−r).",
+   "C(5, 3) = 10 and C(5, 2) = 10, the symmetry in action.",
+   "The symmetry is what makes the middle terms the largest."
+  ],
+  [
+   "Finding a particular term",
+   "Write the general term, collect the power of x, set that power equal to the one you want, and solve for r. Substituting r back gives both the position and the coefficient.",
+   "In (1 + x)⁷ the term in x⁴ has r = 4 and coefficient C(7, 4) = 35.",
+   "The power you set comes from the actual factors, including any coefficient of x inside the bracket."
+  ],
+  [
+   "The middle term",
+   "When n is even there is one middle term, the (n/2 + 1)-th. When n is odd there are two middle terms, the ((n+1)/2)-th and the ((n+3)/2)-th.",
+   "(a + b)⁶ has a single middle term, the fourth.",
+   "n must be the exponent of the bracket, not the number of terms."
+  ],
+  [
+   "The term independent of x",
+   "For brackets carrying both x and 1/x, set the power of x in the general term to zero and solve for r; that r gives the constant term.",
+   "In (x + 1/x)⁴ the constant term is C(4, 2) = 6.",
+   "Both powers must be present for a constant term to exist."
+  ],
+  [
+   "Sum of the coefficients",
+   "Putting x = 1 in an expansion gives the sum of all the coefficients, and putting x = −1 gives their alternating sum.",
+   "The coefficients of (1 + x)⁶ add to 2⁶ = 64.",
+   "The identity holds for any polynomial; here it is used on a binomial expansion."
+  ],
+  [
+   "Coefficients with a multiplier",
+   "When the bracket is (1 + kx)^n, the coefficient of x^r is C(n, r) k^r, because the multiplier is raised to the same power as x.",
+   "In (1 + 2x)⁵ the coefficient of x³ is C(5, 3)·2³ = 80.",
+   "k may be negative; then the sign alternates with r."
+  ],
+  [
+   "Negative signs inside the bracket",
+   "A bracket (1 − x)^n gives C(n, r)(−1)^r for the coefficient of x^r, so the signs alternate and the magnitude is unchanged.",
+   "In (1 − x)⁵ the coefficient of x² is +C(5, 2) = 10.",
+   "Only the sign changes; the magnitude is the ordinary binomial coefficient."
+  ],
+  [
+   "Reading a coefficient off the general term",
+   "Always write the general term first, then read off what the question asks. Doing it in that order avoids mixing up the position of the term with the power of x.",
+   "In (2 + x)⁴ the term in x is C(4, 1)·2³·x, so the coefficient is 32.",
+   "The bracket's first entry carries the power n − r."
+  ]
+ ],
+ "formulas": [
+  [
+   "General term",
+   "T(r+1) = C(n, r) a^(n−r) b^r",
+   "Positive integer n.",
+   "no unit",
+   "(a+b)^4: r = 2 gives 6a²b²"
+  ],
+  [
+   "Binomial coefficient",
+   "C(n, r) = n!/(r!(n−r)!)",
+   "0 ≤ r ≤ n.",
+   "no unit",
+   "C(6,3) = 20"
+  ],
+  [
+   "Number of terms",
+   "n + 1 terms in (a + b)^n",
+   "Positive integer n.",
+   "no unit",
+   "(a+b)^10 has 11 terms"
+  ],
+  [
+   "Symmetry",
+   "C(n, r) = C(n, n−r)",
+   "0 ≤ r ≤ n.",
+   "no unit",
+   "C(5,3) = C(5,2) = 10"
+  ],
+  [
+   "Middle term, n even",
+   "the (n/2 + 1)-th term",
+   "n even.",
+   "no unit",
+   "(a+b)^6 → 4th term"
+  ],
+  [
+   "Middle terms, n odd",
+   "the ((n+1)/2)-th and ((n+3)/2)-th terms",
+   "n odd.",
+   "no unit",
+   "(a+b)^7 → 4th and 5th"
+  ],
+  [
+   "Coefficient of x^r in (1+x)^n",
+   "C(n, r)",
+   "Expansion in powers of x.",
+   "no unit",
+   "(1+x)^5, x³ → 10"
+  ],
+  [
+   "Coefficient of x^r in (1+kx)^n",
+   "C(n, r) k^r",
+   "k constant.",
+   "no unit",
+   "(1+2x)^5, x³ → 80"
+  ],
+  [
+   "Coefficient of x^r in (1−x)^n",
+   "C(n, r)(−1)^r",
+   "Signs alternate.",
+   "no unit",
+   "(1−x)^5, x² → +10"
+  ],
+  [
+   "Sum of coefficients",
+   "put x = 1: total is (1 + k)^n",
+   "Any expansion in x.",
+   "no unit",
+   "(1+x)^6 → 64"
+  ],
+  [
+   "Alternating sum",
+   "put x = −1",
+   "Any expansion in x.",
+   "no unit",
+   "(1+x)^6 → 0"
+  ],
+  [
+   "Constant term",
+   "set the power of x to zero and solve for r",
+   "Brackets in x and 1/x.",
+   "no unit",
+   "(x+1/x)^4 → 6"
+  ],
+  [
+   "Coefficient of x in (a+x)^n",
+   "C(n, 1) a^(n−1)",
+   "a constant.",
+   "no unit",
+   "(2+x)^4 → 32"
+  ],
+  [
+   "Coefficient of x² in (a+x)^n",
+   "C(n, 2) a^(n−2)",
+   "a constant.",
+   "no unit",
+   "(2+x)^4 → 24"
+  ],
+  [
+   "Expansion of (a+b)^3",
+   "a³ + 3a²b + 3ab² + b³",
+   "n = 3.",
+   "no unit",
+   "coefficients 1,3,3,1"
+  ],
+  [
+   "Expansion of (a+b)^4",
+   "a⁴ + 4a³b + 6a²b² + 4ab³ + b⁴",
+   "n = 4.",
+   "no unit",
+   "coefficients 1,4,6,4,1"
+  ]
+ ],
+ "questions": [
+  [
+   "The coefficient of x³ in the expansion of (1 + x)⁵ is:",
+   [
+    "5",
+    "10",
+    "15",
+    "20"
+   ],
+   1,
+   "The coefficient of x^r in (1+x)^n is the binomial coefficient C(n, r).",
+   "C(5, 3) = 10."
+  ],
+  [
+   "The expansion of (a + b)⁶ has how many terms?",
+   [
+    "6",
+    "5",
+    "8",
+    "7"
+   ],
+   3,
+   "A binomial raised to a positive integer power has one more term than the power.",
+   "n + 1 = 7 terms."
+  ],
+  [
+   "The coefficient of x² in the expansion of (1 + x)¹⁰ is:",
+   [
+    "45",
+    "10",
+    "55",
+    "90"
+   ],
+   0,
+   "Use the binomial coefficient for the required power.",
+   "C(10, 2) = 45."
+  ],
+  [
+   "The middle term of the expansion of (a + b)⁶ is the:",
+   [
+    "3rd term",
+    "4th term",
+    "5th term",
+    "6th term"
+   ],
+   1,
+   "With an even exponent there is a single middle term.",
+   "n/2 + 1 = 4, so it is the fourth term."
+  ],
+  [
+   "The term independent of x in the expansion of (x + 1/x)⁴ is:",
+   [
+    "4",
+    "8",
+    "6",
+    "1"
+   ],
+   2,
+   "Write the general term and set the power of x to zero.",
+   "4 − 2r = 0 gives r = 2, so the constant term is C(4, 2) = 6."
+  ],
+  [
+   "The sum of the coefficients in the expansion of (1 + x)⁶ is:",
+   [
+    "6",
+    "12",
+    "32",
+    "64"
+   ],
+   3,
+   "Putting x = 1 adds up every coefficient.",
+   "(1 + 1)⁶ = 64."
+  ],
+  [
+   "The coefficient of x³ in the expansion of (1 + 2x)⁵ is:",
+   [
+    "80",
+    "40",
+    "160",
+    "10"
+   ],
+   0,
+   "The multiplier inside the bracket is raised to the same power as x.",
+   "C(5, 3)·2³ = 10·8 = 80."
+  ],
+  [
+   "The coefficient of x² in the expansion of (1 − x)⁵ is:",
+   [
+    "−10",
+    "−5",
+    "5",
+    "10"
+   ],
+   3,
+   "The negative sign changes only when the power of x is odd.",
+   "C(5, 2)(−1)² = 10."
+  ],
+  [
+   "The coefficient of x in the expansion of (2 + x)⁴ is:",
+   [
+    "8",
+    "16",
+    "64",
+    "32"
+   ],
+   3,
+   "The other entry of the bracket carries the power n − 1.",
+   "C(4, 1)·2³ = 4·8 = 32."
+  ],
+  [
+   "The number of terms in the expansion of (1 + x)⁸ is:",
+   [
+    "8",
+    "9",
+    "10",
+    "7"
+   ],
+   1,
+   "A binomial to a positive integer power has n + 1 terms.",
+   "8 + 1 = 9 terms."
+  ],
+  [
+   "C(6, 3) equals:",
+   [
+    "15",
+    "30",
+    "20",
+    "18"
+   ],
+   2,
+   "Use n!/(r!(n−r)!).",
+   "C(6, 3) = 20."
+  ],
+  [
+   "The expansion of (a + b)⁷ has two middle terms. They are the:",
+   [
+    "3rd and 4th",
+    "5th and 6th",
+    "4th and 5th",
+    "2nd and 3rd"
+   ],
+   2,
+   "An odd exponent gives two middle terms.",
+   "(7+1)/2 = 4 and (7+3)/2 = 5, so the fourth and fifth."
+  ],
+  [
+   "The coefficient of x⁴ in the expansion of (1 + x)⁸ is:",
+   [
+    "70",
+    "28",
+    "56",
+    "84"
+   ],
+   0,
+   "Use the binomial coefficient for the required power.",
+   "C(8, 4) = 70."
+  ],
+  [
+   "The sum C(5,0) + C(5,1) + … + C(5,5) equals:",
+   [
+    "16",
+    "25",
+    "64",
+    "32"
+   ],
+   3,
+   "This is the sum of the coefficients of (1 + x)⁵.",
+   "(1 + 1)⁵ = 32."
+  ],
+  [
+   "The coefficient of x² in the expansion of (1 − 2x)⁶ is:",
+   [
+    "−60",
+    "120",
+    "60",
+    "−120"
+   ],
+   2,
+   "Both the sign and the multiplier matter here.",
+   "C(6, 2)(−2)² = 15·4 = 60."
+  ],
+  [
+   "The coefficient of x³ in the expansion of (1 + x)⁷ is:",
+   [
+    "21",
+    "42",
+    "28",
+    "35"
+   ],
+   3,
+   "Use the binomial coefficient for the required power.",
+   "C(7, 3) = 35."
+  ],
+  [
+   "The coefficient of x in the expansion of (1 + x)⁹ is:",
+   [
+    "8",
+    "10",
+    "9",
+    "1"
+   ],
+   2,
+   "The coefficient of x is the first binomial coefficient after the constant.",
+   "C(9, 1) = 9."
+  ],
+  [
+   "In the expansion of (2x + 3)³, the coefficient of x² is:",
+   [
+    "36",
+    "54",
+    "12",
+    "27"
+   ],
+   0,
+   "Write the general term with a = 2x and b = 3.",
+   "3·4·3 = 36."
+  ],
+  [
+   "The number of terms in the expansion of (1 + x + x²)² is:",
+   [
+    "3",
+    "5",
+    "4",
+    "6"
+   ],
+   1,
+   "Multiply out and collect the powers that actually appear.",
+   "(1 + x + x²)² = 1 + 2x + 3x² + 2x³ + x⁴, five terms."
+  ],
+  [
+   "The term independent of x in the expansion of (2x + 1/(2x))⁴ is:",
+   [
+    "6",
+    "4",
+    "8",
+    "16"
+   ],
+   0,
+   "Set the power of x in the general term to zero.",
+   "r = 2 gives C(4, 2) = 6; the numeric factors 2² and (1/2)² cancel."
+  ],
+  [
+   "The coefficient of x² in the expansion of (1 + x)¹² is:",
+   [
+    "72",
+    "66",
+    "55",
+    "78"
+   ],
+   1,
+   "Use the binomial coefficient for the required power.",
+   "C(12, 2) = 66."
+  ]
+ ]
+}

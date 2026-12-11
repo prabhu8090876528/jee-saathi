@@ -1,0 +1,12 @@
+import { open, tally } from './hub-a-common.mjs';
+const ROOT = process.argv[2] || '/scratch/work/w';
+const t = tally(); const { p, done } = await open(ROOT);
+await p.type('#h584-q', 'A car accelerates from rest to 20 m/s in 5 s. What is the distance?');
+await p.select('#h584-q-pack', 'motion'); await new Promise(r => setTimeout(r, 600));
+const txt = await p.evaluate(() => document.querySelector('[data-h584-tool="research"]').innerText);
+t.check(/What is given/.test(txt), 'the step template is rendered');
+t.check(/What is asked/.test(txt) && /Which idea applies/.test(txt), 'the template has all three steps');
+t.check(/Formula cards/.test(txt), 'the chapter formula cards are listed');
+t.check(/AI answers are not connected/.test(txt), 'the worksheet says AI answers are not connected');
+t.check(/Open the chapter/.test(txt) && /Practise this chapter/.test(txt), 'practice and chapter links are offered');
+const code = t.end(); await done(); process.exit(code);

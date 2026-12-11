@@ -1,0 +1,527 @@
+[
+ {
+  "id": "thermo-q1",
+  "topic": "First law",
+  "stem": "A gas absorbs 500 J of heat and does 200 J of work on the surroundings. Work done by the gas is taken as positive. The change in its internal energy is:",
+  "options": [
+   "+700 J",
+   "+300 J",
+   "−300 J",
+   "+200 J"
+  ],
+  "answer": 1,
+  "hint1": "Use the first law with the stated signs: heat in is positive, work done by the gas is positive.",
+  "hint2": "ΔU = Q − W with Q = 500 J and W = 200 J.",
+  "solution": "ΔU = Q − W = 500 − 200 = +300 J.",
+  "hinglish": "Ek gas 500 J heat leta hai aur surroundings par 200 J work karta hai. Gas dwara kiya gaya work positive maana gaya hai. Internal energy mein change kya hoga?",
+  "options_hi": [
+   "+700 J",
+   "+300 J",
+   "−300 J",
+   "+200 J"
+  ],
+  "hint1_hi": "Pehla niyam diye gaye signs ke saath lagao: liya gaya heat positive, gas dwara kiya work positive.",
+  "hint2_hi": "ΔU = Q − W, jahan Q = 500 J aur W = 200 J.",
+  "solution_hi": "ΔU = Q − W = 500 − 200 = +300 J."
+ },
+ {
+  "id": "thermo-q2",
+  "topic": "Isothermal work",
+  "stem": "2 mol of an ideal gas expands isothermally at 300 K from 10 L to 20 L. Take R = 8.314 J/(mol·K) and ln 2 = 0.693. The work done by the gas is:",
+  "options": [
+   "3457 J",
+   "4988 J",
+   "1729 J",
+   "0 J"
+  ],
+  "answer": 0,
+  "hint1": "Isothermal work of an ideal gas needs the logarithm of the volume ratio.",
+  "hint2": "W = n R T ln(V₂/V₁) with V₂/V₁ = 2.",
+  "solution": "W = 2 × 8.314 × 300 × 0.693 = 3457 J.",
+  "hinglish": "2 mol ideal gas 300 K par 10 L se 20 L tak isothermal roop se expand karta hai. R = 8.314 J/(mol·K) aur ln 2 = 0.693 lo. Gas dwara kiya gaya work kya hai?",
+  "options_hi": [
+   "3457 J",
+   "4988 J",
+   "1729 J",
+   "0 J"
+  ],
+  "hint1_hi": "Ideal gas ke isothermal work mein volume ratio ka logarithm chahiye.",
+  "hint2_hi": "W = n R T ln(V₂/V₁), jahan V₂/V₁ = 2.",
+  "solution_hi": "W = 2 × 8.314 × 300 × 0.693 = 3457 J."
+ },
+ {
+  "id": "thermo-q3",
+  "topic": "Adiabatic relation",
+  "stem": "1 mol of a monatomic ideal gas (γ = 5/3) at 300 K is compressed adiabatically to half its volume. Its final temperature is:",
+  "options": [
+   "300 K",
+   "476 K",
+   "189 K",
+   "756 K"
+  ],
+  "answer": 1,
+  "hint1": "For an adiabatic change of an ideal gas the temperature follows the volume through γ − 1.",
+  "hint2": "T₂ = T₁ times (V₁/V₂) raised to the power (γ − 1), with V₁/V₂ = 2 and γ − 1 = 2/3.",
+  "solution": "T₂ = 300 × 1.587 = 476 K, since 2 to the power 2/3 is 1.587.",
+  "hinglish": "1 mol monatomic ideal gas (γ = 5/3) 300 K par adiabatic roop se aadhe volume tak compress hota hai. Final temperature kya hogi?",
+  "options_hi": [
+   "300 K",
+   "476 K",
+   "189 K",
+   "756 K"
+  ],
+  "hint1_hi": "Adiabatic change mein temperature volume se γ − 1 ke power se juda hota hai.",
+  "hint2_hi": "T₂ = T₁ × (V₁/V₂) ki power (γ − 1), jahan V₁/V₂ = 2 aur γ − 1 = 2/3.",
+  "solution_hi": "T₂ = 300 × 1.587 = 476 K, kyunki 2 ki power 2/3 = 1.587 hai."
+ },
+ {
+  "id": "thermo-q4",
+  "topic": "Heat engine",
+  "stem": "An engine takes 800 J of heat from the hot reservoir and rejects 600 J to the cold reservoir in each cycle. Its efficiency is:",
+  "options": [
+   "75%",
+   "25%",
+   "33%",
+   "20%"
+  ],
+  "answer": 1,
+  "hint1": "Efficiency is the work delivered divided by the heat taken in.",
+  "hint2": "The work per cycle is 800 − 600 = 200 J.",
+  "solution": "η = W/Q hot = 200/800 = 0.25, that is 25%.",
+  "hinglish": "Ek engine har cycle mein hot reservoir se 800 J heat leta hai aur cold reservoir ko 600 J reject karta hai. Uski efficiency kya hai?",
+  "options_hi": [
+   "75%",
+   "25%",
+   "33%",
+   "20%"
+  ],
+  "hint1_hi": "Efficiency = diya gaya work ÷ liya gaya heat.",
+  "hint2_hi": "Har cycle ka work 800 − 600 = 200 J hai.",
+  "solution_hi": "η = W/Q hot = 200/800 = 0.25, yaani 25%."
+ },
+ {
+  "id": "thermo-q5",
+  "topic": "Carnot limit",
+  "stem": "A Carnot engine works between a hot reservoir at 500 K and a cold reservoir at 300 K. Its efficiency is:",
+  "options": [
+   "60%",
+   "25%",
+   "40%",
+   "67%"
+  ],
+  "answer": 2,
+  "hint1": "The Carnot efficiency uses the ratio of the two absolute temperatures.",
+  "hint2": "η = 1 − T cold/T hot with both temperatures in kelvin.",
+  "solution": "η = 1 − 300/500 = 0.40, that is 40%.",
+  "hinglish": "Ek Carnot engine 500 K ke hot reservoir aur 300 K ke cold reservoir ke beech kaam karta hai. Uski efficiency kya hai?",
+  "options_hi": [
+   "60%",
+   "25%",
+   "40%",
+   "67%"
+  ],
+  "hint1_hi": "Carnot efficiency do absolute temperatures ke ratio se aati hai.",
+  "hint2_hi": "η = 1 − T cold/T hot, dono temperatures kelvin mein.",
+  "solution_hi": "η = 1 − 300/500 = 0.40, yaani 40%."
+ },
+ {
+  "id": "thermo-q6",
+  "topic": "Molar specific heats",
+  "stem": "For a diatomic ideal gas near room temperature γ = 1.4. Taking R = 8.314 J/(mol·K), its molar specific heats are:",
+  "options": [
+   "Cv = 29.1 and Cp = 20.8 J/(mol·K)",
+   "Cv = 12.5 and Cp = 20.8 J/(mol·K)",
+   "Cv = 20.8 and Cp = 20.8 J/(mol·K)",
+   "Cv = 20.8 and Cp = 29.1 J/(mol·K)"
+  ],
+  "answer": 3,
+  "hint1": "Start from Cv = R/(γ − 1) and then use Cp = γ Cv.",
+  "hint2": "With γ = 1.4, γ − 1 = 0.4, so Cv = 8.314/0.4.",
+  "solution": "Cv = 8.314/0.4 = 20.8 and Cp = 1.4 × 20.8 = 29.1 J/(mol·K).",
+  "hinglish": "Room temperature par diatomic ideal gas ke liye γ = 1.4 hai. R = 8.314 J/(mol·K) lete hue uski molar specific heats kya hain?",
+  "options_hi": [
+   "Cv = 29.1 and Cp = 20.8 J/(mol·K)",
+   "Cv = 12.5 and Cp = 20.8 J/(mol·K)",
+   "Cv = 20.8 and Cp = 20.8 J/(mol·K)",
+   "Cv = 20.8 and Cp = 29.1 J/(mol·K)"
+  ],
+  "hint1_hi": "Cv = R/(γ − 1) se shuru karo aur phir Cp = γ Cv use karo.",
+  "hint2_hi": "γ = 1.4 ke saath γ − 1 = 0.4, isliye Cv = 8.314/0.4.",
+  "solution_hi": "Cv = 8.314/0.4 = 20.8 aur Cp = 1.4 × 20.8 = 29.1 J/(mol·K)."
+ },
+ {
+  "id": "thermo-q7",
+  "topic": "Isobaric work",
+  "stem": "2 mol of an ideal gas is heated at constant pressure from 300 K to 400 K. Take R = 8.314 J/(mol·K). The work done by the gas is:",
+  "options": [
+   "1663 J",
+   "3326 J",
+   "831 J",
+   "0 J"
+  ],
+  "answer": 0,
+  "hint1": "At constant pressure the work is n R ΔT.",
+  "hint2": "ΔT = 100 K, so W = n R ΔT.",
+  "solution": "W = 2 × 8.314 × 100 = 1663 J.",
+  "hinglish": "2 mol ideal gas constant pressure par 300 K se 400 K tak garam kiya jaata hai. R = 8.314 J/(mol·K) lo. Gas dwara kiya gaya work kya hai?",
+  "options_hi": [
+   "1663 J",
+   "3326 J",
+   "831 J",
+   "0 J"
+  ],
+  "hint1_hi": "Constant pressure par work n R ΔT hota hai.",
+  "hint2_hi": "ΔT = 100 K, isliye W = n R ΔT.",
+  "solution_hi": "W = 2 × 8.314 × 100 = 1663 J."
+ },
+ {
+  "id": "thermo-q8",
+  "topic": "Refrigerator",
+  "stem": "A refrigerator removes 300 J of heat from the cold space in each cycle and is driven by 100 J of work. Its coefficient of performance is:",
+  "options": [
+   "4",
+   "0.33",
+   "1",
+   "3"
+  ],
+  "answer": 3,
+  "hint1": "The coefficient of performance compares the heat removed with the work spent.",
+  "hint2": "COP = Q cold/W with Q cold = 300 J and W = 100 J.",
+  "solution": "COP = 300/100 = 3.",
+  "hinglish": "Ek refrigerator har cycle mein cold space se 300 J heat nikalta hai aur 100 J work se chalta hai. Uska coefficient of performance kya hai?",
+  "options_hi": [
+   "4",
+   "0.33",
+   "1",
+   "3"
+  ],
+  "hint1_hi": "Coefficient of performance nikale hue heat ko kharch kiye gaye work se compare karta hai.",
+  "hint2_hi": "COP = Q cold/W, jahan Q cold = 300 J aur W = 100 J.",
+  "solution_hi": "COP = 300/100 = 3."
+ },
+ {
+  "id": "thermo-q9",
+  "topic": "First law with isothermal",
+  "stem": "An ideal gas expands isothermally from one volume to a larger one. Which statement is correct?",
+  "options": [
+   "Q = W, because the internal energy of an ideal gas does not change at constant temperature.",
+   "Q = 0, because no heat crosses the boundary in an isothermal process.",
+   "W = 0, because the temperature does not change.",
+   "ΔU = Q + W, because the first law adds the work done by the gas."
+  ],
+  "answer": 0,
+  "hint1": "For an ideal gas the internal energy depends only on temperature.",
+  "hint2": "ΔU = 0, and the first law is ΔU = Q − W.",
+  "solution": "With ΔU = 0 the first law gives Q = W, so all the heat taken in leaves again as work.",
+  "hinglish": "Ek ideal gas ek volume se bade volume tak isothermal roop se expand karta hai. Kaun sa kathan sahi hai?",
+  "options_hi": [
+   "Q = W, kyunki constant temperature par ideal gas ki internal energy nahi badalti.",
+   "Q = 0, kyunki isothermal process mein koi heat boundary cross nahi karta.",
+   "W = 0, kyunki temperature nahi badalta.",
+   "ΔU = Q + W, kyunki pehla niyam gas dwara kiye gaye work ko jodta hai."
+  ],
+  "hint1_hi": "Ideal gas ki internal energy sirf temperature par depend karti hai.",
+  "hint2_hi": "ΔU = 0, aur pehla niyam ΔU = Q − W hai.",
+  "solution_hi": "ΔU = 0 hone se pehla niyam Q = W deta hai, yaani liya gaya saara heat work ke roop mein chala jaata hai."
+ },
+ {
+  "id": "thermo-q10",
+  "topic": "Adiabatic with first law",
+  "stem": "An ideal gas expands adiabatically and does positive work. Why does its temperature fall?",
+  "options": [
+   "Because the gas loses heat to the surroundings while it expands.",
+   "Because Q = 0 and W is positive, so ΔU = −W is negative and the temperature drops.",
+   "Because the temperature always falls when the volume increases.",
+   "Because the pressure falls, and pressure alone fixes the temperature."
+  ],
+  "answer": 1,
+  "hint1": "Adiabatic means no heat crosses the boundary; then the first law links the work directly to the internal energy.",
+  "hint2": "ΔU = Q − W with Q = 0.",
+  "solution": "With Q = 0, ΔU = −W; the gas pays for the work out of its internal energy, so the temperature falls.",
+  "hinglish": "Ek ideal gas adiabatic roop se expand karta hai aur positive work karta hai. Uska temperature kyun girta hai?",
+  "options_hi": [
+   "Kyunki expand hote hue gas surroundings ko heat kho deta hai.",
+   "Kyunki Q = 0 aur W positive hai, isliye ΔU = −W negative hota hai aur temperature gir jaata hai.",
+   "Kyunki volume badhne par temperature hamesha girta hai.",
+   "Kyunki pressure girta hai, aur akela pressure hi temperature tay karta hai."
+  ],
+  "hint1_hi": "Adiabatic ka matlab hai boundary se koi heat nahi jaata; phir pehla niyam work ko seedha internal energy se jodta hai.",
+  "hint2_hi": "ΔU = Q − W, jahan Q = 0.",
+  "solution_hi": "Q = 0 ke saath ΔU = −W; gas bahar diye gaye work ka bhugtan apni internal energy se karta hai, isliye temperature girta hai."
+ },
+ {
+  "id": "thermo-q11",
+  "topic": "Cp minus Cv",
+  "stem": "1 mol of an ideal gas is heated at constant pressure so that its temperature rises by 10 K. Take R = 8.314 J/(mol·K) and Cv = 1.5R (monatomic). The heat supplied is:",
+  "options": [
+   "n Cv ΔT = 125 J",
+   "n Cp ΔT = 208 J, which is n Cv ΔT plus the work n R ΔT",
+   "n R ΔT = 83 J",
+   "n Cp ΔT = 125 J"
+  ],
+  "answer": 1,
+  "hint1": "At constant pressure the heat goes partly into internal energy and partly into work.",
+  "hint2": "Q = n Cp ΔT with Cp = Cv + R = 2.5R.",
+  "solution": "Cp = 2.5 × 8.314 = 20.8 J/(mol·K), so Q = 1 × 20.8 × 10 = 208 J, of which 125 J raises the internal energy and 83 J does the work.",
+  "hinglish": "1 mol ideal gas constant pressure par garam kiya jaata hai jisse temperature 10 K badhta hai. R = 8.314 J/(mol·K) aur Cv = 1.5R (monatomic) lo. Diya gaya heat kya hai?",
+  "options_hi": [
+   "n Cv ΔT = 125 J",
+   "n Cp ΔT = 208 J, jo n Cv ΔT aur work n R ΔT ka jod hai",
+   "n R ΔT = 83 J",
+   "n Cp ΔT = 125 J"
+  ],
+  "hint1_hi": "Constant pressure par heat ka kuch hissa internal energy mein aur kuch work mein jaata hai.",
+  "hint2_hi": "Q = n Cp ΔT, jahan Cp = Cv + R = 2.5R.",
+  "solution_hi": "Cp = 2.5 × 8.314 = 20.8 J/(mol·K), isliye Q = 1 × 20.8 × 10 = 208 J, jismein 125 J internal energy badhata hai aur 83 J work karta hai."
+ },
+ {
+  "id": "thermo-q12",
+  "topic": "Cyclic work",
+  "stem": "A gas goes once round a closed loop on a P-V diagram and comes back to its starting state. What is the net work done by the gas in one cycle?",
+  "options": [
+   "Zero, because the gas returns to its starting state.",
+   "The area enclosed by the loop, counted positive when the loop runs clockwise.",
+   "The area under the upper curve only.",
+   "The change in internal energy over the cycle."
+  ],
+  "answer": 1,
+  "hint1": "Over a full cycle the internal energy returns to its starting value, so the net heat equals the net work.",
+  "hint2": "The net work is the area inside the loop, with the sign set by the direction of travel.",
+  "solution": "ΔU = 0 over a cycle, so net work W = net heat Q, and on the diagram that net work is the enclosed area, positive for a clockwise loop.",
+  "hinglish": "Ek gas P-V diagram par ek band loop mein ek chakkar lagakar apni shuruaati state par wapas aati hai. Ek cycle mein gas dwara kiya gaya net work kya hai?",
+  "options_hi": [
+   "Zero, kyunki gas apni shuruaati state par wapas aa jaati hai.",
+   "Loop se ghira hua area, jo clockwise loop ke liye positive gina jaata hai.",
+   "Sirf upari curve ke neeche ka area.",
+   "Cycle ke dauraan internal energy ka change."
+  ],
+  "hint1_hi": "Poore cycle mein internal energy shuruaati value par wapas aati hai, isliye net heat net work ke barabar hota hai.",
+  "hint2_hi": "Net work loop ke andar ka area hai, aur sign travel ki direction se tay hota hai.",
+  "solution_hi": "Cycle mein ΔU = 0, isliye net work W = net heat Q, aur diagram par ye net work ghira hua area hai, clockwise loop ke liye positive."
+ },
+ {
+  "id": "thermo-q13",
+  "topic": "Carnot limit",
+  "stem": "No engine working between a hot reservoir at 600 K and a cold reservoir at 300 K can have an efficiency greater than:",
+  "options": [
+   "67%",
+   "50%",
+   "33%",
+   "100%"
+  ],
+  "answer": 1,
+  "hint1": "The second law sets a ceiling that depends only on the two absolute temperatures.",
+  "hint2": "The best possible engine is reversible, with η = 1 − T cold/T hot.",
+  "solution": "maximum efficiency = 1 − 300/600 = 0.50, that is 50%, whatever the design.",
+  "hinglish": "600 K ke hot reservoir aur 300 K ke cold reservoir ke beech kaam karne wala koi bhi engine kis efficiency se zyada nahi de sakta?",
+  "options_hi": [
+   "67%",
+   "50%",
+   "33%",
+   "100%"
+  ],
+  "hint1_hi": "Dusra niyam ek seema lagata hai jo sirf dono absolute temperatures par depend karti hai.",
+  "hint2_hi": "Sabse achha engine reversible hota hai, jiska η = 1 − T cold/T hot.",
+  "solution_hi": "maximum efficiency = 1 − 300/600 = 0.50, yaani 50%, design kuch bhi ho."
+ },
+ {
+  "id": "thermo-q14",
+  "topic": "Adiabatic relation",
+  "stem": "A monatomic ideal gas (γ = 5/3) expands adiabatically until its volume doubles. Its pressure becomes:",
+  "options": [
+   "half the original pressure",
+   "0.315 times the original pressure",
+   "0.435 times the original pressure",
+   "twice the original pressure"
+  ],
+  "answer": 1,
+  "hint1": "Along an adiabat the product of p and V to the power γ stays fixed, so the pressure falls as the volume rises.",
+  "hint2": "p₂ = p₁ times (V₁/V₂) raised to the power 5/3, with V₁/V₂ = 1/2.",
+  "solution": "p₂/p₁ = one half raised to the power 5/3 = 0.315, so the pressure falls to about 31.5% of its original value.",
+  "hinglish": "Ek monatomic ideal gas (γ = 5/3) adiabatic roop se tab tak expand karta hai jab tak uska volume double na ho jaaye. Uska pressure kya ho jaata hai?",
+  "options_hi": [
+   "original pressure ka aadha",
+   "original pressure ka 0.315 guna",
+   "original pressure ka 0.435 guna",
+   "original pressure ka do guna"
+  ],
+  "hint1_hi": "Adiabat par p aur V ki power γ ka product fix rehta hai, isliye volume badhne par pressure girta hai.",
+  "hint2_hi": "p₂ = p₁ × (V₁/V₂) ki power 5/3, jahan V₁/V₂ = 1/2.",
+  "solution_hi": "p₂/p₁ = aadha ki power 5/3 = 0.315, yaani pressure apni original value ka lagbhag 31.5% reh jaata hai."
+ },
+ {
+  "id": "thermo-q15",
+  "topic": "Refrigerator",
+  "stem": "A refrigerator has a coefficient of performance of 4 and is driven by 200 J of work per cycle. The heat it delivers to the room per cycle is:",
+  "options": [
+   "800 J",
+   "1000 J",
+   "200 J",
+   "50 J"
+  ],
+  "answer": 1,
+  "hint1": "The heat rejected to the room is the heat taken from the cold space plus the work.",
+  "hint2": "Q cold = COP × W, then Q hot = Q cold + W.",
+  "solution": "Q cold = 4 × 200 = 800 J, so Q hot = 800 + 200 = 1000 J per cycle.",
+  "hinglish": "Ek refrigerator ka coefficient of performance 4 hai aur wo har cycle mein 200 J work se chalta hai. Har cycle mein kamre ko kitna heat deta hai?",
+  "options_hi": [
+   "800 J",
+   "1000 J",
+   "200 J",
+   "50 J"
+  ],
+  "hint1_hi": "Kamre ko diya gaya heat = cold space se liya gaya heat + work.",
+  "hint2_hi": "Q cold = COP × W, phir Q hot = Q cold + W.",
+  "solution_hi": "Q cold = 4 × 200 = 800 J, isliye Q hot = 800 + 200 = 1000 J per cycle."
+ },
+ {
+  "id": "thermo-q16",
+  "topic": "Sign convention",
+  "stem": "A gas is compressed with 100 J of work done on it, and it loses 40 J of heat to the surroundings. Work done by the gas is positive in this pack. The change in its internal energy is:",
+  "options": [
+   "+60 J",
+   "−60 J",
+   "+140 J",
+   "−140 J"
+  ],
+  "answer": 0,
+  "hint1": "Write both quantities with the stated sign convention before adding them.",
+  "hint2": "Work done on the gas means W = −100 J; heat lost means Q = −40 J.",
+  "solution": "ΔU = Q − W = −40 − (−100) = +60 J, so the internal energy rises.",
+  "hinglish": "Ek gas compress hoti hai jismein us par 100 J work kiya jaata hai, aur wo surroundings ko 40 J heat kho deti hai. Is pack mein gas dwara kiya gaya work positive hai. Internal energy mein change kya hoga?",
+  "options_hi": [
+   "+60 J",
+   "−60 J",
+   "+140 J",
+   "−140 J"
+  ],
+  "hint1_hi": "Dono quantities ko diye gaye sign convention ke saath likho, phir jodo.",
+  "hint2_hi": "Gas par kiya gaya work matlab W = −100 J; kho diya heat matlab Q = −40 J.",
+  "solution_hi": "ΔU = Q − W = −40 − (−100) = +60 J, isliye internal energy badh jaati hai."
+ },
+ {
+  "id": "thermo-q17",
+  "topic": "Isothermal versus adiabatic",
+  "stem": "The same ideal gas starts from the same state and expands to double its volume, once isothermally and once adiabatically. In which case is the final temperature lower, and why?",
+  "options": [
+   "Isothermal, because the gas does no work.",
+   "Adiabatic, because Q = 0 so the work comes out of the internal energy.",
+   "They finish at the same temperature because both end at the same volume.",
+   "Adiabatic, because heat flows into the gas during that expansion."
+  ],
+  "answer": 1,
+  "hint1": "Compare what each path does with the heat and the internal energy.",
+  "hint2": "Isothermal keeps T fixed by supplying heat; adiabatic supplies none.",
+  "solution": "Isothermally T stays the same because heat flows in. Adiabatically Q = 0, so ΔU = −W is negative and the final temperature is lower.",
+  "hinglish": "Wahi ideal gas wahi state se shuru hokar double volume tak expand karti hai, ek baar isothermal aur ek baar adiabatic. Kis case mein final temperature kam hoti hai, aur kyun?",
+  "options_hi": [
+   "Isothermal, kyunki gas koi work nahi karti.",
+   "Adiabatic, kyunki Q = 0 hai isliye work internal energy se nikalta hai.",
+   "Dono ka temperature same rehta hai kyunki dono ka final volume same hai.",
+   "Adiabatic, kyunki us expansion mein heat gas mein andar aata hai."
+  ],
+  "hint1_hi": "Dekho ki har path heat aur internal energy ke saath kya karta hai.",
+  "hint2_hi": "Isothermal T ko heat dekar fix rakhta hai; adiabatic koi heat nahi deta.",
+  "solution_hi": "Isothermal mein T wahi rehta hai kyunki heat andar aata hai. Adiabatic mein Q = 0, isliye ΔU = −W negative hota hai aur final temperature kam hoti hai."
+ },
+ {
+  "id": "thermo-q18",
+  "topic": "Area versus net work",
+  "stem": "A cycle is drawn on a P-V diagram and runs anticlockwise. What is the net work done by the gas in one cycle?",
+  "options": [
+   "Zero, because the cycle returns to its starting point.",
+   "Positive, because a closed loop always encloses positive work.",
+   "Negative, because the enclosed area is traced in the opposite direction.",
+   "Equal to the change in internal energy over the cycle."
+  ],
+  "answer": 2,
+  "hint1": "The sign of the net work comes from the direction in which the loop is traced.",
+  "hint2": "ΔU is zero over a cycle, so net work W = net heat Q and both take the sign of the loop.",
+  "solution": "Over a cycle ΔU = 0, so net work W = net heat Q; an anticlockwise loop is traced the other way, so the enclosed area counts as negative work done by the gas.",
+  "hinglish": "Ek cycle P-V diagram par anticlockwise chalti hai. Ek cycle mein gas dwara kiya gaya net work kya hai?",
+  "options_hi": [
+   "Zero, kyunki cycle apne shuruaati point par wapas aati hai.",
+   "Positive, kyunki band loop hamesha positive work gherta hai.",
+   "Negative, kyunki ghira hua area ulti direction mein trace hota hai.",
+   "Cycle ke dauraan internal energy ke change ke barabar."
+  ],
+  "hint1_hi": "Net work ka sign is baat se aata hai ki loop kis direction mein trace hoti hai.",
+  "hint2_hi": "Cycle mein ΔU zero hai, isliye net work W = net heat Q aur dono loop ka sign lete hain.",
+  "solution_hi": "Cycle mein ΔU = 0, isliye net work W = net heat Q; anticlockwise loop ulti taraf trace hoti hai, isliye ghira hua area gas dwara kiye gaye negative work ke roop mein gina jaata hai."
+ },
+ {
+  "id": "thermo-q19",
+  "topic": "Kelvin versus Celsius",
+  "stem": "A Carnot engine works between reservoirs at 27 °C and 127 °C. Its efficiency is:",
+  "options": [
+   "79%",
+   "25%",
+   "21%",
+   "75%"
+  ],
+  "answer": 1,
+  "hint1": "Convert both temperatures to kelvin before using the Carnot formula.",
+  "hint2": "27 °C = 300 K and 127 °C = 400 K.",
+  "solution": "η = 1 − 300/400 = 0.25, that is 25%.",
+  "hinglish": "Ek Carnot engine 27 °C aur 127 °C ke reservoirs ke beech kaam karta hai. Uski efficiency kya hai?",
+  "options_hi": [
+   "79%",
+   "25%",
+   "21%",
+   "75%"
+  ],
+  "hint1_hi": "Carnot formula lagane se pehle dono temperatures ko kelvin mein badlo.",
+  "hint2_hi": "27 °C = 300 K aur 127 °C = 400 K.",
+  "solution_hi": "η = 1 − 300/400 = 0.25, yaani 25%."
+ },
+ {
+  "id": "thermo-q20",
+  "topic": "Diatomic versus monatomic gamma",
+  "stem": "Equal moles of a monatomic gas (γ = 5/3) and a diatomic gas (γ = 1.4) start at the same temperature and are compressed adiabatically through the same volume ratio. Which reaches the higher final temperature?",
+  "options": [
+   "The monatomic gas, because its γ is larger so T rises more for the same volume ratio.",
+   "The diatomic gas, because it stores more energy per mole.",
+   "Both reach the same temperature because the volume ratio is the same.",
+   "Neither changes temperature, because no heat is added."
+  ],
+  "answer": 0,
+  "hint1": "The adiabatic temperature change depends on γ − 1, and the two gases have different γ.",
+  "hint2": "T₂/T₁ = (V₁/V₂) raised to the power (γ − 1), and 5/3 − 1 = 2/3 is larger than 1.4 − 1 = 0.4.",
+  "solution": "With the same volume ratio, T₂/T₁ is r to the power 2/3 for the monatomic gas and r to the power 0.4 for the diatomic one, so the monatomic gas ends hotter.",
+  "hinglish": "Barabar moles monatomic gas (γ = 5/3) aur diatomic gas (γ = 1.4) ek hi temperature se shuru hokar usi volume ratio tak adiabatic compress hoti hain. Kiski final temperature zyada hogi?",
+  "options_hi": [
+   "Monatomic gas, kyunki uska γ bada hai isliye usi volume ratio par T zyada badhta hai.",
+   "Diatomic gas, kyunki wo per mole zyada energy rakhti hai.",
+   "Dono ka temperature same hoga kyunki volume ratio same hai.",
+   "Kisi ka temperature nahi badlega, kyunki koi heat nahi diya jaata."
+  ],
+  "hint1_hi": "Adiabatic temperature change γ − 1 par depend karta hai, aur dono gases ka γ alag hai.",
+  "hint2_hi": "T₂/T₁ = (V₁/V₂) ki power (γ − 1), aur 5/3 − 1 = 2/3, jo 1.4 − 1 = 0.4 se bada hai.",
+  "solution_hi": "Usi volume ratio par monatomic ke liye T₂/T₁ = r ki power 2/3 aur diatomic ke liye r ki power 0.4 hota hai, isliye monatomic gas zyada garam hoti hai."
+ },
+ {
+  "id": "thermo-q21",
+  "topic": "Zeroth law",
+  "stem": "A thermometer reads 40 °C both in a beaker of water and in a copper block. Using the zeroth law of thermodynamics, what follows about the water and the copper?",
+  "options": [
+   "Nothing can be concluded, because the thermometer never touched the water and the copper at the same time.",
+   "The water and the copper are in thermal equilibrium with each other, so no net heat flows when they are put in contact.",
+   "The water must be hotter than the copper, because water has the larger specific heat capacity.",
+   "They are at different temperatures, because a liquid and a metal cannot be at the same temperature."
+  ],
+  "answer": 1,
+  "hint1": "The zeroth law talks about three bodies and the phrase in equilibrium with.",
+  "hint2": "Here the thermometer is the third body; think about what agreeing with each of the two means.",
+  "solution": "The zeroth law says that if A is in equilibrium with C and B is in equilibrium with C, then A and B are in equilibrium with each other. The thermometer is C and reads the same in both, so the water and the copper are at the same temperature and no heat flows between them when they touch.",
+  "hinglish": "Ek thermometer paani ke beaker mein 40 °C aur copper ke block mein bhi 40 °C dikhata hai. Zeroth law of thermodynamics se paani aur copper ke baare mein kya nikalta hai?",
+  "options_hi": [
+   "Kuch nahi kaha ja sakta, kyunki thermometer ne paani aur copper ko ek saath chhua hi nahi.",
+   "Paani aur copper ek doosre ke saath thermal equilibrium mein hain, isliye contact mein aane par koi net heat nahi behta.",
+   "Paani copper se zyada garam hoga, kyunki paani ki specific heat capacity zyada hoti hai.",
+   "Dono ka temperature alag hai, kyunki liquid aur dhatu ka temperature same nahi ho sakta."
+  ],
+  "hint1_hi": "Zeroth law teen bodies aur \"in equilibrium with\" ki baat karta hai.",
+  "hint2_hi": "Yahan thermometer teesri body hai; socho ki dono ke saath match karne ka matlab kya hai.",
+  "solution_hi": "Zeroth law kehta hai ki agar A, C ke saath equilibrium mein hai aur B bhi C ke saath, to A aur B ek doosre ke saath equilibrium mein hain. Thermometer yahan C hai aur dono mein same padhta hai, isliye paani aur copper ka temperature same hai aur chhune par koi heat nahi behta."
+ }
+]

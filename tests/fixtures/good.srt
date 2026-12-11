@@ -1,0 +1,15 @@
+1
+00:00:01,000 --> 00:00:05,000
+Welcome to the lecture on vectors.
+
+2
+00:00:05,500 --> 00:00:12,000
+The eigenvector rotation keeps the direction fixed.
+
+3
+00:00:12,500 --> 00:00:20,000
+Now check the eigenvalue magnitude carefully.
+
+4
+00:01:30,000 --> 00:01:38,250
+Final summary of the eigenvector rotation example.

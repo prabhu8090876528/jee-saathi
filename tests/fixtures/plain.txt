@@ -1,0 +1,5 @@
+Vectors have magnitude and direction.
+
+The eigenvector rotation keeps direction fixed.
+
+Scalars have only magnitude.

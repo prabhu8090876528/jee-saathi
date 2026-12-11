@@ -1,0 +1,77 @@
+PASS  every synced field is split into records :: 12 records: attempts:motion-26, recall:motion-26:0, reflections:motion-26, edits:n1, focus:2026-11-29, tasks:t1
+PASS  the unsynced fields are not in the record set :: none present
+PASS  the OUT list is exactly what the report will state :: timer,lastPack,version,schemaVersion,catalogSHA256
+PASS  diff on a fresh device reports every record as new :: 12
+PASS  a fresh device that pulls gets every record :: 12
+PASS  the merge keeps the device-local fields untouched :: {"remaining":1500,"duration":1500,"running":false,"end":0}
+PASS  a first pull reports a conflict only for the one record both sides already held (revision:root) :: ["revision:root"]
+PASS  a diff after a merge reports only records waiting for a push, and nothing once they are confirmed :: 1 waiting, 0 after confirming
+PASS  200 seeded runs: duplicate delivery changes nothing (idempotent) :: 0 failures
+PASS  200 seeded runs: a different delivery order converges to the same state :: 0 failures
+PASS  a removal produces a tombstone record :: {"id":"tasks:t1","deleted":true}
+PASS  an older edit loses to the tombstone :: []
+PASS  a newer edit beats the tombstone and the record returns :: [{"id":"t1","text":"Revise motion again","date":"2026-11-30","done":true}]
+PASS  both texts survive a concurrent note edit :: ["A version of the note","B version of the note"]
+PASS  no device label is written: the union is deterministic and symmetric :: ["2026-11-29","2026-11-29"]
+PASS  the history stays within the app's 5-entry limit :: 2
+PASS  every entry is within the app's text limit
+PASS  a full history stays at 5 entries after a merge :: 5
+PASS  KNOWN LIMIT: a concurrent attempt edit loses the other device's increments (2 attempts, not 5) :: {"total":4,"correct":2,"lastCorrect":false,"due":"2026-12-01","interval":1,"choice":1}
+PASS  the losing edit is reported as a conflict :: ["attempts:motion-26"]
+PASS  focus keeps the larger value even when the newer clock carries the smaller one :: 40
+PASS  queue under "offline": never drops a record and never writes the state from a failed pull :: kept 12, first=offline, state unchanged=true
+PASS  queue under "offline": a later flush reports a result :: {"mock":true,"ok":true,"sent":12,"accepted":12,"acceptedIds":["attempts:motion-26","recall
+PASS  queue under "quotaError": never drops a record and never writes the state from a failed pull :: kept 12, first=quota, state unchanged=true
+PASS  queue under "quotaError": a later flush reports a result :: {"mock":true,"ok":true,"sent":12,"accepted":12,"acceptedIds":["attempts:motion-26","recall
+PASS  queue under "permissionDenied": never drops a record and never writes the state from a failed pull :: kept 12, first=permission-denied, state unchanged=true
+PASS  queue under "permissionDenied": a later flush reports a result :: {"mock":true,"ok":true,"sent":12,"accepted":12,"acceptedIds":["attempts:motion-26","recall
+PASS  queue under "partialBatchFailure": never drops a record and never writes the state from a failed pull :: kept 6, first=ok, state unchanged=true
+PASS  queue under "partialBatchFailure": a later flush reports a result :: {"mock":true,"ok":true,"sent":6,"accepted":3,"acceptedIds":["recall:motion-26:0","tasks:t1
+PASS  queue under "duplicateDelivery": never drops a record and never writes the state from a failed pull :: kept 0, first=ok, state unchanged=true
+PASS  queue under "duplicateDelivery": a later flush reports a result :: {"mock":true,"ok":true,"sent":0,"pending":0}
+PASS  queue under "reorderedDelivery": never drops a record and never writes the state from a failed pull :: kept 0, first=ok, state unchanged=true
+PASS  queue under "reorderedDelivery": a later flush reports a result :: {"mock":true,"ok":true,"sent":0,"pending":0}
+PASS  the queue backs off, refuses an early flush, then succeeds :: r1=offline r2=backoff r3=true pending=0
+PASS  rules: an unauthenticated write is denied :: unauthenticated
+PASS  rules: another user's path is denied :: other-user
+PASS  rules: an unknown field is denied :: unknown-fields:evil
+PASS  rules: an oversize document is denied :: oversize
+PASS  rules: the owner with a clean payload is allowed
+PASS  rules: a path outside users/{uid}/records is denied :: path-not-allowed
+PASS  the rules draft is default-deny and names the per-user path
+PASS  the rules draft is labelled a mock draft
+
+TOTAL 42  PASS 42  FAIL 0
+PASS  REGRESSION 1 (focus): after three rounds both devices hold the same value :: A=30 B=30
+PASS  REGRESSION 1 (focus): the converged value is the larger one (30) :: 30
+PASS  REGRESSION 1 (focus): the metadata in effect agrees
+PASS  REGRESSION 2 (edits): both devices hold byte-identical edit histories :: [{"text":"a text","at":"2026-11-29"},{"text":"b text","at":"2026-11-29"}]
+PASS  REGRESSION 2 (edits): both texts survive, with no duplicate :: ["a text","b text"]
+PASS  REGRESSION 2 (edits): no "from another device" label is left behind :: ["2026-11-29","2026-11-29"]
+PASS  REGRESSION 2 (edits): the metadata in effect agrees
+PASS  mergeValue is commutative, associative and idempotent :: all cases pass
+PASS  mergeValue keeps the newest 5 entries and the text limit :: 5
+PASS  300 seeded runs (150 with 2 devices, 150 with 3, 40 operations each): final states are byte-identical on every device :: 300 runs, 0 diverged
+PASS  the same runs: the metadata in effect is identical on every device :: 0 diverged
+PASS  the same runs: merging the same batch again changes nothing (idempotent) :: 0 failures
+PASS  the same runs: a shuffled delivery order gives the same result :: 0 failures
+
+TOTAL 13  PASS 13  FAIL 0
+PASS  the hidden #sync-mock screen mounts
+PASS  the MOCK banner is visible and says nothing leaves the device :: MOCK sync, test only. No account, no cloud. Nothing leaves this device.
+PASS  the screen has the seven controls :: edit-a,edit-b,offline,sync-a,sync-b,conflicts
+PASS  the records table is rendered :: 3
+PASS  no horizontal scroll at 390 px
+PASS  the table lists records before any edit :: 3 rows: RecordA clockB clockSame | practiceMeta:root——same | revision:root——same
+PASS  after Edit A, Edit B, Sync A, Sync B no row says "differs" :: attempts:motion-26@4000/0@4000/0same | edits:note-1@17000/0@17000/0same | focus:2026-11-29@4000/0@4000/0same | practiceMeta:root@4000/0@4000/0same | revision:root@4000/0@4000/0same
+PASS  sync B pulls A's records: the table grows :: 3 -> 6 (B synced. 0 conflict(s).)
+PASS  while offline a sync is refused and the change stays queued :: B pull failed (offline); the local copy is unchanged.
+PASS  back online both devices sync again :: A synced. 0 conflict(s).
+PASS  the conflicts control answers without error
+PASS  the real study store is byte-identical before and after :: before null / after null
+PASS  no new storage key was created :: []
+PASS  no request left the local origin :: none
+PASS  no console or page errors :: none
+PASS  a merged state passes the app's own validate() :: both states valid
+
+TOTAL 16  PASS 16  FAIL 0

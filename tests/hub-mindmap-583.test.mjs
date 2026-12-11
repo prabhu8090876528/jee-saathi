@@ -1,0 +1,15 @@
+import { open, tally } from './hub-a-common.mjs';
+const ROOT = process.argv[2] || '/scratch/work/v';
+const t = tally(); const { p, go, done } = await open(ROOT);
+await p.select('#h583-mind-pick', 'motion'); await new Promise(r => setTimeout(r, 500));
+const n = await p.evaluate(() => document.querySelectorAll('[data-h583-tool="mind"] details').length);
+t.check(n > 0, `the chapter outline renders its sections as branches (${n})`);
+const openBefore = await p.evaluate(() => document.querySelectorAll('[data-h583-tool="mind"] details[open]').length);
+await p.evaluate(() => document.querySelector('[data-h583-tool="mind"] details summary').click());
+await new Promise(r => setTimeout(r, 300));
+const openAfter = await p.evaluate(() => document.querySelectorAll('[data-h583-tool="mind"] details[open]').length);
+t.check(openAfter > openBefore, 'a branch expands when its summary is clicked');
+await go();
+const kept = await p.evaluate(() => { const s = document.querySelector('#h583-mind-pick'); return s ? s.value : ''; });
+t.check(kept === 'motion', 'the chosen chapter survives a reload');
+const code = t.end(); await done(); process.exit(code);

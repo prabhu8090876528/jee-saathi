@@ -1,0 +1,452 @@
+[
+ {
+  "id": "seq-a1",
+  "topic": "Arithmetic progressions",
+  "stem": "The 5th term of the AP 3, 7, 11, ... is:",
+  "options": [
+   "19",
+   "20",
+   "15",
+   "23"
+  ],
+  "answer": 0,
+  "hint1": "First find the common difference d, then use the nth term a + (n − 1)d.",
+  "hint2": "Here a = 3, d = 4. For the 5th term you add d four times, not five.",
+  "solution": "T5 = 3 + (5 − 1) × 4 = 3 + 16 = 19.",
+  "distractors": [
+   "B: 5 × 4, ignores a",
+   "C: that is the 4th term",
+   "D: that is the 6th term (adds d five times)"
+  ],
+  "hinglish": "AP 3, 7, 11, ... ka 5th term kya hai?",
+  "hint1_hi": "Pehle common difference d nikalo, phir nth term a + (n − 1)d use karo.",
+  "hint2_hi": "Yahan a = 3, d = 4. 5th term ke liye d ko chaar baar jodte hain, paanch baar nahi.",
+  "solution_hi": "T5 = 3 + (5 − 1) × 4 = 3 + 16 = 19.",
+  "options_hi": [
+   "19",
+   "20",
+   "15",
+   "23"
+  ]
+ },
+ {
+  "id": "seq-a2",
+  "topic": "Arithmetic progressions",
+  "stem": "The first term of an AP is 7 and the common difference is −3. Its 20th term is:",
+  "options": [
+   "−47",
+   "64",
+   "−53",
+   "−50"
+  ],
+  "answer": 3,
+  "hint1": "Use Tn = a + (n − 1)d and keep the sign of d.",
+  "hint2": "Here n − 1 = 19, so you add 19 times −3.",
+  "solution": "T20 = 7 + 19 × (−3) = 7 − 57 = −50.",
+  "distractors": [
+   "A: that is the 19th term",
+   "B: treats d as +3: 7 + 19 × 3",
+   "C: uses n × d = 20 × (−3) instead of (n − 1)d"
+  ],
+  "hinglish": "AP ka pehla term 7 hai aur common difference −3 hai. Iska 20th term kya hai?",
+  "hint1_hi": "Tn = a + (n − 1)d use karo aur d ka sign mat badlo.",
+  "hint2_hi": "Yahan n − 1 = 19, to −3 ko 19 baar jodna hai.",
+  "solution_hi": "T20 = 7 + 19 × (−3) = 7 − 57 = −50.",
+  "options_hi": [
+   "−47",
+   "64",
+   "−53",
+   "−50"
+  ]
+ },
+ {
+  "id": "seq-a3",
+  "topic": "Arithmetic progressions",
+  "stem": "The sum of the first 10 terms of the AP 2, 5, 8, ... is:",
+  "options": [
+   "170",
+   "310",
+   "155",
+   "140"
+  ],
+  "answer": 2,
+  "hint1": "Use Sn = (n/2)[2a + (n − 1)d].",
+  "hint2": "Here a = 2, d = 3, n = 10, so 2a + (n − 1)d = 4 + 27.",
+  "solution": "S10 = (10/2)(4 + 27) = 5 × 31 = 155.",
+  "distractors": [
+   "A: uses 10d instead of (n − 1)d, giving 5 × 34",
+   "B: forgets the factor n/2 and writes 10 × 31",
+   "D: takes the last term as 26 (the 9th term)"
+  ],
+  "hinglish": "AP 2, 5, 8, ... ke pehle 10 terms ka sum kya hai?",
+  "hint1_hi": "Sn = (n/2)[2a + (n − 1)d] use karo.",
+  "hint2_hi": "Yahan a = 2, d = 3, n = 10, to 2a + (n − 1)d = 4 + 27.",
+  "solution_hi": "S10 = (10/2)(4 + 27) = 5 × 31 = 155.",
+  "options_hi": [
+   "170",
+   "310",
+   "155",
+   "140"
+  ]
+ },
+ {
+  "id": "seq-a4",
+  "topic": "Arithmetic progressions",
+  "stem": "Which term of the AP 4, 9, 14, ... is 99?",
+  "options": [
+   "20th",
+   "21st",
+   "19th",
+   "25th"
+  ],
+  "answer": 0,
+  "hint1": "Set a + (n − 1)d equal to 99 and solve for n.",
+  "hint2": "Here a = 4, d = 5, so 4 + 5(n − 1) = 99.",
+  "solution": "5(n − 1) = 95, so n − 1 = 19 and n = 20.",
+  "distractors": [
+   "B: off by one the other way",
+   "C: stops at n − 1 = 19 and forgets the +1",
+   "D: divides 99 by 4 and rounds"
+  ],
+  "hinglish": "AP 4, 9, 14, ... ka kaun sa term 99 hai?",
+  "hint1_hi": "a + (n − 1)d ko 99 ke barabar rakh kar n nikalo.",
+  "hint2_hi": "Yahan a = 4, d = 5, to 4 + 5(n − 1) = 99.",
+  "solution_hi": "5(n − 1) = 95, to n − 1 = 19 aur n = 20.",
+  "options_hi": [
+   "20th",
+   "21st",
+   "19th",
+   "25th"
+  ]
+ },
+ {
+  "id": "seq-a5",
+  "topic": "Arithmetic progressions",
+  "stem": "The sum 1 + 2 + 3 + ... + 50 equals:",
+  "options": [
+   "2550",
+   "1250",
+   "1275",
+   "1225"
+  ],
+  "answer": 2,
+  "hint1": "This is an AP with a = 1 and d = 1. You can also use n(n + 1)/2.",
+  "hint2": "With n = 50, n(n + 1)/2 = 50 × 51 / 2.",
+  "solution": "S = 50 × 51 / 2 = 1275.",
+  "distractors": [
+   "A: 50 × 51, forgets to divide by 2",
+   "B: 50 × 25, treats the average as 25",
+   "D: 49 × 50 / 2, sums only to 49"
+  ],
+  "hinglish": "1 + 2 + 3 + ... + 50 kitna hota hai?",
+  "hint1_hi": "Ye AP hai jisme a = 1 aur d = 1. n(n + 1)/2 bhi use kar sakte ho.",
+  "hint2_hi": "n = 50 ke saath n(n + 1)/2 = 50 × 51 / 2.",
+  "solution_hi": "S = 50 × 51 / 2 = 1275.",
+  "options_hi": [
+   "2550",
+   "1250",
+   "1275",
+   "1225"
+  ]
+ },
+ {
+  "id": "seq-a6",
+  "topic": "Arithmetic progressions",
+  "stem": "The sum of the first n terms of an AP is Sn = 3n² + 2n. Its 10th term is:",
+  "options": [
+   "261",
+   "320",
+   "59",
+   "61"
+  ],
+  "answer": 2,
+  "hint1": "The nth term is the difference of two sums: Tn = Sn − S(n−1).",
+  "hint2": "Compute S10 and S9 separately, then subtract.",
+  "solution": "S10 = 300 + 20 = 320 and S9 = 243 + 18 = 261, so T10 = 320 − 261 = 59.",
+  "distractors": [
+   "A: that is S9",
+   "B: that is S10, the sum, not the term",
+   "D: uses T(n) = 6n + 1 by slipping a sign (general term is 6n − 1)"
+  ],
+  "hinglish": "AP ke pehle n terms ka sum Sn = 3n² + 2n hai. Iska 10th term kya hai?",
+  "hint1_hi": "nth term do sums ka difference hota hai: Tn = Sn − S(n−1).",
+  "hint2_hi": "S10 aur S9 alag nikalo, phir ghatao.",
+  "solution_hi": "S10 = 300 + 20 = 320 aur S9 = 243 + 18 = 261, to T10 = 320 − 261 = 59.",
+  "options_hi": [
+   "261",
+   "320",
+   "59",
+   "61"
+  ]
+ },
+ {
+  "id": "seq-g1",
+  "topic": "Geometric progressions",
+  "stem": "The 6th term of the GP 2, 6, 18, ... is:",
+  "options": [
+   "486",
+   "162",
+   "36",
+   "1458"
+  ],
+  "answer": 0,
+  "hint1": "Find the common ratio r, then use Tn = a r^(n−1).",
+  "hint2": "Here a = 2, r = 3, and n − 1 = 5.",
+  "solution": "T6 = 2 × 3^5 = 2 × 243 = 486.",
+  "distractors": [
+   "B: that is the 5th term, 2 × 3^4",
+   "C: 6 × 6, treats it like an AP-style product",
+   "D: that is the 7th term, 2 × 3^6"
+  ],
+  "hinglish": "GP 2, 6, 18, ... ka 6th term kya hai?",
+  "hint1_hi": "Pehle common ratio r nikalo, phir Tn = a r^(n−1) use karo.",
+  "hint2_hi": "Yahan a = 2, r = 3 aur n − 1 = 5.",
+  "solution_hi": "T6 = 2 × 3^5 = 2 × 243 = 486.",
+  "options_hi": [
+   "486",
+   "162",
+   "36",
+   "1458"
+  ]
+ },
+ {
+  "id": "seq-g2",
+  "topic": "Geometric progressions",
+  "stem": "The sum of the first 5 terms of the GP 1, 2, 4, ... is:",
+  "options": [
+   "32",
+   "31",
+   "63",
+   "16"
+  ],
+  "answer": 1,
+  "hint1": "Use Sn = a(r^n − 1)/(r − 1) for r > 1.",
+  "hint2": "Here a = 1, r = 2, n = 5, so r^n = 32.",
+  "solution": "S5 = (32 − 1)/(2 − 1) = 31.",
+  "distractors": [
+   "A: that is r^n, you forgot to subtract 1",
+   "C: that is the sum of 6 terms",
+   "D: that is the 5th term, not the sum"
+  ],
+  "hinglish": "GP 1, 2, 4, ... ke pehle 5 terms ka sum kya hai?",
+  "hint1_hi": "r > 1 ke liye Sn = a(r^n − 1)/(r − 1) use karo.",
+  "hint2_hi": "Yahan a = 1, r = 2, n = 5, to r^n = 32.",
+  "solution_hi": "S5 = (32 − 1)/(2 − 1) = 31.",
+  "options_hi": [
+   "32",
+   "31",
+   "63",
+   "16"
+  ]
+ },
+ {
+  "id": "seq-g3",
+  "topic": "Geometric progressions",
+  "stem": "The sum to infinity of the GP 8, 4, 2, ... is:",
+  "options": [
+   "12",
+   "16",
+   "15",
+   "14"
+  ],
+  "answer": 1,
+  "hint1": "An infinite GP has a sum only when |r| < 1, and then S = a / (1 − r).",
+  "hint2": "Here a = 8 and r = 1/2.",
+  "solution": "S = 8 / (1 − 1/2) = 8 / (1/2) = 16.",
+  "distractors": [
+   "A: adds only the first two terms",
+   "C: that is the sum of the first four terms",
+   "D: that is the sum of the first three terms"
+  ],
+  "hinglish": "GP 8, 4, 2, ... ka infinite sum kya hai?",
+  "hint1_hi": "Infinite GP ka sum tabhi hota hai jab |r| < 1, aur tab S = a / (1 − r).",
+  "hint2_hi": "Yahan a = 8 aur r = 1/2.",
+  "solution_hi": "S = 8 / (1 − 1/2) = 8 / (1/2) = 16.",
+  "options_hi": [
+   "12",
+   "16",
+   "15",
+   "14"
+  ]
+ },
+ {
+  "id": "seq-g4",
+  "topic": "Geometric progressions",
+  "stem": "An infinite GP has first term 8 and sum to infinity 12. Its common ratio is:",
+  "options": [
+   "2/3",
+   "3/2",
+   "1/3",
+   "−1/3"
+  ],
+  "answer": 2,
+  "hint1": "Write S = a / (1 − r) and put in the numbers.",
+  "hint2": "8 / (1 − r) = 12, so 1 − r = 8/12 = 2/3.",
+  "solution": "1 − r = 2/3, so r = 1/3.",
+  "distractors": [
+   "A: stops at 1 − r = 2/3 and reports that",
+   "B: inverts the ratio, 12/8",
+   "D: has the right size but the wrong sign; r = −1/3 gives S = 6"
+  ],
+  "hinglish": "Ek infinite GP ka pehla term 8 hai aur infinite sum 12 hai. Common ratio kya hai?",
+  "hint1_hi": "S = a / (1 − r) likho aur numbers daalo.",
+  "hint2_hi": "8 / (1 − r) = 12, to 1 − r = 8/12 = 2/3.",
+  "solution_hi": "1 − r = 2/3, to r = 1/3.",
+  "options_hi": [
+   "2/3",
+   "3/2",
+   "1/3",
+   "−1/3"
+  ]
+ },
+ {
+  "id": "seq-g5",
+  "topic": "Geometric progressions",
+  "stem": "Three positive numbers are in GP with product 64 and sum 14. The largest of them is:",
+  "options": [
+   "8",
+   "16",
+   "4",
+   "7"
+  ],
+  "answer": 0,
+  "hint1": "Write the numbers as a/r, a, ar. Their product is a³.",
+  "hint2": "a³ = 64 gives a = 4, so the numbers are 4/r, 4, 4r with 4/r + 4 + 4r = 14.",
+  "solution": "4/r + 4r = 10, so 2r² − 5r + 2 = 0, giving r = 2 or 1/2. The numbers are 2, 4, 8. The largest is 8.",
+  "distractors": [
+   "B: 4 × 4, mixes up the product",
+   "B: a plausible incorrect value; a largest term of 16 would force the sum above 14 (for example 1, 4, 16 has sum 21)",
+   "D: half of the sum"
+  ],
+  "hinglish": "Teen positive numbers GP me hain, product 64 aur sum 14. Inme sabse bada kaun sa hai?",
+  "hint1_hi": "Numbers ko a/r, a, ar likho. Unka product a³ hota hai.",
+  "hint2_hi": "a³ = 64 se a = 4, to numbers 4/r, 4, 4r hain aur 4/r + 4 + 4r = 14.",
+  "solution_hi": "4/r + 4r = 10, to 2r² − 5r + 2 = 0, r = 2 ya 1/2. Numbers 2, 4, 8 hain. Sabse bada 8 hai.",
+  "options_hi": [
+   "8",
+   "16",
+   "4",
+   "7"
+  ]
+ },
+ {
+  "id": "seq-g6",
+  "topic": "Geometric progressions",
+  "stem": "In a GP the 3rd term is 12 and the 6th term is 96. Its first term is:",
+  "options": [
+   "24",
+   "3",
+   "4",
+   "6"
+  ],
+  "answer": 1,
+  "hint1": "Divide T6 by T3 to remove the first term.",
+  "hint2": "T6 / T3 = r³ = 96 / 12 = 8, so r = 2.",
+  "solution": "r = 2. T3 = a r² = 4a = 12, so a = 3.",
+  "distractors": [
+   "A: that is T4",
+   "C: divides 12 by 3, which is not the ratio",
+   "D: divides 12 by r once, that is T2"
+  ],
+  "hinglish": "GP me 3rd term 12 aur 6th term 96 hai. Iska pehla term kya hai?",
+  "hint1_hi": "T6 ko T3 se bhaag do taaki pehla term hat jaye.",
+  "hint2_hi": "T6 / T3 = r³ = 96 / 12 = 8, to r = 2.",
+  "solution_hi": "r = 2. T3 = a r² = 4a = 12, to a = 3.",
+  "options_hi": [
+   "24",
+   "3",
+   "4",
+   "6"
+  ]
+ },
+ {
+  "id": "seq-m1",
+  "topic": "AM-GM and special sums",
+  "stem": "For x > 0, the least value of x + 9/x is:",
+  "options": [
+   "10",
+   "12",
+   "3",
+   "6"
+  ],
+  "answer": 3,
+  "hint1": "Apply AM ≥ GM to the two positive terms x and 9/x.",
+  "hint2": "(x + 9/x)/2 ≥ √(x · 9/x) = 3.",
+  "solution": "AM ≥ GM gives x + 9/x ≥ 6, with equality at x = 3. So the least value is 6.",
+  "distractors": [
+   "A: that is the value at x = 1 (1 + 9), not the least",
+   "B: doubles the right bound",
+   "C: that is the GM, √9, not the sum"
+  ],
+  "hinglish": "x > 0 ke liye x + 9/x ki sabse chhoti value kya hai?",
+  "hint1_hi": "Do positive terms x aur 9/x par AM ≥ GM lagao.",
+  "hint2_hi": "(x + 9/x)/2 ≥ √(x · 9/x) = 3.",
+  "solution_hi": "AM ≥ GM se x + 9/x ≥ 6, aur barabari x = 3 par hoti hai. To sabse chhoti value 6 hai.",
+  "options_hi": [
+   "10",
+   "12",
+   "3",
+   "6"
+  ]
+ },
+ {
+  "id": "seq-m2",
+  "topic": "AM-GM and special sums",
+  "stem": "The sum 1² + 2² + 3² + ... + 10² equals:",
+  "options": [
+   "350",
+   "385",
+   "55",
+   "3025"
+  ],
+  "answer": 1,
+  "hint1": "Use n(n + 1)(2n + 1)/6.",
+  "hint2": "With n = 10, that is 10 × 11 × 21 / 6.",
+  "solution": "10 × 11 × 21 / 6 = 2310 / 6 = 385.",
+  "distractors": [
+   "A: a plausible incorrect value, not the result of the formula",
+   "C: that is 1 + 2 + ... + 10, no squares",
+   "D: that is 1³ + ... + 10³, the sum of cubes"
+  ],
+  "hinglish": "1² + 2² + 3² + ... + 10² kitna hota hai?",
+  "hint1_hi": "n(n + 1)(2n + 1)/6 use karo.",
+  "hint2_hi": "n = 10 ke saath ye 10 × 11 × 21 / 6 hai.",
+  "solution_hi": "10 × 11 × 21 / 6 = 2310 / 6 = 385.",
+  "options_hi": [
+   "350",
+   "385",
+   "55",
+   "3025"
+  ]
+ },
+ {
+  "id": "seq-m3",
+  "topic": "AM-GM and special sums",
+  "stem": "The sum of the first 12 odd natural numbers 1 + 3 + 5 + ... is:",
+  "options": [
+   "156",
+   "288",
+   "78",
+   "144"
+  ],
+  "answer": 3,
+  "hint1": "The sum of the first n odd numbers has a neat closed form.",
+  "hint2": "It equals n². Check: 1 + 3 = 4, 1 + 3 + 5 = 9.",
+  "solution": "The sum of the first 12 odd numbers is 12² = 144.",
+  "distractors": [
+   "A: that is 12 × 13, the sum of the first 12 even numbers",
+   "B: doubles the right answer",
+   "C: that is 1 + 2 + ... + 12, the first 12 natural numbers"
+  ],
+  "hinglish": "Pehle 12 odd natural numbers 1 + 3 + 5 + ... ka sum kya hai?",
+  "hint1_hi": "Pehle n odd numbers ke sum ka ek seedha formula hota hai.",
+  "hint2_hi": "Ye n² hota hai. Check karo: 1 + 3 = 4, 1 + 3 + 5 = 9.",
+  "solution_hi": "Pehle 12 odd numbers ka sum 12² = 144 hai.",
+  "options_hi": [
+   "156",
+   "288",
+   "78",
+   "144"
+  ]
+ }
+]

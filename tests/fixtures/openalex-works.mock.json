@@ -1,0 +1,29 @@
+{
+ "meta": {
+  "count": 3,
+  "note": "MOCK fixture, written by hand for this test. Not a live result."
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/W1",
+   "title": "Students’ ideas about projectile motion",
+   "publication_year": 2019,
+   "doi": "https://doi.org/10.1000/mock.1",
+   "cited_by_count": 42
+  },
+  {
+   "id": "https://openalex.org/W2",
+   "title": "Kinematics misconceptions in Class 11",
+   "publication_year": 2021,
+   "doi": null,
+   "cited_by_count": 7
+  },
+  {
+   "id": "https://openalex.org/W3",
+   "title": "Graph reading in physics",
+   "publication_year": 2017,
+   "doi": "https://doi.org/10.1000/mock.3",
+   "cited_by_count": 133
+  }
+ ]
+}

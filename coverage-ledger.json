@@ -1,0 +1,3097 @@
+{
+ "generatedBy": "tests/build-ledger-593.mjs",
+ "scope": "NCERT / NTA 2026 chapters the app already carries in COVERAGE (ids of the form sub-11|12-NN)",
+ "countsAreDerived": true,
+ "sectionNumberNote": "The pack data carries section TITLES, not NCERT section numbers, so this ledger lists titles and does not invent numbers.",
+ "totals": {
+  "chapters": 75,
+  "chaptersWithNotes": 51,
+  "chaptersWithFormulas": 51,
+  "chaptersWithQuestions": 51,
+  "chaptersWithPyq": 72,
+  "notesSections": 584,
+  "formulaEntries": 987,
+  "questions": 1408,
+  "pyqRecords": 1155,
+  "pyq2026": 662,
+  "pyq2025": 376,
+  "pyq2025Untagged": 354,
+  "pyq2025UncertainNotCounted": 24,
+  "pyqAdvanced": 117,
+  "pyqAdvancedUntagged": 136,
+  "pyqAdvancedUncertainNotCounted": 15,
+  "pyqRecordsOutsideScope": 6,
+  "chaptersWithAPack": 51,
+  "chaptersPartial": 1,
+  "packsTotal": 68,
+  "packsMappedByOverride": 5,
+  "packsMappedByTitle": 40,
+  "packsMappedByChapterId": 23,
+  "packsUnmapped": 0,
+  "questionsInLedger": 1408,
+  "questionsUnmapped": 0,
+  "questionsInPacks": 1408
+ },
+ "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
+ "overrides": {
+  "shm": "phy-11-13",
+  "statistics": "mat-11-14",
+  "waves": "phy-11-14",
+  "probability": "mat-11-15",
+  "motion": "phy-11-02"
+ },
+ "unmappedPacks": [],
+ "chapters": [
+  {
+   "chapterId": "phy-11-01",
+   "title": "Units and Measurements",
+   "subject": "Physics",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "units",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 12,
+   "noteSectionTitles": [
+    "Seven base units",
+    "Derived units come from equations",
+    "SI prefixes",
+    "Counting significant figures",
+    "Significant figures in sums and products",
+    "Rounding a result",
+    "Accuracy, precision and error",
+    "Absolute, relative and percentage error",
+    "Combining errors",
+    "Least count of vernier and screw gauge",
+    "Dimensions and dimensional formulae",
+    "What dimensional analysis can and cannot do"
+   ],
+   "formulaEntries": 18,
+   "questions": 25,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 25,
+    "JEE-level": 0
+   },
+   "pyqRecords": 33,
+   "pyqApproximate": 8,
+   "pyq2026": 14,
+   "pyq2025": 12,
+   "pyqAdvanced": 7,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-11-02",
+   "title": "Motion in a Straight Line",
+   "subject": "Physics",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "motion",
+     "level": "Foundation",
+     "mappedBy": "override"
+    }
+   ],
+   "notesSections": 5,
+   "noteSectionTitles": [
+    "Position is an address, not a journey",
+    "A slope tells you how fast position changes",
+    "Acceleration is not another word for slowing",
+    "Area counts displacement, including its sign",
+    "Use the constant-a toolkit only when a is constant"
+   ],
+   "formulaEntries": 5,
+   "questions": 46,
+   "questionsByLevel": {
+    "Foundation": 46,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 4,
+   "pyqApproximate": 0,
+   "pyq2026": 4,
+   "pyq2025": 0,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter."
+  },
+  {
+   "chapterId": "phy-11-03",
+   "title": "Motion in a Plane",
+   "subject": "Physics",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "kinext",
+     "level": "Extension",
+     "mappedBy": "chapterId"
+    },
+    {
+     "id": "kinematicsplus",
+     "level": "JEE-level",
+     "mappedBy": "chapterId"
+    }
+   ],
+   "notesSections": 21,
+   "noteSectionTitles": [
+    "Relative velocity is a subtraction",
+    "Crossing a river",
+    "Rain and a walking person",
+    "Scalars, vectors and multiplication by a number",
+    "Adding vectors by components",
+    "Resolving a vector",
+    "Position, displacement and average velocity in a plane",
+    "Plane motion with constant acceleration",
+    "Projectile motion: two independent motions",
+    "Range, height and the best angle",
+    "Uniform circular motion",
+    "Angular speed and period",
+    "Uniformly accelerated motion",
+    "Two-stage motion",
+    "Relative motion",
+    "Projectile motion",
+    "Free fall",
+    "Graphical kinematics",
+    "Circular motion",
+    "Average speed and average velocity",
+    "Rotational kinematics of a wheel"
+   ],
+   "formulaEntries": 34,
+   "questions": 46,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 25,
+    "JEE-level": 21
+   },
+   "pyqRecords": 11,
+   "pyqApproximate": 0,
+   "pyq2026": 6,
+   "pyq2025": 3,
+   "pyqAdvanced": 2,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-11-04",
+   "title": "Laws of Motion",
+   "subject": "Physics",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "forces",
+     "level": "Foundation",
+     "mappedBy": "chapterId"
+    },
+    {
+     "id": "forcelaw",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 17,
+   "noteSectionTitles": [
+    "One body. Only forces on that body.",
+    "Net force changes velocity",
+    "The normal force is not automatically mg",
+    "Static friction adjusts; kinetic friction slides",
+    "Impulse keeps track of a short push",
+    "No external impulse, no change of total momentum",
+    "Recoil is the same rule seen from rest",
+    "Zero net force, component by component",
+    "A hanging weight on two strings",
+    "One string, one acceleration",
+    "Atwood machine",
+    "Components of weight on a slope",
+    "Friction on the slope and the angle of repose",
+    "Rolling is easier than sliding",
+    "The net inward force is the centripetal force",
+    "Level and banked roads",
+    "A lift is Newton's second law with a vertical normal force"
+   ],
+   "formulaEntries": 23,
+   "questions": 29,
+   "questionsByLevel": {
+    "Foundation": 6,
+    "Extension": 23,
+    "JEE-level": 0
+   },
+   "pyqRecords": 17,
+   "pyqApproximate": 4,
+   "pyq2026": 11,
+   "pyq2025": 6,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-11-05",
+   "title": "Work, Energy and Power",
+   "subject": "Physics",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "work",
+     "level": "Foundation",
+     "mappedBy": "chapterId"
+    },
+    {
+     "id": "worken",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 11,
+   "noteSectionTitles": [
+    "Work is force along the displacement",
+    "Kinetic energy and the work–energy theorem",
+    "Potential energy, springs and conservation",
+    "Power is work per second",
+    "Collisions keep momentum when external impulse is negligible",
+    "The scalar product measures the aligned part",
+    "Work is the scalar product of force and displacement",
+    "Work by a variable force is the area under the F–x graph",
+    "Conservative forces have a potential energy",
+    "Mechanical energy is conserved when only conservative forces work",
+    "Collisions: momentum is conserved, energy only when elastic"
+   ],
+   "formulaEntries": 18,
+   "questions": 35,
+   "questionsByLevel": {
+    "Foundation": 20,
+    "Extension": 15,
+    "JEE-level": 0
+   },
+   "pyqRecords": 10,
+   "pyqApproximate": 4,
+   "pyq2026": 9,
+   "pyq2025": 1,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-11-06",
+   "title": "System of Particles and Rotational Motion",
+   "subject": "Physics",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "rotext",
+     "level": "Extension",
+     "mappedBy": "chapterId"
+    }
+   ],
+   "notesSections": 17,
+   "noteSectionTitles": [
+    "Centre of mass of a system of particles",
+    "Centre of mass of a uniform rod",
+    "Motion of the centre of mass",
+    "Torque about an axis",
+    "Angular momentum and its conservation",
+    "Equilibrium of a rigid body",
+    "Moment of inertia and its standard values",
+    "Parallel and perpendicular axis theorems",
+    "Rotational kinematics at constant angular acceleration",
+    "Rotational dynamics, work and power",
+    "Rolling without slipping",
+    "Linear momentum of a system of particles",
+    "The vector product",
+    "Angular velocity of a rigid body",
+    "Principle of moments and centre of gravity",
+    "Angular momentum and energy of a rigid body about a fixed axis",
+    "Rolling down an incline"
+   ],
+   "formulaEntries": 27,
+   "questions": 31,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 31,
+    "JEE-level": 0
+   },
+   "pyqRecords": 25,
+   "pyqApproximate": 5,
+   "pyq2026": 8,
+   "pyq2025": 15,
+   "pyqAdvanced": 2,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-11-07",
+   "title": "Gravitation",
+   "subject": "Physics",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "grav",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Kepler's laws",
+    "Newton's law of gravitation and G",
+    "Acceleration due to gravity at the surface",
+    "g above and below the surface",
+    "Gravitational potential energy and potential",
+    "Escape speed",
+    "Orbital speed and the energy of a satellite",
+    "Geostationary and polar satellites",
+    "Weightlessness"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 12,
+   "pyqApproximate": 1,
+   "pyq2026": 6,
+   "pyq2025": 4,
+   "pyqAdvanced": 2,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-11-08",
+   "title": "Mechanical Properties of Solids",
+   "subject": "Physics",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "solids",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Introduction: why solids hold their shape",
+    "Elastic behaviour and plasticity",
+    "Stress and strain",
+    "Hooke's law and the modulus",
+    "The stress–strain curve",
+    "Young's modulus",
+    "Shear modulus and bulk modulus",
+    "Applications: beams and columns",
+    "Elastic potential energy"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 16,
+   "pyqApproximate": 2,
+   "pyq2026": 12,
+   "pyq2025": 4,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-11-09",
+   "title": "Mechanical Properties of Fluids",
+   "subject": "Physics",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "fluids",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Pressure in a fluid and Pascal's law",
+    "Variation of pressure with depth",
+    "Streamline flow and the equation of continuity",
+    "Bernoulli's principle",
+    "Torricelli's law and dynamic lift",
+    "Viscosity and Stokes' law",
+    "Terminal velocity",
+    "Surface tension and surface energy",
+    "Drops, bubbles and capillary rise"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 17,
+   "pyqApproximate": 2,
+   "pyq2026": 10,
+   "pyq2025": 5,
+   "pyqAdvanced": 2,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-11-10",
+   "title": "Thermal Properties of Matter",
+   "subject": "Physics",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "thermprop",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Temperature, heat and thermal equilibrium",
+    "Measuring temperature",
+    "The ideal gas equation and absolute temperature",
+    "Thermal expansion",
+    "Specific heat capacity",
+    "Calorimetry",
+    "Change of state and latent heat",
+    "Heat transfer: conduction, convection and radiation",
+    "Newton's law of cooling"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 7,
+   "pyqApproximate": 2,
+   "pyq2026": 2,
+   "pyq2025": 5,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-11-11",
+   "title": "Thermodynamics",
+   "subject": "Physics",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "thermo",
+     "level": "Foundation",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 5,
+   "noteSectionTitles": [
+    "A system, its state and the sign convention",
+    "The first law and the four ideal-gas processes",
+    "Cp, Cv and gamma",
+    "Cyclic processes, engines and refrigerators",
+    "The second law and the Carnot limit"
+   ],
+   "formulaEntries": 6,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 21,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 17,
+   "pyqApproximate": 1,
+   "pyq2026": 7,
+   "pyq2025": 6,
+   "pyqAdvanced": 4,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-11-12",
+   "title": "Kinetic Theory",
+   "subject": "Physics",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "ktg",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Introduction: the molecular picture",
+    "Molecular nature of matter and Avogadro's number",
+    "Behaviour of gases: the gas laws",
+    "Kinetic theory of an ideal gas",
+    "Law of equipartition of energy",
+    "Specific heat capacities of gases",
+    "Mean free path",
+    "The universal gas constant and Boltzmann's constant",
+    "Connecting the microscopic and macroscopic pictures"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 8,
+   "pyqApproximate": 0,
+   "pyq2026": 6,
+   "pyq2025": 0,
+   "pyqAdvanced": 2,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-11-13",
+   "title": "Oscillations",
+   "subject": "Physics",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "shm",
+     "level": "Extension",
+     "mappedBy": "override"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Periodic and oscillatory motion",
+    "Simple harmonic motion",
+    "SHM as the projection of uniform circular motion",
+    "Velocity and acceleration in SHM",
+    "The force law of SHM",
+    "Energy in SHM",
+    "The spring oscillator",
+    "The simple pendulum",
+    "Damped, forced oscillations and resonance"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 11,
+   "pyqApproximate": 1,
+   "pyq2026": 7,
+   "pyq2025": 1,
+   "pyqAdvanced": 3,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-11-14",
+   "title": "Waves",
+   "subject": "Physics",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "waves",
+     "level": "Extension",
+     "mappedBy": "override"
+    }
+   ],
+   "notesSections": 11,
+   "noteSectionTitles": [
+    "Transverse and longitudinal waves",
+    "The displacement relation for a travelling wave",
+    "Speed of a travelling wave",
+    "Speed of a wave on a string",
+    "Speed of sound in a gas",
+    "Superposition and interference",
+    "Reflection of waves",
+    "Beats",
+    "The Doppler effect",
+    "Standing waves and normal modes",
+    "Normal modes of a string and of air columns"
+   ],
+   "formulaEntries": 20,
+   "questions": 29,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 29,
+    "JEE-level": 0
+   },
+   "pyqRecords": 7,
+   "pyqApproximate": 0,
+   "pyq2026": 2,
+   "pyq2025": 4,
+   "pyqAdvanced": 1,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-12-01",
+   "title": "Electric Charges and Fields",
+   "subject": "Physics",
+   "klass": "12",
+   "packs": [
+    {
+     "id": "electrostatics",
+     "level": "Extension",
+     "mappedBy": "chapterId"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Electric charge and its properties",
+    "Coulomb's law",
+    "Superposition and the electric field",
+    "Field lines and flux",
+    "Gauss's law",
+    "Electric potential and potential energy",
+    "Capacitance",
+    "Capacitors in series and parallel",
+    "Energy stored in a capacitor"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 15,
+   "pyqApproximate": 0,
+   "pyq2026": 8,
+   "pyq2025": 3,
+   "pyqAdvanced": 4,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-12-02",
+   "title": "Electrostatic Potential and Capacitance",
+   "subject": "Physics",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 21,
+   "pyqApproximate": 5,
+   "pyq2026": 9,
+   "pyq2025": 9,
+   "pyqAdvanced": 3,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-12-03",
+   "title": "Current Electricity",
+   "subject": "Physics",
+   "klass": "12",
+   "packs": [
+    {
+     "id": "currentelec",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Electric current and drift velocity",
+    "Resistance and resistivity",
+    "Series and parallel combinations",
+    "EMF, internal resistance and terminal voltage",
+    "Kirchhoff's rules",
+    "Power and energy",
+    "The Wheatstone bridge",
+    "The potentiometer",
+    "Cells in series and parallel"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 13,
+   "pyqApproximate": 1,
+   "pyq2026": 10,
+   "pyq2025": 2,
+   "pyqAdvanced": 1,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-12-04",
+   "title": "Moving Charges and Magnetism",
+   "subject": "Physics",
+   "klass": "12",
+   "packs": [
+    {
+     "id": "magnetic",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Force on a moving charge",
+    "Circular motion of a charge",
+    "Force on a current-carrying conductor",
+    "Field of a straight wire and a loop",
+    "The solenoid",
+    "Ampere's law",
+    "Torque on a current loop",
+    "The moving-coil galvanometer",
+    "Force between parallel wires"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 14,
+   "pyqApproximate": 0,
+   "pyq2026": 11,
+   "pyq2025": 3,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-12-05",
+   "title": "Magnetism and Matter",
+   "subject": "Physics",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 3,
+   "pyqApproximate": 0,
+   "pyq2026": 2,
+   "pyq2025": 1,
+   "pyqAdvanced": 0,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-12-06",
+   "title": "Electromagnetic Induction",
+   "subject": "Physics",
+   "klass": "12",
+   "packs": [
+    {
+     "id": "emi",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Magnetic flux and Faraday's law",
+    "Lenz's law",
+    "Motional emf",
+    "Self-inductance",
+    "Energy stored in an inductor",
+    "Mutual inductance and the transformer",
+    "Eddy currents",
+    "The LC oscillation",
+    "Induced charge and the generator"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 11,
+   "pyqApproximate": 0,
+   "pyq2026": 8,
+   "pyq2025": 1,
+   "pyqAdvanced": 2,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-12-07",
+   "title": "Alternating Current",
+   "subject": "Physics",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 7,
+   "pyqApproximate": 0,
+   "pyq2026": 5,
+   "pyq2025": 0,
+   "pyqAdvanced": 2,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-12-08",
+   "title": "Electromagnetic Waves",
+   "subject": "Physics",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 10,
+   "pyqApproximate": 0,
+   "pyq2026": 8,
+   "pyq2025": 2,
+   "pyqAdvanced": 0,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-12-09",
+   "title": "Ray Optics and Optical Instruments",
+   "subject": "Physics",
+   "klass": "12",
+   "packs": [
+    {
+     "id": "optics",
+     "level": "Extension",
+     "mappedBy": "chapterId"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Reflection at a spherical mirror",
+    "Refraction at a spherical surface",
+    "The thin lens",
+    "Power of a lens",
+    "Total internal reflection",
+    "The prism",
+    "The compound microscope and the telescope",
+    "Dispersion",
+    "Wave optics and interference"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 34,
+   "pyqApproximate": 1,
+   "pyq2026": 15,
+   "pyq2025": 16,
+   "pyqAdvanced": 3,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-12-10",
+   "title": "Wave Optics",
+   "subject": "Physics",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 21,
+   "pyqApproximate": 0,
+   "pyq2026": 11,
+   "pyq2025": 8,
+   "pyqAdvanced": 2,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-12-11",
+   "title": "Dual Nature of Radiation and Matter",
+   "subject": "Physics",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 12,
+   "pyqApproximate": 1,
+   "pyq2026": 7,
+   "pyq2025": 4,
+   "pyqAdvanced": 1,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-12-12",
+   "title": "Atoms",
+   "subject": "Physics",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 12,
+   "pyqApproximate": 0,
+   "pyq2026": 5,
+   "pyq2025": 5,
+   "pyqAdvanced": 2,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-12-13",
+   "title": "Nuclei",
+   "subject": "Physics",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 14,
+   "pyqApproximate": 0,
+   "pyq2026": 6,
+   "pyq2025": 6,
+   "pyqAdvanced": 2,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "phy-12-14",
+   "title": "Semiconductor Electronics: Materials, Devices",
+   "subject": "Physics",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 15,
+   "pyqApproximate": 1,
+   "pyq2026": 11,
+   "pyq2025": 4,
+   "pyqAdvanced": 0,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-11-01",
+   "title": "Some Basic Concepts of Chemistry",
+   "subject": "Chemistry",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "mole",
+     "level": "Foundation",
+     "mappedBy": "chapterId"
+    },
+    {
+     "id": "chemi",
+     "level": "Extension",
+     "mappedBy": "title"
+    },
+    {
+     "id": "moleplus",
+     "level": "JEE-level",
+     "mappedBy": "chapterId"
+    }
+   ],
+   "notesSections": 23,
+   "noteSectionTitles": [
+    "A mole is a counting unit",
+    "Balanced coefficients count mole ratios",
+    "The limiting reagent runs out first",
+    "Molarity uses solution volume",
+    "Empirical formula is the simplest ratio",
+    "Nature of matter and its classification",
+    "Properties of matter and their measurement",
+    "Uncertainty in measurement and significant figures",
+    "Laws of chemical combination",
+    "Dalton's atomic theory",
+    "Atomic and molecular masses",
+    "The mole concept",
+    "Percentage composition, empirical and molecular formula",
+    "Stoichiometry, limiting reagent and concentration",
+    "The mole and Avogadro's number",
+    "Molar mass from a formula",
+    "Stoichiometry from a balanced equation",
+    "The limiting reagent",
+    "Percentage yield",
+    "Empirical and molecular formula",
+    "Concentration and dilution",
+    "Gas volumes at STP",
+    "Percentage composition"
+   ],
+   "formulaEntries": 37,
+   "questions": 48,
+   "questionsByLevel": {
+    "Foundation": 6,
+    "Extension": 21,
+    "JEE-level": 21
+   },
+   "pyqRecords": 39,
+   "pyqApproximate": 6,
+   "pyq2026": 11,
+   "pyq2025": 24,
+   "pyqAdvanced": 4,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-11-02",
+   "title": "Structure of Atom",
+   "subject": "Chemistry",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "atom",
+     "level": "Foundation",
+     "mappedBy": "chapterId"
+    },
+    {
+     "id": "atomstr",
+     "level": "Extension",
+     "mappedBy": "title"
+    },
+    {
+     "id": "atomplus",
+     "level": "JEE-level",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 23,
+   "noteSectionTitles": [
+    "Atomic number fixes the element",
+    "Mass number counts nucleons",
+    "A positive ion has fewer electrons",
+    "Isotopes share protons, not neutrons",
+    "An atomic-mass average is weighted",
+    "Discovery of the sub-atomic particles",
+    "Thomson's model and its failure",
+    "Rutherford's alpha-scattering experiment",
+    "The failure of Rutherford's model and the wave nature of light",
+    "The photoelectric effect",
+    "Atomic spectra and the Rydberg formula",
+    "Bohr's model of the hydrogen atom",
+    "Towards the quantum mechanical model",
+    "The quantum mechanical model and electronic configuration",
+    "Atomic number, mass number and isotopes",
+    "Electronic configuration",
+    "Bohr model energies",
+    "The Rydberg relation",
+    "Quantum numbers",
+    "Orbital capacity",
+    "Ionisation energy and periodic trends",
+    "Atomic and ionic radii",
+    "Electron gain enthalpy and electronegativity"
+   ],
+   "formulaEntries": 36,
+   "questions": 48,
+   "questionsByLevel": {
+    "Foundation": 6,
+    "Extension": 21,
+    "JEE-level": 21
+   },
+   "pyqRecords": 14,
+   "pyqApproximate": 2,
+   "pyq2026": 12,
+   "pyq2025": 2,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-11-03",
+   "title": "Classification of Elements and Periodicity in Properties",
+   "subject": "Chemistry",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "periodic",
+     "level": "Extension",
+     "mappedBy": "chapterId"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Why classify the elements",
+    "Genesis of the periodic classification",
+    "Nomenclature of elements with Z greater than 100",
+    "Electronic configuration and the blocks",
+    "Atomic and ionic radius",
+    "Ionisation enthalpy",
+    "Electron gain enthalpy and electronegativity",
+    "Valence and the periodic trends together",
+    "Exceptions worth naming"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 20,
+   "pyqApproximate": 3,
+   "pyq2026": 13,
+   "pyq2025": 7,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-11-04",
+   "title": "Chemical Bonding and Molecular Structure",
+   "subject": "Chemistry",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "bond",
+     "level": "Foundation",
+     "mappedBy": "chapterId"
+    },
+    {
+     "id": "bondplus",
+     "level": "JEE-level",
+     "mappedBy": "chapterId"
+    }
+   ],
+   "notesSections": 14,
+   "noteSectionTitles": [
+    "Counting valence electrons for a Lewis structure",
+    "Formal charge and resonance",
+    "VSEPR shapes and hybridization",
+    "Bond order and magnetism from molecular orbitals",
+    "Polarity, bond strength and intermolecular forces",
+    "Lewis structures and formal charge",
+    "VSEPR and molecular shape",
+    "Hybridisation",
+    "Bond order from molecular orbital theory",
+    "Dipole moment and polarity",
+    "Bond enthalpy and reaction enthalpy",
+    "Resonance and average bond order",
+    "Lattice enthalpy and Born-Haber",
+    "Polarising power and Fajans rules"
+   ],
+   "formulaEntries": 21,
+   "questions": 41,
+   "questionsByLevel": {
+    "Foundation": 20,
+    "Extension": 0,
+    "JEE-level": 21
+   },
+   "pyqRecords": 23,
+   "pyqApproximate": 5,
+   "pyq2026": 13,
+   "pyq2025": 7,
+   "pyqAdvanced": 3,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-11-05",
+   "title": "Chemical Thermodynamics",
+   "subject": "Chemistry",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "chemthermo",
+     "level": "Extension",
+     "mappedBy": "chapterId"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "System, surroundings and state functions",
+    "Work and the first law",
+    "Enthalpy and heat capacity",
+    "Measuring ΔU and ΔH by calorimetry",
+    "Standard enthalpy of formation and Hess's law",
+    "Bond enthalpy and its limits",
+    "Entropy and the second law",
+    "Gibbs energy and spontaneity",
+    "Putting the signs together"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 16,
+   "pyqApproximate": 3,
+   "pyq2026": 12,
+   "pyq2025": 3,
+   "pyqAdvanced": 1,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-11-06",
+   "title": "Equilibrium",
+   "subject": "Chemistry",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "equil",
+     "level": "Extension",
+     "mappedBy": "title"
+    },
+    {
+     "id": "equilplus",
+     "level": "JEE-level",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 18,
+   "noteSectionTitles": [
+    "Physical equilibrium",
+    "Chemical equilibrium and the law of mass action",
+    "Kp, Kc and the relation between them",
+    "The reaction quotient and the direction of reaction",
+    "Le Chatelier's principle",
+    "Acids and bases: the three definitions",
+    "pH, Ka and Kb",
+    "Common ion effect and buffers",
+    "Solubility product",
+    "The equilibrium constant",
+    "ICE tables",
+    "Kp and Kc",
+    "Reaction quotient",
+    "Le Chatelier's principle",
+    "Weak acids and the degree of dissociation",
+    "pH of a weak acid",
+    "Buffers",
+    "Solubility product"
+   ],
+   "formulaEntries": 32,
+   "questions": 42,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 21
+   },
+   "pyqRecords": 24,
+   "pyqApproximate": 2,
+   "pyq2026": 16,
+   "pyq2025": 7,
+   "pyqAdvanced": 1,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-11-07",
+   "title": "Redox Reactions",
+   "subject": "Chemistry",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "redox",
+     "level": "Extension",
+     "mappedBy": "title"
+    },
+    {
+     "id": "redoxplus",
+     "level": "JEE-level",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 18,
+   "noteSectionTitles": [
+    "The classical idea of oxidation and reduction",
+    "The electron-transfer view",
+    "Oxidation number: the rules",
+    "Calculating oxidation numbers",
+    "Oxidising and reducing agents",
+    "Types of redox reactions",
+    "Balancing by the oxidation-number method",
+    "Balancing by the half-reaction method",
+    "The electrochemical series",
+    "Oxidation number",
+    "Identifying oxidation and reduction",
+    "Balancing by half reactions",
+    "n-factor and equivalent mass",
+    "Electrode potentials and cell EMF",
+    "Redox titrations",
+    "Disproportionation",
+    "Strength of oxidising agents",
+    "Balancing in basic medium"
+   ],
+   "formulaEntries": 32,
+   "questions": 42,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 21
+   },
+   "pyqRecords": 15,
+   "pyqApproximate": 3,
+   "pyq2026": 6,
+   "pyq2025": 5,
+   "pyqAdvanced": 4,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-11-08",
+   "title": "Organic Chemistry: Some Basic Principles and Techniques",
+   "subject": "Chemistry",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "orgbasic",
+     "level": "Extension",
+     "mappedBy": "chapterId"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Tetravalence of carbon and the shapes of simple molecules",
+    "Structural representations",
+    "Classification of organic compounds",
+    "Nomenclature: the IUPAC rules",
+    "Naming alkenes, alkynes and substituted compounds",
+    "Isomerism",
+    "Fission of covalent bonds",
+    "Nucleophiles, electrophiles and electronic effects",
+    "Types of organic reactions"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 27,
+   "pyqApproximate": 12,
+   "pyq2026": 19,
+   "pyq2025": 8,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-11-09",
+   "title": "Hydrocarbons",
+   "subject": "Chemistry",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "hydrocarb",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Classification of hydrocarbons",
+    "Nomenclature and isomerism of alkanes",
+    "Preparation and properties of alkanes",
+    "Alkenes: preparation and electrophilic addition",
+    "Markovnikov's rule and the peroxide effect",
+    "Ozonolysis, hydrogenation and tests for unsaturation",
+    "Alkynes: acidic hydrogen and addition",
+    "Aromatic hydrocarbons and Huckel's rule",
+    "Electrophilic substitution of benzene"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 22,
+   "pyqApproximate": 7,
+   "pyq2026": 16,
+   "pyq2025": 6,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-12-01",
+   "title": "Solutions",
+   "subject": "Chemistry",
+   "klass": "12",
+   "packs": [
+    {
+     "id": "solutions",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Types of solutions and concentration",
+    "Mole fraction and mass percentage",
+    "Solubility of gases and Henry's law",
+    "Raoult's law",
+    "Ideal and non-ideal solutions",
+    "Colligative properties",
+    "Elevation of boiling point and depression of freezing point",
+    "Osmotic pressure",
+    "The van't Hoff factor"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 16,
+   "pyqApproximate": 3,
+   "pyq2026": 9,
+   "pyq2025": 4,
+   "pyqAdvanced": 3,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-12-02",
+   "title": "Electrochemistry",
+   "subject": "Chemistry",
+   "klass": "12",
+   "packs": [
+    {
+     "id": "electrochemistry",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Electrochemical cells",
+    "Cell EMF and its sign",
+    "The Nernst equation",
+    "Gibbs energy and the cell",
+    "The equilibrium constant",
+    "Conductance and conductivity",
+    "Molar conductivity",
+    "Kohlrausch's law",
+    "Faraday's laws of electrolysis"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 15,
+   "pyqApproximate": 2,
+   "pyq2026": 7,
+   "pyq2025": 6,
+   "pyqAdvanced": 2,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-12-03",
+   "title": "Chemical Kinetics",
+   "subject": "Chemistry",
+   "klass": "12",
+   "packs": [
+    {
+     "id": "kinetics",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Rate of reaction",
+    "Rate law and order",
+    "First-order reactions",
+    "Zero-order reactions",
+    "Half-life",
+    "The Arrhenius equation",
+    "Collision theory and the temperature coefficient",
+    "Determining order from experiments",
+    "Units of the rate constant"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 19,
+   "pyqApproximate": 1,
+   "pyq2026": 12,
+   "pyq2025": 6,
+   "pyqAdvanced": 1,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-12-04",
+   "title": "d- and f-Block Elements",
+   "subject": "Chemistry",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 12,
+   "pyqApproximate": 3,
+   "pyq2026": 11,
+   "pyq2025": 0,
+   "pyqAdvanced": 1,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-12-05",
+   "title": "Coordination Compounds",
+   "subject": "Chemistry",
+   "klass": "12",
+   "packs": [
+    {
+     "id": "coordination",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Werner's theory and coordination number",
+    "Oxidation state from the formula",
+    "Nomenclature",
+    "Isomerism",
+    "Crystal field splitting",
+    "Magnetic moment",
+    "Colour and the spectrochemical series",
+    "Stability and the chelate effect",
+    "EAN and the eighteen-electron rule"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 21,
+   "pyqApproximate": 1,
+   "pyq2026": 16,
+   "pyq2025": 2,
+   "pyqAdvanced": 3,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-12-06",
+   "title": "Haloalkanes and Haloarenes",
+   "subject": "Chemistry",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 8,
+   "pyqApproximate": 4,
+   "pyq2026": 8,
+   "pyq2025": 0,
+   "pyqAdvanced": 0,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-12-07",
+   "title": "Alcohols, Phenols and Ethers",
+   "subject": "Chemistry",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 15,
+   "pyqApproximate": 3,
+   "pyq2026": 9,
+   "pyq2025": 5,
+   "pyqAdvanced": 1,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-12-08",
+   "title": "Aldehydes, Ketones and Carboxylic Acids",
+   "subject": "Chemistry",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 15,
+   "pyqApproximate": 7,
+   "pyq2026": 8,
+   "pyq2025": 6,
+   "pyqAdvanced": 1,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-12-09",
+   "title": "Amines",
+   "subject": "Chemistry",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 13,
+   "pyqApproximate": 6,
+   "pyq2026": 10,
+   "pyq2025": 2,
+   "pyqAdvanced": 1,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "che-12-10",
+   "title": "Biomolecules",
+   "subject": "Chemistry",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 22,
+   "pyqApproximate": 1,
+   "pyq2026": 10,
+   "pyq2025": 11,
+   "pyqAdvanced": 1,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-01",
+   "title": "Sets",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "mathsets",
+     "level": "Extension",
+     "mappedBy": "title"
+    },
+    {
+     "id": "mathsetsplus",
+     "level": "JEE-level",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 18,
+   "noteSectionTitles": [
+    "Sets and their representations",
+    "Empty, finite and infinite sets",
+    "Equal sets and subsets",
+    "The power set",
+    "Universal set and Venn diagrams",
+    "Union and intersection",
+    "Difference and complement",
+    "Laws of set algebra",
+    "Counting elements of sets",
+    "Cardinality of two sets",
+    "Two-set survey problems",
+    "Power sets",
+    "Complement and De Morgan's laws",
+    "Subsets of a given size",
+    "Elements from subset counts",
+    "Interval notation for sets",
+    "Counting with a third region",
+    "Difference and symmetric difference"
+   ],
+   "formulaEntries": 32,
+   "questions": 42,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 21
+   },
+   "pyqRecords": 1,
+   "pyqApproximate": 0,
+   "pyq2026": 0,
+   "pyq2025": 1,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-02",
+   "title": "Relations and Functions",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "relfunc",
+     "level": "Extension",
+     "mappedBy": "title"
+    },
+    {
+     "id": "relfuncplus",
+     "level": "JEE-level",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 18,
+   "noteSectionTitles": [
+    "Ordered pairs and the Cartesian product",
+    "Relations: domain, codomain and range",
+    "Counting relations",
+    "Functions: domain, range and codomain",
+    "One-one and onto functions",
+    "Real-valued functions: polynomial, rational, modulus, signum, greatest integer",
+    "Domains with stated conditions",
+    "The algebra of functions",
+    "Reading values off a graph or a rule",
+    "Domain and range",
+    "Composition of functions",
+    "Inverse functions",
+    "Counting relations and functions",
+    "The greatest integer function",
+    "Range of a quadratic",
+    "Algebra of functions",
+    "One to one and onto",
+    "Equality of functions"
+   ],
+   "formulaEntries": 32,
+   "questions": 48,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 27,
+    "JEE-level": 21
+   },
+   "pyqRecords": 18,
+   "pyqApproximate": 3,
+   "pyq2026": 8,
+   "pyq2025": 9,
+   "pyqAdvanced": 1,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-03",
+   "title": "Trigonometric Functions",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "trig",
+     "level": "Foundation",
+     "mappedBy": "chapterId"
+    },
+    {
+     "id": "trigfunc",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 14,
+   "noteSectionTitles": [
+    "Radians measure arc against radius",
+    "Cosine is horizontal; sine is vertical",
+    "Use the quadrant before choosing a sign",
+    "Keep a small exact-value ladder",
+    "Build compound angles without distributing sin",
+    "Angles and the radian measure",
+    "The three ratios and their signs",
+    "Standard values",
+    "Pythagorean and reciprocal identities",
+    "Sum and difference formulae",
+    "Double angle formulae",
+    "General solutions",
+    "Graphs and periodicity",
+    "Reduction to the first quadrant"
+   ],
+   "formulaEntries": 22,
+   "questions": 27,
+   "questionsByLevel": {
+    "Foundation": 6,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 12,
+   "pyqApproximate": 1,
+   "pyq2026": 9,
+   "pyq2025": 2,
+   "pyqAdvanced": 1,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-04",
+   "title": "Principle of Mathematical Induction",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "induction",
+     "level": "Foundation",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Induction proves a whole family at once",
+    "Step 1: the base case",
+    "Step 2: the induction hypothesis",
+    "Step 3: the induction step, from k to k + 1",
+    "Sums of the first n natural numbers, squares and cubes",
+    "Divisibility statements",
+    "Inequalities",
+    "Statements that only hold from some point onward",
+    "Two mistakes that cost marks"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 21,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 0,
+   "pyqApproximate": 0,
+   "pyq2026": 0,
+   "pyq2025": 0,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "EMPTY",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-05",
+   "title": "Complex Numbers and Quadratic Equations",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "quadratic",
+     "level": "Foundation",
+     "mappedBy": "chapterId"
+    },
+    {
+     "id": "complexno",
+     "level": "Extension",
+     "mappedBy": "title"
+    },
+    {
+     "id": "complexnoplus",
+     "level": "JEE-level",
+     "mappedBy": "chapterId"
+    }
+   ],
+   "notesSections": 23,
+   "noteSectionTitles": [
+    "First put the equation in standard form",
+    "Discriminant predicts real crossings",
+    "The vertex organises the whole graph",
+    "Root sums and products save algebra",
+    "A sign chart turns roots into intervals",
+    "The imaginary unit and powers of i",
+    "Algebra of complex numbers",
+    "The conjugate and division",
+    "Modulus of a complex number",
+    "The Argand plane and polar form",
+    "Quadratic equations with a negative discriminant",
+    "Square roots of negative real numbers",
+    "The reciprocal of a complex number",
+    "Reading real and imaginary parts",
+    "Modulus and argument",
+    "Algebra of complex numbers",
+    "Division and rationalising",
+    "Cube roots of unity",
+    "Quadratic equations with complex roots",
+    "Loci and distances",
+    "Powers and De Moivre's theorem",
+    "Real and imaginary parts",
+    "Modulus of a quotient and a product"
+   ],
+   "formulaEntries": 37,
+   "questions": 54,
+   "questionsByLevel": {
+    "Foundation": 6,
+    "Extension": 27,
+    "JEE-level": 21
+   },
+   "pyqRecords": 19,
+   "pyqApproximate": 0,
+   "pyq2026": 14,
+   "pyq2025": 3,
+   "pyqAdvanced": 2,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-06",
+   "title": "Linear Inequalities",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "linineq",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Solving a linear inequality",
+    "Compound inequalities",
+    "Interval notation",
+    "Modulus inequalities",
+    "Inequalities in two variables",
+    "The feasible region",
+    "Integer solutions",
+    "Word problems and constraints",
+    "Graphical reading"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 1,
+   "pyqApproximate": 0,
+   "pyq2026": 1,
+   "pyq2025": 0,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-07",
+   "title": "Permutations and Combinations",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "permcomb",
+     "level": "Foundation",
+     "mappedBy": "chapterId"
+    },
+    {
+     "id": "counting",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 14,
+   "noteSectionTitles": [
+    "Count the choices, then multiply",
+    "Permutations: order matters",
+    "Circular arrangements",
+    "Combinations: order does not matter",
+    "Selections with conditions, and dividing into groups",
+    "The counting principle",
+    "Permutations",
+    "Combinations",
+    "Permutations with repetition",
+    "Combinations with restrictions",
+    "Arrangements in a circle",
+    "Words with repeated letters",
+    "Choosing and arranging together",
+    "When to divide"
+   ],
+   "formulaEntries": 22,
+   "questions": 41,
+   "questionsByLevel": {
+    "Foundation": 20,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 13,
+   "pyqApproximate": 0,
+   "pyq2026": 9,
+   "pyq2025": 4,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-08",
+   "title": "Binomial Theorem",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "binomial",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "The binomial expansion",
+    "Binomial coefficients and Pascal's triangle",
+    "Finding a particular term",
+    "The middle term",
+    "The term independent of x",
+    "Sum of the coefficients",
+    "Coefficients with a multiplier",
+    "Negative signs inside the bracket",
+    "Reading a coefficient off the general term"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 12,
+   "pyqApproximate": 2,
+   "pyq2026": 9,
+   "pyq2025": 2,
+   "pyqAdvanced": 1,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-09",
+   "title": "Sequence and Series",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "seq",
+     "level": "Foundation",
+     "mappedBy": "chapterId"
+    },
+    {
+     "id": "seqseries",
+     "level": "Extension",
+     "mappedBy": "chapterId"
+    }
+   ],
+   "notesSections": 14,
+   "noteSectionTitles": [
+    "An AP grows by a fixed step",
+    "Sums of an AP pair the ends",
+    "A GP multiplies by a fixed ratio",
+    "An infinite GP adds up only when the ratio is small",
+    "AM–GM and the standard sums",
+    "Sequences",
+    "Arithmetic progressions",
+    "Geometric progressions",
+    "The infinite geometric series",
+    "Sums of standard series",
+    "Arithmetic and geometric means",
+    "Choosing the right formula",
+    "Inserting terms",
+    "Recognising a series in disguise"
+   ],
+   "formulaEntries": 21,
+   "questions": 41,
+   "questionsByLevel": {
+    "Foundation": 20,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 26,
+   "pyqApproximate": 1,
+   "pyq2026": 14,
+   "pyq2025": 10,
+   "pyqAdvanced": 2,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-10",
+   "title": "Straight Lines",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "straightline",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Slope of a line",
+    "Forms of the equation of a line",
+    "Intercepts",
+    "Parallel and perpendicular lines",
+    "Angle between two lines",
+    "Distance of a point from a line",
+    "Distance between parallel lines",
+    "Lines through the origin and the axes",
+    "Choosing the right form"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 13,
+   "pyqApproximate": 0,
+   "pyq2026": 7,
+   "pyq2025": 6,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-11",
+   "title": "Conic Sections",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "conics",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "The circle",
+    "The parabola",
+    "The ellipse",
+    "The hyperbola",
+    "Latus rectum",
+    "Eccentricity",
+    "Completing the square",
+    "Position of a point",
+    "Tangents and normals at a point"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 64,
+   "pyqApproximate": 3,
+   "pyq2026": 27,
+   "pyq2025": 31,
+   "pyqAdvanced": 6,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-12",
+   "title": "Introduction to Three-dimensional Geometry",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 0,
+   "pyqApproximate": 0,
+   "pyq2026": 0,
+   "pyq2025": 0,
+   "pyqAdvanced": 0,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "EMPTY",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-13",
+   "title": "Limits and Derivatives",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "limits",
+     "level": "Extension",
+     "mappedBy": "chapterId"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "The idea of a limit",
+    "Algebra of limits",
+    "Indeterminate forms",
+    "Standard trigonometric limits",
+    "Limits at infinity",
+    "The exponential limit",
+    "One-sided limits",
+    "Continuity through limits",
+    "Limits of rational functions with a root"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 6,
+   "pyqApproximate": 0,
+   "pyq2026": 6,
+   "pyq2025": 0,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-14",
+   "title": "Statistics",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "statistics",
+     "level": "Extension",
+     "mappedBy": "override"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Measures of dispersion",
+    "Variance and standard deviation",
+    "The shortcut formula",
+    "Coefficient of variation",
+    "Grouped data",
+    "The median and quartiles",
+    "Combined mean and variance",
+    "Mean deviation",
+    "Comparing two data sets"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 18,
+   "pyqApproximate": 0,
+   "pyq2026": 9,
+   "pyq2025": 7,
+   "pyqAdvanced": 2,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-11-15",
+   "title": "Probability",
+   "subject": "Maths",
+   "klass": "11",
+   "packs": [
+    {
+     "id": "probability",
+     "level": "Extension",
+     "mappedBy": "override"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Random experiments and sample space",
+    "Equally likely outcomes",
+    "The complement",
+    "Addition rule",
+    "Mutually exclusive events",
+    "Independent events",
+    "Counting outcomes",
+    "Selections without replacement",
+    "Reading a probability"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 6,
+   "pyqApproximate": 2,
+   "pyq2026": 6,
+   "pyq2025": 0,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-12-01",
+   "title": "Relations and Functions",
+   "subject": "Maths",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 7,
+   "pyqApproximate": 0,
+   "pyq2026": 4,
+   "pyq2025": 2,
+   "pyqAdvanced": 1,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-12-02",
+   "title": "Inverse Trigonometric Functions",
+   "subject": "Maths",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 9,
+   "pyqApproximate": 1,
+   "pyq2026": 4,
+   "pyq2025": 2,
+   "pyqAdvanced": 3,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-12-03",
+   "title": "Matrices",
+   "subject": "Maths",
+   "klass": "12",
+   "packs": [
+    {
+     "id": "matrices",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Order and equality of matrices",
+    "Addition and scalar multiplication",
+    "Multiplication of matrices",
+    "Transpose and special matrices",
+    "Determinant of a 2 × 2 matrix",
+    "Inverse of a 2 × 2 matrix",
+    "Properties of the determinant",
+    "Singular and non-singular matrices",
+    "Symmetric and skew-symmetric counts"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 22,
+   "pyqApproximate": 0,
+   "pyq2026": 7,
+   "pyq2025": 11,
+   "pyqAdvanced": 4,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-12-04",
+   "title": "Determinants",
+   "subject": "Maths",
+   "klass": "12",
+   "packs": [
+    {
+     "id": "determinants",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "The determinant of a square matrix",
+    "Expansion along a row",
+    "Properties that save work",
+    "Determinant of a product and a transpose",
+    "The adjoint and the inverse",
+    "Area of a triangle by a determinant",
+    "Solving equations by Cramer's rule",
+    "Consistency of a system",
+    "Singular and non-singular matrices"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 13,
+   "pyqApproximate": 2,
+   "pyq2026": 11,
+   "pyq2025": 0,
+   "pyqAdvanced": 2,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-12-05",
+   "title": "Continuity and Differentiability",
+   "subject": "Maths",
+   "klass": "12",
+   "packs": [
+    {
+     "id": "continuity",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Continuity at a point",
+    "One-sided limits and the test",
+    "Finding an unknown from continuity",
+    "Continuity on an interval",
+    "Differentiability",
+    "Algebra of continuous functions",
+    "Standard continuous and differentiable functions",
+    "The derivative from the definition",
+    "Removable and non-removable gaps"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 14,
+   "pyqApproximate": 3,
+   "pyq2026": 8,
+   "pyq2025": 5,
+   "pyqAdvanced": 1,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-12-06",
+   "title": "Applications of Derivatives",
+   "subject": "Maths",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 13,
+   "pyqApproximate": 5,
+   "pyq2026": 7,
+   "pyq2025": 5,
+   "pyqAdvanced": 1,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-12-07",
+   "title": "Integrals",
+   "subject": "Maths",
+   "klass": "12",
+   "packs": [
+    {
+     "id": "integrals",
+     "level": "Extension",
+     "mappedBy": "title"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "The indefinite integral",
+    "Standard forms",
+    "Integration by substitution",
+    "Integration by parts",
+    "The definite integral and the fundamental theorem",
+    "Properties of definite integrals",
+    "Area under a curve",
+    "Area between two curves",
+    "Choosing the method"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 20,
+   "pyqApproximate": 4,
+   "pyq2026": 16,
+   "pyq2025": 4,
+   "pyqAdvanced": 0,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-12-08",
+   "title": "Application of the Integrals",
+   "subject": "Maths",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 19,
+   "pyqApproximate": 1,
+   "pyq2026": 7,
+   "pyq2025": 8,
+   "pyqAdvanced": 4,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-12-09",
+   "title": "Differential Equations",
+   "subject": "Maths",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 19,
+   "pyqApproximate": 0,
+   "pyq2026": 10,
+   "pyq2025": 7,
+   "pyqAdvanced": 2,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-12-10",
+   "title": "Vectors",
+   "subject": "Maths",
+   "klass": "12",
+   "packs": [
+    {
+     "id": "vectors",
+     "level": "Extension",
+     "mappedBy": "chapterId"
+    }
+   ],
+   "notesSections": 9,
+   "noteSectionTitles": [
+    "Vectors and their components",
+    "Magnitude and unit vectors",
+    "The dot product",
+    "The cross product",
+    "Projection and components",
+    "Direction cosines",
+    "The scalar triple product",
+    "Section formula and collinearity",
+    "Work and the angle between vectors"
+   ],
+   "formulaEntries": 16,
+   "questions": 21,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 21,
+    "JEE-level": 0
+   },
+   "pyqRecords": 27,
+   "pyqApproximate": 0,
+   "pyq2026": 11,
+   "pyq2025": 11,
+   "pyqAdvanced": 5,
+   "notesStatus": "present",
+   "formulasStatus": "present",
+   "questionsStatus": "present",
+   "pyqStatus": "present",
+   "coverageStatus": "present",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-12-11",
+   "title": "Three-dimensional Geometry",
+   "subject": "Maths",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 21,
+   "pyqApproximate": 0,
+   "pyq2026": 16,
+   "pyq2025": 3,
+   "pyqAdvanced": 2,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-12-12",
+   "title": "Linear Programming",
+   "subject": "Maths",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 0,
+   "pyqApproximate": 0,
+   "pyq2026": 0,
+   "pyq2025": 0,
+   "pyqAdvanced": 0,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "EMPTY",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  },
+  {
+   "chapterId": "mat-12-13",
+   "title": "Probability",
+   "subject": "Maths",
+   "klass": "12",
+   "packs": [],
+   "notesSections": 0,
+   "noteSectionTitles": [],
+   "formulaEntries": 0,
+   "questions": 0,
+   "questionsByLevel": {
+    "Foundation": 0,
+    "Extension": 0,
+    "JEE-level": 0
+   },
+   "pyqRecords": 9,
+   "pyqApproximate": 0,
+   "pyq2026": 4,
+   "pyq2025": 2,
+   "pyqAdvanced": 3,
+   "notesStatus": "EMPTY",
+   "formulasStatus": "EMPTY",
+   "questionsStatus": "EMPTY",
+   "pyqStatus": "present",
+   "coverageStatus": "EMPTY",
+   "partialReason": null
+  }
+ ]
+}

@@ -1,0 +1,452 @@
+[
+ {
+  "id": "trig-r1",
+  "topic": "Degrees, radians, arc and sector",
+  "stem": "270° in radians is:",
+  "options": [
+   "2π/3",
+   "3π/4",
+   "π/2",
+   "3π/2"
+  ],
+  "answer": 3,
+  "hint1": "Multiply degrees by π/180.",
+  "hint2": "270/180 simplifies to a fraction. Write the angle as that fraction times π.",
+  "solution": "270 x π/180 = 3π/2.",
+  "distractors": [
+   "A: that is 120°",
+   "B: that is 135°",
+   "C: that is 90°"
+  ],
+  "hinglish": "270° radians me kitna hota hai?",
+  "hint1_hi": "Degrees ko π/180 se multiply karo.",
+  "hint2_hi": "270/180 ko simplify karo aur angle ko us fraction x π ki tarah likho.",
+  "solution_hi": "270 x π/180 = 3π/2.",
+  "options_hi": [
+   "2π/3",
+   "3π/4",
+   "π/2",
+   "3π/2"
+  ]
+ },
+ {
+  "id": "trig-r2",
+  "topic": "Degrees, radians, arc and sector",
+  "stem": "7π/6 radians in degrees is:",
+  "options": [
+   "120°",
+   "210°",
+   "150°",
+   "240°"
+  ],
+  "answer": 1,
+  "hint1": "Multiply radians by 180/π.",
+  "hint2": "(7π/6) x (180/π) = 7 x 30.",
+  "solution": "(7π/6) x 180/π = 7 x 30 = 210°.",
+  "distractors": [
+   "A: that is 2π/3",
+   "C: that is 5π/6",
+   "D: that is 4π/3"
+  ],
+  "hinglish": "7π/6 radians degrees me kitna hota hai?",
+  "hint1_hi": "Radians ko 180/π se multiply karo.",
+  "hint2_hi": "(7π/6) x (180/π) = 7 x 30.",
+  "solution_hi": "(7π/6) x 180/π = 7 x 30 = 210°.",
+  "options_hi": [
+   "120°",
+   "210°",
+   "150°",
+   "240°"
+  ]
+ },
+ {
+  "id": "trig-r3",
+  "topic": "Degrees, radians, arc and sector",
+  "stem": "A circle has radius 6 cm. The arc length for a central angle of π/4 rad is:",
+  "options": [
+   "π/4 cm",
+   "6π cm",
+   "3π/2 cm",
+   "3π cm"
+  ],
+  "answer": 2,
+  "hint1": "Use arc length = r times the angle in radians.",
+  "hint2": "Arc = 6 x π/4.",
+  "solution": "Arc length = r θ = 6 x π/4 = 3π/2 cm.",
+  "distractors": [
+   "A: gives the angle without multiplying by r",
+   "B: uses r x π",
+   "D: uses r x π/2"
+  ],
+  "hinglish": "Ek circle ka radius 6 cm hai. π/4 rad ke central angle ka arc length kya hai?",
+  "hint1_hi": "Arc length = r x angle (radians me).",
+  "hint2_hi": "Arc = 6 x π/4.",
+  "solution_hi": "Arc length = r θ = 6 x π/4 = 3π/2 cm.",
+  "options_hi": [
+   "π/4 cm",
+   "6π cm",
+   "3π/2 cm",
+   "3π cm"
+  ]
+ },
+ {
+  "id": "trig-r4",
+  "topic": "Degrees, radians, arc and sector",
+  "stem": "A sector has radius 2 cm and central angle π/2 rad. Its area is:",
+  "options": [
+   "π/2 cm²",
+   "4π cm²",
+   "π cm²",
+   "2π cm²"
+  ],
+  "answer": 2,
+  "hint1": "Area of a sector = (1/2) r² θ with θ in radians.",
+  "hint2": "(1/2) x 4 x π/2.",
+  "solution": "Area = (1/2) x 2² x (π/2) = (1/2) x 4 x π/2 = π cm².",
+  "distractors": [
+   "A: uses (1/2) r θ without squaring r",
+   "B: uses r² x π",
+   "D: forgets the factor 1/2"
+  ],
+  "hinglish": "Ek sector ka radius 2 cm aur central angle π/2 rad hai. Uska area kya hai?",
+  "hint1_hi": "Sector ka area = (1/2) r² θ (θ radians me).",
+  "hint2_hi": "(1/2) x 4 x π/2.",
+  "solution_hi": "Area = (1/2) x 2² x (π/2) = (1/2) x 4 x π/2 = π cm².",
+  "options_hi": [
+   "π/2 cm²",
+   "4π cm²",
+   "π cm²",
+   "2π cm²"
+  ]
+ },
+ {
+  "id": "trig-u1",
+  "topic": "Unit circle values and signs",
+  "stem": "The value of cos 225° is:",
+  "options": [
+   "−√3/2",
+   "−1/2",
+   "−√2/2",
+   "√2/2"
+  ],
+  "answer": 2,
+  "hint1": "Find the quadrant and the reference angle first.",
+  "hint2": "225° is in quadrant III with reference angle 45°. Cosine is negative there.",
+  "solution": "225° = 180° + 45°, quadrant III, where cos is negative. cos 225° = −cos 45° = −√2/2.",
+  "distractors": [
+   "A: uses the 30° value",
+   "B: uses the 60° value",
+   "D: ignores the sign in quadrant III"
+  ],
+  "hinglish": "cos 225° ki value kya hai?",
+  "hint1_hi": "Pehle quadrant aur reference angle nikalo.",
+  "hint2_hi": "225° quadrant III me hai, reference angle 45°. Wahan cosine negative hota hai.",
+  "solution_hi": "225° = 180° + 45°, quadrant III me cos negative. cos 225° = −cos 45° = −√2/2.",
+  "options_hi": [
+   "−√3/2",
+   "−1/2",
+   "−√2/2",
+   "√2/2"
+  ]
+ },
+ {
+  "id": "trig-u2",
+  "topic": "Unit circle values and signs",
+  "stem": "The value of tan 135° is:",
+  "options": [
+   "1",
+   "−1",
+   "−√3",
+   "0"
+  ],
+  "answer": 1,
+  "hint1": "Locate 135° and its reference angle.",
+  "hint2": "135° is in quadrant II with reference angle 45°. Tangent is negative there.",
+  "solution": "135° = 180° − 45°, quadrant II. tan 135° = −tan 45° = −1.",
+  "distractors": [
+   "A: ignores the quadrant II sign",
+   "C: uses the 60° value",
+   "D: confuses with tan 180°"
+  ],
+  "hinglish": "tan 135° ki value kya hai?",
+  "hint1_hi": "135° ko locate karo aur reference angle nikalo.",
+  "hint2_hi": "135° quadrant II me hai, reference angle 45°. Wahan tangent negative hota hai.",
+  "solution_hi": "135° = 180° − 45°, quadrant II. tan 135° = −tan 45° = −1.",
+  "options_hi": [
+   "1",
+   "−1",
+   "−√3",
+   "0"
+  ]
+ },
+ {
+  "id": "trig-u3",
+  "topic": "Unit circle values and signs",
+  "stem": "The value of sin(−30°) is:",
+  "options": [
+   "√3/2",
+   "1/2",
+   "−√3/2",
+   "−1/2"
+  ],
+  "answer": 3,
+  "hint1": "Sine is an odd function.",
+  "hint2": "sin(−θ) = −sin θ.",
+  "solution": "sin(−30°) = −sin 30° = −1/2.",
+  "distractors": [
+   "A: uses sin 60° with no sign",
+   "B: drops the negative sign",
+   "C: uses the sin 60° value with the sign"
+  ],
+  "hinglish": "sin(−30°) ki value kya hai?",
+  "hint1_hi": "Sine ek odd function hai.",
+  "hint2_hi": "sin(−θ) = −sin θ.",
+  "solution_hi": "sin(−30°) = −sin 30° = −1/2.",
+  "options_hi": [
+   "√3/2",
+   "1/2",
+   "−√3/2",
+   "−1/2"
+  ]
+ },
+ {
+  "id": "trig-u4",
+  "topic": "Unit circle values and signs",
+  "stem": "The value of cos 300° is:",
+  "options": [
+   "√3/2",
+   "−1/2",
+   "−√3/2",
+   "1/2"
+  ],
+  "answer": 3,
+  "hint1": "300° is in quadrant IV. What is its reference angle?",
+  "hint2": "Reference angle = 360° − 300° = 60°. Cosine is positive in quadrant IV.",
+  "solution": "cos 300° = cos(360° − 60°) = cos 60° = 1/2.",
+  "distractors": [
+   "A: uses the sin 60° value",
+   "B: puts a negative sign on a positive quadrant IV cosine",
+   "C: uses sin 60° with a negative sign"
+  ],
+  "hinglish": "cos 300° ki value kya hai?",
+  "hint1_hi": "300° quadrant IV me hai. Uska reference angle kya hai?",
+  "hint2_hi": "Reference angle = 360° − 300° = 60°. Quadrant IV me cosine positive hota hai.",
+  "solution_hi": "cos 300° = cos(360° − 60°) = cos 60° = 1/2.",
+  "options_hi": [
+   "√3/2",
+   "−1/2",
+   "−√3/2",
+   "1/2"
+  ]
+ },
+ {
+  "id": "trig-u5",
+  "topic": "Unit circle values and signs",
+  "stem": "If sin θ > 0 and cos θ < 0, the angle θ lies in quadrant:",
+  "options": [
+   "IV",
+   "II",
+   "I",
+   "III"
+  ],
+  "answer": 1,
+  "hint1": "List which quadrants have positive sine.",
+  "hint2": "Sine is positive in I and II. Cosine is negative in II and III.",
+  "solution": "Sine positive gives I or II. Cosine negative gives II or III. Only quadrant II fits both.",
+  "distractors": [
+   "A: sine is negative in quadrant IV",
+   "C: both are positive in quadrant I",
+   "D: sine is negative in quadrant III"
+  ],
+  "hinglish": "Agar sin θ > 0 aur cos θ < 0 ho, to θ kis quadrant me hai?",
+  "hint1_hi": "Pehle dekho kin quadrants me sine positive hota hai.",
+  "hint2_hi": "Sine I aur II me positive hai. Cosine II aur III me negative hai.",
+  "solution_hi": "Sine positive ho to I ya II. Cosine negative ho to II ya III. Dono sirf quadrant II me sahi hain.",
+  "options_hi": [
+   "IV",
+   "II",
+   "I",
+   "III"
+  ]
+ },
+ {
+  "id": "trig-u6",
+  "topic": "Unit circle values and signs",
+  "stem": "sin θ = 5/13 and θ lies in quadrant II. Then cos θ equals:",
+  "options": [
+   "−5/12",
+   "12/13",
+   "−12/13",
+   "13/12"
+  ],
+  "answer": 2,
+  "hint1": "Use sin² θ + cos² θ = 1, then fix the sign from the quadrant.",
+  "hint2": "cos² θ = 1 − 25/169 = 144/169. Cosine is negative in quadrant II.",
+  "solution": "cos² θ = 1 − 25/169 = 144/169, so |cos θ| = 12/13. In quadrant II cosine is negative: cos θ = −12/13.",
+  "distractors": [
+   "A: divides the sides the wrong way",
+   "B: forgets that cosine is negative in quadrant II",
+   "D: gives a value larger than 1"
+  ],
+  "hinglish": "sin θ = 5/13 hai aur θ quadrant II me hai. cos θ kitna hoga?",
+  "hint1_hi": "sin² θ + cos² θ = 1 use karo, phir quadrant se sign tay karo.",
+  "hint2_hi": "cos² θ = 1 − 25/169 = 144/169. Quadrant II me cosine negative hota hai.",
+  "solution_hi": "cos² θ = 1 − 25/169 = 144/169, to |cos θ| = 12/13. Quadrant II me cosine negative hai, isliye cos θ = −12/13.",
+  "options_hi": [
+   "−5/12",
+   "12/13",
+   "−12/13",
+   "13/12"
+  ]
+ },
+ {
+  "id": "trig-i1",
+  "topic": "Identities and double angle",
+  "stem": "If sin θ = 0.6, then cos² θ equals:",
+  "options": [
+   "0.64",
+   "0.36",
+   "0.4",
+   "0.8"
+  ],
+  "answer": 0,
+  "hint1": "Use the Pythagorean identity.",
+  "hint2": "cos² θ = 1 − sin² θ.",
+  "solution": "cos² θ = 1 − 0.6² = 1 − 0.36 = 0.64.",
+  "distractors": [
+   "B: that is sin² θ",
+   "C: subtracts 0.6 instead of 0.36",
+   "D: that is |cos θ|, not its square"
+  ],
+  "hinglish": "Agar sin θ = 0.6 ho, to cos² θ kitna hoga?",
+  "hint1_hi": "Pythagorean identity use karo.",
+  "hint2_hi": "cos² θ = 1 − sin² θ.",
+  "solution_hi": "cos² θ = 1 − 0.6² = 1 − 0.36 = 0.64.",
+  "options_hi": [
+   "0.64",
+   "0.36",
+   "0.4",
+   "0.8"
+  ]
+ },
+ {
+  "id": "trig-i2",
+  "topic": "Identities and double angle",
+  "stem": "If cos θ = 4/5 and θ is in quadrant I, then tan θ equals:",
+  "options": [
+   "3/4",
+   "5/4",
+   "3/5",
+   "4/3"
+  ],
+  "answer": 0,
+  "hint1": "First find sin θ from the identity.",
+  "hint2": "sin θ = 3/5 in quadrant I. tan θ = sin θ / cos θ.",
+  "solution": "sin² θ = 1 − 16/25 = 9/25, so sin θ = 3/5 in quadrant I. tan θ = (3/5)/(4/5) = 3/4.",
+  "distractors": [
+   "B: that is sec θ",
+   "C: that is sin θ",
+   "D: inverts the ratio (cot θ)"
+  ],
+  "hinglish": "Agar cos θ = 4/5 aur θ quadrant I me ho, to tan θ kitna hoga?",
+  "hint1_hi": "Pehle identity se sin θ nikalo.",
+  "hint2_hi": "Quadrant I me sin θ = 3/5. tan θ = sin θ / cos θ.",
+  "solution_hi": "sin² θ = 1 − 16/25 = 9/25, to quadrant I me sin θ = 3/5. tan θ = (3/5)/(4/5) = 3/4.",
+  "options_hi": [
+   "3/4",
+   "5/4",
+   "3/5",
+   "4/3"
+  ]
+ },
+ {
+  "id": "trig-i3",
+  "topic": "Identities and double angle",
+  "stem": "If sin θ = 3/5 and cos θ = 4/5, then sin 2θ equals:",
+  "options": [
+   "24/25",
+   "6/5",
+   "7/25",
+   "12/25"
+  ],
+  "answer": 0,
+  "hint1": "Recall the double-angle formula for sine.",
+  "hint2": "sin 2θ = 2 sin θ cos θ.",
+  "solution": "sin 2θ = 2 x (3/5) x (4/5) = 24/25.",
+  "distractors": [
+   "B: that is 2 sin θ, doubling sin θ only",
+   "C: that is cos 2θ = 16/25 − 9/25",
+   "D: forgets the factor 2"
+  ],
+  "hinglish": "Agar sin θ = 3/5 aur cos θ = 4/5 ho, to sin 2θ kitna hoga?",
+  "hint1_hi": "Sine ka double-angle formula yaad karo.",
+  "hint2_hi": "sin 2θ = 2 sin θ cos θ.",
+  "solution_hi": "sin 2θ = 2 x (3/5) x (4/5) = 24/25.",
+  "options_hi": [
+   "24/25",
+   "6/5",
+   "7/25",
+   "12/25"
+  ]
+ },
+ {
+  "id": "trig-i4",
+  "topic": "Identities and double angle",
+  "stem": "The period of y = sin 2x is:",
+  "options": [
+   "π/2",
+   "π",
+   "2π",
+   "4π"
+  ],
+  "answer": 1,
+  "hint1": "sin x has period 2π. How does the factor 2 change that?",
+  "hint2": "Period = 2π divided by the coefficient of x.",
+  "solution": "Period = 2π / 2 = π.",
+  "distractors": [
+   "A: divides by 4 instead of 2",
+   "C: that is the period of sin x",
+   "D: multiplies instead of divides"
+  ],
+  "hinglish": "y = sin 2x ka period kya hai?",
+  "hint1_hi": "sin x ka period 2π hai. Factor 2 isse kaise badalta hai?",
+  "hint2_hi": "Period = 2π ko x ke coefficient se divide karo.",
+  "solution_hi": "Period = 2π / 2 = π.",
+  "options_hi": [
+   "π/2",
+   "π",
+   "2π",
+   "4π"
+  ]
+ },
+ {
+  "id": "trig-i5",
+  "topic": "Identities and double angle",
+  "stem": "The exact value of cos 15° is:",
+  "options": [
+   "(√6 + √2)/4",
+   "√3/2",
+   "(√6 − √2)/4",
+   "(√3 + 1)/2"
+  ],
+  "answer": 0,
+  "hint1": "Write 15° as 45° − 30° and use the cosine difference formula.",
+  "hint2": "cos(A − B) = cos A cos B + sin A sin B.",
+  "solution": "cos 15° = cos 45° cos 30° + sin 45° sin 30° = (√2/2)(√3/2) + (√2/2)(1/2) = (√6 + √2)/4.",
+  "distractors": [
+   "B: that is cos 30°",
+   "C: that is sin 15°",
+   "D: that is about 1.37, which is more than 1, so it cannot be a cosine"
+  ],
+  "hinglish": "cos 15° ki exact value kya hai?",
+  "hint1_hi": "15° ko 45° − 30° likho aur cosine difference formula lagao.",
+  "hint2_hi": "cos(A − B) = cos A cos B + sin A sin B.",
+  "solution_hi": "cos 15° = cos 45° cos 30° + sin 45° sin 30° = (√2/2)(√3/2) + (√2/2)(1/2) = (√6 + √2)/4.",
+  "options_hi": [
+   "(√6 + √2)/4",
+   "√3/2",
+   "(√6 − √2)/4",
+   "(√3 + 1)/2"
+  ]
+ }
+]

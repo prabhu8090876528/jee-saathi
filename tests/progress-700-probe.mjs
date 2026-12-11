@@ -1,0 +1,24 @@
+/* Batch 700 step 1 — progress rows 266-284, real actions. */
+import puppeteer from 'puppeteer-core';
+import { serve } from './server.mjs';
+import fs from 'fs'; import os from 'os'; import path from 'path';
+const ROOT=process.argv[2]||'/scratch/work/l70'; const PAGE=process.argv[3]||'candidate.html';
+const { srv, port } = await serve(ROOT);
+const b=await puppeteer.launch({executablePath:'/usr/local/bin/chromium',headless:true,userDataDir:fs.mkdtempSync(path.join(os.tmpdir(),'p700-')),args:['--no-sandbox','--disable-dev-shm-usage']});
+const p=await b.newPage(); await p.setViewport({width:390,height:900});
+await p.evaluateOnNewDocument(()=>{try{localStorage.setItem('jee-saathi-onboarding-v1',JSON.stringify({done:true,skipped:true,year:2028,cls:'11',at:'x'}));}catch(e){}});
+const visit=async(r)=>{await p.goto(`http://127.0.0.1:${port}/${PAGE}${r}`,{waitUntil:'domcontentloaded'});await new Promise(x=>setTimeout(x,3300));return p.evaluate(()=>({route:location.hash,text:(document.querySelector('#content')||document.body).innerText.slice(0,300)}));};
+const today=await visit('#today');
+console.log('TODAY route:',today.route);
+console.log('TODAY shows:',JSON.stringify(today.text.slice(0,180)));
+const keys=await p.evaluate(()=>Object.keys(state).filter(k=>/focus|timer|attempts|revision|testHistory/i.test(k)));
+console.log('KEYS:',JSON.stringify(keys));
+const focus=await p.evaluate(()=>({map:state.focus||{}, today:(typeof today==='function')?today():null, sample:Object.entries(state.focus||{}).slice(0,3)}));
+console.log('FOCUS STORE:',JSON.stringify(focus));
+const cov=await visit('#coverage');
+console.log('COVERAGE shows:',JSON.stringify(cov.text.slice(0,140)));
+const lib=await visit('#library');
+console.log('LIBRARY shows:',JSON.stringify(lib.text.slice(0,120)));
+const ch=await visit('#chapter/phy-11-01');
+console.log('CHAPTER shows:',JSON.stringify(ch.text.slice(0,120)));
+await b.close(); srv.close();
