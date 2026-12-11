@@ -123,3 +123,8 @@ the identical TOTAL, so none of them comes from this batch:
 
 Not touched: PACK_PIN (byte-identical: 7e73e538...f308), pack-content.json (sha256 unchanged),
 the look, the free plan. No deploy, no publish, no plan sync, no push to main.
+
+One more note on tools/build-all.mjs: FIX-757 added a guard so a workset without sw.js can still
+rebuild. That guard is kept here. This workset has sw.js, so the guarded branch is not taken and
+the split build is the same either way; keeping it means an incomplete workset cannot abort the
+build again.
