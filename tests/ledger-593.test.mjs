@@ -77,8 +77,13 @@ check(row('phy-11-14').packs.some(p => p.id === 'waves'), 'Waves now holds the w
 check(row('mat-11-14').packs.some(p => p.id === 'statistics'), 'Statistics now holds the statistics pack');
 check(row('mat-11-15').packs.some(p => p.id === 'probability'), 'Probability now holds the probability pack');
 check(row('phy-11-02').questions === 46, `Motion in a Straight Line now holds the motion pack (${row('phy-11-02').questions} questions)`);
-check(row('phy-11-02').coverageStatus === 'partial', 'Motion is marked partial because its own scope says it is not a complete chapter');
-check(fresh.chapters.filter(c => c.coverageStatus === 'partial').length === 1, 'only the pack whose scope says so is marked partial');
+/* batch 758: phy-11-02 was brought to full coverage, so nothing is partial any more and the
+   Motion row must say so. The derivation is unchanged: the status still follows the pack's scope. */
+check(row('phy-11-02').coverageStatus === 'present', 'Motion is marked present: its scope no longer says it is not a complete chapter');
+check(row('phy-11-02').partialReason === null, 'Motion carries no partial reason', String(row('phy-11-02').partialReason));
+check(row('phy-11-02').notesSections >= 12 && row('phy-11-02').formulaEntries >= 18, 'Motion has at least 12 notes and 18 formulas', `${row('phy-11-02').notesSections}/${row('phy-11-02').formulaEntries}`);
+check(fresh.chapters.filter(c => c.coverageStatus === 'partial').length === 0, 'no chapter is marked partial any more');
+check(fresh.chapters.every(c => c.coverageStatus === 'EMPTY' || c.coverageStatus === 'present' || c.coverageStatus === 'partial'), 'every chapter has a known coverage status');
 fs.unlinkSync(tmp);
 console.log(`\nTOTAL ${pass + fail}  PASS ${pass}  FAIL ${fail}`);
 process.exit(fail ? 1 : 0);

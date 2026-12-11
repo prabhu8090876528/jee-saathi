@@ -59,6 +59,23 @@ function mapPack(p) {
 const PACK_MAP = {};
 PACKS.forEach(p => { PACK_MAP[p.id] = mapPack(p); });
 const base = p => PACK_MAP[p.id].id;
+/* batch 758: phy-11-02 reached full coverage. Its syllabus sub-topics are checked against its own
+   questions, and any sub-topic with no question is NAMED in the ledger note instead of being
+   filled with an invented question. The check is derived, so it stays true if questions arrive. */
+const SYLLABUS_SUBTOPICS = [
+  { name: 'relative velocity in one dimension', re: /relativ|seen from|approach|overtak|closing/i },
+  { name: 'free fall under gravity', re: /free fall|dropped|thrown|gravity|9\.8/i },
+  { name: 'stopping distance and reaction time', re: /stop|brak|reaction/i },
+  { name: 'displacement in the nth second', re: /nth second/i }
+];
+function coverageNote(c, packs) {
+  if (c.id !== 'phy-11-02') return null;
+  const stems = packs.flatMap(p => (p.questions || []).map(q => String(q[0])));
+  const missing = SYLLABUS_SUBTOPICS.filter(t => !stems.some(s => t.re.test(s))).map(t => t.name);
+  return missing.length
+    ? 'Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: ' + missing.join('; ') + '.'
+    : 'Notes, formulas and questions cover the whole NTA 2026 chapter.';
+}
 const rows = real.map(c => {
   const packs = PACKS.filter(p => base(p) === c.id);
   const partial = packs.some(p => /not a complete/i.test(String(p.scope || '')));
@@ -89,7 +106,8 @@ const rows = real.map(c => {
     questionsStatus: questions ? 'present' : 'EMPTY',
     pyqStatus: (pyq.length + pyq25ok.length + advOk.length) ? 'present' : 'EMPTY',
     coverageStatus: packs.length ? (partial ? 'partial' : 'present') : 'EMPTY',
-    partialReason: partial ? 'The pack\u2019s own scope note says it is not a complete chapter.' : null
+    partialReason: partial ? 'The pack\u2019s own scope note says it is not a complete chapter.' : null,
+    ...(coverageNote(c, packs) ? { coverageNote: coverageNote(c, packs) } : {})
   };
 });
 const other = PYQ.filter(q => !real.some(c => c.id === q.chap));

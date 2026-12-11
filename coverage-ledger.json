@@ -9,8 +9,8 @@
   "chaptersWithFormulas": 51,
   "chaptersWithQuestions": 51,
   "chaptersWithPyq": 72,
-  "notesSections": 584,
-  "formulaEntries": 987,
+  "notesSections": 591,
+  "formulaEntries": 1000,
   "questions": 1408,
   "pyqRecords": 1155,
   "pyq2026": 662,
@@ -22,7 +22,7 @@
   "pyqAdvancedUncertainNotCounted": 15,
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 51,
-  "chaptersPartial": 1,
+  "chaptersPartial": 0,
   "packsTotal": 68,
   "packsMappedByOverride": 5,
   "packsMappedByTitle": 40,
@@ -100,15 +100,22 @@
      "mappedBy": "override"
     }
    ],
-   "notesSections": 5,
+   "notesSections": 12,
    "noteSectionTitles": [
     "Position is an address, not a journey",
     "A slope tells you how fast position changes",
     "Acceleration is not another word for slowing",
     "Area counts displacement, including its sign",
-    "Use the constant-a toolkit only when a is constant"
+    "Use the constant-a toolkit only when a is constant",
+    "Speed is a magnitude, velocity carries a sign",
+    "Average velocity shrinks to instantaneous velocity",
+    "Uniform motion: a flat v–t line and a straight x–t line",
+    "Free fall: one value of g, one sign convention",
+    "Relative velocity in one dimension",
+    "Stopping distance is thinking distance plus braking distance",
+    "Variable acceleration: slope and area do the work"
    ],
-   "formulaEntries": 5,
+   "formulaEntries": 18,
    "questions": 46,
    "questionsByLevel": {
     "Foundation": 46,
@@ -124,8 +131,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter."
+   "coverageStatus": "present",
+   "partialReason": null,
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: relative velocity in one dimension; free fall under gravity; stopping distance and reaction time; displacement in the nth second."
   },
   {
    "chapterId": "phy-11-03",

@@ -1,0 +1,9455 @@
+[
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 1,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-09",
+"ans": 3,
+"stem": "img/s26_0204_1_q01_s0.webp",
+"opts": [
+"img/s26_0204_1_q01_o1.webp",
+"img/s26_0204_1_q01_o2.webp",
+"img/s26_0204_1_q01_o3.webp",
+"img/s26_0204_1_q01_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 2,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-05",
+"ans": 4,
+"stem": "img/s26_0204_1_q02_s0.webp",
+"opts": [
+"img/s26_0204_1_q02_o1.webp",
+"img/s26_0204_1_q02_o2.webp",
+"img/s26_0204_1_q02_o3.webp",
+"img/s26_0204_1_q02_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 3,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-04",
+"ans": 2,
+"stem": "img/s26_0204_1_q03_s0.webp",
+"opts": [
+"img/s26_0204_1_q03_o1.webp",
+"img/s26_0204_1_q03_o2.webp",
+"img/s26_0204_1_q03_o3.webp",
+"img/s26_0204_1_q03_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 4,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-03",
+"ans": 2,
+"stem": "img/s26_0204_1_q04_s0.webp",
+"opts": [
+"img/s26_0204_1_q04_o1.webp",
+"img/s26_0204_1_q04_o2.webp",
+"img/s26_0204_1_q04_o3.webp",
+"img/s26_0204_1_q04_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 5,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-09",
+"ans": 2,
+"stem": "img/s26_0204_1_q05_s0.webp",
+"opts": [
+"img/s26_0204_1_q05_o1.webp",
+"img/s26_0204_1_q05_o2.webp",
+"img/s26_0204_1_q05_o3.webp",
+"img/s26_0204_1_q05_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 6,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-07",
+"ans": 3,
+"stem": "img/s26_0204_1_q06_s0.webp",
+"opts": [
+"img/s26_0204_1_q06_o1.webp",
+"img/s26_0204_1_q06_o2.webp",
+"img/s26_0204_1_q06_o3.webp",
+"img/s26_0204_1_q06_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 7,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-08",
+"ans": 2,
+"stem": "img/s26_0204_1_q07_s0.webp",
+"opts": [
+"img/s26_0204_1_q07_o1.webp",
+"img/s26_0204_1_q07_o2.webp",
+"img/s26_0204_1_q07_o3.webp",
+"img/s26_0204_1_q07_o4.webp"
+],
+"chap_uncertain": "OCR garbled, binomial-coefficient counting guessed"
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 8,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-14",
+"ans": 3,
+"stem": "img/s26_0204_1_q08_s0.webp",
+"opts": [
+"img/s26_0204_1_q08_o1.webp",
+"img/s26_0204_1_q08_o2.webp",
+"img/s26_0204_1_q08_o3.webp",
+"img/s26_0204_1_q08_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 9,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-10",
+"ans": 3,
+"stem": "img/s26_0204_1_q09_s0.webp",
+"opts": [
+"img/s26_0204_1_q09_o1.webp",
+"img/s26_0204_1_q09_o2.webp",
+"img/s26_0204_1_q09_o3.webp",
+"img/s26_0204_1_q09_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 10,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 4,
+"stem": "img/s26_0204_1_q10_s0.webp",
+"opts": [
+"img/s26_0204_1_q10_o1.webp",
+"img/s26_0204_1_q10_o2.webp",
+"img/s26_0204_1_q10_o3.webp",
+"img/s26_0204_1_q10_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 11,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-03",
+"ans": 1,
+"stem": "img/s26_0204_1_q11_s0.webp",
+"opts": [
+"img/s26_0204_1_q11_o1.webp",
+"img/s26_0204_1_q11_o2.webp",
+"img/s26_0204_1_q11_o3.webp",
+"img/s26_0204_1_q11_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 12,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-03",
+"ans": 4,
+"stem": "img/s26_0204_1_q12_s0.webp",
+"opts": [
+"img/s26_0204_1_q12_o1.webp",
+"img/s26_0204_1_q12_o2.webp",
+"img/s26_0204_1_q12_o3.webp",
+"img/s26_0204_1_q12_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 13,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 3,
+"stem": "img/s26_0204_1_q13_s0.webp",
+"opts": [
+"img/s26_0204_1_q13_o1.webp",
+"img/s26_0204_1_q13_o2.webp",
+"img/s26_0204_1_q13_o3.webp",
+"img/s26_0204_1_q13_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 14,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-10",
+"ans": 3,
+"stem": "img/s26_0204_1_q14_s0.webp",
+"opts": [
+"img/s26_0204_1_q14_o1.webp",
+"img/s26_0204_1_q14_o2.webp",
+"img/s26_0204_1_q14_o3.webp",
+"img/s26_0204_1_q14_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 15,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 3,
+"stem": "img/s26_0204_1_q15_s0.webp",
+"opts": [
+"img/s26_0204_1_q15_o1.webp",
+"img/s26_0204_1_q15_o2.webp",
+"img/s26_0204_1_q15_o3.webp",
+"img/s26_0204_1_q15_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 16,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-13",
+"ans": 2,
+"stem": "img/s26_0204_1_q16_s0.webp",
+"opts": [
+"img/s26_0204_1_q16_o1.webp",
+"img/s26_0204_1_q16_o2.webp",
+"img/s26_0204_1_q16_o3.webp",
+"img/s26_0204_1_q16_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 17,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-09",
+"ans": 3,
+"stem": "img/s26_0204_1_q17_s0.webp",
+"opts": [
+"img/s26_0204_1_q17_o1.webp",
+"img/s26_0204_1_q17_o2.webp",
+"img/s26_0204_1_q17_o3.webp",
+"img/s26_0204_1_q17_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 18,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-06",
+"ans": 3,
+"stem": "img/s26_0204_1_q18_s0.webp",
+"opts": [
+"img/s26_0204_1_q18_o1.webp",
+"img/s26_0204_1_q18_o2.webp",
+"img/s26_0204_1_q18_o3.webp",
+"img/s26_0204_1_q18_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 19,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": 2,
+"stem": "img/s26_0204_1_q19_s0.webp",
+"opts": [
+"img/s26_0204_1_q19_o1.webp",
+"img/s26_0204_1_q19_o2.webp",
+"img/s26_0204_1_q19_o3.webp",
+"img/s26_0204_1_q19_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 20,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-09",
+"ans": 4,
+"stem": "img/s26_0204_1_q20_s0.webp",
+"opts": [
+"img/s26_0204_1_q20_o1.webp",
+"img/s26_0204_1_q20_o2.webp",
+"img/s26_0204_1_q20_o3.webp",
+"img/s26_0204_1_q20_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 21,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-02",
+"ans": "4",
+"stem": "img/s26_0204_1_q21_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 22,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-09",
+"ans": "91",
+"stem": "img/s26_0204_1_q22_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 23,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-15",
+"ans": "81",
+"stem": "img/s26_0204_1_q23_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 24,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": "8",
+"stem": "img/s26_0204_1_q24_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 25,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": "192",
+"stem": "img/s26_0204_1_q25_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 26,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-01",
+"ans": 2,
+"stem": "img/s26_0204_1_q26_s0.webp",
+"opts": [
+"img/s26_0204_1_q26_o1.webp",
+"img/s26_0204_1_q26_o2.webp",
+"img/s26_0204_1_q26_o3.webp",
+"img/s26_0204_1_q26_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 27,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-01",
+"ans": 2,
+"stem": "img/s26_0204_1_q27_s0.webp",
+"opts": [
+"img/s26_0204_1_q27_o1.webp",
+"img/s26_0204_1_q27_o2.webp",
+"img/s26_0204_1_q27_o3.webp",
+"img/s26_0204_1_q27_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 28,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-03",
+"ans": 2,
+"stem": "img/s26_0204_1_q28_s0.webp",
+"opts": [
+"img/s26_0204_1_q28_o1.webp",
+"img/s26_0204_1_q28_o2.webp",
+"img/s26_0204_1_q28_o3.webp",
+"img/s26_0204_1_q28_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 29,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-03",
+"ans": 4,
+"stem": "img/s26_0204_1_q29_s0.webp",
+"opts": [
+"img/s26_0204_1_q29_o1.webp",
+"img/s26_0204_1_q29_o2.webp",
+"img/s26_0204_1_q29_o3.webp",
+"img/s26_0204_1_q29_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 30,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-07",
+"ans": 2,
+"stem": "img/s26_0204_1_q30_s0.webp",
+"opts": [
+"img/s26_0204_1_q30_o1.webp",
+"img/s26_0204_1_q30_o2.webp",
+"img/s26_0204_1_q30_o3.webp",
+"img/s26_0204_1_q30_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 31,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-06",
+"ans": 3,
+"stem": "img/s26_0204_1_q31_s0.webp",
+"opts": [
+"img/s26_0204_1_q31_o1.webp",
+"img/s26_0204_1_q31_o2.webp",
+"img/s26_0204_1_q31_o3.webp",
+"img/s26_0204_1_q31_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 32,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-02",
+"ans": 2,
+"stem": "img/s26_0204_1_q32_s0.webp",
+"opts": [
+"img/s26_0204_1_q32_o1.webp",
+"img/s26_0204_1_q32_o2.webp",
+"img/s26_0204_1_q32_o3.webp",
+"img/s26_0204_1_q32_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 33,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-11",
+"ans": 4,
+"stem": "img/s26_0204_1_q33_s0.webp",
+"opts": [
+"img/s26_0204_1_q33_o1.webp",
+"img/s26_0204_1_q33_o2.webp",
+"img/s26_0204_1_q33_o3.webp",
+"img/s26_0204_1_q33_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 34,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-02",
+"ans": 4,
+"stem": "img/s26_0204_1_q34_s0.webp",
+"opts": [
+"img/s26_0204_1_q34_o1.webp",
+"img/s26_0204_1_q34_o2.webp",
+"img/s26_0204_1_q34_o3.webp",
+"img/s26_0204_1_q34_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 35,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-14",
+"ans": 4,
+"stem": "img/s26_0204_1_q35_s0.webp",
+"opts": [
+"img/s26_0204_1_q35_o1.webp",
+"img/s26_0204_1_q35_o2.webp",
+"img/s26_0204_1_q35_o3.webp",
+"img/s26_0204_1_q35_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 36,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-01",
+"ans": 2,
+"stem": "img/s26_0204_1_q36_s0.webp",
+"opts": [
+"img/s26_0204_1_q36_o1.webp",
+"img/s26_0204_1_q36_o2.webp",
+"img/s26_0204_1_q36_o3.webp",
+"img/s26_0204_1_q36_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 37,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-14",
+"ans": 2,
+"stem": "img/s26_0204_1_q37_s0.webp",
+"opts": [
+"img/s26_0204_1_q37_o1.webp",
+"img/s26_0204_1_q37_o2.webp",
+"img/s26_0204_1_q37_o3.webp",
+"img/s26_0204_1_q37_o4.webp"
+],
+"chap_uncertain": "logic-gate-like waveform question, OCR garbled"
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 38,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-06",
+"ans": 1,
+"stem": "img/s26_0204_1_q38_s0.webp",
+"opts": [
+"img/s26_0204_1_q38_o1.webp",
+"img/s26_0204_1_q38_o2.webp",
+"img/s26_0204_1_q38_o3.webp",
+"img/s26_0204_1_q38_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 39,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-04",
+"ans": 1,
+"stem": "img/s26_0204_1_q39_s0.webp",
+"opts": [
+"img/s26_0204_1_q39_o1.webp",
+"img/s26_0204_1_q39_o2.webp",
+"img/s26_0204_1_q39_o3.webp",
+"img/s26_0204_1_q39_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 40,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": 2,
+"stem": "img/s26_0204_1_q40_s0.webp",
+"opts": [
+"img/s26_0204_1_q40_o1.webp",
+"img/s26_0204_1_q40_o2.webp",
+"img/s26_0204_1_q40_o3.webp",
+"img/s26_0204_1_q40_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 41,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": 1,
+"stem": "img/s26_0204_1_q41_s0.webp",
+"opts": [
+"img/s26_0204_1_q41_o1.webp",
+"img/s26_0204_1_q41_o2.webp",
+"img/s26_0204_1_q41_o3.webp",
+"img/s26_0204_1_q41_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 42,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-11",
+"ans": 2,
+"stem": "img/s26_0204_1_q42_s0.webp",
+"opts": [
+"img/s26_0204_1_q42_o1.webp",
+"img/s26_0204_1_q42_o2.webp",
+"img/s26_0204_1_q42_o3.webp",
+"img/s26_0204_1_q42_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 43,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-08",
+"ans": 1,
+"stem": "img/s26_0204_1_q43_s0.webp",
+"opts": [
+"img/s26_0204_1_q43_o1.webp",
+"img/s26_0204_1_q43_o2.webp",
+"img/s26_0204_1_q43_o3.webp",
+"img/s26_0204_1_q43_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 44,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-12",
+"ans": 3,
+"stem": "img/s26_0204_1_q44_s0.webp",
+"opts": [
+"img/s26_0204_1_q44_o1.webp",
+"img/s26_0204_1_q44_o2.webp",
+"img/s26_0204_1_q44_o3.webp",
+"img/s26_0204_1_q44_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 45,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-09",
+"ans": 2,
+"stem": "img/s26_0204_1_q45_s0.webp",
+"opts": [
+"img/s26_0204_1_q45_o1.webp",
+"img/s26_0204_1_q45_o2.webp",
+"img/s26_0204_1_q45_o3.webp",
+"img/s26_0204_1_q45_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 46,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-10",
+"ans": "36",
+"stem": "img/s26_0204_1_q46_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 47,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-11",
+"ans": "120",
+"stem": "img/s26_0204_1_q47_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 48,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-04",
+"ans": "171",
+"stem": "img/s26_0204_1_q48_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 49,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-08",
+"ans": "3",
+"stem": "img/s26_0204_1_q49_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 50,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-09",
+"ans": "387",
+"stem": "img/s26_0204_1_q50_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 51,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-01",
+"ans": 4,
+"stem": "img/s26_0204_1_q51_s0.webp",
+"opts": [
+"img/s26_0204_1_q51_o1.webp",
+"img/s26_0204_1_q51_o2.webp",
+"img/s26_0204_1_q51_o3.webp",
+"img/s26_0204_1_q51_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 52,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-02",
+"ans": 3,
+"stem": "img/s26_0204_1_q52_s0.webp",
+"opts": [
+"img/s26_0204_1_q52_o1.webp",
+"img/s26_0204_1_q52_o2.webp",
+"img/s26_0204_1_q52_o3.webp",
+"img/s26_0204_1_q52_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 53,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-04",
+"ans": 3,
+"stem": "img/s26_0204_1_q53_s0.webp",
+"opts": [
+"img/s26_0204_1_q53_o1.webp",
+"img/s26_0204_1_q53_o2.webp",
+"img/s26_0204_1_q53_o3.webp",
+"img/s26_0204_1_q53_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 54,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-05",
+"ans": 4,
+"stem": "img/s26_0204_1_q54_s0.webp",
+"opts": [
+"img/s26_0204_1_q54_o1.webp",
+"img/s26_0204_1_q54_o2.webp",
+"img/s26_0204_1_q54_o3.webp",
+"img/s26_0204_1_q54_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 55,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-01",
+"ans": 4,
+"stem": "img/s26_0204_1_q55_s0.webp",
+"opts": [
+"img/s26_0204_1_q55_o1.webp",
+"img/s26_0204_1_q55_o2.webp",
+"img/s26_0204_1_q55_o3.webp",
+"img/s26_0204_1_q55_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 56,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": 4,
+"stem": "img/s26_0204_1_q56_s0.webp",
+"opts": [
+"img/s26_0204_1_q56_o1.webp",
+"img/s26_0204_1_q56_o2.webp",
+"img/s26_0204_1_q56_o3.webp",
+"img/s26_0204_1_q56_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 57,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-02",
+"ans": 1,
+"stem": "img/s26_0204_1_q57_s0.webp",
+"opts": [
+"img/s26_0204_1_q57_o1.webp",
+"img/s26_0204_1_q57_o2.webp",
+"img/s26_0204_1_q57_o3.webp",
+"img/s26_0204_1_q57_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 58,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-03",
+"ans": 2,
+"stem": "img/s26_0204_1_q58_s0.webp",
+"opts": [
+"img/s26_0204_1_q58_o1.webp",
+"img/s26_0204_1_q58_o2.webp",
+"img/s26_0204_1_q58_o3.webp",
+"img/s26_0204_1_q58_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 59,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-03",
+"ans": 4,
+"stem": "img/s26_0204_1_q59_s0.webp",
+"opts": [
+"img/s26_0204_1_q59_o1.webp",
+"img/s26_0204_1_q59_o2.webp",
+"img/s26_0204_1_q59_o3.webp",
+"img/s26_0204_1_q59_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 60,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-07",
+"ans": 1,
+"stem": "img/s26_0204_1_q60_s0.webp",
+"opts": [
+"img/s26_0204_1_q60_o1.webp",
+"img/s26_0204_1_q60_o2.webp",
+"img/s26_0204_1_q60_o3.webp",
+"img/s26_0204_1_q60_o4.webp"
+],
+"chap_uncertain": "halogen oxidising power / layer test - p-block not in NTA-2026 75-chapter list, mapped to Redox"
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 61,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-07",
+"ans": 1,
+"stem": "img/s26_0204_1_q61_s0.webp",
+"opts": [
+"img/s26_0204_1_q61_o1.webp",
+"img/s26_0204_1_q61_o2.webp",
+"img/s26_0204_1_q61_o3.webp",
+"img/s26_0204_1_q61_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 62,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": 4,
+"stem": "img/s26_0204_1_q62_s0.webp",
+"opts": [
+"img/s26_0204_1_q62_o1.webp",
+"img/s26_0204_1_q62_o2.webp",
+"img/s26_0204_1_q62_o3.webp",
+"img/s26_0204_1_q62_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 63,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-01",
+"ans": 4,
+"stem": "img/s26_0204_1_q63_s0.webp",
+"opts": [
+"img/s26_0204_1_q63_o1.webp",
+"img/s26_0204_1_q63_o2.webp",
+"img/s26_0204_1_q63_o3.webp",
+"img/s26_0204_1_q63_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 64,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-06",
+"ans": 1,
+"stem": "img/s26_0204_1_q64_s0.webp",
+"opts": [
+"img/s26_0204_1_q64_o1.webp",
+"img/s26_0204_1_q64_o2.webp",
+"img/s26_0204_1_q64_o3.webp",
+"img/s26_0204_1_q64_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 65,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 3,
+"stem": "img/s26_0204_1_q65_s0.webp",
+"opts": [
+"img/s26_0204_1_q65_o1.webp",
+"img/s26_0204_1_q65_o2.webp",
+"img/s26_0204_1_q65_o3.webp",
+"img/s26_0204_1_q65_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 66,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": 4,
+"stem": "img/s26_0204_1_q66_s0.webp",
+"opts": [
+"img/s26_0204_1_q66_o1.webp",
+"img/s26_0204_1_q66_o2.webp",
+"img/s26_0204_1_q66_o3.webp",
+"img/s26_0204_1_q66_o4.webp"
+],
+"chap_uncertain": "electrophilic substitution site - mapped to Hydrocarbons/arenes"
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 67,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-09",
+"ans": 4,
+"stem": "img/s26_0204_1_q67_s0.webp",
+"opts": [
+"img/s26_0204_1_q67_o1.webp",
+"img/s26_0204_1_q67_o2.webp",
+"img/s26_0204_1_q67_o3.webp",
+"img/s26_0204_1_q67_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 68,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 1,
+"stem": "img/s26_0204_1_q68_s0.webp",
+"opts": [
+"img/s26_0204_1_q68_o1.webp",
+"img/s26_0204_1_q68_o2.webp",
+"img/s26_0204_1_q68_o3.webp",
+"img/s26_0204_1_q68_o4.webp"
+],
+"chap_uncertain": "aromatic property order - mapped to organic basics"
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 69,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-10",
+"ans": 3,
+"stem": "img/s26_0204_1_q69_s0.webp",
+"opts": [
+"img/s26_0204_1_q69_o1.webp",
+"img/s26_0204_1_q69_o2.webp",
+"img/s26_0204_1_q69_o3.webp",
+"img/s26_0204_1_q69_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 70,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "unmapped",
+"ans": 2,
+"stem": "img/s26_0204_1_q70_s0.webp",
+"opts": [
+"img/s26_0204_1_q70_o1.webp",
+"img/s26_0204_1_q70_o2.webp",
+"img/s26_0204_1_q70_o3.webp",
+"img/s26_0204_1_q70_o4.webp"
+],
+"chap_uncertain": "salt analysis (flame test) - no clean chapter in NTA-2026 list"
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 71,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": "33",
+"stem": "img/s26_0204_1_q71_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 72,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": "14",
+"stem": "img/s26_0204_1_q72_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 73,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": "17",
+"stem": "img/s26_0204_1_q73_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 74,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-03",
+"ans": "41",
+"stem": "img/s26_0204_1_q74_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 1",
+"n": 75,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-05",
+"ans": "727",
+"stem": "img/s26_0204_1_q75_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 1,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-05",
+"ans": 4,
+"stem": "img/s26_0204_2_q01_s0.webp",
+"opts": [
+"img/s26_0204_2_q01_o1.webp",
+"img/s26_0204_2_q01_o2.webp",
+"img/s26_0204_2_q01_o3.webp",
+"img/s26_0204_2_q01_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 2,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-05",
+"ans": 3,
+"stem": "img/s26_0204_2_q02_s0.webp",
+"opts": [
+"img/s26_0204_2_q02_o1.webp",
+"img/s26_0204_2_q02_o2.webp",
+"img/s26_0204_2_q02_o3.webp",
+"img/s26_0204_2_q02_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 3,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-04",
+"ans": 2,
+"stem": "img/s26_0204_2_q03_s0.webp",
+"opts": [
+"img/s26_0204_2_q03_o1.webp",
+"img/s26_0204_2_q03_o2.webp",
+"img/s26_0204_2_q03_o3.webp",
+"img/s26_0204_2_q03_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 4,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-09",
+"ans": 4,
+"stem": "img/s26_0204_2_q04_s0.webp",
+"opts": [
+"img/s26_0204_2_q04_o1.webp",
+"img/s26_0204_2_q04_o2.webp",
+"img/s26_0204_2_q04_o3.webp",
+"img/s26_0204_2_q04_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 5,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-09",
+"ans": 2,
+"stem": "img/s26_0204_2_q05_s0.webp",
+"opts": [
+"img/s26_0204_2_q05_o1.webp",
+"img/s26_0204_2_q05_o2.webp",
+"img/s26_0204_2_q05_o3.webp",
+"img/s26_0204_2_q05_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 6,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-08",
+"ans": 3,
+"stem": "img/s26_0204_2_q06_s0.webp",
+"opts": [
+"img/s26_0204_2_q06_o1.webp",
+"img/s26_0204_2_q06_o2.webp",
+"img/s26_0204_2_q06_o3.webp",
+"img/s26_0204_2_q06_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 7,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-07",
+"ans": 3,
+"stem": "img/s26_0204_2_q07_s0.webp",
+"opts": [
+"img/s26_0204_2_q07_o1.webp",
+"img/s26_0204_2_q07_o2.webp",
+"img/s26_0204_2_q07_o3.webp",
+"img/s26_0204_2_q07_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 8,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-15",
+"ans": 3,
+"stem": "img/s26_0204_2_q08_s0.webp",
+"opts": [
+"img/s26_0204_2_q08_o1.webp",
+"img/s26_0204_2_q08_o2.webp",
+"img/s26_0204_2_q08_o3.webp",
+"img/s26_0204_2_q08_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 9,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-14",
+"ans": 4,
+"stem": "img/s26_0204_2_q09_s0.webp",
+"opts": [
+"img/s26_0204_2_q09_o1.webp",
+"img/s26_0204_2_q09_o2.webp",
+"img/s26_0204_2_q09_o3.webp",
+"img/s26_0204_2_q09_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 10,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 3,
+"stem": "img/s26_0204_2_q10_s0.webp",
+"opts": [
+"img/s26_0204_2_q10_o1.webp",
+"img/s26_0204_2_q10_o2.webp",
+"img/s26_0204_2_q10_o3.webp",
+"img/s26_0204_2_q10_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 11,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 3,
+"stem": "img/s26_0204_2_q11_s0.webp",
+"opts": [
+"img/s26_0204_2_q11_o1.webp",
+"img/s26_0204_2_q11_o2.webp",
+"img/s26_0204_2_q11_o3.webp",
+"img/s26_0204_2_q11_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 12,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 2,
+"stem": "img/s26_0204_2_q12_s0.webp",
+"opts": [
+"img/s26_0204_2_q12_o1.webp",
+"img/s26_0204_2_q12_o2.webp",
+"img/s26_0204_2_q12_o3.webp",
+"img/s26_0204_2_q12_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 13,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-03",
+"ans": 1,
+"stem": "img/s26_0204_2_q13_s0.webp",
+"opts": [
+"img/s26_0204_2_q13_o1.webp",
+"img/s26_0204_2_q13_o2.webp",
+"img/s26_0204_2_q13_o3.webp",
+"img/s26_0204_2_q13_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 14,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-10",
+"ans": 2,
+"stem": "img/s26_0204_2_q14_s0.webp",
+"opts": [
+"img/s26_0204_2_q14_o1.webp",
+"img/s26_0204_2_q14_o2.webp",
+"img/s26_0204_2_q14_o3.webp",
+"img/s26_0204_2_q14_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 15,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 1,
+"stem": "img/s26_0204_2_q15_s0.webp",
+"opts": [
+"img/s26_0204_2_q15_o1.webp",
+"img/s26_0204_2_q15_o2.webp",
+"img/s26_0204_2_q15_o3.webp",
+"img/s26_0204_2_q15_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 16,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-10",
+"ans": 2,
+"stem": "img/s26_0204_2_q16_s0.webp",
+"opts": [
+"img/s26_0204_2_q16_o1.webp",
+"img/s26_0204_2_q16_o2.webp",
+"img/s26_0204_2_q16_o3.webp",
+"img/s26_0204_2_q16_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 17,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": 3,
+"stem": "img/s26_0204_2_q17_s0.webp",
+"opts": [
+"img/s26_0204_2_q17_o1.webp",
+"img/s26_0204_2_q17_o2.webp",
+"img/s26_0204_2_q17_o3.webp",
+"img/s26_0204_2_q17_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 18,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-06",
+"ans": 4,
+"stem": "img/s26_0204_2_q18_s0.webp",
+"opts": [
+"img/s26_0204_2_q18_o1.webp",
+"img/s26_0204_2_q18_o2.webp",
+"img/s26_0204_2_q18_o3.webp",
+"img/s26_0204_2_q18_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 19,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": 3,
+"stem": "img/s26_0204_2_q19_s0.webp",
+"opts": [
+"img/s26_0204_2_q19_o1.webp",
+"img/s26_0204_2_q19_o2.webp",
+"img/s26_0204_2_q19_o3.webp",
+"img/s26_0204_2_q19_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 20,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-09",
+"ans": 2,
+"stem": "img/s26_0204_2_q20_s0.webp",
+"opts": [
+"img/s26_0204_2_q20_o1.webp",
+"img/s26_0204_2_q20_o2.webp",
+"img/s26_0204_2_q20_o3.webp",
+"img/s26_0204_2_q20_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 21,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-01",
+"ans": "120",
+"stem": "img/s26_0204_2_q21_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 22,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-03",
+"ans": "34",
+"stem": "img/s26_0204_2_q22_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 23,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": "18",
+"stem": "img/s26_0204_2_q23_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 24,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-08",
+"ans": "24",
+"stem": "img/s26_0204_2_q24_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 25,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-05",
+"ans": "10",
+"stem": "img/s26_0204_2_q25_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 26,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-01",
+"ans": 2,
+"stem": "img/s26_0204_2_q26_s0.webp",
+"opts": [
+"img/s26_0204_2_q26_o1.webp",
+"img/s26_0204_2_q26_o2.webp",
+"img/s26_0204_2_q26_o3.webp",
+"img/s26_0204_2_q26_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 27,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-04",
+"ans": 1,
+"stem": "img/s26_0204_2_q27_s0.webp",
+"opts": [
+"img/s26_0204_2_q27_o1.webp",
+"img/s26_0204_2_q27_o2.webp",
+"img/s26_0204_2_q27_o3.webp",
+"img/s26_0204_2_q27_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 28,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-04",
+"ans": 3,
+"stem": "img/s26_0204_2_q28_s0.webp",
+"opts": [
+"img/s26_0204_2_q28_o1.webp",
+"img/s26_0204_2_q28_o2.webp",
+"img/s26_0204_2_q28_o3.webp",
+"img/s26_0204_2_q28_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 29,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-04",
+"ans": 1,
+"stem": "img/s26_0204_2_q29_s0.webp",
+"opts": [
+"img/s26_0204_2_q29_o1.webp",
+"img/s26_0204_2_q29_o2.webp",
+"img/s26_0204_2_q29_o3.webp",
+"img/s26_0204_2_q29_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 30,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-14",
+"ans": 4,
+"stem": "img/s26_0204_2_q30_s0.webp",
+"opts": [
+"img/s26_0204_2_q30_o1.webp",
+"img/s26_0204_2_q30_o2.webp",
+"img/s26_0204_2_q30_o3.webp",
+"img/s26_0204_2_q30_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 31,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-07",
+"ans": 1,
+"stem": "img/s26_0204_2_q31_s0.webp",
+"opts": [
+"img/s26_0204_2_q31_o1.webp",
+"img/s26_0204_2_q31_o2.webp",
+"img/s26_0204_2_q31_o3.webp",
+"img/s26_0204_2_q31_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 32,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-01",
+"ans": 1,
+"stem": "img/s26_0204_2_q32_s0.webp",
+"opts": [
+"img/s26_0204_2_q32_o1.webp",
+"img/s26_0204_2_q32_o2.webp",
+"img/s26_0204_2_q32_o3.webp",
+"img/s26_0204_2_q32_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 33,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-09",
+"ans": 3,
+"stem": "img/s26_0204_2_q33_s0.webp",
+"opts": [
+"img/s26_0204_2_q33_o1.webp",
+"img/s26_0204_2_q33_o2.webp",
+"img/s26_0204_2_q33_o3.webp",
+"img/s26_0204_2_q33_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 34,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-12",
+"ans": 3,
+"stem": "img/s26_0204_2_q34_s0.webp",
+"opts": [
+"img/s26_0204_2_q34_o1.webp",
+"img/s26_0204_2_q34_o2.webp",
+"img/s26_0204_2_q34_o3.webp",
+"img/s26_0204_2_q34_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 35,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-09",
+"ans": 2,
+"stem": "img/s26_0204_2_q35_s0.webp",
+"opts": [
+"img/s26_0204_2_q35_o1.webp",
+"img/s26_0204_2_q35_o2.webp",
+"img/s26_0204_2_q35_o3.webp",
+"img/s26_0204_2_q35_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 36,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-05",
+"ans": 2,
+"stem": "img/s26_0204_2_q36_s0.webp",
+"opts": [
+"img/s26_0204_2_q36_o1.webp",
+"img/s26_0204_2_q36_o2.webp",
+"img/s26_0204_2_q36_o3.webp",
+"img/s26_0204_2_q36_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 37,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-08",
+"ans": 2,
+"stem": "img/s26_0204_2_q37_s0.webp",
+"opts": [
+"img/s26_0204_2_q37_o1.webp",
+"img/s26_0204_2_q37_o2.webp",
+"img/s26_0204_2_q37_o3.webp",
+"img/s26_0204_2_q37_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 38,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-03",
+"ans": 2,
+"stem": "img/s26_0204_2_q38_s0.webp",
+"opts": [
+"img/s26_0204_2_q38_o1.webp",
+"img/s26_0204_2_q38_o2.webp",
+"img/s26_0204_2_q38_o3.webp",
+"img/s26_0204_2_q38_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 39,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-01",
+"ans": 1,
+"stem": "img/s26_0204_2_q39_s0.webp",
+"opts": [
+"img/s26_0204_2_q39_o1.webp",
+"img/s26_0204_2_q39_o2.webp",
+"img/s26_0204_2_q39_o3.webp",
+"img/s26_0204_2_q39_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 40,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-01",
+"ans": 3,
+"stem": "img/s26_0204_2_q40_s0.webp",
+"opts": [
+"img/s26_0204_2_q40_o1.webp",
+"img/s26_0204_2_q40_o2.webp",
+"img/s26_0204_2_q40_o3.webp",
+"img/s26_0204_2_q40_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 41,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": 4,
+"stem": "img/s26_0204_2_q41_s0.webp",
+"opts": [
+"img/s26_0204_2_q41_o1.webp",
+"img/s26_0204_2_q41_o2.webp",
+"img/s26_0204_2_q41_o3.webp",
+"img/s26_0204_2_q41_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 42,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-07",
+"ans": 2,
+"stem": "img/s26_0204_2_q42_s0.webp",
+"opts": [
+"img/s26_0204_2_q42_o1.webp",
+"img/s26_0204_2_q42_o2.webp",
+"img/s26_0204_2_q42_o3.webp",
+"img/s26_0204_2_q42_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 43,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-06",
+"ans": 4,
+"stem": "img/s26_0204_2_q43_s0.webp",
+"opts": [
+"img/s26_0204_2_q43_o1.webp",
+"img/s26_0204_2_q43_o2.webp",
+"img/s26_0204_2_q43_o3.webp",
+"img/s26_0204_2_q43_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 44,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-13",
+"ans": 2,
+"stem": "img/s26_0204_2_q44_s0.webp",
+"opts": [
+"img/s26_0204_2_q44_o1.webp",
+"img/s26_0204_2_q44_o2.webp",
+"img/s26_0204_2_q44_o3.webp",
+"img/s26_0204_2_q44_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 45,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-13",
+"ans": 1,
+"stem": "img/s26_0204_2_q45_s0.webp",
+"opts": [
+"img/s26_0204_2_q45_o1.webp",
+"img/s26_0204_2_q45_o2.webp",
+"img/s26_0204_2_q45_o3.webp",
+"img/s26_0204_2_q45_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 46,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-10",
+"ans": "6",
+"stem": "img/s26_0204_2_q46_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 47,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-12",
+"ans": "32",
+"stem": "img/s26_0204_2_q47_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 48,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-11",
+"ans": "300",
+"stem": "img/s26_0204_2_q48_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 49,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": "20",
+"stem": "img/s26_0204_2_q49_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 50,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-06",
+"ans": "60",
+"stem": "img/s26_0204_2_q50_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 51,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-01",
+"ans": 2,
+"stem": "img/s26_0204_2_q51_s0.webp",
+"opts": [
+"img/s26_0204_2_q51_o1.webp",
+"img/s26_0204_2_q51_o2.webp",
+"img/s26_0204_2_q51_o3.webp",
+"img/s26_0204_2_q51_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 52,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": 3,
+"stem": "img/s26_0204_2_q52_s0.webp",
+"opts": [
+"img/s26_0204_2_q52_o1.webp",
+"img/s26_0204_2_q52_o2.webp",
+"img/s26_0204_2_q52_o3.webp",
+"img/s26_0204_2_q52_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 53,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-04",
+"ans": 2,
+"stem": "img/s26_0204_2_q53_s0.webp",
+"opts": [
+"img/s26_0204_2_q53_o1.webp",
+"img/s26_0204_2_q53_o2.webp",
+"img/s26_0204_2_q53_o3.webp",
+"img/s26_0204_2_q53_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 54,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-05",
+"ans": 4,
+"stem": "img/s26_0204_2_q54_s0.webp",
+"opts": [
+"img/s26_0204_2_q54_o1.webp",
+"img/s26_0204_2_q54_o2.webp",
+"img/s26_0204_2_q54_o3.webp",
+"img/s26_0204_2_q54_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 55,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-01",
+"ans": 1,
+"stem": "img/s26_0204_2_q55_s0.webp",
+"opts": [
+"img/s26_0204_2_q55_o1.webp",
+"img/s26_0204_2_q55_o2.webp",
+"img/s26_0204_2_q55_o3.webp",
+"img/s26_0204_2_q55_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 56,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": 2,
+"stem": "img/s26_0204_2_q56_s0.webp",
+"opts": [
+"img/s26_0204_2_q56_o1.webp",
+"img/s26_0204_2_q56_o2.webp",
+"img/s26_0204_2_q56_o3.webp",
+"img/s26_0204_2_q56_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 57,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-03",
+"ans": 1,
+"stem": "img/s26_0204_2_q57_s0.webp",
+"opts": [
+"img/s26_0204_2_q57_o1.webp",
+"img/s26_0204_2_q57_o2.webp",
+"img/s26_0204_2_q57_o3.webp",
+"img/s26_0204_2_q57_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 58,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-03",
+"ans": 3,
+"stem": "img/s26_0204_2_q58_s0.webp",
+"opts": [
+"img/s26_0204_2_q58_o1.webp",
+"img/s26_0204_2_q58_o2.webp",
+"img/s26_0204_2_q58_o3.webp",
+"img/s26_0204_2_q58_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 59,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-03",
+"ans": 2,
+"stem": "img/s26_0204_2_q59_s0.webp",
+"opts": [
+"img/s26_0204_2_q59_o1.webp",
+"img/s26_0204_2_q59_o2.webp",
+"img/s26_0204_2_q59_o3.webp",
+"img/s26_0204_2_q59_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 60,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-04",
+"ans": 1,
+"stem": "img/s26_0204_2_q60_s0.webp",
+"opts": [
+"img/s26_0204_2_q60_o1.webp",
+"img/s26_0204_2_q60_o2.webp",
+"img/s26_0204_2_q60_o3.webp",
+"img/s26_0204_2_q60_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 61,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": 2,
+"stem": "img/s26_0204_2_q61_s0.webp",
+"opts": [
+"img/s26_0204_2_q61_o1.webp",
+"img/s26_0204_2_q61_o2.webp",
+"img/s26_0204_2_q61_o3.webp",
+"img/s26_0204_2_q61_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 62,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 1,
+"stem": "img/s26_0204_2_q62_s0.webp",
+"opts": [
+"img/s26_0204_2_q62_o1.webp",
+"img/s26_0204_2_q62_o2.webp",
+"img/s26_0204_2_q62_o3.webp",
+"img/s26_0204_2_q62_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 63,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 1,
+"stem": "img/s26_0204_2_q63_s0.webp",
+"opts": [
+"img/s26_0204_2_q63_o1.webp",
+"img/s26_0204_2_q63_o2.webp",
+"img/s26_0204_2_q63_o3.webp",
+"img/s26_0204_2_q63_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 64,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": 3,
+"stem": "img/s26_0204_2_q64_s0.webp",
+"opts": [
+"img/s26_0204_2_q64_o1.webp",
+"img/s26_0204_2_q64_o2.webp",
+"img/s26_0204_2_q64_o3.webp",
+"img/s26_0204_2_q64_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 65,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-06",
+"ans": 3,
+"stem": "img/s26_0204_2_q65_s0.webp",
+"opts": [
+"img/s26_0204_2_q65_o1.webp",
+"img/s26_0204_2_q65_o2.webp",
+"img/s26_0204_2_q65_o3.webp",
+"img/s26_0204_2_q65_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 66,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-08",
+"ans": 3,
+"stem": "img/s26_0204_2_q66_s0.webp",
+"opts": [
+"img/s26_0204_2_q66_o1.webp",
+"img/s26_0204_2_q66_o2.webp",
+"img/s26_0204_2_q66_o3.webp",
+"img/s26_0204_2_q66_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 67,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-08",
+"ans": 4,
+"stem": "img/s26_0204_2_q67_s0.webp",
+"opts": [
+"img/s26_0204_2_q67_o1.webp",
+"img/s26_0204_2_q67_o2.webp",
+"img/s26_0204_2_q67_o3.webp",
+"img/s26_0204_2_q67_o4.webp"
+],
+"chap_uncertain": "hydrolysis products - mapped to aldehydes/carboxylic acids, OCR garbled"
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 68,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-09",
+"ans": 2,
+"stem": "img/s26_0204_2_q68_s0.webp",
+"opts": [
+"img/s26_0204_2_q68_o1.webp",
+"img/s26_0204_2_q68_o2.webp",
+"img/s26_0204_2_q68_o3.webp",
+"img/s26_0204_2_q68_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 69,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-10",
+"ans": 3,
+"stem": "img/s26_0204_2_q69_s0.webp",
+"opts": [
+"img/s26_0204_2_q69_o1.webp",
+"img/s26_0204_2_q69_o2.webp",
+"img/s26_0204_2_q69_o3.webp",
+"img/s26_0204_2_q69_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 70,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-04",
+"ans": 4,
+"stem": "img/s26_0204_2_q70_s0.webp",
+"opts": [
+"img/s26_0204_2_q70_o1.webp",
+"img/s26_0204_2_q70_o2.webp",
+"img/s26_0204_2_q70_o3.webp",
+"img/s26_0204_2_q70_o4.webp"
+]
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 71,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-02",
+"ans": "5",
+"stem": "img/s26_0204_2_q71_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 72,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": "20",
+"stem": "img/s26_0204_2_q72_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 73,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-02",
+"ans": "560",
+"stem": "img/s26_0204_2_q73_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 74,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-04",
+"ans": "3",
+"stem": "img/s26_0204_2_q74_s0.webp",
+"opts": null
+},
+{
+"shift": "2 Apr 2026 Shift 2",
+"n": 75,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-09",
+"ans": "1",
+"stem": "img/s26_0204_2_q75_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 1,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-02",
+"ans": 1,
+"stem": "img/s26_0404_1_q01_s0.webp",
+"opts": [
+"img/s26_0404_1_q01_o1.webp",
+"img/s26_0404_1_q01_o2.webp",
+"img/s26_0404_1_q01_o3.webp",
+"img/s26_0404_1_q01_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 2,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-06",
+"ans": 2,
+"stem": "img/s26_0404_1_q02_s0.webp",
+"opts": [
+"img/s26_0404_1_q02_o1.webp",
+"img/s26_0404_1_q02_o2.webp",
+"img/s26_0404_1_q02_o3.webp",
+"img/s26_0404_1_q02_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 3,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-05",
+"ans": 1,
+"stem": "img/s26_0404_1_q03_s0.webp",
+"opts": [
+"img/s26_0404_1_q03_o1.webp",
+"img/s26_0404_1_q03_o2.webp",
+"img/s26_0404_1_q03_o3.webp",
+"img/s26_0404_1_q03_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 4,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-02",
+"ans": 2,
+"stem": "img/s26_0404_1_q04_s0.webp",
+"opts": [
+"img/s26_0404_1_q04_o1.webp",
+"img/s26_0404_1_q04_o2.webp",
+"img/s26_0404_1_q04_o3.webp",
+"img/s26_0404_1_q04_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 5,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-03",
+"ans": 4,
+"stem": "img/s26_0404_1_q05_s0.webp",
+"opts": [
+"img/s26_0404_1_q05_o1.webp",
+"img/s26_0404_1_q05_o2.webp",
+"img/s26_0404_1_q05_o3.webp",
+"img/s26_0404_1_q05_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 6,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-04",
+"ans": 4,
+"stem": "img/s26_0404_1_q06_s0.webp",
+"opts": [
+"img/s26_0404_1_q06_o1.webp",
+"img/s26_0404_1_q06_o2.webp",
+"img/s26_0404_1_q06_o3.webp",
+"img/s26_0404_1_q06_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 7,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-09",
+"ans": 1,
+"stem": "img/s26_0404_1_q07_s0.webp",
+"opts": [
+"img/s26_0404_1_q07_o1.webp",
+"img/s26_0404_1_q07_o2.webp",
+"img/s26_0404_1_q07_o3.webp",
+"img/s26_0404_1_q07_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 8,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-07",
+"ans": 4,
+"stem": "img/s26_0404_1_q08_s0.webp",
+"opts": [
+"img/s26_0404_1_q08_o1.webp",
+"img/s26_0404_1_q08_o2.webp",
+"img/s26_0404_1_q08_o3.webp",
+"img/s26_0404_1_q08_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 9,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-08",
+"ans": 2,
+"stem": "img/s26_0404_1_q09_s0.webp",
+"opts": [
+"img/s26_0404_1_q09_o1.webp",
+"img/s26_0404_1_q09_o2.webp",
+"img/s26_0404_1_q09_o3.webp",
+"img/s26_0404_1_q09_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 10,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-14",
+"ans": 4,
+"stem": "img/s26_0404_1_q10_s0.webp",
+"opts": [
+"img/s26_0404_1_q10_o1.webp",
+"img/s26_0404_1_q10_o2.webp",
+"img/s26_0404_1_q10_o3.webp",
+"img/s26_0404_1_q10_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 11,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-10",
+"ans": 1,
+"stem": "img/s26_0404_1_q11_s0.webp",
+"opts": [
+"img/s26_0404_1_q11_o1.webp",
+"img/s26_0404_1_q11_o2.webp",
+"img/s26_0404_1_q11_o3.webp",
+"img/s26_0404_1_q11_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 12,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-10",
+"ans": 3,
+"stem": "img/s26_0404_1_q12_s0.webp",
+"opts": [
+"img/s26_0404_1_q12_o1.webp",
+"img/s26_0404_1_q12_o2.webp",
+"img/s26_0404_1_q12_o3.webp",
+"img/s26_0404_1_q12_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 13,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 2,
+"stem": "img/s26_0404_1_q13_s0.webp",
+"opts": [
+"img/s26_0404_1_q13_o1.webp",
+"img/s26_0404_1_q13_o2.webp",
+"img/s26_0404_1_q13_o3.webp",
+"img/s26_0404_1_q13_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 14,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 2,
+"stem": "img/s26_0404_1_q14_s0.webp",
+"opts": [
+"img/s26_0404_1_q14_o1.webp",
+"img/s26_0404_1_q14_o2.webp",
+"img/s26_0404_1_q14_o3.webp",
+"img/s26_0404_1_q14_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 15,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 2,
+"stem": "img/s26_0404_1_q15_s0.webp",
+"opts": [
+"img/s26_0404_1_q15_o1.webp",
+"img/s26_0404_1_q15_o2.webp",
+"img/s26_0404_1_q15_o3.webp",
+"img/s26_0404_1_q15_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 16,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-05",
+"ans": 3,
+"stem": "img/s26_0404_1_q16_s0.webp",
+"opts": [
+"img/s26_0404_1_q16_o1.webp",
+"img/s26_0404_1_q16_o2.webp",
+"img/s26_0404_1_q16_o3.webp",
+"img/s26_0404_1_q16_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 17,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-05",
+"ans": 3,
+"stem": "img/s26_0404_1_q17_s0.webp",
+"opts": [
+"img/s26_0404_1_q17_o1.webp",
+"img/s26_0404_1_q17_o2.webp",
+"img/s26_0404_1_q17_o3.webp",
+"img/s26_0404_1_q17_o4.webp"
+],
+"chap_uncertain": "garbled functional equation - mapped to differentiability"
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 18,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-08",
+"ans": 2,
+"stem": "img/s26_0404_1_q18_s0.webp",
+"opts": [
+"img/s26_0404_1_q18_o1.webp",
+"img/s26_0404_1_q18_o2.webp",
+"img/s26_0404_1_q18_o3.webp",
+"img/s26_0404_1_q18_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 19,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": 2,
+"stem": "img/s26_0404_1_q19_s0.webp",
+"opts": [
+"img/s26_0404_1_q19_o1.webp",
+"img/s26_0404_1_q19_o2.webp",
+"img/s26_0404_1_q19_o3.webp",
+"img/s26_0404_1_q19_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 20,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-09",
+"ans": 3,
+"stem": "img/s26_0404_1_q20_s0.webp",
+"opts": [
+"img/s26_0404_1_q20_o1.webp",
+"img/s26_0404_1_q20_o2.webp",
+"img/s26_0404_1_q20_o3.webp",
+"img/s26_0404_1_q20_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 21,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-13",
+"ans": "9",
+"stem": "img/s26_0404_1_q21_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 22,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": "3",
+"stem": "img/s26_0404_1_q22_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 23,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-03",
+"ans": "2",
+"stem": "img/s26_0404_1_q23_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 24,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-10",
+"ans": "3",
+"stem": "img/s26_0404_1_q24_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 25,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-05",
+"ans": "3",
+"stem": "img/s26_0404_1_q25_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 26,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-01",
+"ans": 4,
+"stem": "img/s26_0404_1_q26_s0.webp",
+"opts": [
+"img/s26_0404_1_q26_o1.webp",
+"img/s26_0404_1_q26_o2.webp",
+"img/s26_0404_1_q26_o3.webp",
+"img/s26_0404_1_q26_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 27,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-08",
+"ans": 2,
+"stem": "img/s26_0404_1_q27_s0.webp",
+"opts": [
+"img/s26_0404_1_q27_o1.webp",
+"img/s26_0404_1_q27_o2.webp",
+"img/s26_0404_1_q27_o3.webp",
+"img/s26_0404_1_q27_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 28,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-04",
+"ans": 3,
+"stem": "img/s26_0404_1_q28_s0.webp",
+"opts": [
+"img/s26_0404_1_q28_o1.webp",
+"img/s26_0404_1_q28_o2.webp",
+"img/s26_0404_1_q28_o3.webp",
+"img/s26_0404_1_q28_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 29,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-13",
+"ans": 3,
+"stem": "img/s26_0404_1_q29_s0.webp",
+"opts": [
+"img/s26_0404_1_q29_o1.webp",
+"img/s26_0404_1_q29_o2.webp",
+"img/s26_0404_1_q29_o3.webp",
+"img/s26_0404_1_q29_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 30,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-07",
+"ans": 2,
+"stem": "img/s26_0404_1_q30_s0.webp",
+"opts": [
+"img/s26_0404_1_q30_o1.webp",
+"img/s26_0404_1_q30_o2.webp",
+"img/s26_0404_1_q30_o3.webp",
+"img/s26_0404_1_q30_o4.webp"
+],
+"chap_uncertain": "sphere divided, gravitation vs rotation ambiguous in OCR"
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 31,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-03",
+"ans": 2,
+"stem": "img/s26_0404_1_q31_s0.webp",
+"opts": [
+"img/s26_0404_1_q31_o1.webp",
+"img/s26_0404_1_q31_o2.webp",
+"img/s26_0404_1_q31_o3.webp",
+"img/s26_0404_1_q31_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 32,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-11",
+"ans": 1,
+"stem": "img/s26_0404_1_q32_s0.webp",
+"opts": [
+"img/s26_0404_1_q32_o1.webp",
+"img/s26_0404_1_q32_o2.webp",
+"img/s26_0404_1_q32_o3.webp",
+"img/s26_0404_1_q32_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 33,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-10",
+"ans": 3,
+"stem": "img/s26_0404_1_q33_s0.webp",
+"opts": [
+"img/s26_0404_1_q33_o1.webp",
+"img/s26_0404_1_q33_o2.webp",
+"img/s26_0404_1_q33_o3.webp",
+"img/s26_0404_1_q33_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 34,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-08",
+"ans": 2,
+"stem": "img/s26_0404_1_q34_s0.webp",
+"opts": [
+"img/s26_0404_1_q34_o1.webp",
+"img/s26_0404_1_q34_o2.webp",
+"img/s26_0404_1_q34_o3.webp",
+"img/s26_0404_1_q34_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 35,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-12",
+"ans": 2,
+"stem": "img/s26_0404_1_q35_s0.webp",
+"opts": [
+"img/s26_0404_1_q35_o1.webp",
+"img/s26_0404_1_q35_o2.webp",
+"img/s26_0404_1_q35_o3.webp",
+"img/s26_0404_1_q35_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 37,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-03",
+"ans": 1,
+"stem": "img/s26_0404_1_q37_s0.webp",
+"opts": [
+"img/s26_0404_1_q37_o1.webp",
+"img/s26_0404_1_q37_o2.webp",
+"img/s26_0404_1_q37_o3.webp",
+"img/s26_0404_1_q37_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 38,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-14",
+"ans": 1,
+"stem": "img/s26_0404_1_q38_s0.webp",
+"opts": [
+"img/s26_0404_1_q38_o1.webp",
+"img/s26_0404_1_q38_o2.webp",
+"img/s26_0404_1_q38_o3.webp",
+"img/s26_0404_1_q38_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 39,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": 2,
+"stem": "img/s26_0404_1_q39_s0.webp",
+"opts": [
+"img/s26_0404_1_q39_o1.webp",
+"img/s26_0404_1_q39_o2.webp",
+"img/s26_0404_1_q39_o3.webp",
+"img/s26_0404_1_q39_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 40,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-02",
+"ans": 1,
+"stem": "img/s26_0404_1_q40_s0.webp",
+"opts": [
+"img/s26_0404_1_q40_o1.webp",
+"img/s26_0404_1_q40_o2.webp",
+"img/s26_0404_1_q40_o3.webp",
+"img/s26_0404_1_q40_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 41,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-04",
+"ans": 2,
+"stem": "img/s26_0404_1_q41_s0.webp",
+"opts": [
+"img/s26_0404_1_q41_o1.webp",
+"img/s26_0404_1_q41_o2.webp",
+"img/s26_0404_1_q41_o3.webp",
+"img/s26_0404_1_q41_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 42,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-14",
+"ans": 1,
+"stem": "img/s26_0404_1_q42_s0.webp",
+"opts": [
+"img/s26_0404_1_q42_o1.webp",
+"img/s26_0404_1_q42_o2.webp",
+"img/s26_0404_1_q42_o3.webp",
+"img/s26_0404_1_q42_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 43,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-03",
+"ans": 2,
+"stem": "img/s26_0404_1_q43_s0.webp",
+"opts": [
+"img/s26_0404_1_q43_o1.webp",
+"img/s26_0404_1_q43_o2.webp",
+"img/s26_0404_1_q43_o3.webp",
+"img/s26_0404_1_q43_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 44,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": 2,
+"stem": "img/s26_0404_1_q44_s0.webp",
+"opts": [
+"img/s26_0404_1_q44_o1.webp",
+"img/s26_0404_1_q44_o2.webp",
+"img/s26_0404_1_q44_o3.webp",
+"img/s26_0404_1_q44_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 45,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-10",
+"ans": 1,
+"stem": "img/s26_0404_1_q45_s0.webp",
+"opts": [
+"img/s26_0404_1_q45_o1.webp",
+"img/s26_0404_1_q45_o2.webp",
+"img/s26_0404_1_q45_o3.webp",
+"img/s26_0404_1_q45_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 46,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-05",
+"ans": "35",
+"stem": "img/s26_0404_1_q46_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 47,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-09",
+"ans": "264",
+"stem": "img/s26_0404_1_q47_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 48,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-13",
+"ans": "44",
+"stem": "img/s26_0404_1_q48_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 49,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-04",
+"ans": "200",
+"stem": "img/s26_0404_1_q49_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 50,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-07",
+"ans": "100",
+"stem": "img/s26_0404_1_q50_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 51,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-01",
+"ans": 2,
+"stem": "img/s26_0404_1_q51_s0.webp",
+"opts": [
+"img/s26_0404_1_q51_o1.webp",
+"img/s26_0404_1_q51_o2.webp",
+"img/s26_0404_1_q51_o3.webp",
+"img/s26_0404_1_q51_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 52,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-02",
+"ans": 2,
+"stem": "img/s26_0404_1_q52_s0.webp",
+"opts": [
+"img/s26_0404_1_q52_o1.webp",
+"img/s26_0404_1_q52_o2.webp",
+"img/s26_0404_1_q52_o3.webp",
+"img/s26_0404_1_q52_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 53,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-02",
+"ans": 4,
+"stem": "img/s26_0404_1_q53_s0.webp",
+"opts": [
+"img/s26_0404_1_q53_o1.webp",
+"img/s26_0404_1_q53_o2.webp",
+"img/s26_0404_1_q53_o3.webp",
+"img/s26_0404_1_q53_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 54,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-05",
+"ans": 4,
+"stem": "img/s26_0404_1_q54_s0.webp",
+"opts": [
+"img/s26_0404_1_q54_o1.webp",
+"img/s26_0404_1_q54_o2.webp",
+"img/s26_0404_1_q54_o3.webp",
+"img/s26_0404_1_q54_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 55,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": 4,
+"stem": "img/s26_0404_1_q55_s0.webp",
+"opts": [
+"img/s26_0404_1_q55_o1.webp",
+"img/s26_0404_1_q55_o2.webp",
+"img/s26_0404_1_q55_o3.webp",
+"img/s26_0404_1_q55_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 56,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-07",
+"ans": 2,
+"stem": "img/s26_0404_1_q56_s0.webp",
+"opts": [
+"img/s26_0404_1_q56_o1.webp",
+"img/s26_0404_1_q56_o2.webp",
+"img/s26_0404_1_q56_o3.webp",
+"img/s26_0404_1_q56_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 57,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-03",
+"ans": 4,
+"stem": "img/s26_0404_1_q57_s0.webp",
+"opts": [
+"img/s26_0404_1_q57_o1.webp",
+"img/s26_0404_1_q57_o2.webp",
+"img/s26_0404_1_q57_o3.webp",
+"img/s26_0404_1_q57_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 58,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-03",
+"ans": 1,
+"stem": "img/s26_0404_1_q58_s0.webp",
+"opts": [
+"img/s26_0404_1_q58_o1.webp",
+"img/s26_0404_1_q58_o2.webp",
+"img/s26_0404_1_q58_o3.webp",
+"img/s26_0404_1_q58_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 59,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-04",
+"ans": 1,
+"stem": "img/s26_0404_1_q59_s0.webp",
+"opts": [
+"img/s26_0404_1_q59_o1.webp",
+"img/s26_0404_1_q59_o2.webp",
+"img/s26_0404_1_q59_o3.webp",
+"img/s26_0404_1_q59_o4.webp"
+],
+"chap_uncertain": "oxygen covalency/oxidation mixed statement"
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 60,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-04",
+"ans": 3,
+"stem": "img/s26_0404_1_q60_s0.webp",
+"opts": [
+"img/s26_0404_1_q60_o1.webp",
+"img/s26_0404_1_q60_o2.webp",
+"img/s26_0404_1_q60_o3.webp",
+"img/s26_0404_1_q60_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 61,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-04",
+"ans": 2,
+"stem": "img/s26_0404_1_q61_s0.webp",
+"opts": [
+"img/s26_0404_1_q61_o1.webp",
+"img/s26_0404_1_q61_o2.webp",
+"img/s26_0404_1_q61_o3.webp",
+"img/s26_0404_1_q61_o4.webp"
+],
+"chap_uncertain": "dichromate statements - redox vs d-block"
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 62,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": 4,
+"stem": "img/s26_0404_1_q62_s0.webp",
+"opts": [
+"img/s26_0404_1_q62_o1.webp",
+"img/s26_0404_1_q62_o2.webp",
+"img/s26_0404_1_q62_o3.webp",
+"img/s26_0404_1_q62_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 63,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 3,
+"stem": "img/s26_0404_1_q63_s0.webp",
+"opts": [
+"img/s26_0404_1_q63_o1.webp",
+"img/s26_0404_1_q63_o2.webp",
+"img/s26_0404_1_q63_o3.webp",
+"img/s26_0404_1_q63_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 64,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": 4,
+"stem": "img/s26_0404_1_q64_s0.webp",
+"opts": [
+"img/s26_0404_1_q64_o1.webp",
+"img/s26_0404_1_q64_o2.webp",
+"img/s26_0404_1_q64_o3.webp",
+"img/s26_0404_1_q64_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 65,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-06",
+"ans": 2,
+"stem": "img/s26_0404_1_q65_s0.webp",
+"opts": [
+"img/s26_0404_1_q65_o1.webp",
+"img/s26_0404_1_q65_o2.webp",
+"img/s26_0404_1_q65_o3.webp",
+"img/s26_0404_1_q65_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 66,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-07",
+"ans": 1,
+"stem": "img/s26_0404_1_q66_s0.webp",
+"opts": [
+"img/s26_0404_1_q66_o1.webp",
+"img/s26_0404_1_q66_o2.webp",
+"img/s26_0404_1_q66_o3.webp",
+"img/s26_0404_1_q66_o4.webp"
+],
+"chap_uncertain": "NaOH-solubility set spans phenols and acids"
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 67,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-09",
+"ans": 2,
+"stem": "img/s26_0404_1_q67_s0.webp",
+"opts": [
+"img/s26_0404_1_q67_o1.webp",
+"img/s26_0404_1_q67_o2.webp",
+"img/s26_0404_1_q67_o3.webp",
+"img/s26_0404_1_q67_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 68,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-10",
+"ans": 4,
+"stem": "img/s26_0404_1_q68_s0.webp",
+"opts": [
+"img/s26_0404_1_q68_o1.webp",
+"img/s26_0404_1_q68_o2.webp",
+"img/s26_0404_1_q68_o3.webp",
+"img/s26_0404_1_q68_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 69,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-10",
+"ans": 1,
+"stem": "img/s26_0404_1_q69_s0.webp",
+"opts": [
+"img/s26_0404_1_q69_o1.webp",
+"img/s26_0404_1_q69_o2.webp",
+"img/s26_0404_1_q69_o3.webp",
+"img/s26_0404_1_q69_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 70,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-07",
+"ans": 4,
+"stem": "img/s26_0404_1_q70_s0.webp",
+"opts": [
+"img/s26_0404_1_q70_o1.webp",
+"img/s26_0404_1_q70_o2.webp",
+"img/s26_0404_1_q70_o3.webp",
+"img/s26_0404_1_q70_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 71,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-04",
+"ans": "6",
+"stem": "img/s26_0404_1_q71_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 72,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": "78",
+"stem": "img/s26_0404_1_q72_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 73,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": "5",
+"stem": "img/s26_0404_1_q73_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 74,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": "756",
+"stem": "img/s26_0404_1_q74_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 1",
+"n": 75,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-01",
+"ans": "5",
+"stem": "img/s26_0404_1_q75_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 1,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-01",
+"ans": 1,
+"stem": "img/s26_0404_2_q01_s0.webp",
+"opts": [
+"img/s26_0404_2_q01_o1.webp",
+"img/s26_0404_2_q01_o2.webp",
+"img/s26_0404_2_q01_o3.webp",
+"img/s26_0404_2_q01_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 2,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-05",
+"ans": 4,
+"stem": "img/s26_0404_2_q02_s0.webp",
+"opts": [
+"img/s26_0404_2_q02_o1.webp",
+"img/s26_0404_2_q02_o2.webp",
+"img/s26_0404_2_q02_o3.webp",
+"img/s26_0404_2_q02_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 3,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-04",
+"ans": 2,
+"stem": "img/s26_0404_2_q03_s0.webp",
+"opts": [
+"img/s26_0404_2_q03_o1.webp",
+"img/s26_0404_2_q03_o2.webp",
+"img/s26_0404_2_q03_o3.webp",
+"img/s26_0404_2_q03_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 4,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-05",
+"ans": 3,
+"stem": "img/s26_0404_2_q04_s0.webp",
+"opts": [
+"img/s26_0404_2_q04_o1.webp",
+"img/s26_0404_2_q04_o2.webp",
+"img/s26_0404_2_q04_o3.webp",
+"img/s26_0404_2_q04_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 5,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-05",
+"ans": 2,
+"stem": "img/s26_0404_2_q05_s0.webp",
+"opts": [
+"img/s26_0404_2_q05_o1.webp",
+"img/s26_0404_2_q05_o2.webp",
+"img/s26_0404_2_q05_o3.webp",
+"img/s26_0404_2_q05_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 6,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-04",
+"ans": 3,
+"stem": "img/s26_0404_2_q06_s0.webp",
+"opts": [
+"img/s26_0404_2_q06_o1.webp",
+"img/s26_0404_2_q06_o2.webp",
+"img/s26_0404_2_q06_o3.webp",
+"img/s26_0404_2_q06_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 7,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-04",
+"ans": 3,
+"stem": "img/s26_0404_2_q07_s0.webp",
+"opts": [
+"img/s26_0404_2_q07_o1.webp",
+"img/s26_0404_2_q07_o2.webp",
+"img/s26_0404_2_q07_o3.webp",
+"img/s26_0404_2_q07_o4.webp"
+],
+"chap_uncertain": "garbled determinant evaluation"
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 8,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-14",
+"ans": 4,
+"stem": "img/s26_0404_2_q08_s0.webp",
+"opts": [
+"img/s26_0404_2_q08_o1.webp",
+"img/s26_0404_2_q08_o2.webp",
+"img/s26_0404_2_q08_o3.webp",
+"img/s26_0404_2_q08_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 9,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-08",
+"ans": 1,
+"stem": "img/s26_0404_2_q09_s0.webp",
+"opts": [
+"img/s26_0404_2_q09_o1.webp",
+"img/s26_0404_2_q09_o2.webp",
+"img/s26_0404_2_q09_o3.webp",
+"img/s26_0404_2_q09_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 10,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 4,
+"stem": "img/s26_0404_2_q10_s0.webp",
+"opts": [
+"img/s26_0404_2_q10_o1.webp",
+"img/s26_0404_2_q10_o2.webp",
+"img/s26_0404_2_q10_o3.webp",
+"img/s26_0404_2_q10_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 11,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 2,
+"stem": "img/s26_0404_2_q11_s0.webp",
+"opts": [
+"img/s26_0404_2_q11_o1.webp",
+"img/s26_0404_2_q11_o2.webp",
+"img/s26_0404_2_q11_o3.webp",
+"img/s26_0404_2_q11_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 12,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-13",
+"ans": 2,
+"stem": "img/s26_0404_2_q12_s0.webp",
+"opts": [
+"img/s26_0404_2_q12_o1.webp",
+"img/s26_0404_2_q12_o2.webp",
+"img/s26_0404_2_q12_o3.webp",
+"img/s26_0404_2_q12_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 13,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 2,
+"stem": "img/s26_0404_2_q13_s0.webp",
+"opts": [
+"img/s26_0404_2_q13_o1.webp",
+"img/s26_0404_2_q13_o2.webp",
+"img/s26_0404_2_q13_o3.webp",
+"img/s26_0404_2_q13_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 14,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 1,
+"stem": "img/s26_0404_2_q14_s0.webp",
+"opts": [
+"img/s26_0404_2_q14_o1.webp",
+"img/s26_0404_2_q14_o2.webp",
+"img/s26_0404_2_q14_o3.webp",
+"img/s26_0404_2_q14_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 15,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-10",
+"ans": 1,
+"stem": "img/s26_0404_2_q15_s0.webp",
+"opts": [
+"img/s26_0404_2_q15_o1.webp",
+"img/s26_0404_2_q15_o2.webp",
+"img/s26_0404_2_q15_o3.webp",
+"img/s26_0404_2_q15_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 16,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-05",
+"ans": 2,
+"stem": "img/s26_0404_2_q16_s0.webp",
+"opts": [
+"img/s26_0404_2_q16_o1.webp",
+"img/s26_0404_2_q16_o2.webp",
+"img/s26_0404_2_q16_o3.webp",
+"img/s26_0404_2_q16_o4.webp"
+],
+"chap_uncertain": "functional equation - differentiation first principles assumed"
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 17,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-07",
+"ans": 3,
+"stem": "img/s26_0404_2_q17_s0.webp",
+"opts": [
+"img/s26_0404_2_q17_o1.webp",
+"img/s26_0404_2_q17_o2.webp",
+"img/s26_0404_2_q17_o3.webp",
+"img/s26_0404_2_q17_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 18,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-08",
+"ans": 3,
+"stem": "img/s26_0404_2_q18_s0.webp",
+"opts": [
+"img/s26_0404_2_q18_o1.webp",
+"img/s26_0404_2_q18_o2.webp",
+"img/s26_0404_2_q18_o3.webp",
+"img/s26_0404_2_q18_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 19,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-09",
+"ans": 4,
+"stem": "img/s26_0404_2_q19_s0.webp",
+"opts": [
+"img/s26_0404_2_q19_o1.webp",
+"img/s26_0404_2_q19_o2.webp",
+"img/s26_0404_2_q19_o3.webp",
+"img/s26_0404_2_q19_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 20,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": 4,
+"stem": "img/s26_0404_2_q20_s0.webp",
+"opts": [
+"img/s26_0404_2_q20_o1.webp",
+"img/s26_0404_2_q20_o2.webp",
+"img/s26_0404_2_q20_o3.webp",
+"img/s26_0404_2_q20_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 21,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-15",
+"ans": "944",
+"stem": "img/s26_0404_2_q21_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 22,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-05",
+"ans": "4",
+"stem": "img/s26_0404_2_q22_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 23,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-10",
+"ans": "9",
+"stem": "img/s26_0404_2_q23_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 24,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": "16",
+"stem": "img/s26_0404_2_q24_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 25,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": "5",
+"stem": "img/s26_0404_2_q25_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 26,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "unmapped",
+"ans": 1,
+"stem": "img/s26_0404_2_q26_s0.webp",
+"opts": [
+"img/s26_0404_2_q26_o1.webp",
+"img/s26_0404_2_q26_o2.webp",
+"img/s26_0404_2_q26_o3.webp",
+"img/s26_0404_2_q26_o4.webp"
+],
+"chap_uncertain": "match-list question, OCR unreadable - needs the cropped image"
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 27,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-02",
+"ans": 3,
+"stem": "img/s26_0404_2_q27_s0.webp",
+"opts": [
+"img/s26_0404_2_q27_o1.webp",
+"img/s26_0404_2_q27_o2.webp",
+"img/s26_0404_2_q27_o3.webp",
+"img/s26_0404_2_q27_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 28,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-04",
+"ans": 4,
+"stem": "img/s26_0404_2_q28_s0.webp",
+"opts": [
+"img/s26_0404_2_q28_o1.webp",
+"img/s26_0404_2_q28_o2.webp",
+"img/s26_0404_2_q28_o3.webp",
+"img/s26_0404_2_q28_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 29,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-03",
+"ans": 2,
+"stem": "img/s26_0404_2_q29_s0.webp",
+"opts": [
+"img/s26_0404_2_q29_o1.webp",
+"img/s26_0404_2_q29_o2.webp",
+"img/s26_0404_2_q29_o3.webp",
+"img/s26_0404_2_q29_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 30,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-07",
+"ans": 3,
+"stem": "img/s26_0404_2_q30_s0.webp",
+"opts": [
+"img/s26_0404_2_q30_o1.webp",
+"img/s26_0404_2_q30_o2.webp",
+"img/s26_0404_2_q30_o3.webp",
+"img/s26_0404_2_q30_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 31,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-08",
+"ans": 4,
+"stem": "img/s26_0404_2_q31_s0.webp",
+"opts": [
+"img/s26_0404_2_q31_o1.webp",
+"img/s26_0404_2_q31_o2.webp",
+"img/s26_0404_2_q31_o3.webp",
+"img/s26_0404_2_q31_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 32,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-09",
+"ans": 2,
+"stem": "img/s26_0404_2_q32_s0.webp",
+"opts": [
+"img/s26_0404_2_q32_o1.webp",
+"img/s26_0404_2_q32_o2.webp",
+"img/s26_0404_2_q32_o3.webp",
+"img/s26_0404_2_q32_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 33,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-12",
+"ans": 3,
+"stem": "img/s26_0404_2_q33_s0.webp",
+"opts": [
+"img/s26_0404_2_q33_o1.webp",
+"img/s26_0404_2_q33_o2.webp",
+"img/s26_0404_2_q33_o3.webp",
+"img/s26_0404_2_q33_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 34,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-10",
+"ans": 4,
+"stem": "img/s26_0404_2_q34_s0.webp",
+"opts": [
+"img/s26_0404_2_q34_o1.webp",
+"img/s26_0404_2_q34_o2.webp",
+"img/s26_0404_2_q34_o3.webp",
+"img/s26_0404_2_q34_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 35,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-13",
+"ans": 1,
+"stem": "img/s26_0404_2_q35_s0.webp",
+"opts": [
+"img/s26_0404_2_q35_o1.webp",
+"img/s26_0404_2_q35_o2.webp",
+"img/s26_0404_2_q35_o3.webp",
+"img/s26_0404_2_q35_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 36,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-01",
+"ans": 1,
+"stem": "img/s26_0404_2_q36_s0.webp",
+"opts": [
+"img/s26_0404_2_q36_o1.webp",
+"img/s26_0404_2_q36_o2.webp",
+"img/s26_0404_2_q36_o3.webp",
+"img/s26_0404_2_q36_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 37,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-02",
+"ans": 1,
+"stem": "img/s26_0404_2_q37_s0.webp",
+"opts": [
+"img/s26_0404_2_q37_o1.webp",
+"img/s26_0404_2_q37_o2.webp",
+"img/s26_0404_2_q37_o3.webp",
+"img/s26_0404_2_q37_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 38,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-01",
+"ans": 2,
+"stem": "img/s26_0404_2_q38_s0.webp",
+"opts": [
+"img/s26_0404_2_q38_o1.webp",
+"img/s26_0404_2_q38_o2.webp",
+"img/s26_0404_2_q38_o3.webp",
+"img/s26_0404_2_q38_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 39,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-05",
+"ans": 2,
+"stem": "img/s26_0404_2_q39_s0.webp",
+"opts": [
+"img/s26_0404_2_q39_o1.webp",
+"img/s26_0404_2_q39_o2.webp",
+"img/s26_0404_2_q39_o3.webp",
+"img/s26_0404_2_q39_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 40,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-08",
+"ans": 1,
+"stem": "img/s26_0404_2_q40_s0.webp",
+"opts": [
+"img/s26_0404_2_q40_o1.webp",
+"img/s26_0404_2_q40_o2.webp",
+"img/s26_0404_2_q40_o3.webp",
+"img/s26_0404_2_q40_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 41,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": 4,
+"stem": "img/s26_0404_2_q41_s0.webp",
+"opts": [
+"img/s26_0404_2_q41_o1.webp",
+"img/s26_0404_2_q41_o2.webp",
+"img/s26_0404_2_q41_o3.webp",
+"img/s26_0404_2_q41_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 42,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-10",
+"ans": 3,
+"stem": "img/s26_0404_2_q42_s0.webp",
+"opts": [
+"img/s26_0404_2_q42_o1.webp",
+"img/s26_0404_2_q42_o2.webp",
+"img/s26_0404_2_q42_o3.webp",
+"img/s26_0404_2_q42_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 43,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-12",
+"ans": 4,
+"stem": "img/s26_0404_2_q43_s0.webp",
+"opts": [
+"img/s26_0404_2_q43_o1.webp",
+"img/s26_0404_2_q43_o2.webp",
+"img/s26_0404_2_q43_o3.webp",
+"img/s26_0404_2_q43_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 44,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-11",
+"ans": 1,
+"stem": "img/s26_0404_2_q44_s0.webp",
+"opts": [
+"img/s26_0404_2_q44_o1.webp",
+"img/s26_0404_2_q44_o2.webp",
+"img/s26_0404_2_q44_o3.webp",
+"img/s26_0404_2_q44_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 45,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-14",
+"ans": 3,
+"stem": "img/s26_0404_2_q45_s0.webp",
+"opts": [
+"img/s26_0404_2_q45_o1.webp",
+"img/s26_0404_2_q45_o2.webp",
+"img/s26_0404_2_q45_o3.webp",
+"img/s26_0404_2_q45_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 46,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-14",
+"ans": "300",
+"stem": "img/s26_0404_2_q46_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 47,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-03",
+"ans": "8",
+"stem": "img/s26_0404_2_q47_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 48,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-05",
+"ans": "12",
+"stem": "img/s26_0404_2_q48_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 49,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-04",
+"ans": "314",
+"stem": "img/s26_0404_2_q49_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 50,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-10",
+"ans": "5625",
+"stem": "img/s26_0404_2_q50_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 51,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-01",
+"ans": 4,
+"stem": "img/s26_0404_2_q51_s0.webp",
+"opts": [
+"img/s26_0404_2_q51_o1.webp",
+"img/s26_0404_2_q51_o2.webp",
+"img/s26_0404_2_q51_o3.webp",
+"img/s26_0404_2_q51_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 52,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-02",
+"ans": 2,
+"stem": "img/s26_0404_2_q52_s0.webp",
+"opts": [
+"img/s26_0404_2_q52_o1.webp",
+"img/s26_0404_2_q52_o2.webp",
+"img/s26_0404_2_q52_o3.webp",
+"img/s26_0404_2_q52_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 53,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-04",
+"ans": 3,
+"stem": "img/s26_0404_2_q53_s0.webp",
+"opts": [
+"img/s26_0404_2_q53_o1.webp",
+"img/s26_0404_2_q53_o2.webp",
+"img/s26_0404_2_q53_o3.webp",
+"img/s26_0404_2_q53_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 54,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-01",
+"ans": 3,
+"stem": "img/s26_0404_2_q54_s0.webp",
+"opts": [
+"img/s26_0404_2_q54_o1.webp",
+"img/s26_0404_2_q54_o2.webp",
+"img/s26_0404_2_q54_o3.webp",
+"img/s26_0404_2_q54_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 55,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": 2,
+"stem": "img/s26_0404_2_q55_s0.webp",
+"opts": [
+"img/s26_0404_2_q55_o1.webp",
+"img/s26_0404_2_q55_o2.webp",
+"img/s26_0404_2_q55_o3.webp",
+"img/s26_0404_2_q55_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 56,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-07",
+"ans": 3,
+"stem": "img/s26_0404_2_q56_s0.webp",
+"opts": [
+"img/s26_0404_2_q56_o1.webp",
+"img/s26_0404_2_q56_o2.webp",
+"img/s26_0404_2_q56_o3.webp",
+"img/s26_0404_2_q56_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 57,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-03",
+"ans": 3,
+"stem": "img/s26_0404_2_q57_s0.webp",
+"opts": [
+"img/s26_0404_2_q57_o1.webp",
+"img/s26_0404_2_q57_o2.webp",
+"img/s26_0404_2_q57_o3.webp",
+"img/s26_0404_2_q57_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 58,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-03",
+"ans": 3,
+"stem": "img/s26_0404_2_q58_s0.webp",
+"opts": [
+"img/s26_0404_2_q58_o1.webp",
+"img/s26_0404_2_q58_o2.webp",
+"img/s26_0404_2_q58_o3.webp",
+"img/s26_0404_2_q58_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 59,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-04",
+"ans": 4,
+"stem": "img/s26_0404_2_q59_s0.webp",
+"opts": [
+"img/s26_0404_2_q59_o1.webp",
+"img/s26_0404_2_q59_o2.webp",
+"img/s26_0404_2_q59_o3.webp",
+"img/s26_0404_2_q59_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 60,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": 1,
+"stem": "img/s26_0404_2_q60_s0.webp",
+"opts": [
+"img/s26_0404_2_q60_o1.webp",
+"img/s26_0404_2_q60_o2.webp",
+"img/s26_0404_2_q60_o3.webp",
+"img/s26_0404_2_q60_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 61,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-04",
+"ans": 4,
+"stem": "img/s26_0404_2_q61_s0.webp",
+"opts": [
+"img/s26_0404_2_q61_o1.webp",
+"img/s26_0404_2_q61_o2.webp",
+"img/s26_0404_2_q61_o3.webp",
+"img/s26_0404_2_q61_o4.webp"
+],
+"chap_uncertain": "C=O bond lengths across species"
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 62,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-04",
+"ans": 3,
+"stem": "img/s26_0404_2_q62_s0.webp",
+"opts": [
+"img/s26_0404_2_q62_o1.webp",
+"img/s26_0404_2_q62_o2.webp",
+"img/s26_0404_2_q62_o3.webp",
+"img/s26_0404_2_q62_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 63,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-03",
+"ans": 2,
+"stem": "img/s26_0404_2_q63_s0.webp",
+"opts": [
+"img/s26_0404_2_q63_o1.webp",
+"img/s26_0404_2_q63_o2.webp",
+"img/s26_0404_2_q63_o3.webp",
+"img/s26_0404_2_q63_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 64,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": 2,
+"stem": "img/s26_0404_2_q64_s0.webp",
+"opts": [
+"img/s26_0404_2_q64_o1.webp",
+"img/s26_0404_2_q64_o2.webp",
+"img/s26_0404_2_q64_o3.webp",
+"img/s26_0404_2_q64_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 65,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 2,
+"stem": "img/s26_0404_2_q65_s0.webp",
+"opts": [
+"img/s26_0404_2_q65_o1.webp",
+"img/s26_0404_2_q65_o2.webp",
+"img/s26_0404_2_q65_o3.webp",
+"img/s26_0404_2_q65_o4.webp"
+],
+"chap_uncertain": "garbled structures"
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 66,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-07",
+"ans": 4,
+"stem": "img/s26_0404_2_q66_s0.webp",
+"opts": [
+"img/s26_0404_2_q66_o1.webp",
+"img/s26_0404_2_q66_o2.webp",
+"img/s26_0404_2_q66_o3.webp",
+"img/s26_0404_2_q66_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 67,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-09",
+"ans": 3,
+"stem": "img/s26_0404_2_q67_s0.webp",
+"opts": [
+"img/s26_0404_2_q67_o1.webp",
+"img/s26_0404_2_q67_o2.webp",
+"img/s26_0404_2_q67_o3.webp",
+"img/s26_0404_2_q67_o4.webp"
+],
+"chap_uncertain": "conjugate acid strength - amines basicity assumed"
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 68,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-10",
+"ans": 3,
+"stem": "img/s26_0404_2_q68_s0.webp",
+"opts": [
+"img/s26_0404_2_q68_o1.webp",
+"img/s26_0404_2_q68_o2.webp",
+"img/s26_0404_2_q68_o3.webp",
+"img/s26_0404_2_q68_o4.webp"
+]
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 69,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "unmapped",
+"ans": 4,
+"stem": "img/s26_0404_2_q69_s0.webp",
+"opts": [
+"img/s26_0404_2_q69_o1.webp",
+"img/s26_0404_2_q69_o2.webp",
+"img/s26_0404_2_q69_o3.webp",
+"img/s26_0404_2_q69_o4.webp"
+],
+"chap_uncertain": "H2S/NH4OH group precipitation - salt analysis, no clean chapter"
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 70,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-09",
+"ans": 1,
+"stem": "img/s26_0404_2_q70_s0.webp",
+"opts": [
+"img/s26_0404_2_q70_o1.webp",
+"img/s26_0404_2_q70_o2.webp",
+"img/s26_0404_2_q70_o3.webp",
+"img/s26_0404_2_q70_o4.webp"
+],
+"chap_uncertain": "test match-list spans amines and alcohols"
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 71,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-05",
+"ans": "3",
+"stem": "img/s26_0404_2_q71_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 72,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-05",
+"ans": "2474",
+"stem": "img/s26_0404_2_q72_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 73,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-02",
+"ans": "2",
+"stem": "img/s26_0404_2_q73_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 74,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-03",
+"ans": "7",
+"stem": "img/s26_0404_2_q74_s0.webp",
+"opts": null
+},
+{
+"shift": "4 Apr 2026 Shift 2",
+"n": 75,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": "435",
+"stem": "img/s26_0404_2_q75_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 1,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-05",
+"ans": 2,
+"stem": "img/s26_0504_1_q01_s0.webp",
+"opts": [
+"img/s26_0504_1_q01_o1.webp",
+"img/s26_0504_1_q01_o2.webp",
+"img/s26_0504_1_q01_o3.webp",
+"img/s26_0504_1_q01_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 2,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-09",
+"ans": 3,
+"stem": "img/s26_0504_1_q02_s0.webp",
+"opts": [
+"img/s26_0504_1_q02_o1.webp",
+"img/s26_0504_1_q02_o2.webp",
+"img/s26_0504_1_q02_o3.webp",
+"img/s26_0504_1_q02_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 3,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-03",
+"ans": 4,
+"stem": "img/s26_0504_1_q03_s0.webp",
+"opts": [
+"img/s26_0504_1_q03_o1.webp",
+"img/s26_0504_1_q03_o2.webp",
+"img/s26_0504_1_q03_o3.webp",
+"img/s26_0504_1_q03_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 4,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-04",
+"ans": 2,
+"stem": "img/s26_0504_1_q04_s0.webp",
+"opts": [
+"img/s26_0504_1_q04_o1.webp",
+"img/s26_0504_1_q04_o2.webp",
+"img/s26_0504_1_q04_o3.webp",
+"img/s26_0504_1_q04_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 5,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "unmapped",
+"ans": 2,
+"stem": "img/s26_0504_1_q05_s0.webp",
+"opts": [
+"img/s26_0504_1_q05_o1.webp",
+"img/s26_0504_1_q05_o2.webp",
+"img/s26_0504_1_q05_o3.webp",
+"img/s26_0504_1_q05_o4.webp"
+],
+"chap_uncertain": "OCR fully garbled - needs the cropped image"
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 6,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-03",
+"ans": 3,
+"stem": "img/s26_0504_1_q06_s0.webp",
+"opts": [
+"img/s26_0504_1_q06_o1.webp",
+"img/s26_0504_1_q06_o2.webp",
+"img/s26_0504_1_q06_o3.webp",
+"img/s26_0504_1_q06_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 7,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-13",
+"ans": 2,
+"stem": "img/s26_0504_1_q07_s0.webp",
+"opts": [
+"img/s26_0504_1_q07_o1.webp",
+"img/s26_0504_1_q07_o2.webp",
+"img/s26_0504_1_q07_o3.webp",
+"img/s26_0504_1_q07_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 8,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-14",
+"ans": 3,
+"stem": "img/s26_0504_1_q08_s0.webp",
+"opts": [
+"img/s26_0504_1_q08_o1.webp",
+"img/s26_0504_1_q08_o2.webp",
+"img/s26_0504_1_q08_o3.webp",
+"img/s26_0504_1_q08_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 9,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 3,
+"stem": "img/s26_0504_1_q09_s0.webp",
+"opts": [
+"img/s26_0504_1_q09_o1.webp",
+"img/s26_0504_1_q09_o2.webp",
+"img/s26_0504_1_q09_o3.webp",
+"img/s26_0504_1_q09_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 10,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 3,
+"stem": "img/s26_0504_1_q10_s0.webp",
+"opts": [
+"img/s26_0504_1_q10_o1.webp",
+"img/s26_0504_1_q10_o2.webp",
+"img/s26_0504_1_q10_o3.webp",
+"img/s26_0504_1_q10_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 11,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-10",
+"ans": 4,
+"stem": "img/s26_0504_1_q11_s0.webp",
+"opts": [
+"img/s26_0504_1_q11_o1.webp",
+"img/s26_0504_1_q11_o2.webp",
+"img/s26_0504_1_q11_o3.webp",
+"img/s26_0504_1_q11_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 12,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-03",
+"ans": 3,
+"stem": "img/s26_0504_1_q12_s0.webp",
+"opts": [
+"img/s26_0504_1_q12_o1.webp",
+"img/s26_0504_1_q12_o2.webp",
+"img/s26_0504_1_q12_o3.webp",
+"img/s26_0504_1_q12_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 13,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 3,
+"stem": "img/s26_0504_1_q13_s0.webp",
+"opts": [
+"img/s26_0504_1_q13_o1.webp",
+"img/s26_0504_1_q13_o2.webp",
+"img/s26_0504_1_q13_o3.webp",
+"img/s26_0504_1_q13_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 14,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-10",
+"ans": 1,
+"stem": "img/s26_0504_1_q14_s0.webp",
+"opts": [
+"img/s26_0504_1_q14_o1.webp",
+"img/s26_0504_1_q14_o2.webp",
+"img/s26_0504_1_q14_o3.webp",
+"img/s26_0504_1_q14_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 15,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 3,
+"stem": "img/s26_0504_1_q15_s0.webp",
+"opts": [
+"img/s26_0504_1_q15_o1.webp",
+"img/s26_0504_1_q15_o2.webp",
+"img/s26_0504_1_q15_o3.webp",
+"img/s26_0504_1_q15_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 16,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-08",
+"ans": 2,
+"stem": "img/s26_0504_1_q16_s0.webp",
+"opts": [
+"img/s26_0504_1_q16_o1.webp",
+"img/s26_0504_1_q16_o2.webp",
+"img/s26_0504_1_q16_o3.webp",
+"img/s26_0504_1_q16_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 17,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-13",
+"ans": 3,
+"stem": "img/s26_0504_1_q17_s0.webp",
+"opts": [
+"img/s26_0504_1_q17_o1.webp",
+"img/s26_0504_1_q17_o2.webp",
+"img/s26_0504_1_q17_o3.webp",
+"img/s26_0504_1_q17_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 18,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": 2,
+"stem": "img/s26_0504_1_q18_s0.webp",
+"opts": [
+"img/s26_0504_1_q18_o1.webp",
+"img/s26_0504_1_q18_o2.webp",
+"img/s26_0504_1_q18_o3.webp",
+"img/s26_0504_1_q18_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 19,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-06",
+"ans": 2,
+"stem": "img/s26_0504_1_q19_s0.webp",
+"opts": [
+"img/s26_0504_1_q19_o1.webp",
+"img/s26_0504_1_q19_o2.webp",
+"img/s26_0504_1_q19_o3.webp",
+"img/s26_0504_1_q19_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 20,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": 3,
+"stem": "img/s26_0504_1_q20_s0.webp",
+"opts": [
+"img/s26_0504_1_q20_o1.webp",
+"img/s26_0504_1_q20_o2.webp",
+"img/s26_0504_1_q20_o3.webp",
+"img/s26_0504_1_q20_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 21,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-07",
+"ans": "72",
+"stem": "img/s26_0504_1_q21_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 22,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-15",
+"ans": "126",
+"stem": "img/s26_0504_1_q22_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 23,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-08",
+"ans": "21",
+"stem": "img/s26_0504_1_q23_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 24,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-02",
+"ans": "2048",
+"stem": "img/s26_0504_1_q24_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 25,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-09",
+"ans": "Any non -negative Integer",
+"stem": "img/s26_0504_1_q25_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 26,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-01",
+"ans": 3,
+"stem": "img/s26_0504_1_q26_s0.webp",
+"opts": [
+"img/s26_0504_1_q26_o1.webp",
+"img/s26_0504_1_q26_o2.webp",
+"img/s26_0504_1_q26_o3.webp",
+"img/s26_0504_1_q26_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 27,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-01",
+"ans": 1,
+"stem": "img/s26_0504_1_q27_s0.webp",
+"opts": [
+"img/s26_0504_1_q27_o1.webp",
+"img/s26_0504_1_q27_o2.webp",
+"img/s26_0504_1_q27_o3.webp",
+"img/s26_0504_1_q27_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 28,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-07",
+"ans": 2,
+"stem": "img/s26_0504_1_q28_s0.webp",
+"opts": [
+"img/s26_0504_1_q28_o1.webp",
+"img/s26_0504_1_q28_o2.webp",
+"img/s26_0504_1_q28_o3.webp",
+"img/s26_0504_1_q28_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 29,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-04",
+"ans": 1,
+"stem": "img/s26_0504_1_q29_s0.webp",
+"opts": [
+"img/s26_0504_1_q29_o1.webp",
+"img/s26_0504_1_q29_o2.webp",
+"img/s26_0504_1_q29_o3.webp",
+"img/s26_0504_1_q29_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 30,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-04",
+"ans": 1,
+"stem": "img/s26_0504_1_q30_s0.webp",
+"opts": [
+"img/s26_0504_1_q30_o1.webp",
+"img/s26_0504_1_q30_o2.webp",
+"img/s26_0504_1_q30_o3.webp",
+"img/s26_0504_1_q30_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 31,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-08",
+"ans": 3,
+"stem": "img/s26_0504_1_q31_s0.webp",
+"opts": [
+"img/s26_0504_1_q31_o1.webp",
+"img/s26_0504_1_q31_o2.webp",
+"img/s26_0504_1_q31_o3.webp",
+"img/s26_0504_1_q31_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 32,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-11",
+"ans": 2,
+"stem": "img/s26_0504_1_q32_s0.webp",
+"opts": [
+"img/s26_0504_1_q32_o1.webp",
+"img/s26_0504_1_q32_o2.webp",
+"img/s26_0504_1_q32_o3.webp",
+"img/s26_0504_1_q32_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 33,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-11",
+"ans": 3,
+"stem": "img/s26_0504_1_q33_s0.webp",
+"opts": [
+"img/s26_0504_1_q33_o1.webp",
+"img/s26_0504_1_q33_o2.webp",
+"img/s26_0504_1_q33_o3.webp",
+"img/s26_0504_1_q33_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 34,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-03",
+"ans": 1,
+"stem": "img/s26_0504_1_q34_s0.webp",
+"opts": [
+"img/s26_0504_1_q34_o1.webp",
+"img/s26_0504_1_q34_o2.webp",
+"img/s26_0504_1_q34_o3.webp",
+"img/s26_0504_1_q34_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 35,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-01",
+"ans": 3,
+"stem": "img/s26_0504_1_q35_s0.webp",
+"opts": [
+"img/s26_0504_1_q35_o1.webp",
+"img/s26_0504_1_q35_o2.webp",
+"img/s26_0504_1_q35_o3.webp",
+"img/s26_0504_1_q35_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 36,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-12",
+"ans": 3,
+"stem": "img/s26_0504_1_q36_s0.webp",
+"opts": [
+"img/s26_0504_1_q36_o1.webp",
+"img/s26_0504_1_q36_o2.webp",
+"img/s26_0504_1_q36_o3.webp",
+"img/s26_0504_1_q36_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 37,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-08",
+"ans": 2,
+"stem": "img/s26_0504_1_q37_s0.webp",
+"opts": [
+"img/s26_0504_1_q37_o1.webp",
+"img/s26_0504_1_q37_o2.webp",
+"img/s26_0504_1_q37_o3.webp",
+"img/s26_0504_1_q37_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 38,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-03",
+"ans": 2,
+"stem": "img/s26_0504_1_q38_s0.webp",
+"opts": [
+"img/s26_0504_1_q38_o1.webp",
+"img/s26_0504_1_q38_o2.webp",
+"img/s26_0504_1_q38_o3.webp",
+"img/s26_0504_1_q38_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 39,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-10",
+"ans": 2,
+"stem": "img/s26_0504_1_q39_s0.webp",
+"opts": [
+"img/s26_0504_1_q39_o1.webp",
+"img/s26_0504_1_q39_o2.webp",
+"img/s26_0504_1_q39_o3.webp",
+"img/s26_0504_1_q39_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 40,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": 2,
+"stem": "img/s26_0504_1_q40_s0.webp",
+"opts": [
+"img/s26_0504_1_q40_o1.webp",
+"img/s26_0504_1_q40_o2.webp",
+"img/s26_0504_1_q40_o3.webp",
+"img/s26_0504_1_q40_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 41,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-11",
+"ans": 3,
+"stem": "img/s26_0504_1_q41_s0.webp",
+"opts": [
+"img/s26_0504_1_q41_o1.webp",
+"img/s26_0504_1_q41_o2.webp",
+"img/s26_0504_1_q41_o3.webp",
+"img/s26_0504_1_q41_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 42,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": 1,
+"stem": "img/s26_0504_1_q42_s0.webp",
+"opts": [
+"img/s26_0504_1_q42_o1.webp",
+"img/s26_0504_1_q42_o2.webp",
+"img/s26_0504_1_q42_o3.webp",
+"img/s26_0504_1_q42_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 43,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-08",
+"ans": 2,
+"stem": "img/s26_0504_1_q43_s0.webp",
+"opts": [
+"img/s26_0504_1_q43_o1.webp",
+"img/s26_0504_1_q43_o2.webp",
+"img/s26_0504_1_q43_o3.webp",
+"img/s26_0504_1_q43_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 44,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-07",
+"ans": 3,
+"stem": "img/s26_0504_1_q44_s0.webp",
+"opts": [
+"img/s26_0504_1_q44_o1.webp",
+"img/s26_0504_1_q44_o2.webp",
+"img/s26_0504_1_q44_o3.webp",
+"img/s26_0504_1_q44_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 45,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-14",
+"ans": 3,
+"stem": "img/s26_0504_1_q45_s0.webp",
+"opts": [
+"img/s26_0504_1_q45_o1.webp",
+"img/s26_0504_1_q45_o2.webp",
+"img/s26_0504_1_q45_o3.webp",
+"img/s26_0504_1_q45_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 46,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-08",
+"ans": "2",
+"stem": "img/s26_0504_1_q46_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 47,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-02",
+"ans": "13",
+"stem": "img/s26_0504_1_q47_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 48,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-14",
+"ans": "349",
+"stem": "img/s26_0504_1_q48_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 49,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-04",
+"ans": "12",
+"stem": "img/s26_0504_1_q49_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 50,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-06",
+"ans": "6",
+"stem": "img/s26_0504_1_q50_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 51,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-01",
+"ans": 2,
+"stem": "img/s26_0504_1_q51_s0.webp",
+"opts": [
+"img/s26_0504_1_q51_o1.webp",
+"img/s26_0504_1_q51_o2.webp",
+"img/s26_0504_1_q51_o3.webp",
+"img/s26_0504_1_q51_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 52,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-02",
+"ans": 4,
+"stem": "img/s26_0504_1_q52_s0.webp",
+"opts": [
+"img/s26_0504_1_q52_o1.webp",
+"img/s26_0504_1_q52_o2.webp",
+"img/s26_0504_1_q52_o3.webp",
+"img/s26_0504_1_q52_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 53,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-02",
+"ans": 2,
+"stem": "img/s26_0504_1_q53_s0.webp",
+"opts": [
+"img/s26_0504_1_q53_o1.webp",
+"img/s26_0504_1_q53_o2.webp",
+"img/s26_0504_1_q53_o3.webp",
+"img/s26_0504_1_q53_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 54,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-01",
+"ans": 4,
+"stem": "img/s26_0504_1_q54_s0.webp",
+"opts": [
+"img/s26_0504_1_q54_o1.webp",
+"img/s26_0504_1_q54_o2.webp",
+"img/s26_0504_1_q54_o3.webp",
+"img/s26_0504_1_q54_o4.webp"
+],
+"chap_uncertain": "mole fraction - mole concept vs solutions chapter"
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 55,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": 1,
+"stem": "img/s26_0504_1_q55_s0.webp",
+"opts": [
+"img/s26_0504_1_q55_o1.webp",
+"img/s26_0504_1_q55_o2.webp",
+"img/s26_0504_1_q55_o3.webp",
+"img/s26_0504_1_q55_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 56,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": 3,
+"stem": "img/s26_0504_1_q56_s0.webp",
+"opts": [
+"img/s26_0504_1_q56_o1.webp",
+"img/s26_0504_1_q56_o2.webp",
+"img/s26_0504_1_q56_o3.webp",
+"img/s26_0504_1_q56_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 57,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-03",
+"ans": 1,
+"stem": "img/s26_0504_1_q57_s0.webp",
+"opts": [
+"img/s26_0504_1_q57_o1.webp",
+"img/s26_0504_1_q57_o2.webp",
+"img/s26_0504_1_q57_o3.webp",
+"img/s26_0504_1_q57_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 58,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-03",
+"ans": 1,
+"stem": "img/s26_0504_1_q58_s0.webp",
+"opts": [
+"img/s26_0504_1_q58_o1.webp",
+"img/s26_0504_1_q58_o2.webp",
+"img/s26_0504_1_q58_o3.webp",
+"img/s26_0504_1_q58_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 59,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-07",
+"ans": 4,
+"stem": "img/s26_0504_1_q59_s0.webp",
+"opts": [
+"img/s26_0504_1_q59_o1.webp",
+"img/s26_0504_1_q59_o2.webp",
+"img/s26_0504_1_q59_o3.webp",
+"img/s26_0504_1_q59_o4.webp"
+],
+"chap_uncertain": "nitrogen disproportionation - redox assumed"
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 60,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-04",
+"ans": 2,
+"stem": "img/s26_0504_1_q60_s0.webp",
+"opts": [
+"img/s26_0504_1_q60_o1.webp",
+"img/s26_0504_1_q60_o2.webp",
+"img/s26_0504_1_q60_o3.webp",
+"img/s26_0504_1_q60_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 61,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": 2,
+"stem": "img/s26_0504_1_q61_s0.webp",
+"opts": [
+"img/s26_0504_1_q61_o1.webp",
+"img/s26_0504_1_q61_o2.webp",
+"img/s26_0504_1_q61_o3.webp",
+"img/s26_0504_1_q61_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 62,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": 1,
+"stem": "img/s26_0504_1_q62_s0.webp",
+"opts": [
+"img/s26_0504_1_q62_o1.webp",
+"img/s26_0504_1_q62_o2.webp",
+"img/s26_0504_1_q62_o3.webp",
+"img/s26_0504_1_q62_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 63,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 3,
+"stem": "img/s26_0504_1_q63_s0.webp",
+"opts": [
+"img/s26_0504_1_q63_o1.webp",
+"img/s26_0504_1_q63_o2.webp",
+"img/s26_0504_1_q63_o3.webp",
+"img/s26_0504_1_q63_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 64,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": 4,
+"stem": "img/s26_0504_1_q64_s0.webp",
+"opts": [
+"img/s26_0504_1_q64_o1.webp",
+"img/s26_0504_1_q64_o2.webp",
+"img/s26_0504_1_q64_o3.webp",
+"img/s26_0504_1_q64_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 65,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": 2,
+"stem": "img/s26_0504_1_q65_s0.webp",
+"opts": [
+"img/s26_0504_1_q65_o1.webp",
+"img/s26_0504_1_q65_o2.webp",
+"img/s26_0504_1_q65_o3.webp",
+"img/s26_0504_1_q65_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 66,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-06",
+"ans": 1,
+"stem": "img/s26_0504_1_q66_s0.webp",
+"opts": [
+"img/s26_0504_1_q66_o1.webp",
+"img/s26_0504_1_q66_o2.webp",
+"img/s26_0504_1_q66_o3.webp",
+"img/s26_0504_1_q66_o4.webp"
+],
+"chap_uncertain": "isocyanide route - haloalkane substitution assumed"
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 67,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 4,
+"stem": "img/s26_0504_1_q67_s0.webp",
+"opts": [
+"img/s26_0504_1_q67_o1.webp",
+"img/s26_0504_1_q67_o2.webp",
+"img/s26_0504_1_q67_o3.webp",
+"img/s26_0504_1_q67_o4.webp"
+],
+"chap_uncertain": "structure identification - organic basics assumed"
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 68,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-09",
+"ans": 3,
+"stem": "img/s26_0504_1_q68_s0.webp",
+"opts": [
+"img/s26_0504_1_q68_o1.webp",
+"img/s26_0504_1_q68_o2.webp",
+"img/s26_0504_1_q68_o3.webp",
+"img/s26_0504_1_q68_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 69,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-10",
+"ans": 4,
+"stem": "img/s26_0504_1_q69_s0.webp",
+"opts": [
+"img/s26_0504_1_q69_o1.webp",
+"img/s26_0504_1_q69_o2.webp",
+"img/s26_0504_1_q69_o3.webp",
+"img/s26_0504_1_q69_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 70,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-07",
+"ans": 2,
+"stem": "img/s26_0504_1_q70_s0.webp",
+"opts": [
+"img/s26_0504_1_q70_o1.webp",
+"img/s26_0504_1_q70_o2.webp",
+"img/s26_0504_1_q70_o3.webp",
+"img/s26_0504_1_q70_o4.webp"
+],
+"chap_uncertain": "titrimetric primary standard - redox assumed"
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 71,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-04",
+"ans": "4",
+"stem": "img/s26_0504_1_q71_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 72,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": "41 or 42",
+"stem": "img/s26_0504_1_q72_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 73,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-07",
+"ans": "175",
+"stem": "img/s26_0504_1_q73_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 74,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": "230",
+"stem": "img/s26_0504_1_q74_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 1",
+"n": 75,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-03",
+"ans": "46",
+"stem": "img/s26_0504_1_q75_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 1,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-09",
+"ans": 3,
+"stem": "img/s26_0504_2_q01_s0.webp",
+"opts": [
+"img/s26_0504_2_q01_o1.webp",
+"img/s26_0504_2_q01_o2.webp",
+"img/s26_0504_2_q01_o3.webp",
+"img/s26_0504_2_q01_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 2,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-05",
+"ans": 4,
+"stem": "img/s26_0504_2_q02_s0.webp",
+"opts": [
+"img/s26_0504_2_q02_o1.webp",
+"img/s26_0504_2_q02_o2.webp",
+"img/s26_0504_2_q02_o3.webp",
+"img/s26_0504_2_q02_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 3,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-04",
+"ans": 1,
+"stem": "img/s26_0504_2_q03_s0.webp",
+"opts": [
+"img/s26_0504_2_q03_o1.webp",
+"img/s26_0504_2_q03_o2.webp",
+"img/s26_0504_2_q03_o3.webp",
+"img/s26_0504_2_q03_o4.webp"
+],
+"chap_uncertain": "garbled determinant-valued f(n)"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 4,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-03",
+"ans": 2,
+"stem": "img/s26_0504_2_q04_s0.webp",
+"opts": [
+"img/s26_0504_2_q04_o1.webp",
+"img/s26_0504_2_q04_o2.webp",
+"img/s26_0504_2_q04_o3.webp",
+"img/s26_0504_2_q04_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 5,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-09",
+"ans": 3,
+"stem": "img/s26_0504_2_q05_s0.webp",
+"opts": [
+"img/s26_0504_2_q05_o1.webp",
+"img/s26_0504_2_q05_o2.webp",
+"img/s26_0504_2_q05_o3.webp",
+"img/s26_0504_2_q05_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 6,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-09",
+"ans": 4,
+"stem": "img/s26_0504_2_q06_s0.webp",
+"opts": [
+"img/s26_0504_2_q06_o1.webp",
+"img/s26_0504_2_q06_o2.webp",
+"img/s26_0504_2_q06_o3.webp",
+"img/s26_0504_2_q06_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 7,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-08",
+"ans": 2,
+"stem": "img/s26_0504_2_q07_s0.webp",
+"opts": [
+"img/s26_0504_2_q07_o1.webp",
+"img/s26_0504_2_q07_o2.webp",
+"img/s26_0504_2_q07_o3.webp",
+"img/s26_0504_2_q07_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 8,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-13",
+"ans": 2,
+"stem": "img/s26_0504_2_q08_s0.webp",
+"opts": [
+"img/s26_0504_2_q08_o1.webp",
+"img/s26_0504_2_q08_o2.webp",
+"img/s26_0504_2_q08_o3.webp",
+"img/s26_0504_2_q08_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 9,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-07",
+"ans": 1,
+"stem": "img/s26_0504_2_q09_s0.webp",
+"opts": [
+"img/s26_0504_2_q09_o1.webp",
+"img/s26_0504_2_q09_o2.webp",
+"img/s26_0504_2_q09_o3.webp",
+"img/s26_0504_2_q09_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 10,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-14",
+"ans": 1,
+"stem": "img/s26_0504_2_q10_s0.webp",
+"opts": [
+"img/s26_0504_2_q10_o1.webp",
+"img/s26_0504_2_q10_o2.webp",
+"img/s26_0504_2_q10_o3.webp",
+"img/s26_0504_2_q10_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 11,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 2,
+"stem": "img/s26_0504_2_q11_s0.webp",
+"opts": [
+"img/s26_0504_2_q11_o1.webp",
+"img/s26_0504_2_q11_o2.webp",
+"img/s26_0504_2_q11_o3.webp",
+"img/s26_0504_2_q11_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 12,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 2,
+"stem": "img/s26_0504_2_q12_s0.webp",
+"opts": [
+"img/s26_0504_2_q12_o1.webp",
+"img/s26_0504_2_q12_o2.webp",
+"img/s26_0504_2_q12_o3.webp",
+"img/s26_0504_2_q12_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 13,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 3,
+"stem": "img/s26_0504_2_q13_s0.webp",
+"opts": [
+"img/s26_0504_2_q13_o1.webp",
+"img/s26_0504_2_q13_o2.webp",
+"img/s26_0504_2_q13_o3.webp",
+"img/s26_0504_2_q13_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 14,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 3,
+"stem": "img/s26_0504_2_q14_s0.webp",
+"opts": [
+"img/s26_0504_2_q14_o1.webp",
+"img/s26_0504_2_q14_o2.webp",
+"img/s26_0504_2_q14_o3.webp",
+"img/s26_0504_2_q14_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 15,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 3,
+"stem": "img/s26_0504_2_q15_s0.webp",
+"opts": [
+"img/s26_0504_2_q15_o1.webp",
+"img/s26_0504_2_q15_o2.webp",
+"img/s26_0504_2_q15_o3.webp",
+"img/s26_0504_2_q15_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 16,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-10",
+"ans": 2,
+"stem": "img/s26_0504_2_q16_s0.webp",
+"opts": [
+"img/s26_0504_2_q16_o1.webp",
+"img/s26_0504_2_q16_o2.webp",
+"img/s26_0504_2_q16_o3.webp",
+"img/s26_0504_2_q16_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 17,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-13",
+"ans": 3,
+"stem": "img/s26_0504_2_q17_s0.webp",
+"opts": [
+"img/s26_0504_2_q17_o1.webp",
+"img/s26_0504_2_q17_o2.webp",
+"img/s26_0504_2_q17_o3.webp",
+"img/s26_0504_2_q17_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 18,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": 2,
+"stem": "img/s26_0504_2_q18_s0.webp",
+"opts": [
+"img/s26_0504_2_q18_o1.webp",
+"img/s26_0504_2_q18_o2.webp",
+"img/s26_0504_2_q18_o3.webp",
+"img/s26_0504_2_q18_o4.webp"
+],
+"chap_uncertain": "garbled, integral assumed"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 19,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-09",
+"ans": 1,
+"stem": "img/s26_0504_2_q19_s0.webp",
+"opts": [
+"img/s26_0504_2_q19_o1.webp",
+"img/s26_0504_2_q19_o2.webp",
+"img/s26_0504_2_q19_o3.webp",
+"img/s26_0504_2_q19_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 20,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-06",
+"ans": 2,
+"stem": "img/s26_0504_2_q20_s0.webp",
+"opts": [
+"img/s26_0504_2_q20_o1.webp",
+"img/s26_0504_2_q20_o2.webp",
+"img/s26_0504_2_q20_o3.webp",
+"img/s26_0504_2_q20_o4.webp"
+],
+"chap_uncertain": "f=g then evaluate - differentiation/integration ambiguous"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 21,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-01",
+"ans": "18",
+"stem": "img/s26_0504_2_q21_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 22,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-10",
+"ans": "7",
+"stem": "img/s26_0504_2_q22_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 23,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-03",
+"ans": "19",
+"stem": "img/s26_0504_2_q23_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 24,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-08",
+"ans": "16",
+"stem": "img/s26_0504_2_q24_s0.webp",
+"opts": null,
+"chap_uncertain": "functional equation then area - mapped to area"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 25,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-09",
+"ans": "48",
+"stem": "img/s26_0504_2_q25_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 26,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-01",
+"ans": 2,
+"stem": "img/s26_0504_2_q26_s0.webp",
+"opts": [
+"img/s26_0504_2_q26_o1.webp",
+"img/s26_0504_2_q26_o2.webp",
+"img/s26_0504_2_q26_o3.webp",
+"img/s26_0504_2_q26_o4.webp"
+],
+"chap_uncertain": "unit-match list with garbled OCR"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 27,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-01",
+"ans": 4,
+"stem": "img/s26_0504_2_q27_s0.webp",
+"opts": [
+"img/s26_0504_2_q27_o1.webp",
+"img/s26_0504_2_q27_o2.webp",
+"img/s26_0504_2_q27_o3.webp",
+"img/s26_0504_2_q27_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 28,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-04",
+"ans": 1,
+"stem": "img/s26_0504_2_q28_s0.webp",
+"opts": [
+"img/s26_0504_2_q28_o1.webp",
+"img/s26_0504_2_q28_o2.webp",
+"img/s26_0504_2_q28_o3.webp",
+"img/s26_0504_2_q28_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 29,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-02",
+"ans": 3,
+"stem": "img/s26_0504_2_q29_s0.webp",
+"opts": [
+"img/s26_0504_2_q29_o1.webp",
+"img/s26_0504_2_q29_o2.webp",
+"img/s26_0504_2_q29_o3.webp",
+"img/s26_0504_2_q29_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 30,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-06",
+"ans": 2,
+"stem": "img/s26_0504_2_q30_s0.webp",
+"opts": [
+"img/s26_0504_2_q30_o1.webp",
+"img/s26_0504_2_q30_o2.webp",
+"img/s26_0504_2_q30_o3.webp",
+"img/s26_0504_2_q30_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 31,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-06",
+"ans": 4,
+"stem": "img/s26_0504_2_q31_s0.webp",
+"opts": [
+"img/s26_0504_2_q31_o1.webp",
+"img/s26_0504_2_q31_o2.webp",
+"img/s26_0504_2_q31_o3.webp",
+"img/s26_0504_2_q31_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 32,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-07",
+"ans": 4,
+"stem": "img/s26_0504_2_q32_s0.webp",
+"opts": [
+"img/s26_0504_2_q32_o1.webp",
+"img/s26_0504_2_q32_o2.webp",
+"img/s26_0504_2_q32_o3.webp",
+"img/s26_0504_2_q32_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 33,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-09",
+"ans": 2,
+"stem": "img/s26_0504_2_q33_s0.webp",
+"opts": [
+"img/s26_0504_2_q33_o1.webp",
+"img/s26_0504_2_q33_o2.webp",
+"img/s26_0504_2_q33_o3.webp",
+"img/s26_0504_2_q33_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 34,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-12",
+"ans": 3,
+"stem": "img/s26_0504_2_q34_s0.webp",
+"opts": [
+"img/s26_0504_2_q34_o1.webp",
+"img/s26_0504_2_q34_o2.webp",
+"img/s26_0504_2_q34_o3.webp",
+"img/s26_0504_2_q34_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 35,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-13",
+"ans": 1,
+"stem": "img/s26_0504_2_q35_s0.webp",
+"opts": [
+"img/s26_0504_2_q35_o1.webp",
+"img/s26_0504_2_q35_o2.webp",
+"img/s26_0504_2_q35_o3.webp",
+"img/s26_0504_2_q35_o4.webp"
+],
+"chap_uncertain": "SHM/periodic match list"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 36,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-06",
+"ans": 1,
+"stem": "img/s26_0504_2_q36_s0.webp",
+"opts": [
+"img/s26_0504_2_q36_o1.webp",
+"img/s26_0504_2_q36_o2.webp",
+"img/s26_0504_2_q36_o3.webp",
+"img/s26_0504_2_q36_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 37,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-02",
+"ans": 1,
+"stem": "img/s26_0504_2_q37_s0.webp",
+"opts": [
+"img/s26_0504_2_q37_o1.webp",
+"img/s26_0504_2_q37_o2.webp",
+"img/s26_0504_2_q37_o3.webp",
+"img/s26_0504_2_q37_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 38,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-04",
+"ans": 1,
+"stem": "img/s26_0504_2_q38_s0.webp",
+"opts": [
+"img/s26_0504_2_q38_o1.webp",
+"img/s26_0504_2_q38_o2.webp",
+"img/s26_0504_2_q38_o3.webp",
+"img/s26_0504_2_q38_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 39,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-08",
+"ans": 2,
+"stem": "img/s26_0504_2_q39_s0.webp",
+"opts": [
+"img/s26_0504_2_q39_o1.webp",
+"img/s26_0504_2_q39_o2.webp",
+"img/s26_0504_2_q39_o3.webp",
+"img/s26_0504_2_q39_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 41,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": 2,
+"stem": "img/s26_0504_2_q41_s0.webp",
+"opts": [
+"img/s26_0504_2_q41_o1.webp",
+"img/s26_0504_2_q41_o2.webp",
+"img/s26_0504_2_q41_o3.webp",
+"img/s26_0504_2_q41_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 42,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-10",
+"ans": 2,
+"stem": "img/s26_0504_2_q42_s0.webp",
+"opts": [
+"img/s26_0504_2_q42_o1.webp",
+"img/s26_0504_2_q42_o2.webp",
+"img/s26_0504_2_q42_o3.webp",
+"img/s26_0504_2_q42_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 43,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-11",
+"ans": 3,
+"stem": "img/s26_0504_2_q43_s0.webp",
+"opts": [
+"img/s26_0504_2_q43_o1.webp",
+"img/s26_0504_2_q43_o2.webp",
+"img/s26_0504_2_q43_o3.webp",
+"img/s26_0504_2_q43_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 44,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-13",
+"ans": 2,
+"stem": "img/s26_0504_2_q44_s0.webp",
+"opts": [
+"img/s26_0504_2_q44_o1.webp",
+"img/s26_0504_2_q44_o2.webp",
+"img/s26_0504_2_q44_o3.webp",
+"img/s26_0504_2_q44_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 45,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-14",
+"ans": 2,
+"stem": "img/s26_0504_2_q45_s0.webp",
+"opts": [
+"img/s26_0504_2_q45_o1.webp",
+"img/s26_0504_2_q45_o2.webp",
+"img/s26_0504_2_q45_o3.webp",
+"img/s26_0504_2_q45_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 46,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-08",
+"ans": "33",
+"stem": "img/s26_0504_2_q46_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 47,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-10",
+"ans": "922",
+"stem": "img/s26_0504_2_q47_s0.webp",
+"opts": null,
+"chap_uncertain": "calorimetry - mapped to thermal properties"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 48,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-07",
+"ans": "200",
+"stem": "img/s26_0504_2_q48_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 49,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-03",
+"ans": "1",
+"stem": "img/s26_0504_2_q49_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 50,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-06",
+"ans": "44",
+"stem": "img/s26_0504_2_q50_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 51,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-01",
+"ans": 3,
+"stem": "img/s26_0504_2_q51_s0.webp",
+"opts": [
+"img/s26_0504_2_q51_o1.webp",
+"img/s26_0504_2_q51_o2.webp",
+"img/s26_0504_2_q51_o3.webp",
+"img/s26_0504_2_q51_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 52,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-02",
+"ans": 2,
+"stem": "img/s26_0504_2_q52_s0.webp",
+"opts": [
+"img/s26_0504_2_q52_o1.webp",
+"img/s26_0504_2_q52_o2.webp",
+"img/s26_0504_2_q52_o3.webp",
+"img/s26_0504_2_q52_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 53,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-04",
+"ans": 1,
+"stem": "img/s26_0504_2_q53_s0.webp",
+"opts": [
+"img/s26_0504_2_q53_o1.webp",
+"img/s26_0504_2_q53_o2.webp",
+"img/s26_0504_2_q53_o3.webp",
+"img/s26_0504_2_q53_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 54,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-05",
+"ans": 2,
+"stem": "img/s26_0504_2_q54_s0.webp",
+"opts": [
+"img/s26_0504_2_q54_o1.webp",
+"img/s26_0504_2_q54_o2.webp",
+"img/s26_0504_2_q54_o3.webp",
+"img/s26_0504_2_q54_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 55,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-05",
+"ans": 2,
+"stem": "img/s26_0504_2_q55_s0.webp",
+"opts": [
+"img/s26_0504_2_q55_o1.webp",
+"img/s26_0504_2_q55_o2.webp",
+"img/s26_0504_2_q55_o3.webp",
+"img/s26_0504_2_q55_o4.webp"
+],
+"chap_uncertain": "molar heat capacity order - thermodynamics assumed"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 56,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": 2,
+"stem": "img/s26_0504_2_q56_s0.webp",
+"opts": [
+"img/s26_0504_2_q56_o1.webp",
+"img/s26_0504_2_q56_o2.webp",
+"img/s26_0504_2_q56_o3.webp",
+"img/s26_0504_2_q56_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 57,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-02",
+"ans": 2,
+"stem": "img/s26_0504_2_q57_s0.webp",
+"opts": [
+"img/s26_0504_2_q57_o1.webp",
+"img/s26_0504_2_q57_o2.webp",
+"img/s26_0504_2_q57_o3.webp",
+"img/s26_0504_2_q57_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 58,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-03",
+"ans": 1,
+"stem": "img/s26_0504_2_q58_s0.webp",
+"opts": [
+"img/s26_0504_2_q58_o1.webp",
+"img/s26_0504_2_q58_o2.webp",
+"img/s26_0504_2_q58_o3.webp",
+"img/s26_0504_2_q58_o4.webp"
+],
+"chap_uncertain": "oxide nature across periodic trends"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 59,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-04",
+"ans": 4,
+"stem": "img/s26_0504_2_q59_s0.webp",
+"opts": [
+"img/s26_0504_2_q59_o1.webp",
+"img/s26_0504_2_q59_o2.webp",
+"img/s26_0504_2_q59_o3.webp",
+"img/s26_0504_2_q59_o4.webp"
+],
+"chap_uncertain": "Al + NaOH and ICl4 geometry mixed"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 60,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-04",
+"ans": 1,
+"stem": "img/s26_0504_2_q60_s0.webp",
+"opts": [
+"img/s26_0504_2_q60_o1.webp",
+"img/s26_0504_2_q60_o2.webp",
+"img/s26_0504_2_q60_o3.webp",
+"img/s26_0504_2_q60_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 61,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": 3,
+"stem": "img/s26_0504_2_q61_s0.webp",
+"opts": [
+"img/s26_0504_2_q61_o1.webp",
+"img/s26_0504_2_q61_o2.webp",
+"img/s26_0504_2_q61_o3.webp",
+"img/s26_0504_2_q61_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 62,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 2,
+"stem": "img/s26_0504_2_q62_s0.webp",
+"opts": [
+"img/s26_0504_2_q62_o1.webp",
+"img/s26_0504_2_q62_o2.webp",
+"img/s26_0504_2_q62_o3.webp",
+"img/s26_0504_2_q62_o4.webp"
+],
+"chap_uncertain": "purification techniques - organic basics"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 63,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": 1,
+"stem": "img/s26_0504_2_q63_s0.webp",
+"opts": [
+"img/s26_0504_2_q63_o1.webp",
+"img/s26_0504_2_q63_o2.webp",
+"img/s26_0504_2_q63_o3.webp",
+"img/s26_0504_2_q63_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 64,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 3,
+"stem": "img/s26_0504_2_q64_s0.webp",
+"opts": [
+"img/s26_0504_2_q64_o1.webp",
+"img/s26_0504_2_q64_o2.webp",
+"img/s26_0504_2_q64_o3.webp",
+"img/s26_0504_2_q64_o4.webp"
+],
+"chap_uncertain": "IUPAC name of C5H12 isomer"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 65,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-08",
+"ans": 1,
+"stem": "img/s26_0504_2_q65_s0.webp",
+"opts": [
+"img/s26_0504_2_q65_o1.webp",
+"img/s26_0504_2_q65_o2.webp",
+"img/s26_0504_2_q65_o3.webp",
+"img/s26_0504_2_q65_o4.webp"
+],
+"chap_uncertain": "garbled aldol-type sequence"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 66,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-08",
+"ans": 4,
+"stem": "img/s26_0504_2_q66_s0.webp",
+"opts": [
+"img/s26_0504_2_q66_o1.webp",
+"img/s26_0504_2_q66_o2.webp",
+"img/s26_0504_2_q66_o3.webp",
+"img/s26_0504_2_q66_o4.webp"
+],
+"chap_uncertain": "semicarbazone/condensation - aldehydes assumed"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 67,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-09",
+"ans": 4,
+"stem": "img/s26_0504_2_q67_s0.webp",
+"opts": [
+"img/s26_0504_2_q67_o1.webp",
+"img/s26_0504_2_q67_o2.webp",
+"img/s26_0504_2_q67_o3.webp",
+"img/s26_0504_2_q67_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 69,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-10",
+"ans": 1,
+"stem": "img/s26_0504_2_q69_s0.webp",
+"opts": [
+"img/s26_0504_2_q69_o1.webp",
+"img/s26_0504_2_q69_o2.webp",
+"img/s26_0504_2_q69_o3.webp",
+"img/s26_0504_2_q69_o4.webp"
+]
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 70,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "unmapped",
+"ans": 4,
+"stem": "img/s26_0504_2_q70_s0.webp",
+"opts": [
+"img/s26_0504_2_q70_o1.webp",
+"img/s26_0504_2_q70_o2.webp",
+"img/s26_0504_2_q70_o3.webp",
+"img/s26_0504_2_q70_o4.webp"
+],
+"chap_uncertain": "SO2 reduction of dichromate - qualitative analysis, no clean chapter"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 71,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": "15",
+"stem": "img/s26_0504_2_q71_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 72,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": "30",
+"stem": "img/s26_0504_2_q72_s0.webp",
+"opts": null,
+"chap_uncertain": "Grignard to alkane then iodination - mapped to hydrocarbons"
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 73,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-01",
+"ans": "62",
+"stem": "img/s26_0504_2_q73_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 74,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-02",
+"ans": "15",
+"stem": "img/s26_0504_2_q74_s0.webp",
+"opts": null
+},
+{
+"shift": "5 Apr 2026 Shift 2",
+"n": 75,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-03",
+"ans": "90",
+"stem": "img/s26_0504_2_q75_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 1,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-02",
+"ans": 2,
+"stem": "img/s26_0604_1_q01_s0.webp",
+"opts": [
+"img/s26_0604_1_q01_o1.webp",
+"img/s26_0604_1_q01_o2.webp",
+"img/s26_0604_1_q01_o3.webp",
+"img/s26_0604_1_q01_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 2,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-05",
+"ans": 4,
+"stem": "img/s26_0604_1_q02_s0.webp",
+"opts": [
+"img/s26_0604_1_q02_o1.webp",
+"img/s26_0604_1_q02_o2.webp",
+"img/s26_0604_1_q02_o3.webp",
+"img/s26_0604_1_q02_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 3,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 3,
+"stem": "img/s26_0604_1_q03_s0.webp",
+"opts": [
+"img/s26_0604_1_q03_o1.webp",
+"img/s26_0604_1_q03_o2.webp",
+"img/s26_0604_1_q03_o3.webp",
+"img/s26_0604_1_q03_o4.webp"
+],
+"chap_uncertain": "quadratic roots then hyperbola eccentricity - mapped to conics"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 4,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-05",
+"ans": 1,
+"stem": "img/s26_0604_1_q04_s0.webp",
+"opts": [
+"img/s26_0604_1_q04_o1.webp",
+"img/s26_0604_1_q04_o2.webp",
+"img/s26_0604_1_q04_o3.webp",
+"img/s26_0604_1_q04_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 5,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-09",
+"ans": 2,
+"stem": "img/s26_0604_1_q05_s0.webp",
+"opts": [
+"img/s26_0604_1_q05_o1.webp",
+"img/s26_0604_1_q05_o2.webp",
+"img/s26_0604_1_q05_o3.webp",
+"img/s26_0604_1_q05_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 6,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-09",
+"ans": 1,
+"stem": "img/s26_0604_1_q06_s0.webp",
+"opts": [
+"img/s26_0604_1_q06_o1.webp",
+"img/s26_0604_1_q06_o2.webp",
+"img/s26_0604_1_q06_o3.webp",
+"img/s26_0604_1_q06_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 7,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-07",
+"ans": 4,
+"stem": "img/s26_0604_1_q07_s0.webp",
+"opts": [
+"img/s26_0604_1_q07_o1.webp",
+"img/s26_0604_1_q07_o2.webp",
+"img/s26_0604_1_q07_o3.webp",
+"img/s26_0604_1_q07_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 8,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-08",
+"ans": 4,
+"stem": "img/s26_0604_1_q08_s0.webp",
+"opts": [
+"img/s26_0604_1_q08_o1.webp",
+"img/s26_0604_1_q08_o2.webp",
+"img/s26_0604_1_q08_o3.webp",
+"img/s26_0604_1_q08_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 9,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-14",
+"ans": 2,
+"stem": "img/s26_0604_1_q09_s0.webp",
+"opts": [
+"img/s26_0604_1_q09_o1.webp",
+"img/s26_0604_1_q09_o2.webp",
+"img/s26_0604_1_q09_o3.webp",
+"img/s26_0604_1_q09_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 10,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-13",
+"ans": 2,
+"stem": "img/s26_0604_1_q10_s0.webp",
+"opts": [
+"img/s26_0604_1_q10_o1.webp",
+"img/s26_0604_1_q10_o2.webp",
+"img/s26_0604_1_q10_o3.webp",
+"img/s26_0604_1_q10_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 11,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 1,
+"stem": "img/s26_0604_1_q11_s0.webp",
+"opts": [
+"img/s26_0604_1_q11_o1.webp",
+"img/s26_0604_1_q11_o2.webp",
+"img/s26_0604_1_q11_o3.webp",
+"img/s26_0604_1_q11_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 12,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 1,
+"stem": "img/s26_0604_1_q12_s0.webp",
+"opts": [
+"img/s26_0604_1_q12_o1.webp",
+"img/s26_0604_1_q12_o2.webp",
+"img/s26_0604_1_q12_o3.webp",
+"img/s26_0604_1_q12_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 13,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-02",
+"ans": 2,
+"stem": "img/s26_0604_1_q13_s0.webp",
+"opts": [
+"img/s26_0604_1_q13_o1.webp",
+"img/s26_0604_1_q13_o2.webp",
+"img/s26_0604_1_q13_o3.webp",
+"img/s26_0604_1_q13_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 14,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-03",
+"ans": 2,
+"stem": "img/s26_0604_1_q14_s0.webp",
+"opts": [
+"img/s26_0604_1_q14_o1.webp",
+"img/s26_0604_1_q14_o2.webp",
+"img/s26_0604_1_q14_o3.webp",
+"img/s26_0604_1_q14_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 15,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 3,
+"stem": "img/s26_0604_1_q15_s0.webp",
+"opts": [
+"img/s26_0604_1_q15_o1.webp",
+"img/s26_0604_1_q15_o2.webp",
+"img/s26_0604_1_q15_o3.webp",
+"img/s26_0604_1_q15_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 16,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 2,
+"stem": "img/s26_0604_1_q16_s0.webp",
+"opts": [
+"img/s26_0604_1_q16_o1.webp",
+"img/s26_0604_1_q16_o2.webp",
+"img/s26_0604_1_q16_o3.webp",
+"img/s26_0604_1_q16_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 17,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-13",
+"ans": 2,
+"stem": "img/s26_0604_1_q17_s0.webp",
+"opts": [
+"img/s26_0604_1_q17_o1.webp",
+"img/s26_0604_1_q17_o2.webp",
+"img/s26_0604_1_q17_o3.webp",
+"img/s26_0604_1_q17_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 18,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": 2,
+"stem": "img/s26_0604_1_q18_s0.webp",
+"opts": [
+"img/s26_0604_1_q18_o1.webp",
+"img/s26_0604_1_q18_o2.webp",
+"img/s26_0604_1_q18_o3.webp",
+"img/s26_0604_1_q18_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 19,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-08",
+"ans": 2,
+"stem": "img/s26_0604_1_q19_s0.webp",
+"opts": [
+"img/s26_0604_1_q19_o1.webp",
+"img/s26_0604_1_q19_o2.webp",
+"img/s26_0604_1_q19_o3.webp",
+"img/s26_0604_1_q19_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 20,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-02",
+"ans": 1,
+"stem": "img/s26_0604_1_q20_s0.webp",
+"opts": [
+"img/s26_0604_1_q20_o1.webp",
+"img/s26_0604_1_q20_o2.webp",
+"img/s26_0604_1_q20_o3.webp",
+"img/s26_0604_1_q20_o4.webp"
+],
+"chap_uncertain": "bijective functions counting - relations/functions assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 21,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-04",
+"ans": "4",
+"stem": "img/s26_0604_1_q21_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 22,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": "80",
+"stem": "img/s26_0604_1_q22_s0.webp",
+"opts": null,
+"chap_uncertain": "circle with area condition - mapped to conics"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 23,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-10",
+"ans": "3",
+"stem": "img/s26_0604_1_q23_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 24,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-03",
+"ans": "1279",
+"stem": "img/s26_0604_1_q24_s0.webp",
+"opts": null,
+"chap_uncertain": "min/max of trig functions then series - trig assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 25,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-09",
+"ans": "3",
+"stem": "img/s26_0604_1_q25_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 26,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-01",
+"ans": 2,
+"stem": "img/s26_0604_1_q26_s0.webp",
+"opts": [
+"img/s26_0604_1_q26_o1.webp",
+"img/s26_0604_1_q26_o2.webp",
+"img/s26_0604_1_q26_o3.webp",
+"img/s26_0604_1_q26_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 27,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-05",
+"ans": 4,
+"stem": "img/s26_0604_1_q27_s0.webp",
+"opts": [
+"img/s26_0604_1_q27_o1.webp",
+"img/s26_0604_1_q27_o2.webp",
+"img/s26_0604_1_q27_o3.webp",
+"img/s26_0604_1_q27_o4.webp"
+],
+"chap_uncertain": "potential energy curve - mapped to work-energy"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 28,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-05",
+"ans": 4,
+"stem": "img/s26_0604_1_q28_s0.webp",
+"opts": [
+"img/s26_0604_1_q28_o1.webp",
+"img/s26_0604_1_q28_o2.webp",
+"img/s26_0604_1_q28_o3.webp",
+"img/s26_0604_1_q28_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 29,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-04",
+"ans": 2,
+"stem": "img/s26_0604_1_q29_s0.webp",
+"opts": [
+"img/s26_0604_1_q29_o1.webp",
+"img/s26_0604_1_q29_o2.webp",
+"img/s26_0604_1_q29_o3.webp",
+"img/s26_0604_1_q29_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 30,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-08",
+"ans": 1,
+"stem": "img/s26_0604_1_q30_s0.webp",
+"opts": [
+"img/s26_0604_1_q30_o1.webp",
+"img/s26_0604_1_q30_o2.webp",
+"img/s26_0604_1_q30_o3.webp",
+"img/s26_0604_1_q30_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 31,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-06",
+"ans": 4,
+"stem": "img/s26_0604_1_q31_s0.webp",
+"opts": [
+"img/s26_0604_1_q31_o1.webp",
+"img/s26_0604_1_q31_o2.webp",
+"img/s26_0604_1_q31_o3.webp",
+"img/s26_0604_1_q31_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 32,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-05",
+"ans": 2,
+"stem": "img/s26_0604_1_q32_s0.webp",
+"opts": [
+"img/s26_0604_1_q32_o1.webp",
+"img/s26_0604_1_q32_o2.webp",
+"img/s26_0604_1_q32_o3.webp",
+"img/s26_0604_1_q32_o4.webp"
+],
+"chap_uncertain": "inclined plane + vertical loop - work-energy assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 33,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-06",
+"ans": 1,
+"stem": "img/s26_0604_1_q33_s0.webp",
+"opts": [
+"img/s26_0604_1_q33_o1.webp",
+"img/s26_0604_1_q33_o2.webp",
+"img/s26_0604_1_q33_o3.webp",
+"img/s26_0604_1_q33_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 34,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-08",
+"ans": 3,
+"stem": "img/s26_0604_1_q34_s0.webp",
+"opts": [
+"img/s26_0604_1_q34_o1.webp",
+"img/s26_0604_1_q34_o2.webp",
+"img/s26_0604_1_q34_o3.webp",
+"img/s26_0604_1_q34_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 35,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-12",
+"ans": 1,
+"stem": "img/s26_0604_1_q35_s0.webp",
+"opts": [
+"img/s26_0604_1_q35_o1.webp",
+"img/s26_0604_1_q35_o2.webp",
+"img/s26_0604_1_q35_o3.webp",
+"img/s26_0604_1_q35_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 36,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-10",
+"ans": 3,
+"stem": "img/s26_0604_1_q36_s0.webp",
+"opts": [
+"img/s26_0604_1_q36_o1.webp",
+"img/s26_0604_1_q36_o2.webp",
+"img/s26_0604_1_q36_o3.webp",
+"img/s26_0604_1_q36_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 37,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-13",
+"ans": 3,
+"stem": "img/s26_0604_1_q37_s0.webp",
+"opts": [
+"img/s26_0604_1_q37_o1.webp",
+"img/s26_0604_1_q37_o2.webp",
+"img/s26_0604_1_q37_o3.webp",
+"img/s26_0604_1_q37_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 38,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-01",
+"ans": 1,
+"stem": "img/s26_0604_1_q38_s0.webp",
+"opts": [
+"img/s26_0604_1_q38_o1.webp",
+"img/s26_0604_1_q38_o2.webp",
+"img/s26_0604_1_q38_o3.webp",
+"img/s26_0604_1_q38_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 39,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-14",
+"ans": 2,
+"stem": "img/s26_0604_1_q39_s0.webp",
+"opts": [
+"img/s26_0604_1_q39_o1.webp",
+"img/s26_0604_1_q39_o2.webp",
+"img/s26_0604_1_q39_o3.webp",
+"img/s26_0604_1_q39_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 40,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-08",
+"ans": 2,
+"stem": "img/s26_0604_1_q40_s0.webp",
+"opts": [
+"img/s26_0604_1_q40_o1.webp",
+"img/s26_0604_1_q40_o2.webp",
+"img/s26_0604_1_q40_o3.webp",
+"img/s26_0604_1_q40_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 41,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": 1,
+"stem": "img/s26_0604_1_q41_s0.webp",
+"opts": [
+"img/s26_0604_1_q41_o1.webp",
+"img/s26_0604_1_q41_o2.webp",
+"img/s26_0604_1_q41_o3.webp",
+"img/s26_0604_1_q41_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 42,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-04",
+"ans": 1,
+"stem": "img/s26_0604_1_q42_s0.webp",
+"opts": [
+"img/s26_0604_1_q42_o1.webp",
+"img/s26_0604_1_q42_o2.webp",
+"img/s26_0604_1_q42_o3.webp",
+"img/s26_0604_1_q42_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 43,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-06",
+"ans": 1,
+"stem": "img/s26_0604_1_q43_s0.webp",
+"opts": [
+"img/s26_0604_1_q43_o1.webp",
+"img/s26_0604_1_q43_o2.webp",
+"img/s26_0604_1_q43_o3.webp",
+"img/s26_0604_1_q43_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 44,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-12",
+"ans": 4,
+"stem": "img/s26_0604_1_q44_s0.webp",
+"opts": [
+"img/s26_0604_1_q44_o1.webp",
+"img/s26_0604_1_q44_o2.webp",
+"img/s26_0604_1_q44_o3.webp",
+"img/s26_0604_1_q44_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 45,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-07",
+"ans": 1,
+"stem": "img/s26_0604_1_q45_s0.webp",
+"opts": [
+"img/s26_0604_1_q45_o1.webp",
+"img/s26_0604_1_q45_o2.webp",
+"img/s26_0604_1_q45_o3.webp",
+"img/s26_0604_1_q45_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 46,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-03",
+"ans": "3477",
+"stem": "img/s26_0604_1_q46_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 47,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-10",
+"ans": "30",
+"stem": "img/s26_0604_1_q47_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 48,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-13",
+"ans": "6",
+"stem": "img/s26_0604_1_q48_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 49,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-02",
+"ans": "186",
+"stem": "img/s26_0604_1_q49_s0.webp",
+"opts": null,
+"chap_uncertain": "work done by field on charge - potential assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 50,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-08",
+"ans": "600",
+"stem": "img/s26_0604_1_q50_s0.webp",
+"opts": null,
+"chap_uncertain": "bulk modulus of gas - solids/fluids/thermo ambiguity"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 51,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-01",
+"ans": 2,
+"stem": "img/s26_0604_1_q51_s0.webp",
+"opts": [
+"img/s26_0604_1_q51_o1.webp",
+"img/s26_0604_1_q51_o2.webp",
+"img/s26_0604_1_q51_o3.webp",
+"img/s26_0604_1_q51_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 52,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-02",
+"ans": 1,
+"stem": "img/s26_0604_1_q52_s0.webp",
+"opts": [
+"img/s26_0604_1_q52_o1.webp",
+"img/s26_0604_1_q52_o2.webp",
+"img/s26_0604_1_q52_o3.webp",
+"img/s26_0604_1_q52_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 53,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-02",
+"ans": 4,
+"stem": "img/s26_0604_1_q53_s0.webp",
+"opts": [
+"img/s26_0604_1_q53_o1.webp",
+"img/s26_0604_1_q53_o2.webp",
+"img/s26_0604_1_q53_o3.webp",
+"img/s26_0604_1_q53_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 54,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-04",
+"ans": 2,
+"stem": "img/s26_0604_1_q54_s0.webp",
+"opts": [
+"img/s26_0604_1_q54_o1.webp",
+"img/s26_0604_1_q54_o2.webp",
+"img/s26_0604_1_q54_o3.webp",
+"img/s26_0604_1_q54_o4.webp"
+],
+"chap_uncertain": "Lewis dot structures of species - bonding"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 55,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-05",
+"ans": 3,
+"stem": "img/s26_0604_1_q55_s0.webp",
+"opts": [
+"img/s26_0604_1_q55_o1.webp",
+"img/s26_0604_1_q55_o2.webp",
+"img/s26_0604_1_q55_o3.webp",
+"img/s26_0604_1_q55_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 56,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-01",
+"ans": 4,
+"stem": "img/s26_0604_1_q56_s0.webp",
+"opts": [
+"img/s26_0604_1_q56_o1.webp",
+"img/s26_0604_1_q56_o2.webp",
+"img/s26_0604_1_q56_o3.webp",
+"img/s26_0604_1_q56_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 57,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": 1,
+"stem": "img/s26_0604_1_q57_s0.webp",
+"opts": [
+"img/s26_0604_1_q57_o1.webp",
+"img/s26_0604_1_q57_o2.webp",
+"img/s26_0604_1_q57_o3.webp",
+"img/s26_0604_1_q57_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 58,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-02",
+"ans": 1,
+"stem": "img/s26_0604_1_q58_s0.webp",
+"opts": [
+"img/s26_0604_1_q58_o1.webp",
+"img/s26_0604_1_q58_o2.webp",
+"img/s26_0604_1_q58_o3.webp",
+"img/s26_0604_1_q58_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 59,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-03",
+"ans": 1,
+"stem": "img/s26_0604_1_q59_s0.webp",
+"opts": [
+"img/s26_0604_1_q59_o1.webp",
+"img/s26_0604_1_q59_o2.webp",
+"img/s26_0604_1_q59_o3.webp",
+"img/s26_0604_1_q59_o4.webp"
+],
+"chap_uncertain": "Al vs Tl electropositivity - periodic trends/p-block"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 60,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-04",
+"ans": 3,
+"stem": "img/s26_0604_1_q60_s0.webp",
+"opts": [
+"img/s26_0604_1_q60_o1.webp",
+"img/s26_0604_1_q60_o2.webp",
+"img/s26_0604_1_q60_o3.webp",
+"img/s26_0604_1_q60_o4.webp"
+],
+"chap_uncertain": "mixed d-block statements"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 61,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": 3,
+"stem": "img/s26_0604_1_q61_s0.webp",
+"opts": [
+"img/s26_0604_1_q61_o1.webp",
+"img/s26_0604_1_q61_o2.webp",
+"img/s26_0604_1_q61_o3.webp",
+"img/s26_0604_1_q61_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 62,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": 1,
+"stem": "img/s26_0604_1_q62_s0.webp",
+"opts": [
+"img/s26_0604_1_q62_o1.webp",
+"img/s26_0604_1_q62_o2.webp",
+"img/s26_0604_1_q62_o3.webp",
+"img/s26_0604_1_q62_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 63,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": 4,
+"stem": "img/s26_0604_1_q63_s0.webp",
+"opts": [
+"img/s26_0604_1_q63_o1.webp",
+"img/s26_0604_1_q63_o2.webp",
+"img/s26_0604_1_q63_o3.webp",
+"img/s26_0604_1_q63_o4.webp"
+],
+"chap_uncertain": "Rf value chromatography + hydration - organic basics assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 64,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 3,
+"stem": "img/s26_0604_1_q64_s0.webp",
+"opts": [
+"img/s26_0604_1_q64_o1.webp",
+"img/s26_0604_1_q64_o2.webp",
+"img/s26_0604_1_q64_o3.webp",
+"img/s26_0604_1_q64_o4.webp"
+],
+"chap_uncertain": "metamerism - organic basics"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 65,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": 4,
+"stem": "img/s26_0604_1_q65_s0.webp",
+"opts": [
+"img/s26_0604_1_q65_o1.webp",
+"img/s26_0604_1_q65_o2.webp",
+"img/s26_0604_1_q65_o3.webp",
+"img/s26_0604_1_q65_o4.webp"
+],
+"chap_uncertain": "Kolbe/decarboxylation - hydrocarbons assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 66,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-06",
+"ans": 3,
+"stem": "img/s26_0604_1_q66_s0.webp",
+"opts": [
+"img/s26_0604_1_q66_o1.webp",
+"img/s26_0604_1_q66_o2.webp",
+"img/s26_0604_1_q66_o3.webp",
+"img/s26_0604_1_q66_o4.webp"
+],
+"chap_uncertain": "3-phenylpropene HBr - hydrocarbons vs haloalkanes"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 67,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-07",
+"ans": 2,
+"stem": "img/s26_0604_1_q67_s0.webp",
+"opts": [
+"img/s26_0604_1_q67_o1.webp",
+"img/s26_0604_1_q67_o2.webp",
+"img/s26_0604_1_q67_o3.webp",
+"img/s26_0604_1_q67_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 68,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-07",
+"ans": 3,
+"stem": "img/s26_0604_1_q68_s0.webp",
+"opts": [
+"img/s26_0604_1_q68_o1.webp",
+"img/s26_0604_1_q68_o2.webp",
+"img/s26_0604_1_q68_o3.webp",
+"img/s26_0604_1_q68_o4.webp"
+],
+"chap_uncertain": "boiling points across functional groups"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 69,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-10",
+"ans": 3,
+"stem": "img/s26_0604_1_q69_s0.webp",
+"opts": [
+"img/s26_0604_1_q69_o1.webp",
+"img/s26_0604_1_q69_o2.webp",
+"img/s26_0604_1_q69_o3.webp",
+"img/s26_0604_1_q69_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 70,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-10",
+"ans": 2,
+"stem": "img/s26_0604_1_q70_s0.webp",
+"opts": [
+"img/s26_0604_1_q70_o1.webp",
+"img/s26_0604_1_q70_o2.webp",
+"img/s26_0604_1_q70_o3.webp",
+"img/s26_0604_1_q70_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 71,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-03",
+"ans": "4",
+"stem": "img/s26_0604_1_q71_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 72,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-09",
+"ans": "21",
+"stem": "img/s26_0604_1_q72_s0.webp",
+"opts": null,
+"chap_uncertain": "diazonium coupling then further steps - amines assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 73,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-07",
+"ans": "3",
+"stem": "img/s26_0604_1_q73_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 74,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-03",
+"ans": "25",
+"stem": "img/s26_0604_1_q74_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 1",
+"n": 75,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-05",
+"ans": "34",
+"stem": "img/s26_0604_1_q75_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 1,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-02",
+"ans": 4,
+"stem": "img/s26_0604_2_q01_s0.webp",
+"opts": [
+"img/s26_0604_2_q01_o1.webp",
+"img/s26_0604_2_q01_o2.webp",
+"img/s26_0604_2_q01_o3.webp",
+"img/s26_0604_2_q01_o4.webp"
+],
+"chap_uncertain": "function property (one-one/onto) - assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 2,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-05",
+"ans": 3,
+"stem": "img/s26_0604_2_q02_s0.webp",
+"opts": [
+"img/s26_0604_2_q02_o1.webp",
+"img/s26_0604_2_q02_o2.webp",
+"img/s26_0604_2_q02_o3.webp",
+"img/s26_0604_2_q02_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 3,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-05",
+"ans": 1,
+"stem": "img/s26_0604_2_q03_s0.webp",
+"opts": [
+"img/s26_0604_2_q03_o1.webp",
+"img/s26_0604_2_q03_o2.webp",
+"img/s26_0604_2_q03_o3.webp",
+"img/s26_0604_2_q03_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 4,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-04",
+"ans": 4,
+"stem": "img/s26_0604_2_q04_s0.webp",
+"opts": [
+"img/s26_0604_2_q04_o1.webp",
+"img/s26_0604_2_q04_o2.webp",
+"img/s26_0604_2_q04_o3.webp",
+"img/s26_0604_2_q04_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 5,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-03",
+"ans": 3,
+"stem": "img/s26_0604_2_q05_s0.webp",
+"opts": [
+"img/s26_0604_2_q05_o1.webp",
+"img/s26_0604_2_q05_o2.webp",
+"img/s26_0604_2_q05_o3.webp",
+"img/s26_0604_2_q05_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 6,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-09",
+"ans": 3,
+"stem": "img/s26_0604_2_q06_s0.webp",
+"opts": [
+"img/s26_0604_2_q06_o1.webp",
+"img/s26_0604_2_q06_o2.webp",
+"img/s26_0604_2_q06_o3.webp",
+"img/s26_0604_2_q06_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 7,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-07",
+"ans": 3,
+"stem": "img/s26_0604_2_q07_s0.webp",
+"opts": [
+"img/s26_0604_2_q07_o1.webp",
+"img/s26_0604_2_q07_o2.webp",
+"img/s26_0604_2_q07_o3.webp",
+"img/s26_0604_2_q07_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 8,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-14",
+"ans": 2,
+"stem": "img/s26_0604_2_q08_s0.webp",
+"opts": [
+"img/s26_0604_2_q08_o1.webp",
+"img/s26_0604_2_q08_o2.webp",
+"img/s26_0604_2_q08_o3.webp",
+"img/s26_0604_2_q08_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 9,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-15",
+"ans": 3,
+"stem": "img/s26_0604_2_q09_s0.webp",
+"opts": [
+"img/s26_0604_2_q09_o1.webp",
+"img/s26_0604_2_q09_o2.webp",
+"img/s26_0604_2_q09_o3.webp",
+"img/s26_0604_2_q09_o4.webp"
+],
+"chap_uncertain": "pairs drawn without replacement - probability assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 10,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 3,
+"stem": "img/s26_0604_2_q10_s0.webp",
+"opts": [
+"img/s26_0604_2_q10_o1.webp",
+"img/s26_0604_2_q10_o2.webp",
+"img/s26_0604_2_q10_o3.webp",
+"img/s26_0604_2_q10_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 11,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 4,
+"stem": "img/s26_0604_2_q11_s0.webp",
+"opts": [
+"img/s26_0604_2_q11_o1.webp",
+"img/s26_0604_2_q11_o2.webp",
+"img/s26_0604_2_q11_o3.webp",
+"img/s26_0604_2_q11_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 12,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 1,
+"stem": "img/s26_0604_2_q12_s0.webp",
+"opts": [
+"img/s26_0604_2_q12_o1.webp",
+"img/s26_0604_2_q12_o2.webp",
+"img/s26_0604_2_q12_o3.webp",
+"img/s26_0604_2_q12_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 13,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-02",
+"ans": 1,
+"stem": "img/s26_0604_2_q13_s0.webp",
+"opts": [
+"img/s26_0604_2_q13_o1.webp",
+"img/s26_0604_2_q13_o2.webp",
+"img/s26_0604_2_q13_o3.webp",
+"img/s26_0604_2_q13_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 14,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 3,
+"stem": "img/s26_0604_2_q14_s0.webp",
+"opts": [
+"img/s26_0604_2_q14_o1.webp",
+"img/s26_0604_2_q14_o2.webp",
+"img/s26_0604_2_q14_o3.webp",
+"img/s26_0604_2_q14_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 15,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-10",
+"ans": 3,
+"stem": "img/s26_0604_2_q15_s0.webp",
+"opts": [
+"img/s26_0604_2_q15_o1.webp",
+"img/s26_0604_2_q15_o2.webp",
+"img/s26_0604_2_q15_o3.webp",
+"img/s26_0604_2_q15_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 16,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-13",
+"ans": 3,
+"stem": "img/s26_0604_2_q16_s0.webp",
+"opts": [
+"img/s26_0604_2_q16_o1.webp",
+"img/s26_0604_2_q16_o2.webp",
+"img/s26_0604_2_q16_o3.webp",
+"img/s26_0604_2_q16_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 17,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": 2,
+"stem": "img/s26_0604_2_q17_s0.webp",
+"opts": [
+"img/s26_0604_2_q17_o1.webp",
+"img/s26_0604_2_q17_o2.webp",
+"img/s26_0604_2_q17_o3.webp",
+"img/s26_0604_2_q17_o4.webp"
+],
+"chap_uncertain": "singular matrix then integral extrema - mixed"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 18,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-06",
+"ans": 3,
+"stem": "img/s26_0604_2_q18_s0.webp",
+"opts": [
+"img/s26_0604_2_q18_o1.webp",
+"img/s26_0604_2_q18_o2.webp",
+"img/s26_0604_2_q18_o3.webp",
+"img/s26_0604_2_q18_o4.webp"
+],
+"chap_uncertain": "functional equation then differentiable g - mapped to applications of derivatives"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 19,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-08",
+"ans": 1,
+"stem": "img/s26_0604_2_q19_s0.webp",
+"opts": [
+"img/s26_0604_2_q19_o1.webp",
+"img/s26_0604_2_q19_o2.webp",
+"img/s26_0604_2_q19_o3.webp",
+"img/s26_0604_2_q19_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 20,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": 2,
+"stem": "img/s26_0604_2_q20_s0.webp",
+"opts": [
+"img/s26_0604_2_q20_o1.webp",
+"img/s26_0604_2_q20_o2.webp",
+"img/s26_0604_2_q20_o3.webp",
+"img/s26_0604_2_q20_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 21,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-01",
+"ans": "15",
+"stem": "img/s26_0604_2_q21_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 22,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-08",
+"ans": "30",
+"stem": "img/s26_0604_2_q22_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 23,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": "18",
+"stem": "img/s26_0604_2_q23_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 24,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": "162",
+"stem": "img/s26_0604_2_q24_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 25,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-05",
+"ans": "3",
+"stem": "img/s26_0604_2_q25_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 26,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-01",
+"ans": 3,
+"stem": "img/s26_0604_2_q26_s0.webp",
+"opts": [
+"img/s26_0604_2_q26_o1.webp",
+"img/s26_0604_2_q26_o2.webp",
+"img/s26_0604_2_q26_o3.webp",
+"img/s26_0604_2_q26_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 27,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-01",
+"ans": 3,
+"stem": "img/s26_0604_2_q27_s0.webp",
+"opts": [
+"img/s26_0604_2_q27_o1.webp",
+"img/s26_0604_2_q27_o2.webp",
+"img/s26_0604_2_q27_o3.webp",
+"img/s26_0604_2_q27_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 28,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-06",
+"ans": 1,
+"stem": "img/s26_0604_2_q28_s0.webp",
+"opts": [
+"img/s26_0604_2_q28_o1.webp",
+"img/s26_0604_2_q28_o2.webp",
+"img/s26_0604_2_q28_o3.webp",
+"img/s26_0604_2_q28_o4.webp"
+],
+"chap_uncertain": "rolling of sphere vs shell - rotational motion assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 29,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-05",
+"ans": 3,
+"stem": "img/s26_0604_2_q29_s0.webp",
+"opts": [
+"img/s26_0604_2_q29_o1.webp",
+"img/s26_0604_2_q29_o2.webp",
+"img/s26_0604_2_q29_o3.webp",
+"img/s26_0604_2_q29_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 30,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-11",
+"ans": 2,
+"stem": "img/s26_0604_2_q30_s0.webp",
+"opts": [
+"img/s26_0604_2_q30_o1.webp",
+"img/s26_0604_2_q30_o2.webp",
+"img/s26_0604_2_q30_o3.webp",
+"img/s26_0604_2_q30_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 31,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-08",
+"ans": 2,
+"stem": "img/s26_0604_2_q31_s0.webp",
+"opts": [
+"img/s26_0604_2_q31_o1.webp",
+"img/s26_0604_2_q31_o2.webp",
+"img/s26_0604_2_q31_o3.webp",
+"img/s26_0604_2_q31_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 32,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-05",
+"ans": 3,
+"stem": "img/s26_0604_2_q32_s0.webp",
+"opts": [
+"img/s26_0604_2_q32_o1.webp",
+"img/s26_0604_2_q32_o2.webp",
+"img/s26_0604_2_q32_o3.webp",
+"img/s26_0604_2_q32_o4.webp"
+],
+"chap_uncertain": "two bodies collision/work - assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 33,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-08",
+"ans": 3,
+"stem": "img/s26_0604_2_q33_s0.webp",
+"opts": [
+"img/s26_0604_2_q33_o1.webp",
+"img/s26_0604_2_q33_o2.webp",
+"img/s26_0604_2_q33_o3.webp",
+"img/s26_0604_2_q33_o4.webp"
+],
+"chap_uncertain": "extension graph of wire - solids assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 34,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-09",
+"ans": 2,
+"stem": "img/s26_0604_2_q34_s0.webp",
+"opts": [
+"img/s26_0604_2_q34_o1.webp",
+"img/s26_0604_2_q34_o2.webp",
+"img/s26_0604_2_q34_o3.webp",
+"img/s26_0604_2_q34_o4.webp"
+],
+"chap_uncertain": "vessel capacity with water - fluids assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 35,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-12",
+"ans": 4,
+"stem": "img/s26_0604_2_q35_s0.webp",
+"opts": [
+"img/s26_0604_2_q35_o1.webp",
+"img/s26_0604_2_q35_o2.webp",
+"img/s26_0604_2_q35_o3.webp",
+"img/s26_0604_2_q35_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 36,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-13",
+"ans": 1,
+"stem": "img/s26_0604_2_q36_s0.webp",
+"opts": [
+"img/s26_0604_2_q36_o1.webp",
+"img/s26_0604_2_q36_o2.webp",
+"img/s26_0604_2_q36_o3.webp",
+"img/s26_0604_2_q36_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 37,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-02",
+"ans": 1,
+"stem": "img/s26_0604_2_q37_s0.webp",
+"opts": [
+"img/s26_0604_2_q37_o1.webp",
+"img/s26_0604_2_q37_o2.webp",
+"img/s26_0604_2_q37_o3.webp",
+"img/s26_0604_2_q37_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 38,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-04",
+"ans": 2,
+"stem": "img/s26_0604_2_q38_s0.webp",
+"opts": [
+"img/s26_0604_2_q38_o1.webp",
+"img/s26_0604_2_q38_o2.webp",
+"img/s26_0604_2_q38_o3.webp",
+"img/s26_0604_2_q38_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 39,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-06",
+"ans": 4,
+"stem": "img/s26_0604_2_q39_s0.webp",
+"opts": [
+"img/s26_0604_2_q39_o1.webp",
+"img/s26_0604_2_q39_o2.webp",
+"img/s26_0604_2_q39_o3.webp",
+"img/s26_0604_2_q39_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 40,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-02",
+"ans": 2,
+"stem": "img/s26_0604_2_q40_s0.webp",
+"opts": [
+"img/s26_0604_2_q40_o1.webp",
+"img/s26_0604_2_q40_o2.webp",
+"img/s26_0604_2_q40_o3.webp",
+"img/s26_0604_2_q40_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 41,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-13",
+"ans": 2,
+"stem": "img/s26_0604_2_q41_s0.webp",
+"opts": [
+"img/s26_0604_2_q41_o1.webp",
+"img/s26_0604_2_q41_o2.webp",
+"img/s26_0604_2_q41_o3.webp",
+"img/s26_0604_2_q41_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 42,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": 3,
+"stem": "img/s26_0604_2_q42_s0.webp",
+"opts": [
+"img/s26_0604_2_q42_o1.webp",
+"img/s26_0604_2_q42_o2.webp",
+"img/s26_0604_2_q42_o3.webp",
+"img/s26_0604_2_q42_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 43,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-14",
+"ans": 3,
+"stem": "img/s26_0604_2_q43_s0.webp",
+"opts": [
+"img/s26_0604_2_q43_o1.webp",
+"img/s26_0604_2_q43_o2.webp",
+"img/s26_0604_2_q43_o3.webp",
+"img/s26_0604_2_q43_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 44,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-05",
+"ans": 1,
+"stem": "img/s26_0604_2_q44_s0.webp",
+"opts": [
+"img/s26_0604_2_q44_o1.webp",
+"img/s26_0604_2_q44_o2.webp",
+"img/s26_0604_2_q44_o3.webp",
+"img/s26_0604_2_q44_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 46,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-04",
+"ans": "75",
+"stem": "img/s26_0604_2_q46_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 47,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-11",
+"ans": "4",
+"stem": "img/s26_0604_2_q47_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 48,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-03",
+"ans": "50",
+"stem": "img/s26_0604_2_q48_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 49,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-03",
+"ans": "3",
+"stem": "img/s26_0604_2_q49_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 50,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": "10",
+"stem": "img/s26_0604_2_q50_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 51,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-01",
+"ans": 4,
+"stem": "img/s26_0604_2_q51_s0.webp",
+"opts": [
+"img/s26_0604_2_q51_o1.webp",
+"img/s26_0604_2_q51_o2.webp",
+"img/s26_0604_2_q51_o3.webp",
+"img/s26_0604_2_q51_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 52,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-02",
+"ans": 4,
+"stem": "img/s26_0604_2_q52_s0.webp",
+"opts": [
+"img/s26_0604_2_q52_o1.webp",
+"img/s26_0604_2_q52_o2.webp",
+"img/s26_0604_2_q52_o3.webp",
+"img/s26_0604_2_q52_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 53,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-04",
+"ans": 4,
+"stem": "img/s26_0604_2_q53_s0.webp",
+"opts": [
+"img/s26_0604_2_q53_o1.webp",
+"img/s26_0604_2_q53_o2.webp",
+"img/s26_0604_2_q53_o3.webp",
+"img/s26_0604_2_q53_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 54,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-05",
+"ans": 3,
+"stem": "img/s26_0604_2_q54_s0.webp",
+"opts": [
+"img/s26_0604_2_q54_o1.webp",
+"img/s26_0604_2_q54_o2.webp",
+"img/s26_0604_2_q54_o3.webp",
+"img/s26_0604_2_q54_o4.webp"
+],
+"chap_uncertain": "isothermal work match-list - thermodynamics"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 55,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-01",
+"ans": 4,
+"stem": "img/s26_0604_2_q55_s0.webp",
+"opts": [
+"img/s26_0604_2_q55_o1.webp",
+"img/s26_0604_2_q55_o2.webp",
+"img/s26_0604_2_q55_o3.webp",
+"img/s26_0604_2_q55_o4.webp"
+],
+"chap_uncertain": "colligative statements - solutions"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 56,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": 2,
+"stem": "img/s26_0604_2_q56_s0.webp",
+"opts": [
+"img/s26_0604_2_q56_o1.webp",
+"img/s26_0604_2_q56_o2.webp",
+"img/s26_0604_2_q56_o3.webp",
+"img/s26_0604_2_q56_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 58,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-03",
+"ans": 3,
+"stem": "img/s26_0604_2_q58_s0.webp",
+"opts": [
+"img/s26_0604_2_q58_o1.webp",
+"img/s26_0604_2_q58_o2.webp",
+"img/s26_0604_2_q58_o3.webp",
+"img/s26_0604_2_q58_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 59,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-04",
+"ans": 3,
+"stem": "img/s26_0604_2_q59_s0.webp",
+"opts": [
+"img/s26_0604_2_q59_o1.webp",
+"img/s26_0604_2_q59_o2.webp",
+"img/s26_0604_2_q59_o3.webp",
+"img/s26_0604_2_q59_o4.webp"
+],
+"chap_uncertain": "bond angle and shapes - bonding"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 60,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-03",
+"ans": 2,
+"stem": "img/s26_0604_2_q60_s0.webp",
+"opts": [
+"img/s26_0604_2_q60_o1.webp",
+"img/s26_0604_2_q60_o2.webp",
+"img/s26_0604_2_q60_o3.webp",
+"img/s26_0604_2_q60_o4.webp"
+],
+"chap_uncertain": "ionisation enthalpies of Cr/Mn - periodicity vs d-block"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 61,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": 4,
+"stem": "img/s26_0604_2_q61_s0.webp",
+"opts": [
+"img/s26_0604_2_q61_o1.webp",
+"img/s26_0604_2_q61_o2.webp",
+"img/s26_0604_2_q61_o3.webp",
+"img/s26_0604_2_q61_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 62,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 1,
+"stem": "img/s26_0604_2_q62_s0.webp",
+"opts": [
+"img/s26_0604_2_q62_o1.webp",
+"img/s26_0604_2_q62_o2.webp",
+"img/s26_0604_2_q62_o3.webp",
+"img/s26_0604_2_q62_o4.webp"
+],
+"chap_uncertain": "separation techniques - organic basics"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 63,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 2,
+"stem": "img/s26_0604_2_q63_s0.webp",
+"opts": [
+"img/s26_0604_2_q63_o1.webp",
+"img/s26_0604_2_q63_o2.webp",
+"img/s26_0604_2_q63_o3.webp",
+"img/s26_0604_2_q63_o4.webp"
+],
+"chap_uncertain": "carbon-oxygen bond lengths in ester - organic basics"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 64,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": 2,
+"stem": "img/s26_0604_2_q64_s0.webp",
+"opts": [
+"img/s26_0604_2_q64_o1.webp",
+"img/s26_0604_2_q64_o2.webp",
+"img/s26_0604_2_q64_o3.webp",
+"img/s26_0604_2_q64_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 65,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-06",
+"ans": 1,
+"stem": "img/s26_0604_2_q65_s0.webp",
+"opts": [
+"img/s26_0604_2_q65_o1.webp",
+"img/s26_0604_2_q65_o2.webp",
+"img/s26_0604_2_q65_o3.webp",
+"img/s26_0604_2_q65_o4.webp"
+]
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 66,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-07",
+"ans": 4,
+"stem": "img/s26_0604_2_q66_s0.webp",
+"opts": [
+"img/s26_0604_2_q66_o1.webp",
+"img/s26_0604_2_q66_o2.webp",
+"img/s26_0604_2_q66_o3.webp",
+"img/s26_0604_2_q66_o4.webp"
+],
+"chap_uncertain": "ether cleavage with HI - alcohols/phenols/ethers"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 67,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-08",
+"ans": 1,
+"stem": "img/s26_0604_2_q67_s0.webp",
+"opts": [
+"img/s26_0604_2_q67_o1.webp",
+"img/s26_0604_2_q67_o2.webp",
+"img/s26_0604_2_q67_o3.webp",
+"img/s26_0604_2_q67_o4.webp"
+],
+"chap_uncertain": "garbled sequence - aldehydes/ketones assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 68,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-06",
+"ans": 3,
+"stem": "img/s26_0604_2_q68_s0.webp",
+"opts": [
+"img/s26_0604_2_q68_o1.webp",
+"img/s26_0604_2_q68_o2.webp",
+"img/s26_0604_2_q68_o3.webp",
+"img/s26_0604_2_q68_o4.webp"
+],
+"chap_uncertain": "elimination/Br2 reactions - haloalkanes assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 69,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-08",
+"ans": 4,
+"stem": "img/s26_0604_2_q69_s0.webp",
+"opts": [
+"img/s26_0604_2_q69_o1.webp",
+"img/s26_0604_2_q69_o2.webp",
+"img/s26_0604_2_q69_o3.webp",
+"img/s26_0604_2_q69_o4.webp"
+],
+"chap_uncertain": "garbled sequence - aldehydes/ketones assumed"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 70,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "unmapped",
+"ans": 1,
+"stem": "img/s26_0604_2_q70_s0.webp",
+"opts": [
+"img/s26_0604_2_q70_o1.webp",
+"img/s26_0604_2_q70_o2.webp",
+"img/s26_0604_2_q70_o3.webp",
+"img/s26_0604_2_q70_o4.webp"
+],
+"chap_uncertain": "brown ring test - qualitative analysis, no clean chapter"
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 71,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": "5",
+"stem": "img/s26_0604_2_q71_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 72,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": "4",
+"stem": "img/s26_0604_2_q72_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 73,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-07",
+"ans": "1",
+"stem": "img/s26_0604_2_q73_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 74,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": "8",
+"stem": "img/s26_0604_2_q74_s0.webp",
+"opts": null
+},
+{
+"shift": "6 Apr 2026 Shift 2",
+"n": 75,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-03",
+"ans": "232",
+"stem": "img/s26_0604_2_q75_s0.webp",
+"opts": null
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 1,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-02",
+"ans": 1,
+"stem": "img/s26_0804_2_q01_s0.webp",
+"opts": [
+"img/s26_0804_2_q01_o1.webp",
+"img/s26_0804_2_q01_o2.webp",
+"img/s26_0804_2_q01_o3.webp",
+"img/s26_0804_2_q01_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 2,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-05",
+"ans": 2,
+"stem": "img/s26_0804_2_q02_s0.webp",
+"opts": [
+"img/s26_0804_2_q02_o1.webp",
+"img/s26_0804_2_q02_o2.webp",
+"img/s26_0804_2_q02_o3.webp",
+"img/s26_0804_2_q02_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 3,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-04",
+"ans": 3,
+"stem": "img/s26_0804_2_q03_s0.webp",
+"opts": [
+"img/s26_0804_2_q03_o1.webp",
+"img/s26_0804_2_q03_o2.webp",
+"img/s26_0804_2_q03_o3.webp",
+"img/s26_0804_2_q03_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 4,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-03",
+"ans": 3,
+"stem": "img/s26_0804_2_q04_s0.webp",
+"opts": [
+"img/s26_0804_2_q04_o1.webp",
+"img/s26_0804_2_q04_o2.webp",
+"img/s26_0804_2_q04_o3.webp",
+"img/s26_0804_2_q04_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 5,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-09",
+"ans": 1,
+"stem": "img/s26_0804_2_q05_s0.webp",
+"opts": [
+"img/s26_0804_2_q05_o1.webp",
+"img/s26_0804_2_q05_o2.webp",
+"img/s26_0804_2_q05_o3.webp",
+"img/s26_0804_2_q05_o4.webp"
+],
+"chap_uncertain": "AP-GP-type sum with tan root - mixed"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 6,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-15",
+"ans": 2,
+"stem": "img/s26_0804_2_q06_s0.webp",
+"opts": [
+"img/s26_0804_2_q06_o1.webp",
+"img/s26_0804_2_q06_o2.webp",
+"img/s26_0804_2_q06_o3.webp",
+"img/s26_0804_2_q06_o4.webp"
+],
+"chap_uncertain": "probability with transport means - assumed"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 7,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-14",
+"ans": 3,
+"stem": "img/s26_0804_2_q07_s0.webp",
+"opts": [
+"img/s26_0804_2_q07_o1.webp",
+"img/s26_0804_2_q07_o2.webp",
+"img/s26_0804_2_q07_o3.webp",
+"img/s26_0804_2_q07_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 8,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-08",
+"ans": 3,
+"stem": "img/s26_0804_2_q08_s0.webp",
+"opts": [
+"img/s26_0804_2_q08_o1.webp",
+"img/s26_0804_2_q08_o2.webp",
+"img/s26_0804_2_q08_o3.webp",
+"img/s26_0804_2_q08_o4.webp"
+],
+"chap_uncertain": "garbled combinatorial sum - binomial assumed"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 9,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-07",
+"ans": 2,
+"stem": "img/s26_0804_2_q09_s0.webp",
+"opts": [
+"img/s26_0804_2_q09_o1.webp",
+"img/s26_0804_2_q09_o2.webp",
+"img/s26_0804_2_q09_o3.webp",
+"img/s26_0804_2_q09_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 10,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-10",
+"ans": 2,
+"stem": "img/s26_0804_2_q10_s0.webp",
+"opts": [
+"img/s26_0804_2_q10_o1.webp",
+"img/s26_0804_2_q10_o2.webp",
+"img/s26_0804_2_q10_o3.webp",
+"img/s26_0804_2_q10_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 11,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 2,
+"stem": "img/s26_0804_2_q11_s0.webp",
+"opts": [
+"img/s26_0804_2_q11_o1.webp",
+"img/s26_0804_2_q11_o2.webp",
+"img/s26_0804_2_q11_o3.webp",
+"img/s26_0804_2_q11_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 12,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-02",
+"ans": 1,
+"stem": "img/s26_0804_2_q12_s0.webp",
+"opts": [
+"img/s26_0804_2_q12_o1.webp",
+"img/s26_0804_2_q12_o2.webp",
+"img/s26_0804_2_q12_o3.webp",
+"img/s26_0804_2_q12_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 13,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-05",
+"ans": 1,
+"stem": "img/s26_0804_2_q13_s0.webp",
+"opts": [
+"img/s26_0804_2_q13_o1.webp",
+"img/s26_0804_2_q13_o2.webp",
+"img/s26_0804_2_q13_o3.webp",
+"img/s26_0804_2_q13_o4.webp"
+],
+"chap_uncertain": "differentiability of |x|-type function - continuity chapter assumed"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 14,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-10",
+"ans": 2,
+"stem": "img/s26_0804_2_q14_s0.webp",
+"opts": [
+"img/s26_0804_2_q14_o1.webp",
+"img/s26_0804_2_q14_o2.webp",
+"img/s26_0804_2_q14_o3.webp",
+"img/s26_0804_2_q14_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 15,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-11",
+"ans": 3,
+"stem": "img/s26_0804_2_q15_s0.webp",
+"opts": [
+"img/s26_0804_2_q15_o1.webp",
+"img/s26_0804_2_q15_o2.webp",
+"img/s26_0804_2_q15_o3.webp",
+"img/s26_0804_2_q15_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 16,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": 3,
+"stem": "img/s26_0804_2_q16_s0.webp",
+"opts": [
+"img/s26_0804_2_q16_o1.webp",
+"img/s26_0804_2_q16_o2.webp",
+"img/s26_0804_2_q16_o3.webp",
+"img/s26_0804_2_q16_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 17,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-09",
+"ans": 1,
+"stem": "img/s26_0804_2_q17_s0.webp",
+"opts": [
+"img/s26_0804_2_q17_o1.webp",
+"img/s26_0804_2_q17_o2.webp",
+"img/s26_0804_2_q17_o3.webp",
+"img/s26_0804_2_q17_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 18,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-06",
+"ans": 1,
+"stem": "img/s26_0804_2_q18_s0.webp",
+"opts": [
+"img/s26_0804_2_q18_o1.webp",
+"img/s26_0804_2_q18_o2.webp",
+"img/s26_0804_2_q18_o3.webp",
+"img/s26_0804_2_q18_o4.webp"
+],
+"chap_uncertain": "function iteration then g condition - assumed"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 19,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": 4,
+"stem": "img/s26_0804_2_q19_s0.webp",
+"opts": [
+"img/s26_0804_2_q19_o1.webp",
+"img/s26_0804_2_q19_o2.webp",
+"img/s26_0804_2_q19_o3.webp",
+"img/s26_0804_2_q19_o4.webp"
+],
+"chap_uncertain": "continuity then definite integral - mixed"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 20,
+"type": "MCQ",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": 2,
+"stem": "img/s26_0804_2_q20_s0.webp",
+"opts": [
+"img/s26_0804_2_q20_o1.webp",
+"img/s26_0804_2_q20_o2.webp",
+"img/s26_0804_2_q20_o3.webp",
+"img/s26_0804_2_q20_o4.webp"
+],
+"chap_uncertain": "ellipse with monotone f - conics assumed"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 21,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-02",
+"ans": "2",
+"stem": "img/s26_0804_2_q21_s0.webp",
+"opts": null,
+"chap_uncertain": "log equation - mapped to functions"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 22,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-07",
+"ans": "12",
+"stem": "img/s26_0804_2_q22_s0.webp",
+"opts": null,
+"chap_uncertain": "trig integral - mapped to definite integrals"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 23,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-10",
+"ans": "4",
+"stem": "img/s26_0804_2_q23_s0.webp",
+"opts": null
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 24,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-11-11",
+"ans": "18",
+"stem": "img/s26_0804_2_q24_s0.webp",
+"opts": null
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 25,
+"type": "SA",
+"subj": "Maths",
+"chap": "mat-12-06",
+"ans": "395",
+"stem": "img/s26_0804_2_q25_s0.webp",
+"opts": null,
+"chap_uncertain": "functional/log relation for polynomial - mapped to applications of derivatives"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 26,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-01",
+"ans": 2,
+"stem": "img/s26_0804_2_q26_s0.webp",
+"opts": [
+"img/s26_0804_2_q26_o1.webp",
+"img/s26_0804_2_q26_o2.webp",
+"img/s26_0804_2_q26_o3.webp",
+"img/s26_0804_2_q26_o4.webp"
+],
+"chap_uncertain": "unit conversion with new length unit - units chapter"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 27,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-01",
+"ans": 1,
+"stem": "img/s26_0804_2_q27_s0.webp",
+"opts": [
+"img/s26_0804_2_q27_o1.webp",
+"img/s26_0804_2_q27_o2.webp",
+"img/s26_0804_2_q27_o3.webp",
+"img/s26_0804_2_q27_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 28,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-04",
+"ans": 3,
+"stem": "img/s26_0804_2_q28_s0.webp",
+"opts": [
+"img/s26_0804_2_q28_o1.webp",
+"img/s26_0804_2_q28_o2.webp",
+"img/s26_0804_2_q28_o3.webp",
+"img/s26_0804_2_q28_o4.webp"
+],
+"chap_uncertain": "pendulum in turning car - laws of motion assumed"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 29,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-02",
+"ans": 4,
+"stem": "img/s26_0804_2_q29_s0.webp",
+"opts": [
+"img/s26_0804_2_q29_o1.webp",
+"img/s26_0804_2_q29_o2.webp",
+"img/s26_0804_2_q29_o3.webp",
+"img/s26_0804_2_q29_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 30,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": 1,
+"stem": "img/s26_0804_2_q30_s0.webp",
+"opts": [
+"img/s26_0804_2_q30_o1.webp",
+"img/s26_0804_2_q30_o2.webp",
+"img/s26_0804_2_q30_o3.webp",
+"img/s26_0804_2_q30_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 31,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-03",
+"ans": 1,
+"stem": "img/s26_0804_2_q31_s0.webp",
+"opts": [
+"img/s26_0804_2_q31_o1.webp",
+"img/s26_0804_2_q31_o2.webp",
+"img/s26_0804_2_q31_o3.webp",
+"img/s26_0804_2_q31_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 32,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-06",
+"ans": 2,
+"stem": "img/s26_0804_2_q32_s0.webp",
+"opts": [
+"img/s26_0804_2_q32_o1.webp",
+"img/s26_0804_2_q32_o2.webp",
+"img/s26_0804_2_q32_o3.webp",
+"img/s26_0804_2_q32_o4.webp"
+],
+"chap_uncertain": "slipping cylinder - rotational motion"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 33,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-09",
+"ans": 4,
+"stem": "img/s26_0804_2_q33_s0.webp",
+"opts": [
+"img/s26_0804_2_q33_o1.webp",
+"img/s26_0804_2_q33_o2.webp",
+"img/s26_0804_2_q33_o3.webp",
+"img/s26_0804_2_q33_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 34,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-09",
+"ans": 4,
+"stem": "img/s26_0804_2_q34_s0.webp",
+"opts": [
+"img/s26_0804_2_q34_o1.webp",
+"img/s26_0804_2_q34_o2.webp",
+"img/s26_0804_2_q34_o3.webp",
+"img/s26_0804_2_q34_o4.webp"
+],
+"chap_uncertain": "terminal velocity of broken drop - fluids"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 36,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-11",
+"ans": 3,
+"stem": "img/s26_0804_2_q36_s0.webp",
+"opts": [
+"img/s26_0804_2_q36_o1.webp",
+"img/s26_0804_2_q36_o2.webp",
+"img/s26_0804_2_q36_o3.webp",
+"img/s26_0804_2_q36_o4.webp"
+],
+"chap_uncertain": "adiabatic internal energy change - thermo"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 37,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-11-13",
+"ans": 3,
+"stem": "img/s26_0804_2_q37_s0.webp",
+"opts": [
+"img/s26_0804_2_q37_o1.webp",
+"img/s26_0804_2_q37_o2.webp",
+"img/s26_0804_2_q37_o3.webp",
+"img/s26_0804_2_q37_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 38,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-08",
+"ans": 4,
+"stem": "img/s26_0804_2_q38_s0.webp",
+"opts": [
+"img/s26_0804_2_q38_o1.webp",
+"img/s26_0804_2_q38_o2.webp",
+"img/s26_0804_2_q38_o3.webp",
+"img/s26_0804_2_q38_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 39,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-04",
+"ans": 4,
+"stem": "img/s26_0804_2_q39_s0.webp",
+"opts": [
+"img/s26_0804_2_q39_o1.webp",
+"img/s26_0804_2_q39_o2.webp",
+"img/s26_0804_2_q39_o3.webp",
+"img/s26_0804_2_q39_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 40,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-06",
+"ans": 2,
+"stem": "img/s26_0804_2_q40_s0.webp",
+"opts": [
+"img/s26_0804_2_q40_o1.webp",
+"img/s26_0804_2_q40_o2.webp",
+"img/s26_0804_2_q40_o3.webp",
+"img/s26_0804_2_q40_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 41,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-01",
+"ans": 2,
+"stem": "img/s26_0804_2_q41_s0.webp",
+"opts": [
+"img/s26_0804_2_q41_o1.webp",
+"img/s26_0804_2_q41_o2.webp",
+"img/s26_0804_2_q41_o3.webp",
+"img/s26_0804_2_q41_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 42,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-09",
+"ans": 1,
+"stem": "img/s26_0804_2_q42_s0.webp",
+"opts": [
+"img/s26_0804_2_q42_o1.webp",
+"img/s26_0804_2_q42_o2.webp",
+"img/s26_0804_2_q42_o3.webp",
+"img/s26_0804_2_q42_o4.webp"
+],
+"chap_uncertain": "vectors for refraction - ray optics"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 43,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-11",
+"ans": 4,
+"stem": "img/s26_0804_2_q43_s0.webp",
+"opts": [
+"img/s26_0804_2_q43_o1.webp",
+"img/s26_0804_2_q43_o2.webp",
+"img/s26_0804_2_q43_o3.webp",
+"img/s26_0804_2_q43_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 44,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-13",
+"ans": 3,
+"stem": "img/s26_0804_2_q44_s0.webp",
+"opts": [
+"img/s26_0804_2_q44_o1.webp",
+"img/s26_0804_2_q44_o2.webp",
+"img/s26_0804_2_q44_o3.webp",
+"img/s26_0804_2_q44_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 45,
+"type": "MCQ",
+"subj": "Physics",
+"chap": "phy-12-14",
+"ans": 2,
+"stem": "img/s26_0804_2_q45_s0.webp",
+"opts": [
+"img/s26_0804_2_q45_o1.webp",
+"img/s26_0804_2_q45_o2.webp",
+"img/s26_0804_2_q45_o3.webp",
+"img/s26_0804_2_q45_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 46,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-02",
+"ans": "2",
+"stem": "img/s26_0804_2_q46_s0.webp",
+"opts": null
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 47,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-10",
+"ans": "203",
+"stem": "img/s26_0804_2_q47_s0.webp",
+"opts": null
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 48,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-04",
+"ans": "2",
+"stem": "img/s26_0804_2_q48_s0.webp",
+"opts": null
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 49,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-12-03",
+"ans": "200",
+"stem": "img/s26_0804_2_q49_s0.webp",
+"opts": null
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 50,
+"type": "SA",
+"subj": "Physics",
+"chap": "phy-11-05",
+"ans": "9",
+"stem": "img/s26_0804_2_q50_s0.webp",
+"opts": null,
+"chap_uncertain": "work-energy two masses"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 51,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-01",
+"ans": 3,
+"stem": "img/s26_0804_2_q51_s0.webp",
+"opts": [
+"img/s26_0804_2_q51_o1.webp",
+"img/s26_0804_2_q51_o2.webp",
+"img/s26_0804_2_q51_o3.webp",
+"img/s26_0804_2_q51_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 52,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-01",
+"ans": 1,
+"stem": "img/s26_0804_2_q52_s0.webp",
+"opts": [
+"img/s26_0804_2_q52_o1.webp",
+"img/s26_0804_2_q52_o2.webp",
+"img/s26_0804_2_q52_o3.webp",
+"img/s26_0804_2_q52_o4.webp"
+],
+"chap_uncertain": "percent composition by mass - mole concept"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 53,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-04",
+"ans": 1,
+"stem": "img/s26_0804_2_q53_s0.webp",
+"opts": [
+"img/s26_0804_2_q53_o1.webp",
+"img/s26_0804_2_q53_o2.webp",
+"img/s26_0804_2_q53_o3.webp",
+"img/s26_0804_2_q53_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 54,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-01",
+"ans": 3,
+"stem": "img/s26_0804_2_q54_s0.webp",
+"opts": [
+"img/s26_0804_2_q54_o1.webp",
+"img/s26_0804_2_q54_o2.webp",
+"img/s26_0804_2_q54_o3.webp",
+"img/s26_0804_2_q54_o4.webp"
+],
+"chap_uncertain": "mixed colligative/equilibrium statements"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 55,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": 3,
+"stem": "img/s26_0804_2_q55_s0.webp",
+"opts": [
+"img/s26_0804_2_q55_o1.webp",
+"img/s26_0804_2_q55_o2.webp",
+"img/s26_0804_2_q55_o3.webp",
+"img/s26_0804_2_q55_o4.webp"
+],
+"chap_uncertain": "gas-phase equilibrium constants"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 56,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-02",
+"ans": 2,
+"stem": "img/s26_0804_2_q56_s0.webp",
+"opts": [
+"img/s26_0804_2_q56_o1.webp",
+"img/s26_0804_2_q56_o2.webp",
+"img/s26_0804_2_q56_o3.webp",
+"img/s26_0804_2_q56_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 57,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-03",
+"ans": 3,
+"stem": "img/s26_0804_2_q57_s0.webp",
+"opts": [
+"img/s26_0804_2_q57_o1.webp",
+"img/s26_0804_2_q57_o2.webp",
+"img/s26_0804_2_q57_o3.webp",
+"img/s26_0804_2_q57_o4.webp"
+],
+"chap_uncertain": "Ea and rate - kinetics"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 58,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-03",
+"ans": 1,
+"stem": "img/s26_0804_2_q58_s0.webp",
+"opts": [
+"img/s26_0804_2_q58_o1.webp",
+"img/s26_0804_2_q58_o2.webp",
+"img/s26_0804_2_q58_o3.webp",
+"img/s26_0804_2_q58_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 59,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-04",
+"ans": 3,
+"stem": "img/s26_0804_2_q59_s0.webp",
+"opts": [
+"img/s26_0804_2_q59_o1.webp",
+"img/s26_0804_2_q59_o2.webp",
+"img/s26_0804_2_q59_o3.webp",
+"img/s26_0804_2_q59_o4.webp"
+],
+"chap_uncertain": "group 15 hydrides - p-block"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 60,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": 1,
+"stem": "img/s26_0804_2_q60_s0.webp",
+"opts": [
+"img/s26_0804_2_q60_o1.webp",
+"img/s26_0804_2_q60_o2.webp",
+"img/s26_0804_2_q60_o3.webp",
+"img/s26_0804_2_q60_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 61,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": 2,
+"stem": "img/s26_0804_2_q61_s0.webp",
+"opts": [
+"img/s26_0804_2_q61_o1.webp",
+"img/s26_0804_2_q61_o2.webp",
+"img/s26_0804_2_q61_o3.webp",
+"img/s26_0804_2_q61_o4.webp"
+],
+"chap_uncertain": "catalytic properties of transition metals - d-block"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 62,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 3,
+"stem": "img/s26_0804_2_q62_s0.webp",
+"opts": [
+"img/s26_0804_2_q62_o1.webp",
+"img/s26_0804_2_q62_o2.webp",
+"img/s26_0804_2_q62_o3.webp",
+"img/s26_0804_2_q62_o4.webp"
+],
+"chap_uncertain": "distillation principle - organic basics"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 63,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 2,
+"stem": "img/s26_0804_2_q63_s0.webp",
+"opts": [
+"img/s26_0804_2_q63_o1.webp",
+"img/s26_0804_2_q63_o2.webp",
+"img/s26_0804_2_q63_o3.webp",
+"img/s26_0804_2_q63_o4.webp"
+],
+"chap_uncertain": "rearrangement - reaction mechanism"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 64,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-08",
+"ans": 3,
+"stem": "img/s26_0804_2_q64_s0.webp",
+"opts": [
+"img/s26_0804_2_q64_o1.webp",
+"img/s26_0804_2_q64_o2.webp",
+"img/s26_0804_2_q64_o3.webp",
+"img/s26_0804_2_q64_o4.webp"
+],
+"chap_uncertain": "aromaticity count - organic basics"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 65,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-11-09",
+"ans": 2,
+"stem": "img/s26_0804_2_q65_s0.webp",
+"opts": [
+"img/s26_0804_2_q65_o1.webp",
+"img/s26_0804_2_q65_o2.webp",
+"img/s26_0804_2_q65_o3.webp",
+"img/s26_0804_2_q65_o4.webp"
+],
+"chap_uncertain": "chlorination then chirality - hydrocarbons"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 66,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-06",
+"ans": 1,
+"stem": "img/s26_0804_2_q66_s0.webp",
+"opts": [
+"img/s26_0804_2_q66_o1.webp",
+"img/s26_0804_2_q66_o2.webp",
+"img/s26_0804_2_q66_o3.webp",
+"img/s26_0804_2_q66_o4.webp"
+],
+"chap_uncertain": "boiling point order of haloalkanes"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 67,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-08",
+"ans": 3,
+"stem": "img/s26_0804_2_q67_s0.webp",
+"opts": [
+"img/s26_0804_2_q67_o1.webp",
+"img/s26_0804_2_q67_o2.webp",
+"img/s26_0804_2_q67_o3.webp",
+"img/s26_0804_2_q67_o4.webp"
+],
+"chap_uncertain": "garbled reduction sequence - aldehydes/ketones assumed"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 68,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-09",
+"ans": 3,
+"stem": "img/s26_0804_2_q68_s0.webp",
+"opts": [
+"img/s26_0804_2_q68_o1.webp",
+"img/s26_0804_2_q68_o2.webp",
+"img/s26_0804_2_q68_o3.webp",
+"img/s26_0804_2_q68_o4.webp"
+]
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 70,
+"type": "MCQ",
+"subj": "Chemistry",
+"chap": "che-12-10",
+"ans": 3,
+"stem": "img/s26_0804_2_q70_s0.webp",
+"opts": [
+"img/s26_0804_2_q70_o1.webp",
+"img/s26_0804_2_q70_o2.webp",
+"img/s26_0804_2_q70_o3.webp",
+"img/s26_0804_2_q70_o4.webp"
+],
+"chap_uncertain": "FeCl3 test on amino acid - biomolecules"
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 71,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-05",
+"ans": "6",
+"stem": "img/s26_0804_2_q71_s0.webp",
+"opts": null
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 72,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-12-08",
+"ans": "16",
+"stem": "img/s26_0804_2_q72_s0.webp",
+"opts": null
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 73,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-02",
+"ans": "3",
+"stem": "img/s26_0804_2_q73_s0.webp",
+"opts": null
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 74,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-05",
+"ans": "1126",
+"stem": "img/s26_0804_2_q74_s0.webp",
+"opts": null
+},
+{
+"shift": "8 Apr 2026 Shift 2",
+"n": 75,
+"type": "SA",
+"subj": "Chemistry",
+"chap": "che-11-06",
+"ans": "4",
+"stem": "img/s26_0804_2_q75_s0.webp",
+"opts": null
+}
+]
