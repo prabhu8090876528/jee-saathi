@@ -280,6 +280,10 @@ if (fs.existsSync(path.join(ROOT, 'pyq'))) {
 for (const f of ['sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png']) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f));
 }
+/* fix-757: a workset without sw.js must still rebuild; the split build then ships with no service worker. */
+if (!fs.existsSync(path.join(DIST, 'sw.js'))) {
+  console.warn('MISSING sw.js in the workset — split build built without a service worker');
+} else {
 let sw = fs.readFileSync(path.join(DIST, 'sw.js'), 'utf8');
 sw = sw.replace(/const VERSION = '[^']*';/, "const VERSION = '649';");
 /* insert the split file set right after the SHELL array opens, whatever whitespace follows it */
@@ -303,6 +307,7 @@ sw = sw.replace("        c.put('./candidate.html', net.clone()).catch(() => {});
 sw = sw.replace("        return cached || (await caches.match('./')) || new Response('Offline', { status: 503 });",
   "        return cached || (await caches.match('./index.html')) || new Response('Offline', { status: 503 });");
 fs.writeFileSync(path.join(DIST, 'sw.js'), sw);
+}
 fs.writeFileSync(path.join(DATA, 'manifest.json'), JSON.stringify({ generatedBy: 'tools/build-all.mjs', data: BLOCKS, order: ORDER }, null, 1));
 console.log(JSON.stringify({ dataFiles: BLOCKS.length, dataBytes: BLOCKS.reduce((a, b) => a + b.bytes, 0),
   appFiles: ORDER.filter(o => o.file.startsWith('app/')).length,

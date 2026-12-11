@@ -1,0 +1,39 @@
+FIX-757 — changes in s757b (base: s757)
+
+The bug: a question's worked solution was read from two different places. The pack renderer
+reads stem q[0], options q[1], answer q[2], hint q[3], solution q[4]. The attempt-history row
+mapping and the exam-review list read q[5] instead, so every five-field pack saved its solution
+into hint2 and an empty solution, the review showed no solution at all, and induction's six-field
+questions showed their NCERT source line where the solution belongs.
+
+Three edits, one convention: solution at q[4], the single hint at q[3].
+
+1. candidate.html, installGenerated() — an AI-generated question array was built as
+   [stem, options, answer, hint1, hint2, solution], a second six-field convention that would
+   have made the review read hint2 as the solution once the review was corrected. It is now
+   [stem, options, answer, hint1, solution]. The AI set still stores hint1 and hint2 on its
+   saved record; only the installed question array carries one hint. No screen ever showed
+   the second hint, so nothing visible is lost.
+
+2. candidate.html, the AI practice history row mapping — now
+   { q: q[0], options: q[1].slice(), answer: q[2], hint1: q[3], solution: q[4] }.
+   The phantom hint2: q[4] and solution: q[5] fields are gone.
+
+3. candidate.html, the timed-exam review list — var sol = item ? String(item.q[4] || '') : ''
+   (was q[5]).
+
+The source line stays in the data and is shown nowhere: no shipped code reads index 5 of a
+question any more.
+
+New suite: tests/fix-757.test.mjs — 28 checks, run on the single file and on the split build.
+It fails if any history or review path reads q[5], and it evaluates the shipped mapping and
+review expressions against real pack data: a five-field question's review solution must equal
+q[4], and induction's review solution must be the worked solution and must not equal its
+source string. On the untouched s757 base it reports TOTAL 28 PASS 13 FAIL 15.
+
+Rebuild: tools/build-all.mjs. A workset without sw.js used to abort the build at the service
+worker step, so the step is now skipped with a warning when sw.js is absent; the split build
+therefore ships without a service worker.
+
+Not touched: PACK_PIN, pack-content.json, any pack content, the look, the free plan.
+No deploy, no publish, no plan sync, no GitHub push.
