@@ -79,6 +79,19 @@ const SUBTOPICS = {
   ],
   'mat-11-09': [
     { name: 'inserting arithmetic or geometric means', re: /insert|mean between/i }
+  ],
+  'phy-11-04': [
+    { name: "Newton's first law and inertia", re: /inertia|first law/i },
+    { name: "Newton's third law pairs", re: /third law|action.{0,3}reaction/i }
+  ],
+  'che-11-04': [
+    { name: 'octet exceptions', re: /octet exception|odd.{0,4}electron|expanded octet|electron.deficien/i },
+    { name: 'five- and six-domain shapes', re: /sp3d|sp\u00b3d|five.{0,12}domain|six.{0,12}domain|trigonal bipyramid/i },
+    { name: 'hydrogen bonding', re: /hydrogen bond/i }
+  ],
+  'mat-11-07': [
+    { name: 'arrangements of identical objects', re: /identical|indistinguish/i },
+    { name: 'selection followed by arrangement', re: /select.{0,20}arrang|choos.{0,20}arrang|arrang.{0,20}select/i }
   ]
 };
 function coverageNote(c, packs) {
@@ -101,7 +114,7 @@ const rows = real.map(c => {
   /* batch 760: a scope note that admits incompleteness must never read as present. The rule catches
      the admission however it is phrased, and deliberately does NOT match "not covered", which is a
      normal list of what sits outside the chapter and appears in most packs. */
-  const partial = packs.some(p => /not a (complete|full) (chapter|syllabus)|not the (complete|full) chapter|incomplete chapter|chapter is incomplete|only part of the chapter|covers only part/i.test(String(p.scope || '')));
+  const partial = packs.some(p => /not a (complete|full) (?:\w+ )?(chapter|syllabus|course)|not the (complete|full) chapter|incomplete chapter|chapter is incomplete|only part of the chapter|covers only part/i.test(String(p.scope || '')));
   const notes = packs.reduce((a, p) => a + (p.sections || []).length, 0);
   const formulas = packs.reduce((a, p) => a + (p.formulas || []).length, 0);
   const byLevel = { Foundation: 0, Extension: 0, 'JEE-level': 0 };

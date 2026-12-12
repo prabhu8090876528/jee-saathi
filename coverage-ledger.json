@@ -9,8 +9,8 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 614,
-  "formulaEntries": 1032,
+  "notesSections": 621,
+  "formulaEntries": 1034,
   "questions": 1429,
   "pyqRecords": 1155,
   "pyq2026": 662,
@@ -22,7 +22,7 @@
   "pyqAdvancedUncertainNotCounted": 15,
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
-  "chaptersPartial": 3,
+  "chaptersPartial": 0,
   "packsTotal": 69,
   "packsMappedByOverride": 5,
   "packsMappedByTitle": 41,
@@ -212,13 +212,15 @@
      "mappedBy": "title"
     }
    ],
-   "notesSections": 17,
+   "notesSections": 20,
    "noteSectionTitles": [
     "One body. Only forces on that body.",
     "Net force changes velocity",
     "The normal force is not automatically mg",
     "Static friction adjusts; kinetic friction slides",
     "Impulse keeps track of a short push",
+    "Inertia: no force, no change",
+    "Forces come in pairs",
     "No external impulse, no change of total momentum",
     "Recoil is the same rule seen from rest",
     "Zero net force, component by component",
@@ -230,9 +232,10 @@
     "Rolling is easier than sliding",
     "The net inward force is the centripetal force",
     "Level and banked roads",
-    "A lift is Newton's second law with a vertical normal force"
+    "A lift is Newton's second law with a vertical normal force",
+    "One-dimensional collisions: momentum decides"
    ],
-   "formulaEntries": 23,
+   "formulaEntries": 24,
    "questions": 29,
    "questionsByLevel": {
     "Foundation": 6,
@@ -248,8 +251,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter."
+   "coverageStatus": "present",
+   "partialReason": null,
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: Newton's first law and inertia; Newton's third law pairs."
   },
   {
    "chapterId": "phy-11-05",
@@ -1357,13 +1361,15 @@
      "mappedBy": "chapterId"
     }
    ],
-   "notesSections": 14,
+   "notesSections": 18,
    "noteSectionTitles": [
     "Counting valence electrons for a Lewis structure",
     "Formal charge and resonance",
     "VSEPR shapes and hybridization",
     "Bond order and magnetism from molecular orbitals",
     "Polarity, bond strength and intermolecular forces",
+    "Octet exceptions",
+    "Hydrogen bonding",
     "Lewis structures and formal charge",
     "VSEPR and molecular shape",
     "Hybridisation",
@@ -1372,9 +1378,11 @@
     "Bond enthalpy and reaction enthalpy",
     "Resonance and average bond order",
     "Lattice enthalpy and Born-Haber",
-    "Polarising power and Fajans rules"
+    "Polarising power and Fajans rules",
+    "Five- and six-domain shapes: sp³d and sp³d²",
+    "Molecular orbital ordering: why B₂, C₂, N₂ and O₂ differ"
    ],
-   "formulaEntries": 21,
+   "formulaEntries": 22,
    "questions": 41,
    "questionsByLevel": {
     "Foundation": 20,
@@ -1390,8 +1398,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter."
+   "coverageStatus": "present",
+   "partialReason": null,
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: octet exceptions; five- and six-domain shapes; hydrogen bonding."
   },
   {
    "chapterId": "che-11-05",
@@ -2340,8 +2349,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter."
+   "coverageStatus": "present",
+   "partialReason": null,
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: arrangements of identical objects; selection followed by arrangement."
   },
   {
    "chapterId": "mat-11-08",

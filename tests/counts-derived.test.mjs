@@ -86,8 +86,10 @@ ok('the 15 new questions equal their fixtures (60/60 in total with the 45 older 
   ok('the 20 Permutations & combinations questions equal their fixture', fx.length === 20 && bad.length === 0,
      `${20 - bad.length}/20${bad.length ? ' · bad ' + bad.join(',') : ''}`);
   ok('the new pack has 5 note pages and 6 formula cards', p.sections.length === 5 && p.formulas.length === 6, '');
-  ok('the new pack states what it does not cover and says "Not a full chapter"',
-     /Not covered:/.test(p.scope) && /Not a full chapter\.$/.test(p.scope), '');
+  /* batch 761: the Permutations & combinations chapter was completed, so its scope now names what
+     belongs to another chapter instead of admitting the chapter is not full. */
+  ok('the pack names what belongs elsewhere and no longer admits incompleteness',
+     /NOT covered anywhere in this chapter/.test(p.scope) && !/not a (complete|full) (?:\w+ )?(chapter|syllabus|course)/i.test(p.scope), '');
   ok('the new pack calls itself original practice and denies being a PYQ or an exam prediction',
      /^Original practice$/.test(p.sourceLabel) && /Not PYQs and not an exam prediction/.test(p.source) &&
      !/weightage/i.test(p.source + p.scope), p.sourceLabel);

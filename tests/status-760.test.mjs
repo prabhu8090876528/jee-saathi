@@ -13,7 +13,7 @@ let pass = 0, fail = 0;
 const check = (ok, label, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}${detail ? ' :: ' + detail : ''}`); ok ? pass++ : fail++; };
 
 /* the same rule the builder uses */
-const ADMITS = /not a (complete|full) (chapter|syllabus)|not the (complete|full) chapter|incomplete chapter|chapter is incomplete|only part of the chapter|covers only part/i;
+const ADMITS = /not a (complete|full) (?:\w+ )?(chapter|syllabus|course)|not the (complete|full) chapter|incomplete chapter|chapter is incomplete|only part of the chapter|covers only part/i;
 
 const B = loadBuild(ROOT, PAGE);
 check(!!B.packs, 'the shipped source carries the PACKS array', B.packsFrom || 'not found');
@@ -33,7 +33,9 @@ const CATCH = [
   'This is an incomplete chapter.',
   'This chapter is incomplete.',
   'These notes cover only part of the chapter.',
-  'This pack covers only part.'
+  'This pack covers only part.',
+  'Not a full dynamics course.',
+  'Not a complete course.'
 ];
 const MISS = [
   'Not covered: rotations, variable mass and relativistic corrections.',
@@ -68,14 +70,16 @@ check(wrongStatus.length === 0, 'every chapter status follows its packs\' scope 
 check(wrongReason.length === 0, 'every partial chapter carries a reason and no present one does', wrongReason.join(' '));
 
 /* the six chapters this batch is about */
-const six = { 'phy-11-04': 'partial', 'che-11-04': 'partial', 'mat-11-07': 'partial', 'phy-11-05': 'present', 'phy-11-11': 'present', 'mat-11-09': 'present' };
+/* batch 761 finished the last three, so all six of the chapters this pair of batches was about read present */
+const six = { 'phy-11-04': 'present', 'che-11-04': 'present', 'mat-11-07': 'present', 'phy-11-05': 'present', 'phy-11-11': 'present', 'mat-11-09': 'present' };
 for (const [cid, want] of Object.entries(six)) {
   const r = row(cid);
   check(!!r && r.coverageStatus === want, `${cid} is ${want}`, r ? r.coverageStatus : 'row missing');
 }
 const partialNow = led.chapters.filter(c => c.coverageStatus === 'partial').map(c => c.chapterId);
-check(partialNow.length === 3, 'exactly three chapters are partial after this batch', partialNow.join(', '));
-check(led.totals.chaptersPartial === 3, 'the totals block agrees', String(led.totals.chaptersPartial));
+check(partialNow.length === 0, 'no chapter is partial any more: none admits incompleteness', partialNow.join(', '));
+check(led.totals.chaptersPartial === 0, 'the totals block agrees', String(led.totals.chaptersPartial));
+check(led.chapters.every(c => !/not a (complete|full) (?:\w+ )?(chapter|syllabus|course)/i.test(String(c.coverageNote || ''))), 'no ledger note repeats an admission');
 
 /* ---------- 3. the three completed chapters, to the phy-11-02 shape ---------- */
 const shape = row('phy-11-02');
@@ -98,7 +102,8 @@ check(led.chapters.length === 75, 'the ledger still has 75 chapters', String(led
 check(led.totals.questions === 1429, 'the question total is unchanged by this batch', String(led.totals.questions));
 check(led.totals.pyqRecords === 1155, 'the PYQ total is unchanged by this batch', String(led.totals.pyqRecords));
 const other = led.chapters.filter(c => !['phy-11-04', 'che-11-04', 'mat-11-07', 'phy-11-05', 'phy-11-11', 'mat-11-09'].includes(c.chapterId));
-check(other.every(c => c.notesSections >= 0), 'the other 69 chapters are still in the ledger', String(other.length));
+check(other.length === 69, 'the other 69 chapters are still in the ledger', String(other.length));
+check(led.chapters.filter(c => (c.packs || []).length && c.coverageStatus !== 'present').length === 0, 'every chapter that has a pack reads present', String(led.chapters.filter(c => c.coverageStatus === 'present').length) + ' present');
 
 console.log(`\nTOTAL ${pass + fail}  PASS ${pass}  FAIL ${fail}  [${TAG}]`);
 process.exit(fail ? 1 : 0);

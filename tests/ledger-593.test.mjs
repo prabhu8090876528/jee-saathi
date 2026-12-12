@@ -81,7 +81,7 @@ check(row('phy-11-02').questions === 46, `Motion in a Straight Line now holds th
    exactly the three chapters whose scope still says so. */
 check(row('phy-11-02').coverageStatus === 'present', 'Motion is marked present: its scope no longer says it is not a complete chapter');
 const partialIds = fresh.chapters.filter(c => c.coverageStatus === 'partial').map(c => c.chapterId).sort();
-check(partialIds.join(',') === 'che-11-04,mat-11-07,phy-11-04', 'exactly the three unfinished chapters are marked partial', partialIds.join(','));
+check(partialIds.length === 0, 'no chapter is marked partial: batch 761 finished the last three', partialIds.join(','));
 fs.unlinkSync(tmp);
 console.log(`\nTOTAL ${pass + fail}  PASS ${pass}  FAIL ${fail}`);
 process.exit(fail ? 1 : 0);

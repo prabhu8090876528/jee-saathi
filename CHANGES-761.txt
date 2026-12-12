@@ -1,0 +1,125 @@
+BATCH 761 — the last three partial chapters, and one word in the rule
+Base: the 761 workset (built on s760b; it rebuilt the ledger byte-identically here, so nothing had to
+be patched first — your fix worked)
+
+THE RULE, FINAL LINE
+
+  const partial = packs.some(p => /not a (complete|full) (?:\w+ )?(chapter|syllabus|course)|not the (complete|full) chapter|incomplete chapter|chapter is incomplete|only part of the chapter|covers only part/i.test(String(p.scope || '')));
+
+"course" is in the alternation as asked. One addition you should know about: written exactly as
+"(complete|full) (chapter|syllabus|course)", the rule still misses the phrase it was meant to catch,
+because "Not a full dynamics course." has a word between "full" and "course". I tested it:
+
+  /not a (complete|full) (chapter|syllabus|course)/   vs  "Not a full dynamics course."   -> no match
+
+So the course branch allows one intervening word: (?:\w+ )?. With that, it matches
+"Not a full dynamics course." and still matches "Not a full chapter.", "Not a complete course.",
+"Not a full syllabus.", "Not the complete chapter.", "This chapter is incomplete.",
+"These notes cover only part of the chapter." — and still ignores "Not covered: ..." and
+"A full chapter with nothing left out."
+
+PROOF THAT THE WORD CHANGES NOTHING BY ITSELF
+
+Run over all 69 packs on the workset's own candidate.html with the new rule and the old scopes:
+  chapters whose status changed: none
+  rows changed at all: none
+  partial: phy-11-04, che-11-04, mat-11-07 (exactly as before)
+phy-11-04 was already caught through the forcelaw pack, so adding "course" could not change its
+status; it only makes the forces pack itself readable as an admission.
+
+PROOF AFTER THE CONTENT WORK, ALL 69 PACKS
+
+  packs whose scope matches the rule: 0 of 69
+  chapters partial: 0
+  totals.chaptersPartial: 3 -> 0
+  chapters whose status changed: phy-11-04, che-11-04, mat-11-07 (partial -> present), and no other
+  rows changed at all: the same three, plus the totals block
+
+THE THREE CHAPTERS
+
+phy-11-04 Laws of Motion — 17 notes / 23 formulas -> 20 / 24, questions 29 untouched
+  Added to the core pack (forces): "Inertia: no force, no change" and "Forces come in pairs" — the
+  first and third laws had no section of their own, only a mention inside the second law.
+  Added to the extension pack (forcelaw): "One-dimensional collisions: momentum decides" and the
+  formula for the common velocity after a perfectly inelastic collision, which is the standard
+  application of momentum conservation and was missing.
+  Scope rewritten for both packs: the forces pack no longer says "Not a full dynamics course", and
+  the forcelaw "Not covered" list now holds only what is outside this chapter or this syllabus —
+  pseudo forces, variable mass and the rocket equation, numeric rolling-friction coefficients, and
+  two-dimensional collisions with their energy loss, which belong to phy-11-05.
+
+che-11-04 Chemical Bonding and Molecular Structure — 14 notes / 21 formulas -> 18 / 22, questions 41 untouched
+  Added to the core pack (bond): "Octet exceptions" (odd-electron, electron-deficient and expanded
+  octets) and "Hydrogen bonding" — both were listed as not covered and both are in the chapter.
+  Added to the extension pack (bondplus): "Five- and six-domain shapes: sp3d and sp3d2" and
+  "Molecular orbital ordering: why B2, C2, N2 and O2 differ", plus the magnetic moment formula
+  mu = sqrt(n(n+2)) BM.
+  Scope rewritten for both packs: no admission of incompleteness; what stays out is the full
+  molecular orbital diagrams of heteronuclear molecules, quantitative hydrogen bonding (covered
+  qualitatively in the core pack) and the quantum mechanical treatment of hybrid orbitals.
+
+mat-11-07 Permutations and Combinations — 14 notes / 22 formulas, unchanged; questions 41 untouched
+  Nothing was added, for the same reason as mat-11-09 last batch: the chapter already met 12/18 and
+  already covers the NTA 2026 unit, which reads "Fundamental principle of counting, permutation as
+  an arrangement and combination as selection, Meaning of P(n,r) and C(n,r), simple applications."
+  What was wrong was the scope note: it listed as not covered the derangements, multinomial
+  expansions, stars-and-bars, general inclusion-exclusion, the binomial theorem and probability —
+  the first four are outside the 2026 syllabus, the last two belong to mat-11-08 and mat-12-13.
+  Both scope notes now say that instead of "Not a full chapter".
+
+SUB-TOPICS WITH NO QUESTION (named in the ledger; no question invented, no PYQ invented)
+
+  phy-11-04  "No question in the pack covers: Newton's first law and inertia; Newton's third law pairs."
+  che-11-04  "No question in the pack covers: octet exceptions; five- and six-domain shapes; hydrogen bonding."
+  mat-11-07  "No question in the pack covers: arrangements of identical objects; selection followed by arrangement."
+
+LEDGER
+
+Recomputed by the builder, never hand-edited, and embedded in candidate.html so the app and the file
+agree. Rows changed: exactly the three chapters, plus the totals block.
+
+  totals  notesSections   614 -> 621
+          formulaEntries 1032 -> 1034
+          questions      1429 -> 1429 (unchanged)
+          pyqRecords     1155 -> 1155 (unchanged)
+          chaptersPartial   3 -> 0
+
+TESTS
+
+  tests/status-760.test.mjs      the rule suite now carries the course branch, tests the two course
+                                 phrasings, and asserts no chapter is partial and every chapter with
+                                 a pack reads present — 47 checks
+  tests/ledger-593.test.mjs      "exactly three partial" becomes "no chapter is partial"
+  tests/counts-derived.test.mjs  the permcomb pack's scope no longer says "Not a full chapter", so
+                                 that check now asserts it names what belongs elsewhere and admits
+                                 nothing
+  tests/build-ledger-593.mjs     the rule, and three more sub-topic lists for the ledger notes
+
+SUITE TOTALS (node tests/<suite> /scratch/work/w761/ws5 candidate.html s761b)
+
+  status-760        TOTAL 47  PASS 47  FAIL 0   (split: 47/47)
+  content-759       TOTAL 39  PASS 39  FAIL 0
+  content-757       TOTAL 35  PASS 35  FAIL 0
+  fix-757           TOTAL 28  PASS 28  FAIL 0
+  spread-758        TOTAL 12  PASS 12  FAIL 0
+  ledger-593        TOTAL 24  PASS 24  FAIL 0
+  counts-derived    TOTAL 27  PASS 27  FAIL 0
+  map-627           TOTAL 21  PASS 21  FAIL 0
+  pack-chapter-map-580  TOTAL 207 PASS 206 FAIL 1
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1
+  minor-cleanup     TOTAL 14  PASS 13  FAIL 1
+  language-540      TOTAL 5   PASS 5   FAIL 0
+  script-541        TOTAL 4   PASS 4   FAIL 0
+  underscore-537    TOTAL 6   PASS 6   FAIL 0
+  restore-549       TOTAL 13  PASS 13  FAIL 0
+  cards-701         TOTAL 17  PASS 17  FAIL 0
+  hinglish-audit    TOTAL 18  PASS 18  FAIL 0
+
+The three FAILs reproduce on the untouched 761 base with the same message, so none comes from this
+batch:
+  pack-chapter-map-580  "motion chapter title matches the pack title (Motion in a Plane)"
+  coverage-status-580   "Class 11 Physics: 13 chapters with a practice pack (expected 14) of 32"
+  minor-cleanup         clue-1 parity: forcelaw-q2, forcelaw-q8, forcelaw-q10, rotext-q7
+
+Not touched: PACK_PIN, pack-content.json, any other chapter, the look, the free plan.
+No deploy, no publish, no plan sync, no push to main.
