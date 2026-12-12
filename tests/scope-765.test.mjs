@@ -89,6 +89,45 @@ for (const pack of withUnit) {
 }
 check(mismatch.length === 0, 'the note says "not a full chapter" exactly when something is missing', mismatch.slice(0, 6).join(', '));
 
+/* ---------- batch 767: phrase integrity ---------- */
+/* every phrase a note lists as not covered must be a whole topic, not a fragment cut at a comma */
+const listed = [];
+for (const pack of withUnit) {
+  const tail = notCarried(String(pack.scope || ''));
+  const m = /names ([\s\S]*?), which this pack does not teach/i.exec(tail);
+  if (m) for (const ph of m[1].split(';')) listed.push({ pack: pack.id, phrase: ph.trim() });
+}
+const fragments = listed.filter(x => {
+  const ph = x.phrase;
+  return ph.split(/\s+/).length < 2 ||
+    /\b[a-z]$/.test(ph) ||
+    /\b(and|or|of|in|with|for|to|by|the|a)$/i.test(ph) ||
+    /,$/.test(ph) ||
+    /^\W*[a-z]\b/.test(ph);
+});
+console.log(`      not-covered phrases inspected: ${listed.length}`);
+for (const x of listed) console.log(`        ${x.pack}: ${x.phrase}`);
+check(fragments.length === 0, 'no not-covered phrase is a fragment cut at a comma',
+  fragments.slice(0, 6).map(x => `${x.pack}: "${x.phrase}"`).join(' | '));
+
+/* the three named cases, with the exact expected text */
+const sOf = id => String((B.packs.find(p => p.id === id) || {}).scope || '');
+const rOf = id => (B.ledger.chapters.find(c => c.chapterId === id) || {});
+const atomScope = sOf('atom'), bondScope = sOf('bond'), limScope = sOf('limits'), statScope = sOf('statistics');
+check(atomScope.includes('shapes of s, p and d orbitals'), 'che-11-02 names "shapes of s, p and d orbitals" whole',
+  (atomScope.match(/shapes of[^;]*/) || [''])[0]);
+check(!/shapes of s;/.test(atomScope) && !/shapes of s,/.test(atomScope.replace('shapes of s, p and d orbitals', '')), 'che-11-02 no longer lists "shapes of s" as a fragment');
+check(atomScope.includes('variation of the wave function and its square with r for 1s and 2s orbitals'),
+  'che-11-02 names the radial-variation topic again, in clean text',
+  (atomScope.match(/variation of[^;]*/) || [''])[0]);
+check(rOf('che-11-02').coverageStatus === 'partial', 'che-11-02 stays partial', String(rOf('che-11-02').coverageStatus));
+check(bondScope.includes('the concept of hybridization involving s, p and d orbitals'), 'che-11-04 names the hybridization phrase whole',
+  (bondScope.match(/hybridization[^;]*/) || [''])[0]);
+check(limScope.includes('inverse trigonometric functions') || !/inverse trigonometric/.test(limScope), 'mat-11-13 names "inverse trigonometric functions", never the fragment',
+  (limScope.match(/inverse trigonometric[^;]*/) || ['not listed'])[0]);
+check(!/calculation of mean(;|,)/.test(statScope) || /calculation of mean, median/.test(statScope), 'mat-11-14 names "mean, median" together when it names the mean at all',
+  (statScope.match(/calculation of mean[^;]*/) || ['not listed'])[0]);
+
 /* ---------- batch 766 regression cases, named ---------- */
 const byId = id => B.packs.find(p => p.id === id);
 const scopeOf = id => String((byId(id) || {}).scope || '');

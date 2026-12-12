@@ -84,7 +84,14 @@ export function analyse(packOrPacks, chapterId, data) {
     if (isHeadingPhrase(p, chapterTitle, entry.unitTitle || entry.unit)) { covered.push(p); skipped.push(p); continue; }
     (taught(p, text) ? covered : missing).push(p);
   }
-  return { unit: entry.unitTitle || entry.unit, covered, missing, skipped };
+  /* batch 767: a topic the word overlap cannot judge. The data names it, with the reason. */
+  const forced = ((data.forcedMissing || {})[chapterId] || []);
+  for (const f of forced) {
+    const at = covered.indexOf(f.phrase);
+    if (at >= 0) covered.splice(at, 1);
+    if (!missing.includes(f.phrase)) missing.push(f.phrase);
+  }
+  return { unit: entry.unitTitle || entry.unit, covered, missing, skipped, forced };
 }
 
 /* the generated note. One shape, so the status rule and the text cannot disagree. */

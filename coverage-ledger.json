@@ -1321,7 +1321,7 @@
    "pyqStatus": "present",
    "coverageStatus": "partial",
    "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: dual nature of matter; shapes of s."
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: dual nature of matter; shapes of s, p and d orbitals; variation of the wave function and its square with r for 1s and 2s orbitals."
   },
   {
    "chapterId": "che-11-03",
@@ -1422,7 +1422,7 @@
    "pyqStatus": "present",
    "coverageStatus": "partial",
    "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Quantum mechanical approach to covalent bonding: Valence bond theory - its important features; the concept of hybridization involving s; Elementary idea of metallic bonding."
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Quantum mechanical approach to covalent bonding: Valence bond theory - its important features; Elementary idea of metallic bonding."
   },
   {
    "chapterId": "che-11-05",
@@ -2660,7 +2660,7 @@
    "pyqStatus": "present",
    "coverageStatus": "partial",
    "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: inverse functions; Graphs of simple functions; inverse trigonometric; derivatives of order upto two; Applications of derivatives: Rate of change of quantities."
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: inverse functions; Graphs of simple functions; derivatives of order upto two; Applications of derivatives: Rate of change of quantities."
   },
   {
    "chapterId": "mat-11-14",
@@ -2704,7 +2704,7 @@
    "pyqStatus": "present",
    "coverageStatus": "partial",
    "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: calculation of mean; mode of grouped and ungrouped data."
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: mode of grouped and ungrouped data."
   },
   {
    "chapterId": "mat-11-15",

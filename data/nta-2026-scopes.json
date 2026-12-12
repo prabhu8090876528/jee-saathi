@@ -659,8 +659,7 @@
     "concept of atomic orbitals as one-electron wave functions",
     "variation of the wave function and its square with r for 1s and 2s orbitals",
     "various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance",
-    "shapes of s",
-    "p and d - orbitals",
+    "shapes of s, p and d orbitals",
     "electron spin and spin quantum number",
     "rules for filling electrons in orbitals – Aufbau principle",
     "Pauli's exclusion principle and Hund's rule",
@@ -695,8 +694,7 @@
     "dipole moment",
     "Valence Shell Electron Pair Repulsion (VSEPR ) theory and shapes of simple molecules",
     "Quantum mechanical approach to covalent bonding: Valence bond theory - its important features",
-    "the concept of hybridization involving s",
-    "p and d orbitals",
+    "the concept of hybridization involving s, p and d orbitals",
     "Molecular Orbital Theory - Its important features",
     "types of molecular orbitals (bonding, antibonding)",
     "sigma and pi-bonds",
@@ -1101,7 +1099,7 @@
     "Graphs of simple functions",
     "continuity and differentiability",
     "product and quotient of two functions",
-    "inverse trigonometric",
+    "inverse trigonometric functions",
     "composite and implicit functions",
     "derivatives of order upto two",
     "Applications of derivatives: Rate of change of quantities"
@@ -1131,7 +1129,7 @@
    "unitTitle": "Unit 13: STATISTICS AND PROBABILITY",
    "phrases": [
     "Measures of dispersion",
-    "calculation of mean",
+    "calculation of mean, median",
     "mode of grouped and ungrouped data",
     "calculation of standard deviation",
     "variance and mean deviation for grouped and ungrouped data"
@@ -1221,5 +1219,13 @@
    ],
    "chapterTitle": "Vectors"
   }
+ },
+ "forcedMissing": {
+  "che-11-02": [
+   {
+    "phrase": "variation of the wave function and its square with r for 1s and 2s orbitals",
+    "reason": "the packs teach the Bohr model, spectra and electronic configuration, not the radial variation of the wave function"
+   }
+  ]
  }
 }

@@ -1,0 +1,120 @@
+BATCH 767 — the syllabus phrases are no longer cut at commas
+Base: s766b, candidate.html sha256 506be2a25e50b83e188df6dc0e54381d010ce2f19be784243951da398e807c7b
+PACK_PIN and pack-content.json untouched.
+
+THE ROOT CAUSE
+
+The phrase data was split on every comma, so any syllabus topic that contains a comma was cut into
+pieces and the pieces were reported as separate missing topics. Four were visible in the app:
+  che-11-02  "shapes of s"                  for "shapes of s, p and d orbitals"
+  che-11-04  "the concept of hybridization involving s"  for "... involving s, p and d orbitals"
+  mat-11-13  "inverse trigonometric"        for "inverse trigonometric functions"
+  mat-11-14  "calculation of mean"          for "calculation of mean, median, mode ..."
+And one genuine topic had been dropped rather than fixed: the radial variation of the wave function in
+che-11-02, which 765 shipped corrupted and 766 removed.
+
+WHAT CHANGED
+
+1. data/nta-2026-scopes.json — the four phrases are whole again, and the radial-variation topic is
+   back in clean text. Only the phrases that were affected were touched; every other phrase in the
+   file is byte-identical to 766, which is why only 7 packs' notes changed.
+     che-11-02  "shapes of s" + "p and d - orbitals"            -> "shapes of s, p and d orbitals"
+                + "variation of the wave function and its square with r for 1s and 2s orbitals"
+     che-11-04  "the concept of hybridization involving s" + "p and d orbitals"
+                                                                -> "the concept of hybridization involving s, p and d orbitals"
+     mat-11-13  "inverse trigonometric"                          -> "inverse trigonometric functions"
+     mat-11-14  "calculation of mean"                            -> "calculation of mean, median"
+   The file now also carries "forcedMissing" for che-11-02: the radial-variation topic cannot be judged
+   by word overlap (the pack carries "wave", "function" and "orbital" separately), so the data names it
+   as missing with the reason, and tools/scope-765-lib.mjs honours that.
+
+2. tools/scope-765-lib.mjs — reads "forcedMissing" and moves those topics into the missing list, so
+   che-11-02 names the topic again and stays partial.
+
+3. tools/build-scopes-765.py (the data builder, tools/build-scopes_data.py in the workset) — the splitter
+   is fixed for future rebuilds: it now splits on the delimiters the NTA document uses (semicolons and
+   full stops between topics) and keeps commas inside a topic, breaking a long comma run only when it is
+   longer than a topic and merging the list continuations straight back. It also repairs the four
+   U+FFFD phrases by pattern, one at a time, and refuses to write the file if a replacement character
+   survives anywhere. Rebuilt from the PDF, that splitter produces 422 whole topics and no fragments.
+
+4. tests/scope-765.test.mjs — now 24 checks. Added:
+     a fragment check: no not-covered phrase may be a single letter, end in a conjunction or a comma,
+       begin with a lone lowercase letter, or be shorter than a real topic; every phrase inspected is
+       printed, so the list is visible in the log (69 phrases today)
+     named regressions with the exact expected text for the three cases, plus "che-11-02 stays partial"
+     and "the radial-variation topic is named again"
+   On the s766b build it reports TOTAL 24 PASS 17 FAIL 7, failing exactly on these cases; here it
+   reports TOTAL 24 PASS 24 FAIL 0.
+
+WHAT CHANGED FROM 766
+
+  packs whose note changed : 7 — atom, atomplus, atomstr (che-11-02), bond, bondplus (che-11-04),
+                              limits (mat-11-13), statistics (mat-11-14)
+  chapters whose status changed : none. che-11-02 was partial and stays partial; the other three were
+                              partial and stay partial. chapters partial: 26, unchanged.
+  notes / formulas / questions : 633 / 1043 / 1429, unchanged.
+
+OLD FRAGMENT BESIDE ITS CORRECTED PHRASE
+
+  che-11-02  "shapes of s"                            -> "shapes of s, p and d orbitals"
+  che-11-02  (dropped in 766)                         -> "variation of the wave function and its square with r for 1s and 2s orbitals"
+  che-11-04  "the concept of hybridization involving s" -> "the concept of hybridization involving s, p and d orbitals"
+  mat-11-13  "inverse trigonometric"                  -> "inverse trigonometric functions"
+  mat-11-14  "calculation of mean"                    -> "calculation of mean, median"
+
+SUITE TOTALS (node tests/<suite> /scratch/work/w761/ws5 candidate.html s767b)
+
+  scope-765         TOTAL 24  PASS 24  FAIL 0
+  status-760        TOTAL 47  PASS 47  FAIL 0
+  ledger-593        TOTAL 24  PASS 24  FAIL 0
+  content-759       TOTAL 40  PASS 40  FAIL 0
+  counts-derived    TOTAL 27  PASS 27  FAIL 0
+  content-757       TOTAL 35  PASS 35  FAIL 0
+  fix-757           TOTAL 28  PASS 28  FAIL 0
+  spread-758        TOTAL 12  PASS 12  FAIL 0
+  map-627           TOTAL 21  PASS 21  FAIL 0
+  pack-chapter-map-580  TOTAL 207 PASS 206 FAIL 1
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1
+  minor-cleanup     TOTAL 14  PASS 13  FAIL 1
+  language-540      TOTAL 5   PASS 5   FAIL 0
+  script-541        TOTAL 4   PASS 4   FAIL 0
+  underscore-537    TOTAL 6   PASS 6   FAIL 0
+  restore-549       TOTAL 13  PASS 13  FAIL 0
+  cards-701         TOTAL 17  PASS 17  FAIL 0
+  hinglish-audit    TOTAL 18  PASS 18  FAIL 0
+
+The three FAILs are the same pre-existing ones, reproduced on the untouched base.
+
+Not touched: PACK_PIN, pack-content.json, any question, any note section, any formula, the look, the
+free plan. No deploy, no publish, no plan sync, no push to main.
+
+APPENDIX — THE SEVEN PACKS WHOSE NOTE CHANGED, OLD AND NEW
+
+### atom  (che-11-02)
+OLD: NTA 2026 Unit 2: ATOMIC STRUCTURE. This pack teaches Nature of electromagnetic radiation; photoelectric effect; spectrum of the hydrogen atom; Bohr model of a hydrogen atom - its postulates; derivation of the relations for the energy of the electron and radii of the different orbits; limitations of Bohr's model; de Broglie's relationship; Heisenberg uncertainty principle; elementary ideas of quantum mechanics; the quantum mechanical model of the atom and its important features; concept of atomic orbitals as one-electron wave functions; variation of the wave function and its square with r for 1s and 2s orbitals; various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance; p and d - orbitals; electron spin and spin quantum number; rules for filling electrons in orbitals – Aufbau principle; Pauli's exclusion principle and Hund's rule; electronic configuration of elements and extra stability of half-filled and completely filled orbitals. Not a full chapter: the unit also names dual nature of matter; shapes of s, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+NEW: NTA 2026 Unit 2: ATOMIC STRUCTURE. This pack teaches Nature of electromagnetic radiation; photoelectric effect; spectrum of the hydrogen atom; Bohr model of a hydrogen atom - its postulates; derivation of the relations for the energy of the electron and radii of the different orbits; limitations of Bohr's model; de Broglie's relationship; Heisenberg uncertainty principle; elementary ideas of quantum mechanics; the quantum mechanical model of the atom and its important features; concept of atomic orbitals as one-electron wave functions; various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance; electron spin and spin quantum number; rules for filling electrons in orbitals – Aufbau principle; Pauli's exclusion principle and Hund's rule; electronic configuration of elements and extra stability of half-filled and completely filled orbitals. Not a full chapter: the unit also names dual nature of matter; shapes of s, p and d orbitals; variation of the wave function and its square with r for 1s and 2s orbitals, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+
+### atomplus  (che-11-02)
+OLD: NTA 2026 Unit 2: ATOMIC STRUCTURE. This pack teaches Nature of electromagnetic radiation; photoelectric effect; spectrum of the hydrogen atom; Bohr model of a hydrogen atom - its postulates; derivation of the relations for the energy of the electron and radii of the different orbits; limitations of Bohr's model; de Broglie's relationship; Heisenberg uncertainty principle; elementary ideas of quantum mechanics; the quantum mechanical model of the atom and its important features; concept of atomic orbitals as one-electron wave functions; variation of the wave function and its square with r for 1s and 2s orbitals; various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance; p and d - orbitals; electron spin and spin quantum number; rules for filling electrons in orbitals – Aufbau principle; Pauli's exclusion principle and Hund's rule; electronic configuration of elements and extra stability of half-filled and completely filled orbitals. Not a full chapter: the unit also names dual nature of matter; shapes of s, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+NEW: NTA 2026 Unit 2: ATOMIC STRUCTURE. This pack teaches Nature of electromagnetic radiation; photoelectric effect; spectrum of the hydrogen atom; Bohr model of a hydrogen atom - its postulates; derivation of the relations for the energy of the electron and radii of the different orbits; limitations of Bohr's model; de Broglie's relationship; Heisenberg uncertainty principle; elementary ideas of quantum mechanics; the quantum mechanical model of the atom and its important features; concept of atomic orbitals as one-electron wave functions; various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance; electron spin and spin quantum number; rules for filling electrons in orbitals – Aufbau principle; Pauli's exclusion principle and Hund's rule; electronic configuration of elements and extra stability of half-filled and completely filled orbitals. Not a full chapter: the unit also names dual nature of matter; shapes of s, p and d orbitals; variation of the wave function and its square with r for 1s and 2s orbitals, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+
+### atomstr  (che-11-02)
+OLD: NTA 2026 Unit 2: ATOMIC STRUCTURE. This pack teaches Nature of electromagnetic radiation; photoelectric effect; spectrum of the hydrogen atom; Bohr model of a hydrogen atom - its postulates; derivation of the relations for the energy of the electron and radii of the different orbits; limitations of Bohr's model; de Broglie's relationship; Heisenberg uncertainty principle; elementary ideas of quantum mechanics; the quantum mechanical model of the atom and its important features; concept of atomic orbitals as one-electron wave functions; variation of the wave function and its square with r for 1s and 2s orbitals; various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance; p and d - orbitals; electron spin and spin quantum number; rules for filling electrons in orbitals – Aufbau principle; Pauli's exclusion principle and Hund's rule; electronic configuration of elements and extra stability of half-filled and completely filled orbitals. Not a full chapter: the unit also names dual nature of matter; shapes of s, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+NEW: NTA 2026 Unit 2: ATOMIC STRUCTURE. This pack teaches Nature of electromagnetic radiation; photoelectric effect; spectrum of the hydrogen atom; Bohr model of a hydrogen atom - its postulates; derivation of the relations for the energy of the electron and radii of the different orbits; limitations of Bohr's model; de Broglie's relationship; Heisenberg uncertainty principle; elementary ideas of quantum mechanics; the quantum mechanical model of the atom and its important features; concept of atomic orbitals as one-electron wave functions; various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance; electron spin and spin quantum number; rules for filling electrons in orbitals – Aufbau principle; Pauli's exclusion principle and Hund's rule; electronic configuration of elements and extra stability of half-filled and completely filled orbitals. Not a full chapter: the unit also names dual nature of matter; shapes of s, p and d orbitals; variation of the wave function and its square with r for 1s and 2s orbitals, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+
+### bond  (che-11-04)
+OLD: NTA 2026 Unit 3: CHEMICAL BONDING AND MOLECULAR STRUCTURE. This pack teaches Kossel-Lewis approach to chemical bond formation; the concept of ionic and covalent bonds; Ionic Bonding: Formation of ionic bonds; factors affecting the formation of ionic bonds; calculation of lattice enthalpy; Covalent Bonding: Concept of electronegativity; Fajan’s rule; dipole moment; Valence Shell Electron Pair Repulsion (VSEPR ) theory and shapes of simple molecules; p and d orbitals; Molecular Orbital Theory - Its important features; types of molecular orbitals (bonding, antibonding); sigma and pi-bonds; molecular orbital electronic configurations of homonuclear diatomic molecules; the concept of bond order; bond length and bond energy; hydrogen bonding and its applications. Not a full chapter: the unit also names Quantum mechanical approach to covalent bonding: Valence bond theory - its important features; the concept of hybridization involving s; Elementary idea of metallic bonding, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+NEW: NTA 2026 Unit 3: CHEMICAL BONDING AND MOLECULAR STRUCTURE. This pack teaches Kossel-Lewis approach to chemical bond formation; the concept of ionic and covalent bonds; Ionic Bonding: Formation of ionic bonds; factors affecting the formation of ionic bonds; calculation of lattice enthalpy; Covalent Bonding: Concept of electronegativity; Fajan’s rule; dipole moment; Valence Shell Electron Pair Repulsion (VSEPR ) theory and shapes of simple molecules; the concept of hybridization involving s, p and d orbitals; Molecular Orbital Theory - Its important features; types of molecular orbitals (bonding, antibonding); sigma and pi-bonds; molecular orbital electronic configurations of homonuclear diatomic molecules; the concept of bond order; bond length and bond energy; hydrogen bonding and its applications. Not a full chapter: the unit also names Quantum mechanical approach to covalent bonding: Valence bond theory - its important features; Elementary idea of metallic bonding, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+
+### bondplus  (che-11-04)
+OLD: NTA 2026 Unit 3: CHEMICAL BONDING AND MOLECULAR STRUCTURE. This pack teaches Kossel-Lewis approach to chemical bond formation; the concept of ionic and covalent bonds; Ionic Bonding: Formation of ionic bonds; factors affecting the formation of ionic bonds; calculation of lattice enthalpy; Covalent Bonding: Concept of electronegativity; Fajan’s rule; dipole moment; Valence Shell Electron Pair Repulsion (VSEPR ) theory and shapes of simple molecules; p and d orbitals; Molecular Orbital Theory - Its important features; types of molecular orbitals (bonding, antibonding); sigma and pi-bonds; molecular orbital electronic configurations of homonuclear diatomic molecules; the concept of bond order; bond length and bond energy; hydrogen bonding and its applications. Not a full chapter: the unit also names Quantum mechanical approach to covalent bonding: Valence bond theory - its important features; the concept of hybridization involving s; Elementary idea of metallic bonding, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+NEW: NTA 2026 Unit 3: CHEMICAL BONDING AND MOLECULAR STRUCTURE. This pack teaches Kossel-Lewis approach to chemical bond formation; the concept of ionic and covalent bonds; Ionic Bonding: Formation of ionic bonds; factors affecting the formation of ionic bonds; calculation of lattice enthalpy; Covalent Bonding: Concept of electronegativity; Fajan’s rule; dipole moment; Valence Shell Electron Pair Repulsion (VSEPR ) theory and shapes of simple molecules; the concept of hybridization involving s, p and d orbitals; Molecular Orbital Theory - Its important features; types of molecular orbitals (bonding, antibonding); sigma and pi-bonds; molecular orbital electronic configurations of homonuclear diatomic molecules; the concept of bond order; bond length and bond energy; hydrogen bonding and its applications. Not a full chapter: the unit also names Quantum mechanical approach to covalent bonding: Valence bond theory - its important features; Elementary idea of metallic bonding, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+
+### limits  (mat-11-13)
+OLD: NTA 2026 Unit 7: LIMIT, CONTINUITY AND DIFFERENTIABILITY. This pack teaches Real–valued functions; algebra of functions; logarithmic and exponential functions; continuity and differentiability; product and quotient of two functions; composite and implicit functions. Not a full chapter: the unit also names inverse functions; Graphs of simple functions; inverse trigonometric; derivatives of order upto two; Applications of derivatives: Rate of change of quantities, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+NEW: NTA 2026 Unit 7: LIMIT, CONTINUITY AND DIFFERENTIABILITY. This pack teaches Real–valued functions; algebra of functions; logarithmic and exponential functions; continuity and differentiability; product and quotient of two functions; inverse trigonometric functions; composite and implicit functions. Not a full chapter: the unit also names inverse functions; Graphs of simple functions; derivatives of order upto two; Applications of derivatives: Rate of change of quantities, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+
+### statistics  (mat-11-14)
+OLD: NTA 2026 Unit 13: STATISTICS AND PROBABILITY. This pack teaches Measures of dispersion; calculation of standard deviation; variance and mean deviation for grouped and ungrouped data. Not a full chapter: the unit also names calculation of mean; mode of grouped and ungrouped data, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+NEW: NTA 2026 Unit 13: STATISTICS AND PROBABILITY. This pack teaches Measures of dispersion; calculation of mean, median; calculation of standard deviation; variance and mean deviation for grouped and ungrouped data. Not a full chapter: the unit also names mode of grouped and ungrouped data, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
