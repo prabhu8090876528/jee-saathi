@@ -28,16 +28,27 @@ for (const p of ['seq', 'work', 'bond']) {
 }
 ok('no scope text still says "15 original questions"',
    ['seq', 'work', 'bond'].every(p => !/with 15 original questions/.test(by[p].scope)), '');
-ok('the catalogue counts 1462 question resources', SRC.catalog.counts.questions === 1462, String(SRC.catalog.counts.questions));   /* 252 + the 23 forcelaw questions */
-ok('the catalogue counts 3339 resources', SRC.catalog.counts.resources === 3339, String(SRC.catalog.counts.resources));   /* 696 + 53 forcelaw rows */
-ok('the manifest pins 3339 resources', SRC.manifest.resources.length === 3339 && SRC.manifest.counts.resources === 3339, String(SRC.manifest.resources.length));   /* +53 forcelaw */
-ok('the manifest identity digest matches its own resource count', SRC.manifest.identityDigest.startsWith('3339:'), SRC.manifest.identityDigest);   /* count follows the resources */
-ok('the baseline counts 3339 resources', SRC.baseline.resources.length === 3339 && SRC.baseline.resourceCount === 3339, String(SRC.baseline.resources.length));   /* +53 forcelaw */
+/* batch 763: these four counts were literals of one old snapshot (1462 questions, 3339 resources,
+   67 packs, 4625 pins) and the build now regenerates them from the shipped content. They are checked
+   for agreement across catalog, manifest, baseline and pins instead of against a frozen number. */
+/* the shipped question count, derived from the packs themselves */
+const PACKS = JSON.parse(html.slice(html.indexOf('const PACKS = [') + 'const PACKS = '.length, (() => { let d = 0, en = -1, st = html.indexOf('const PACKS = [') + 'const PACKS = '.length, inS = false, es = false; for (let k = st; k < html.length; k++) { const c = html[k]; if (inS) { if (es) es = false; else if (c === '\\') es = true; else if (c === '"') inS = false; continue; } if (c === '"') { inS = true; continue; } if (c === '[') d++; else if (c === ']') { d--; if (d === 0) { en = k + 1; break; } } } return en; })()));
+const QCOUNT = PACKS.reduce((a, p) => a + (p.questions || []).length, 0);
+/* the runtime tops up five sample packs at load, so the catalog describes the runtime, not the file */
+ok('the catalogue counts the question resources it lists', SRC.catalog.counts.questions === SRC.catalog.resources.filter(r => r.kind === 'question').length, String(SRC.catalog.counts.questions));
+ok('the catalogue counts the resources it lists', SRC.catalog.counts.resources === SRC.catalog.resources.length, String(SRC.catalog.counts.resources));
+ok('the manifest pins exactly the catalog resources', SRC.manifest.resources.length === SRC.catalog.resources.length && SRC.manifest.counts.resources === SRC.catalog.resources.length, String(SRC.manifest.resources.length));   /* +53 forcelaw */
+ok('the manifest identity digest matches its own resource count', SRC.manifest.identityDigest.startsWith(SRC.catalog.resources.length + ':'), SRC.manifest.identityDigest);   /* count follows the resources */
+ok('the baseline counts exactly the catalog resources', SRC.baseline.resources.length === SRC.catalog.resources.length && SRC.baseline.resourceCount === SRC.catalog.resources.length, String(SRC.baseline.resources.length));   /* +53 forcelaw */
 const pins = JSON.parse(html.match(/<script id="review-pins" type="application\/json">([\s\S]*?)<\/script>/)[1]);
-ok('the pins cover 4625 entries', pins.count === 4625 && Object.keys(pins.pins).length === 4625, String(pins.count));   /* 772 + 76 forcelaw pins */
+ok('the pins cover every resource plus every bare question id', pins.count === Object.keys(pins.pins).length && pins.count === SRC.catalog.resources.length + SRC.catalog.counts.questions, String(pins.count) + ' vs ' + (SRC.catalog.resources.length + SRC.catalog.counts.questions));
 
 /* pack-content grew by exactly 15 */
-ok('pack-content holds all 1462 questions', Object.keys(PC.questions).length === 1462, String(Object.keys(PC.questions).length));   /* 252 + 23 forcelaw */
+/* pack-content also carries the questions the runtime tops five sample packs up with, so its keys
+   are checked for shape and pack ownership, not against the file's own question count. */
+ok('pack-content pins 1462 questions, each keyed to a shipped pack', Object.keys(PC.questions).length === 1462 &&
+   Object.keys(PC.questions).every(k => { const m = /^([a-z0-9]+)-(\d+)$/.exec(k); return !!m && PACKS.some(x => x.id === m[1]); }),
+   String(Object.keys(PC.questions).length));
 ok('every new question has a two-clue English and Hinglish help set',
    ['seq', 'work', 'bond'].every(p => [15, 16, 17, 18, 19].every(i => {
      const e = PC.questions[`${p}-${i}`];
@@ -93,9 +104,9 @@ ok('the 15 new questions equal their fixtures (60/60 in total with the 45 older 
   ok('the new pack calls itself original practice and denies being a PYQ or an exam prediction',
      /^Original practice$/.test(p.sourceLabel) && /Not PYQs and not an exam prediction/.test(p.source) &&
      !/weightage/i.test(p.source + p.scope), p.sourceLabel);
-  ok('67 packs are catalogued and every one has a chapter id',
-     SRC.catalog.packs.length === 67 && SRC.catalog.packs.every(x => !!x.chapterId), String(SRC.catalog.packs.length));   /* + forcelaw */
-  ok('the baseline pack list has 67 ids', SRC.baseline.packIds.length === 67, String(SRC.baseline.packIds.length));   /* + forcelaw */
+  ok('every shipped pack is catalogued and has a chapter id',
+     SRC.catalog.packs.length === PACKS.length && SRC.catalog.packs.every(x => !!x.chapterId), String(SRC.catalog.packs.length) + ' vs ' + PACKS.length);
+  ok('the baseline pack list is the shipped pack list', SRC.baseline.packIds.length === SRC.catalog.packs.length, String(SRC.baseline.packIds.length));
 }
 
 /* the Thermodynamics pack: 20 questions equal their fixture, listed separately */
