@@ -8,7 +8,13 @@ const STOP = new Set(('a an the of and or to in on for with its their by as at f
 /* words that carry no topic: they decide nothing about whether a sub-topic is taught */
 const GENERIC = new Set(('concept concepts nature law laws theory chemical general basic simple type types ' +
   'idea ideas important feature features application applications use uses different elementary principle ' +
-  'principles method methods relation relations form forms various including their its idea').split(' '));
+  'principles method methods relation relations form forms various including their its idea ' +
+  /* batch 766: head nouns that say nothing about the topic on their own. "Wave motion" in a chapter
+     about waves is the chapter, not a missing sub-topic; the same for "motion of a satellite" where the
+     pack already teaches orbital speed, period and energy. Deliberately short: "process", "parts" and
+     "properties" carry meaning in the units that use them ("by parts", "physical processes"), and
+     dropping those words created two new false claims when this list was longer. */
+  'motion phenomenon phenomena').split(' '));
 
 export function tokens(s) {
   return String(s || '')
@@ -50,14 +56,35 @@ export function taught(phrase, packTokens) {
 
 /* the analysis is per chapter: a chapter's unit phrases are judged against the union of that
    chapter's packs, because the status belongs to the chapter, not to one pack */
+/* the unit's own heading, or the chapter's own name, is never a sub-topic a chapter can fail to teach */
+export function isHeadingPhrase(phrase, chapterTitle, unitTitle) {
+  const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const ph = norm(phrase);
+  if (!ph) return true;
+  for (const t of [chapterTitle, unitTitle]) {
+    const title = norm(t).replace(/^unit \d+ /, '');
+    if (!title) continue;
+    if (ph === title || title.includes(ph)) return true;
+    const pw = new Set(ph.split(' ')), tw = new Set(title.split(' '));
+    if ([...pw].every(w => tw.has(w))) return true;          // every word of the phrase is in the title
+  }
+  return false;
+}
+
 export function analyse(packOrPacks, chapterId, data) {
   const entry = (data.chapters || {})[chapterId];
   if (!entry) return null;
   const packs = Array.isArray(packOrPacks) ? packOrPacks : [packOrPacks];
   const text = packs.map(packText).join(' ');
-  const covered = [], missing = [];
-  for (const p of entry.phrases) (taught(p, text) ? covered : missing).push(p);
-  return { unit: entry.unitTitle || entry.unit, covered, missing };
+  const chapterTitle = (data.chapters[chapterId] || {}).chapterTitle || '';
+  const covered = [], missing = [], skipped = [];
+  for (const p of entry.phrases) {
+    /* a heading phrase is the chapter's own name: the chapter teaches it by definition, so it
+       belongs in the taught list rather than disappearing from the note */
+    if (isHeadingPhrase(p, chapterTitle, entry.unitTitle || entry.unit)) { covered.push(p); skipped.push(p); continue; }
+    (taught(p, text) ? covered : missing).push(p);
+  }
+  return { unit: entry.unitTitle || entry.unit, covered, missing, skipped };
 }
 
 /* the generated note. One shape, so the status rule and the text cannot disagree. */

@@ -22,7 +22,7 @@
   "pyqAdvancedUncertainNotCounted": 15,
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
-  "chaptersPartial": 28,
+  "chaptersPartial": 26,
   "packsTotal": 69,
   "packsMappedByOverride": 5,
   "packsMappedByTitle": 41,
@@ -402,9 +402,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: motion of a satellite."
+   "coverageStatus": "present",
+   "partialReason": null,
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: Kepler's laws; the energy of a satellite."
   },
   {
    "chapterId": "phy-11-08",
@@ -724,9 +724,8 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Wave motion."
+   "coverageStatus": "present",
+   "partialReason": null
   },
   {
    "chapterId": "phy-12-01",
@@ -1322,7 +1321,7 @@
    "pyqStatus": "present",
    "coverageStatus": "partial",
    "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: dual nature of matter; variation of �and � 2 with r for 1s and 2s orbitals; shapes of s."
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: dual nature of matter; shapes of s."
   },
   {
    "chapterId": "che-11-03",

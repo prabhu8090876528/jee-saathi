@@ -89,6 +89,22 @@ for (const pack of withUnit) {
 }
 check(mismatch.length === 0, 'the note says "not a full chapter" exactly when something is missing', mismatch.slice(0, 6).join(', '));
 
+/* ---------- batch 766 regression cases, named ---------- */
+const byId = id => B.packs.find(p => p.id === id);
+const scopeOf = id => String((byId(id) || {}).scope || '');
+
+check(!/wave motion/i.test(notCarried(scopeOf('waves'))), 'phy-11-14 does not list "Wave motion" as not covered',
+  notCarried(scopeOf('waves')).slice(0, 60));
+check(/wave motion/i.test(scopeOf('waves')), 'phy-11-14 instead counts wave motion among what it teaches');
+check(!/motion of a satellite/i.test(notCarried(scopeOf('grav'))), 'phy-11-07 does not list "motion of a satellite" as not covered',
+  notCarried(scopeOf('grav')).slice(0, 60));
+check(/motion of a satellite/i.test(scopeOf('grav')), 'phy-11-07 instead counts satellite motion among what it teaches');
+const bad = B.packs.filter(p => /\uFFFD/.test(String(p.scope || '')) || /\uFFFD/.test(JSON.stringify(p.sections)) );
+check(bad.length === 0, 'no scope note or note section carries U+FFFD', bad.map(p => p.id).join(', '));
+const atomNote = scopeOf('atom');
+check(!/\?\s*and\s*\?/.test(atomNote) && /variation of the wave function/i.test(atomNote), 'che-11-02\'s note is clean text for the wave-function phrase', atomNote.slice(atomNote.indexOf('variation of') >= 0 ? atomNote.indexOf('variation of') : 0, 90));
+check(!/\?/.test(B.packs.map(p => String(p.scope || '')).join(' ')), 'no scope note contains a stray question mark where a symbol belongs');
+
 /* the defect this batch exists for: a chapter's own unit material sitting in a present pack */
 const presentWithSyllabusInList = withUnit.filter(p => {
   const cid = packChapter[p.id];

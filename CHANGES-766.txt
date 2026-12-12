@@ -1,0 +1,124 @@
+BATCH 766 — two false "not covered" claims removed, one corrupted note repaired
+Base: s765b, candidate.html sha256 3a115c7d592c5d753f735fe48ce8068fb086a7e1c103be04a32cc40f46f366e8
+PACK_PIN and pack-content.json untouched.
+
+THE THREE CASES
+
+1. phy-11-14 Waves listed "Wave motion" as not covered. "Wave motion" is the unit's own heading and the
+   chapter's own subject; the pack's eleven sections are all about it. It failed only because the phrase
+   has no distinctive noun beyond the word "wave", which the pack carries everywhere.
+2. phy-11-07 Gravitation listed "motion of a satellite" as not covered. The pack teaches orbital speed,
+   the energy of a satellite, geostationary and polar satellites and the period of a low orbit. The
+   phrase failed only because the words "motion of a" never appear in the pack's text.
+3. che-11-02 Structure of Atom carried "variation of ?and ? 2 with r for 1s and 2s orbitals". The two
+   symbols are U+FFFD in the NTA PDF's own text layer: the characters are not recoverable from the
+   file, they were lost at the source, not in my pipeline.
+
+WHAT CHANGED
+
+a. tools/scope-765-lib.mjs — two rules added, one of them narrowed after it caused two new false claims:
+   - A phrase that is the unit's heading or that names the chapter itself is never listed as missing.
+     It counts as taught, because the chapter is that thing by definition. This is what removes
+     "Wave motion".
+   - Head nouns that say nothing about a topic are ignored when matching: "motion", "phenomenon".
+     That is what removes "motion of a satellite" — the phrase reduces to "satellite", which the pack
+     carries. My first attempt also ignored "process", "parts", "properties" and "behaviour", and that
+     made equil, equilplus, integrals and four other packs report NEW missing items ("General
+     characteristics of equilibrium involving physical processes", "by parts and by partial
+     fractions"). Those four words are meaningful in the units that use them, so the list is now just
+     motion and phenomenon. The false claims I had just introduced are gone and those notes are back
+     to their 765 wording.
+
+b. data/nta-2026-scopes.json — the four phrases that carried U+FFFD are repaired, each in its own
+   words rather than one blanket replacement:
+     "variation of ?and ? 2 with r for 1s and 2s orbitals" -> "variation of the wave function and its
+        square with r for 1s and 2s orbitals"           (che-11-02)
+     "the acidity of ?-hydrogen"                          -> "the acidity of alpha-hydrogen" (che-12-08)
+     "PROTEINS - Elementary idea of ?-amino acids"        -> "Proteins - elementary idea of
+        alpha-amino acids"                                (che-12-10)
+     "solution of ... the type ?? ??+ ???= ?(?)"          -> "solution of a homogeneous and linear
+        differential equation of the type dy/dx + Py = Q(x)"  (mat-12-09)
+   My first pass replaced every U+FFFD phrase with the wave-function wording, which would have written
+   that phrase into the aldehydes, biomolecules and differential-equations chapters. That was caught
+   before delivery by re-reading the repaired file; the four are now repaired one by one.
+   The data file is written as UTF-8 with ensure_ascii=False and now contains no U+FFFD.
+
+c. tests/scope-765.test.mjs — three named regression cases plus two encoding guards:
+     phy-11-14 must not list "Wave motion", and must count it among what it teaches
+     phy-11-07 must not list "motion of a satellite", and must count it among what it teaches
+     che-11-02's note must carry the wave-function phrase in clean text
+     no scope note or note section may contain U+FFFD
+     no scope note may contain a stray question mark where a symbol belongs
+   The suite now has 16 checks. On the s765b build it reports TOTAL 16 PASS 11 FAIL 5, failing exactly
+   on these cases; here it reports TOTAL 16 PASS 16 FAIL 0.
+
+WHAT CHANGED FROM 765 — EVERY PACK, OLD AND NEW
+
+  packs whose note changed : 5 — atom, atomplus, atomstr (one chapter, che-11-02), grav, waves
+  chapters whose status changed : 2 — phy-11-07 partial -> present, phy-11-14 partial -> present
+  chapters partial now : 26 (was 28)
+  notes / formulas / questions : 633 / 1043 / 1429 (unchanged)
+
+PHRASES THAT STOPPED BEING REPORTED, AND WHY EACH WAS WRONG
+
+  phy-11-14  "Wave motion"              unit heading and the chapter's own subject; every section of
+                                        the pack is wave motion. Skipped as a heading phrase.
+  phy-11-07  "motion of a satellite"    the pack teaches orbital speed, satellite energy, geostationary
+                                        and polar satellites and the period of a low orbit. It failed on
+                                        the words "motion of a"; the topic word "satellite" is present.
+  che-11-02  "variation of ?and ? 2 ..." the string itself was corrupt. Repaired to "variation of the
+                                        wave function and its square with r for 1s and 2s orbitals", which
+                                        the pack covers, so it is now listed as taught.
+  che-12-08, che-12-10, mat-12-09       their own broken phrases are repaired; none of these three
+                                        packs changed its note, because the repaired phrases were already
+                                        covered and never appeared in a not-covered list.
+
+Every other pack's note is byte-identical to 765.
+
+SUITE TOTALS (node tests/<suite> /scratch/work/w761/ws5 candidate.html s766b)
+
+  scope-765         TOTAL 16  PASS 16  FAIL 0
+  status-760        TOTAL 47  PASS 47  FAIL 0
+  ledger-593        TOTAL 24  PASS 24  FAIL 0
+  content-759       TOTAL 40  PASS 40  FAIL 0
+  counts-derived    TOTAL 27  PASS 27  FAIL 0
+  content-757       TOTAL 35  PASS 35  FAIL 0
+  fix-757           TOTAL 28  PASS 28  FAIL 0
+  spread-758        TOTAL 12  PASS 12  FAIL 0
+  map-627           TOTAL 21  PASS 21  FAIL 0
+  pack-chapter-map-580  TOTAL 207 PASS 206 FAIL 1
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1
+  minor-cleanup     TOTAL 14  PASS 13  FAIL 1
+  language-540      TOTAL 5   PASS 5   FAIL 0
+  script-541        TOTAL 4   PASS 4   FAIL 0
+  underscore-537    TOTAL 6   PASS 6   FAIL 0
+  restore-549       TOTAL 13  PASS 13  FAIL 0
+  cards-701         TOTAL 17  PASS 17  FAIL 0
+  hinglish-audit    TOTAL 18  PASS 18  FAIL 0
+
+The three FAILs are the same pre-existing ones, reproduced on the untouched base.
+
+Not touched: PACK_PIN, pack-content.json, any question, any note section, any formula, the look, the
+free plan. No deploy, no publish, no plan sync, no push to main.
+
+APPENDIX — THE FIVE PACKS WHOSE NOTE CHANGED, OLD AND NEW
+
+### atom  (che-11-02)   status: partial -> partial
+OLD: NTA 2026 Unit 2: ATOMIC STRUCTURE. This pack teaches Nature of electromagnetic radiation; photoelectric effect; spectrum of the hydrogen atom; Bohr model of a hydrogen atom - its postulates; derivation of the relations for the energy of the electron and radii of the different orbits; limitations of Bohr's model; de Broglie's relationship; Heisenberg uncertainty principle; elementary ideas of quantum mechanics; the quantum mechanical model of the atom and its important features; concept of atomic orbitals as one-electron wave functions; various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance; p and d - orbitals; electron spin and spin quantum number; rules for filling electrons in orbitals – Aufbau principle; Pauli's exclusion principle and Hund's rule; electronic configuration of elements and extra stability of half-filled and completely filled orbitals. Not a full chapter: the unit also names dual nature of matter; variation of �and � 2 with r for 1s and 2s orbitals; shapes of s, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+NEW: NTA 2026 Unit 2: ATOMIC STRUCTURE. This pack teaches Nature of electromagnetic radiation; photoelectric effect; spectrum of the hydrogen atom; Bohr model of a hydrogen atom - its postulates; derivation of the relations for the energy of the electron and radii of the different orbits; limitations of Bohr's model; de Broglie's relationship; Heisenberg uncertainty principle; elementary ideas of quantum mechanics; the quantum mechanical model of the atom and its important features; concept of atomic orbitals as one-electron wave functions; variation of the wave function and its square with r for 1s and 2s orbitals; various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance; p and d - orbitals; electron spin and spin quantum number; rules for filling electrons in orbitals – Aufbau principle; Pauli's exclusion principle and Hund's rule; electronic configuration of elements and extra stability of half-filled and completely filled orbitals. Not a full chapter: the unit also names dual nature of matter; shapes of s, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+
+### atomplus  (che-11-02)   status: partial -> partial
+OLD: NTA 2026 Unit 2: ATOMIC STRUCTURE. This pack teaches Nature of electromagnetic radiation; photoelectric effect; spectrum of the hydrogen atom; Bohr model of a hydrogen atom - its postulates; derivation of the relations for the energy of the electron and radii of the different orbits; limitations of Bohr's model; de Broglie's relationship; Heisenberg uncertainty principle; elementary ideas of quantum mechanics; the quantum mechanical model of the atom and its important features; concept of atomic orbitals as one-electron wave functions; various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance; p and d - orbitals; electron spin and spin quantum number; rules for filling electrons in orbitals – Aufbau principle; Pauli's exclusion principle and Hund's rule; electronic configuration of elements and extra stability of half-filled and completely filled orbitals. Not a full chapter: the unit also names dual nature of matter; variation of �and � 2 with r for 1s and 2s orbitals; shapes of s, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+NEW: NTA 2026 Unit 2: ATOMIC STRUCTURE. This pack teaches Nature of electromagnetic radiation; photoelectric effect; spectrum of the hydrogen atom; Bohr model of a hydrogen atom - its postulates; derivation of the relations for the energy of the electron and radii of the different orbits; limitations of Bohr's model; de Broglie's relationship; Heisenberg uncertainty principle; elementary ideas of quantum mechanics; the quantum mechanical model of the atom and its important features; concept of atomic orbitals as one-electron wave functions; variation of the wave function and its square with r for 1s and 2s orbitals; various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance; p and d - orbitals; electron spin and spin quantum number; rules for filling electrons in orbitals – Aufbau principle; Pauli's exclusion principle and Hund's rule; electronic configuration of elements and extra stability of half-filled and completely filled orbitals. Not a full chapter: the unit also names dual nature of matter; shapes of s, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+
+### atomstr  (che-11-02)   status: partial -> partial
+OLD: NTA 2026 Unit 2: ATOMIC STRUCTURE. This pack teaches Nature of electromagnetic radiation; photoelectric effect; spectrum of the hydrogen atom; Bohr model of a hydrogen atom - its postulates; derivation of the relations for the energy of the electron and radii of the different orbits; limitations of Bohr's model; de Broglie's relationship; Heisenberg uncertainty principle; elementary ideas of quantum mechanics; the quantum mechanical model of the atom and its important features; concept of atomic orbitals as one-electron wave functions; various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance; p and d - orbitals; electron spin and spin quantum number; rules for filling electrons in orbitals – Aufbau principle; Pauli's exclusion principle and Hund's rule; electronic configuration of elements and extra stability of half-filled and completely filled orbitals. Not a full chapter: the unit also names dual nature of matter; variation of �and � 2 with r for 1s and 2s orbitals; shapes of s, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+NEW: NTA 2026 Unit 2: ATOMIC STRUCTURE. This pack teaches Nature of electromagnetic radiation; photoelectric effect; spectrum of the hydrogen atom; Bohr model of a hydrogen atom - its postulates; derivation of the relations for the energy of the electron and radii of the different orbits; limitations of Bohr's model; de Broglie's relationship; Heisenberg uncertainty principle; elementary ideas of quantum mechanics; the quantum mechanical model of the atom and its important features; concept of atomic orbitals as one-electron wave functions; variation of the wave function and its square with r for 1s and 2s orbitals; various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance; p and d - orbitals; electron spin and spin quantum number; rules for filling electrons in orbitals – Aufbau principle; Pauli's exclusion principle and Hund's rule; electronic configuration of elements and extra stability of half-filled and completely filled orbitals. Not a full chapter: the unit also names dual nature of matter; shapes of s, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+
+### grav  (phy-11-07)   status: partial -> present
+OLD: NTA 2026 Unit 6: Gravitation. This pack teaches The universal law of gravitation; Acceleration due to gravity and its variation with altitude and depth; Kepler’s law of planetary motion; Gravitational potential energy; gravitational potential; Escape velocity; orbital velocity; time period and energy of satellite. Not a full chapter: the unit also names motion of a satellite, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+NEW: NTA 2026 Unit 6: Gravitation. This pack teaches The universal law of gravitation; Acceleration due to gravity and its variation with altitude and depth; Kepler’s law of planetary motion; Gravitational potential energy; gravitational potential; Escape velocity; motion of a satellite; orbital velocity; time period and energy of satellite. Every sub-topic the unit names for this chapter is covered, and the chapter is marked present.
+
+### waves  (phy-11-14)   status: partial -> present
+OLD: NTA 2026 Unit 10: Oscillations and Waves. This pack teaches longitudinal and transverse waves; speed of the travelling wave; displacement relation for a progressive wave; principle of superposition of waves; reflection of waves; standing waves in strings and organ pipes; fundamental mode and harmonics. Not a full chapter: the unit also names Wave motion, which this pack does not teach. Those are listed as missing, and the chapter is marked partial until a content batch fills them.
+NEW: NTA 2026 Unit 10: Oscillations and Waves. This pack teaches Wave motion; longitudinal and transverse waves; speed of the travelling wave; displacement relation for a progressive wave; principle of superposition of waves; reflection of waves; standing waves in strings and organ pipes; fundamental mode and harmonics. Every sub-topic the unit names for this chapter is covered, and the chapter is marked present.
