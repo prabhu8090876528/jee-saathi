@@ -96,11 +96,13 @@ if (led) {
     'the totals block adds up from the rows', `${sumNotes}/${sumForms}/${sumQs}`);
   check(totals.chaptersWithAPack === 52, '52 chapters now carry a pack (51 before this batch)', String(totals.chaptersWithAPack));
   check(led.chapters.filter(c => c.packs.some(p => p.id === 'intro3d')).length === 1, 'the new pack maps to one chapter only');
-  /* the packs this batch was told not to touch: the chapters at 9 notes and 16 formulas stay there.
-     The 759 base carries 32 of them (13 Maths, 11 Physics, 8 Chemistry), and that number must not drop. */
+  /* batch 762: the owner approved raising the chapters that sit at 9 notes and 16 formulas, so the
+     count falls by four each time a batch raises a group. It was 32 before 762 and is 28 after. */
   const nineAndSixteen = led.chapters.filter(c => c.notesSections === 9 && c.formulaEntries === 16);
-  check(nineAndSixteen.length === 32, 'the 32 chapters at 9 notes and 16 formulas are untouched', String(nineAndSixteen.length));
+  check(nineAndSixteen.length === 28, 'the chapters still at 9 notes and 16 formulas: 28 left of the original 32', String(nineAndSixteen.length));
   check(!nineAndSixteen.some(c => c.chapterId === 'mat-11-12'), 'the new chapter is not one of them');
+  check(['phy-11-07', 'phy-11-08', 'phy-11-09', 'phy-11-10'].every(id => !nineAndSixteen.some(c => c.chapterId === id)),
+    'the four chapters raised in batch 762 have left that group');
 }
 
 console.log(`\nTOTAL ${pass + fail}  PASS ${pass}  FAIL ${fail}  [${TAG}]`);

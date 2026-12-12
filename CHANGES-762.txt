@@ -1,0 +1,112 @@
+BATCH 762 — four Class 11 Physics chapters raised from 9 notes / 16 formulas to the 12/18 level
+Base: s761b, candidate.html sha256 b23a2d3f40b1325698f88215815d66ab75d233d4b2f1e469416b41115deb0f10
+(branch smoke-757 at fa149cdd). No new workset was needed; the build from batch 761 was used as is.
+
+WHAT WAS ADDED, PER CHAPTER
+
+phy-11-07 Gravitation — 9 notes / 16 formulas -> 12 / 18, questions 21 untouched
+  + "Kepler's second law: equal areas in equal times" — the pack had one combined Kepler section;
+    the second law, its areal velocity and the angular-momentum reason were not taught.
+  + "g at a height: the inverse square and the small-h approximation" — the altitude case was one
+    line inside a combined "above and below" section; this adds the binomial form and where it stops
+    being valid.
+  + "The energy of a satellite, and why a higher orbit is slower" — kinetic, potential and total
+    energy separated, with the counter-intuitive consequence stated.
+  + formulas: areal velocity dA/dt = L/(2m); g(h) ≈ g(1 − 2h/R).
+  Scope rewritten to describe the full unit and to keep out only what is outside it (orbital
+  transfers, two-body motion, tides, latitude variation, general relativity).
+
+phy-11-08 Mechanical Properties of Solids — 9 / 16 -> 12 / 18, questions 21 untouched
+  + "Shear strain and the modulus of rigidity" — shear had been bundled with bulk in one section.
+  + "Bulk modulus and compressibility: solid, liquid and gas" — the bulk case on its own, with the
+    three states of matter compared.
+  + "Poisson's ratio: the sideways contraction" — part of the stress-strain relationship, absent.
+  + formulas: shear strain θ = Δx/L; Poisson's ratio σ = −(Δd/d)/(ΔL/L).
+  Scope rewritten; what stays out (beam bending derivation, buckling, fatigue and creep,
+  temperature dependence, composites) is outside the NTA unit.
+
+phy-11-09 Mechanical Properties of Fluids — 9 / 16 -> 12 / 19, questions 21 untouched
+  The fix asked for in the prompt, done first:
+  + "Turbulent flow, critical velocity and the Reynolds number" — the scope had listed turbulent
+    flow as NOT covered while the unit names "streamline and turbulent flow, critical velocity".
+  + "Angle of contact: what sets it" — previously only a cos θ symbol inside the capillary formula.
+  + "Excess pressure across a curved surface" — the general two-radius case, with the drop and the
+    bubble as special cases rather than as the only treatment.
+  + formulas: Re = ρvd/η; v(critical) = Re η/(ρd); Δp = S(1/R₁ + 1/R₂).
+  Scope rewritten: turbulent flow, critical velocity and angle of contact are no longer excluded.
+  What remains excluded (Poiseuille's equation, the derivation of viscous drag from the velocity
+  profile, compressible flow, surface-film thermodynamics) is not named in the NTA 2026 unit.
+
+phy-11-10 Thermal Properties of Matter — 9 / 16 -> 12 / 18, questions 21 untouched
+  + "Conduction through layers: resistances in series and parallel" — the unit names conduction;
+    the pack had one slab only, no layered case.
+  + "Convection: natural and forced" — convection had one clause inside a combined transfer section.
+  + "The temperature-time graph of a heated sample" — calorimetry and latent heat as a graph, with
+    the melting and boiling plateaus.
+  + formulas: thermal resistances in series; thermal resistances in parallel.
+  Scope rewritten; what stays out (kinetic derivation of the gas laws, Wien's law, heat engines,
+  phase diagrams) belongs to another chapter or is not in the 2026 unit.
+
+Each addition is chapter content, not a restatement: no two sections in a pack now cover the same
+ground, and the two grouped formula cards that were split (satellite energy, bulk/shear) each became
+separate entries with their own condition and worked use.
+
+LEDGER
+
+Recomputed by tests/build-ledger-593.mjs, never hand-edited, embedded in candidate.html.
+
+  rows changed: phy-11-07 (9/16 -> 12/18), phy-11-08 (9/16 -> 12/18), phy-11-09 (9/16 -> 12/19),
+                phy-11-10 (9/16 -> 12/18) — and nothing else
+  totals       notesSections   621 -> 633
+               formulaEntries 1034 -> 1043
+               questions      1429 -> 1429 (unchanged)
+               pyqRecords     1155 -> 1155 (unchanged)
+               chaptersPartial   0 -> 0
+  chapters still at 9 notes and 16 formulas: 32 -> 28
+
+LEDGER NOTES FOR SUB-TOPICS WITH NO QUESTION (no question invented, no PYQ invented)
+
+  phy-11-07  "No question in the pack covers: Kepler's laws; the energy of a satellite."
+  phy-11-08  "Notes, formulas and questions cover the whole NTA 2026 chapter."
+  phy-11-09  "No question in the pack covers: Bernoulli's principle."
+  phy-11-10  "No question in the pack covers: convection."
+
+TESTS
+
+  tests/content-759.test.mjs   the "32 chapters at 9 notes and 16 formulas are untouched" check
+                               asserted the number could not fall. The owner has now approved raising
+                               them, so it asserts 28 remain and that the four raised here have left
+                               the group.
+  tests/build-ledger-593.mjs   four more sub-topic lists for the ledger notes above.
+
+Nothing else in the tests needed to change, and no workset file had to be patched before starting —
+the 761 workset rebuilt the ledger byte-identically, as you said it would.
+
+SUITE TOTALS (node tests/<suite> /scratch/work/w761/ws5 candidate.html s762b)
+
+  status-760        TOTAL 47  PASS 47  FAIL 0   (split: 47/47)
+  content-759       TOTAL 40  PASS 40  FAIL 0
+  content-757       TOTAL 35  PASS 35  FAIL 0
+  fix-757           TOTAL 28  PASS 28  FAIL 0
+  spread-758        TOTAL 12  PASS 12  FAIL 0
+  ledger-593        TOTAL 24  PASS 24  FAIL 0
+  counts-derived    TOTAL 27  PASS 27  FAIL 0
+  map-627           TOTAL 21  PASS 21  FAIL 0
+  pack-chapter-map-580  TOTAL 207 PASS 206 FAIL 1
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1
+  minor-cleanup     TOTAL 14  PASS 13  FAIL 1
+  language-540      TOTAL 5   PASS 5   FAIL 0
+  script-541        TOTAL 4   PASS 4   FAIL 0
+  underscore-537    TOTAL 6   PASS 6   FAIL 0
+  restore-549       TOTAL 13  PASS 13  FAIL 0
+  cards-701         TOTAL 17  PASS 17  FAIL 0
+  hinglish-audit    TOTAL 18  PASS 18  FAIL 0
+
+The three FAILs reproduce on the untouched s762 base with the same message, so none comes from this
+batch:
+  pack-chapter-map-580  "motion chapter title matches the pack title (Motion in a Plane)"
+  coverage-status-580   "Class 11 Physics: 13 chapters with a practice pack (expected 14) of 32"
+  minor-cleanup         clue-1 parity: forcelaw-q2, forcelaw-q8, forcelaw-q10, rotext-q7
+
+Not touched: PACK_PIN, pack-content.json, any other chapter, any question, the look, the free plan.
+No deploy, no publish, no plan sync, no push to main.

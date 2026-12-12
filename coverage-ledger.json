@@ -9,8 +9,8 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 621,
-  "formulaEntries": 1034,
+  "notesSections": 633,
+  "formulaEntries": 1043,
   "questions": 1429,
   "pyqRecords": 1155,
   "pyq2026": 662,
@@ -371,7 +371,7 @@
      "mappedBy": "title"
     }
    ],
-   "notesSections": 9,
+   "notesSections": 12,
    "noteSectionTitles": [
     "Kepler's laws",
     "Newton's law of gravitation and G",
@@ -381,9 +381,12 @@
     "Escape speed",
     "Orbital speed and the energy of a satellite",
     "Geostationary and polar satellites",
-    "Weightlessness"
+    "Weightlessness",
+    "Kepler's second law: equal areas in equal times",
+    "g at a height: the inverse square and the small-h approximation",
+    "The energy of a satellite, and why a higher orbit is slower"
    ],
-   "formulaEntries": 16,
+   "formulaEntries": 18,
    "questions": 21,
    "questionsByLevel": {
     "Foundation": 0,
@@ -400,7 +403,8 @@
    "questionsStatus": "present",
    "pyqStatus": "present",
    "coverageStatus": "present",
-   "partialReason": null
+   "partialReason": null,
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: Kepler's laws; the energy of a satellite."
   },
   {
    "chapterId": "phy-11-08",
@@ -414,7 +418,7 @@
      "mappedBy": "title"
     }
    ],
-   "notesSections": 9,
+   "notesSections": 12,
    "noteSectionTitles": [
     "Introduction: why solids hold their shape",
     "Elastic behaviour and plasticity",
@@ -424,9 +428,12 @@
     "Young's modulus",
     "Shear modulus and bulk modulus",
     "Applications: beams and columns",
-    "Elastic potential energy"
+    "Elastic potential energy",
+    "Shear strain and the modulus of rigidity",
+    "Bulk modulus and compressibility: solid, liquid and gas",
+    "Poisson's ratio: the sideways contraction"
    ],
-   "formulaEntries": 16,
+   "formulaEntries": 18,
    "questions": 21,
    "questionsByLevel": {
     "Foundation": 0,
@@ -443,7 +450,8 @@
    "questionsStatus": "present",
    "pyqStatus": "present",
    "coverageStatus": "present",
-   "partialReason": null
+   "partialReason": null,
+   "coverageNote": "Notes, formulas and questions cover the whole NTA 2026 chapter."
   },
   {
    "chapterId": "phy-11-09",
@@ -457,7 +465,7 @@
      "mappedBy": "title"
     }
    ],
-   "notesSections": 9,
+   "notesSections": 12,
    "noteSectionTitles": [
     "Pressure in a fluid and Pascal's law",
     "Variation of pressure with depth",
@@ -467,9 +475,12 @@
     "Viscosity and Stokes' law",
     "Terminal velocity",
     "Surface tension and surface energy",
-    "Drops, bubbles and capillary rise"
+    "Drops, bubbles and capillary rise",
+    "Turbulent flow, critical velocity and the Reynolds number",
+    "Angle of contact: what sets it",
+    "Excess pressure across a curved surface"
    ],
-   "formulaEntries": 16,
+   "formulaEntries": 19,
    "questions": 21,
    "questionsByLevel": {
     "Foundation": 0,
@@ -486,7 +497,8 @@
    "questionsStatus": "present",
    "pyqStatus": "present",
    "coverageStatus": "present",
-   "partialReason": null
+   "partialReason": null,
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: Bernoulli's principle."
   },
   {
    "chapterId": "phy-11-10",
@@ -500,7 +512,7 @@
      "mappedBy": "title"
     }
    ],
-   "notesSections": 9,
+   "notesSections": 12,
    "noteSectionTitles": [
     "Temperature, heat and thermal equilibrium",
     "Measuring temperature",
@@ -510,9 +522,12 @@
     "Calorimetry",
     "Change of state and latent heat",
     "Heat transfer: conduction, convection and radiation",
-    "Newton's law of cooling"
+    "Newton's law of cooling",
+    "Conduction through layers: resistances in series and parallel",
+    "Convection: natural and forced",
+    "The temperature-time graph of a heated sample"
    ],
-   "formulaEntries": 16,
+   "formulaEntries": 18,
    "questions": 21,
    "questionsByLevel": {
     "Foundation": 0,
@@ -529,7 +544,8 @@
    "questionsStatus": "present",
    "pyqStatus": "present",
    "coverageStatus": "present",
-   "partialReason": null
+   "partialReason": null,
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: convection."
   },
   {
    "chapterId": "phy-11-11",

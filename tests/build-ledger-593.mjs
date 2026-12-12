@@ -92,6 +92,21 @@ const SUBTOPICS = {
   'mat-11-07': [
     { name: 'arrangements of identical objects', re: /identical|indistinguish/i },
     { name: 'selection followed by arrangement', re: /select.{0,20}arrang|choos.{0,20}arrang|arrang.{0,20}select/i }
+  ],
+  'phy-11-07': [
+    { name: "Kepler's laws", re: /kepler|equal area|areal/i },
+    { name: 'the energy of a satellite', re: /energy of (a|the) satellite|binding energy|total energy/i }
+  ],
+  'phy-11-08': [
+    { name: "Young's modulus", re: /young|wire/i },
+    { name: 'the modulus of rigidity', re: /shear|rigidity/i },
+    { name: 'the bulk modulus', re: /bulk|compressib/i }
+  ],
+  'phy-11-09': [
+    { name: "Bernoulli's principle", re: /bernoulli|venturi|dynamic lift/i }
+  ],
+  'phy-11-10': [
+    { name: 'convection', re: /convect/i }
   ]
 };
 function coverageNote(c, packs) {
