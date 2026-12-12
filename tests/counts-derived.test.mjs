@@ -107,9 +107,12 @@ ok('the 15 new questions equal their fixtures (60/60 in total with the 45 older 
   });
   ok('the 21 Thermodynamics questions equal their fixture', fx.length === 21 && bad.length === 0,
      `${21 - bad.length}/21${bad.length ? ' · bad ' + bad.join(',') : ''}`);
-  ok('the Thermodynamics pack has 5 note pages and 6 formula cards', p.sections.length === 5 && p.formulas.length === 6, '');
-  ok('its scope lists what is not covered and says "Not a full chapter"',
-     /Not covered:/.test(p.scope) && /Not a full chapter\.$/.test(p.scope), '');
+  /* batch 760: the Thermodynamics pack was completed to the phy-11-02 shape, so the counts moved
+     and the "Not a full chapter" admission is gone; it still names what belongs to other chapters. */
+  ok('the Thermodynamics pack has 12 note pages and 18 formula cards', p.sections.length === 12 && p.formulas.length === 18,
+     `${p.sections.length}/${p.formulas.length}`);
+  ok('its scope names what belongs to other chapters and no longer admits incompleteness',
+     /NOT covered here/.test(p.scope) && !/not a (complete|full) (chapter|syllabus)/i.test(p.scope), '');
 }
 
 /* no stale typed totals in the copy */

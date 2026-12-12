@@ -1,0 +1,163 @@
+BATCH 760 — the status rule, and three chapters completed to the phy-11-02 shape
+Base: the 760 workset (built on s759b)
+
+PART 1 — THE STATUS RULE
+
+tests/build-ledger-593.mjs, line 64.
+
+BEFORE
+  const partial = packs.some(p => /not a complete/i.test(String(p.scope || '')));
+
+AFTER
+  const partial = packs.some(p => /not a (complete|full) (chapter|syllabus)|not the (complete|full) chapter|incomplete chapter|chapter is incomplete|only part of the chapter|covers only part/i.test(String(p.scope || '')));
+
+The old rule only caught the exact words "not a complete", so a pack whose scope ended
+"Not a full chapter." was read as present. The new rule catches the admission however it is
+phrased, and it deliberately does not match "not covered", which is a normal list of what sits
+outside the chapter: 63 of the 69 packs carry such a list, and only the six below also admit
+incompleteness.
+
+PROOF, run over all 69 packs with the builder before any content work in this batch. Six packs
+matched the new rule, and exactly the six chapters they belong to changed status — no other
+chapter moved.
+
+  pack        phrase matched       chapter    chapter packs     status before -> after
+  forcelaw    "Not a full chapter"  phy-11-04  forces, forcelaw  present -> partial
+  work        "Not a full chapter"  phy-11-05  work, worken      present -> partial
+  thermo      "Not a full chapter"  phy-11-11  thermo            present -> partial
+  bond        "Not a full chapter"  che-11-04  bond, bondplus    present -> partial
+  permcomb    "Not a full chapter"  mat-11-07  permcomb, counting present -> partial
+  seq         "Not a full chapter"  mat-11-09  seq, seqseries    present -> partial
+
+  packs whose scope matched the rule: 6 of 69
+  packs carrying a "Not covered" list: 63 of 69, none of them caught for that list
+  chapters whose status changed: 6, and only these six
+  totals.chaptersPartial: 0 -> 6
+
+One observation, not acted on: the forces pack's scope ends "Not a full dynamics course.", which
+the specified rule does not catch because it says "course" rather than "chapter" or "syllabus".
+phy-11-04 is still caught, through forcelaw. If you want "course" added to the rule, it is one word.
+
+FINAL STATE AFTER PART 2: exactly three chapters remain partial — phy-11-04, che-11-04, mat-11-07 —
+because those three still say in their scope that they are not full chapters, which is the truth.
+totals.chaptersPartial = 3.
+
+A new suite, tests/status-760.test.mjs, asserts the rule over every pack and every chapter row, so
+it cannot regress: 43 checks, including that the rule catches nine phrasings, ignores three
+"Not covered" sentences, and that every chapter's status and partialReason follow its packs' scope
+notes.
+
+PART 2 — THREE CHAPTERS COMPLETED
+
+Existing questions were not touched anywhere: phy-11-05 still has 35, phy-11-11 still has 21,
+mat-11-09 still has 41.
+
+phy-11-11 Thermodynamics — 5 notes / 6 formulas -> 12 / 18
+  Added 7 note sections, each a sub-topic the chapter needs and the pack did not treat on its own:
+  thermal equilibrium and the zeroth law; reversible and irreversible processes; quasi-static
+  change and why work depends on the path; work as the signed area on a P-V diagram; the internal
+  energy of an ideal gas and free expansion; the Carnot cycle step by step; the parts of a heat
+  engine and why some heat must be rejected. The pack's existing five sections are unchanged.
+  The six grouped formula cards were replaced by 18 individual entries (first law, work at constant
+  p / constant V / isothermal / adiabatic, adiabatic relations, adiabatic work, change in internal
+  energy, heat in a process, Mayer's relation, gamma, Cv from gamma, net work in a cycle,
+  efficiency, work from the two reservoirs, Carnot efficiency, Carnot heat ratio, coefficient of
+  performance, free expansion). No new physics was introduced: the six cards already carried these
+  relations, grouped; they are now one entry each, which is the granularity the other packs use.
+  Scope rewritten: it now describes the whole NTA 2026 chapter and says that kinetic theory
+  (phy-11-12), conduction and radiation (phy-11-10) and chemical thermodynamics are other chapters.
+
+phy-11-05 Work, Energy and Power — 11 notes / 18 formulas -> 13 / 21
+  The chapter was short of the bar by one note, and the NTA 2026 unit names two things the packs
+  did not treat: "motion in a vertical circle" had no section, and "elastic and inelastic
+  collisions in one and two dimensions" had no two-dimensional treatment (the extension pack
+  listed oblique collisions as not covered). Added to the worken pack: "Collisions in two
+  dimensions" and "Motion in a vertical circle", plus three formulas (momentum in two dimensions
+  along and across the line of impact; the equal-mass elastic oblique result v1.v2 = 0; the
+  vertical-circle minimum speeds sqrt(gr) at the top and sqrt(5gr) at the bottom).
+  Both packs' scopes were rewritten: the core pack no longer says "Not a full chapter", and the
+  extension pack's "NOT covered" list now holds only what belongs elsewhere (rotation in
+  collisions, variable mass, n-body collisions, relativistic corrections).
+
+mat-11-09 Sequence and Series — 14 notes / 21 formulas, unchanged
+  This chapter already met the 12/18 bar, and its content already covers the whole NTA 2026 unit:
+  AP and GP with their n-th terms and sums, insertion of arithmetic and geometric means, and the
+  relation between A.M. and G.M. What was wrong was the scope note, which listed as "Not covered"
+  things that are not in the 2026 syllabus at all: harmonic progression, the AM-GM-HM relation, the
+  arithmetico-geometric series, and the method of differences. NTA's own 2026 syllabus for Unit 6
+  reads "Arithmetic and Geometric progressions, insertion of arithmetic, geometric means between
+  two given numbers, Relation between A.M and G.M." — the arithmetico-geometric progression and the
+  sums of special series were in the 2023 syllabus and are gone from 2026. So nothing was imported
+  and nothing was padded: both scope notes were rewritten to say that, and that the binomial series
+  belongs to mat-11-08. Counts stay 14 / 21.
+
+LEDGER NOTES FOR SUB-TOPICS WITHOUT A QUESTION (no question was invented)
+
+  phy-11-05  "No question in the pack covers: work by a variable force; collisions in two dimensions."
+  phy-11-11  "No question in the pack covers: the second law; reversible and irreversible processes."
+  mat-11-09  "No question in the pack covers: inserting arithmetic or geometric means."
+  (mat-11-12 keeps its PYQ-zero note; mat-11-04's row is untouched and still reads pyqStatus EMPTY.)
+
+LEDGER
+
+Recomputed by tests/build-ledger-593.mjs, never hand-edited, and the same JSON embedded in
+candidate.html (window.__COVERAGE_LEDGER) so the app and the file agree.
+
+  rows changed: phy-11-04, che-11-04, mat-11-07 (present -> partial, with a reason)
+                phy-11-05 (notes 11 -> 13, formulas 18 -> 21, note added)
+                phy-11-11 (notes 5 -> 12, formulas 6 -> 18, note added)
+                mat-11-09 (note added; counts unchanged)
+  totals       notesSections  605 -> 614
+               formulaEntries 1017 -> 1032
+               questions      1429 -> 1429 (unchanged)
+               pyqRecords     1155 -> 1155 (unchanged)
+               chaptersPartial   0 -> 3
+  every other row, phy-11-02 and mat-11-12 included, is byte-identical to the workset's ledger.
+
+TESTS AND TOOLS
+
+  tests/status-760.test.mjs        new: the rule proved over every pack and every chapter row
+  tests/build-ledger-593.mjs       the new rule, and the coverageNote derivation restored (this
+                                   workset's copy had lost it again, which would have blanked the
+                                   phy-11-02 and mat-11-12 notes and changed their rows) and
+                                   extended to the three chapters completed here
+  tests/ledger-593.test.mjs        stale counts 68 -> 69 packs and 51 -> 52 chapters with a pack;
+                                   the "Motion is partial" checks now assert present and exactly
+                                   the three unfinished chapters partial
+  tests/counts-derived.test.mjs    the Thermodynamics assertions now expect 12 notes / 18 formulas
+                                   and a scope that no longer admits incompleteness
+  tests/coverage-status-580.test.mjs  the Maths Class 11 expectation was stale at 14 in this
+                                   workset; restored to 15 (mat-11-12 arrived in batch 759). The
+                                   Physics 13-of-14 failure is a real content gap and is left as is.
+
+SUITE TOTALS (node tests/<suite> /scratch/work/w760/ws4 candidate.html s760b)
+
+  status-760        TOTAL 43  PASS 43  FAIL 0   (split: 43 PASS 43 FAIL 0)
+  content-759       TOTAL 39  PASS 39  FAIL 0
+  content-757       TOTAL 35  PASS 35  FAIL 0
+  fix-757           TOTAL 28  PASS 28  FAIL 0
+  spread-758        TOTAL 12  PASS 12  FAIL 0
+  ledger-593        TOTAL 24  PASS 24  FAIL 0
+  counts-derived    TOTAL 27  PASS 27  FAIL 0
+  map-627           TOTAL 21  PASS 21  FAIL 0
+  pack-chapter-map-580  TOTAL 207 PASS 206 FAIL 1
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1
+  minor-cleanup     TOTAL 14  PASS 13  FAIL 1
+  language-540      TOTAL 5   PASS 5   FAIL 0
+  script-541        TOTAL 4   PASS 4   FAIL 0
+  underscore-537    TOTAL 6   PASS 6   FAIL 0
+  restore-549       TOTAL 13  PASS 13  FAIL 0
+  cards-701         TOTAL 17  PASS 17  FAIL 0
+  hinglish-audit    TOTAL 18  PASS 18  FAIL 0
+
+The three FAILs reproduce on the untouched 760 base with the same message:
+  pack-chapter-map-580  "motion chapter title matches the pack title (Motion in a Plane)"
+  coverage-status-580   "Class 11 Physics: 13 chapters with a practice pack (expected 14) of 32"
+  minor-cleanup         clue-1 parity: forcelaw-q2, forcelaw-q8, forcelaw-q10, rotext-q7
+
+Not touched: PACK_PIN, pack-content.json, any other chapter, the look, the free plan.
+No deploy, no publish, no plan sync, no push to main.
+
+One more note on tools/build-all.mjs: the FIX-757 guard that lets a workset without sw.js rebuild
+is restored here, as in 758 and 759. This workset has sw.js, so the guarded branch is not taken and
+the split build is identical either way; keeping it stops an incomplete workset aborting the build.

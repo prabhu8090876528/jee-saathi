@@ -280,8 +280,8 @@ if (fs.existsSync(path.join(ROOT, 'pyq'))) {
 for (const f of ['sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png']) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f));
 }
-/* fix-757, kept in 758 and 759: a workset without sw.js must still rebuild; the split build
-   then ships with no service worker. When sw.js is present this branch changes nothing. */
+/* fix-757, kept in 758, 759 and 760: a workset without sw.js must still rebuild; the split
+   build then ships with no service worker. When sw.js is present this branch changes nothing. */
 if (!fs.existsSync(path.join(DIST, 'sw.js'))) {
   console.warn('MISSING sw.js in the workset — split build built without a service worker');
 } else {

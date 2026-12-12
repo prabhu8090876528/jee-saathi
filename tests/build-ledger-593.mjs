@@ -59,32 +59,49 @@ function mapPack(p) {
 const PACK_MAP = {};
 PACKS.forEach(p => { PACK_MAP[p.id] = mapPack(p); });
 const base = p => PACK_MAP[p.id].id;
-/* batch 758, restored in 759: phy-11-02 reached full coverage. Its syllabus sub-topics are checked
-   against its own questions, and any sub-topic with no question is NAMED in the ledger note instead
-   of being filled with an invented question. The check is derived, so it stays true if questions arrive. */
-const SYLLABUS_SUBTOPICS = [
-  { name: 'relative velocity in one dimension', re: /relativ|seen from|approach|overtak|closing/i },
-  { name: 'free fall under gravity', re: /free fall|dropped|thrown|gravity|9\.8/i },
-  { name: 'stopping distance and reaction time', re: /stop|brak|reaction/i },
-  { name: 'displacement in the nth second', re: /nth second/i }
-];
+/* batch 758, restored in 759 and kept in 760: a chapter whose notes are complete but whose questions
+   miss a sub-topic says so in the ledger instead of being filled with invented questions. The check
+   runs over the pack's own stems, so it stays true if questions are added later. */
+const SUBTOPICS = {
+  'phy-11-02': [
+    { name: 'relative velocity in one dimension', re: /relativ|seen from|approach|overtak|closing/i },
+    { name: 'free fall under gravity', re: /free fall|dropped|thrown|gravity|9\.8/i },
+    { name: 'stopping distance and reaction time', re: /stop|brak|reaction/i },
+    { name: 'displacement in the nth second', re: /nth second/i }
+  ],
+  'phy-11-05': [
+    { name: 'work by a variable force', re: /variable force|F.{0,3}x graph|area under/i },
+    { name: 'collisions in two dimensions', re: /two[- ]dimension|2-?d\b|oblique|glancing/i }
+  ],
+  'phy-11-11': [
+    { name: 'the second law', re: /second law|kelvin|clausius|impossible/i },
+    { name: 'reversible and irreversible processes', re: /reversib/i }
+  ],
+  'mat-11-09': [
+    { name: 'inserting arithmetic or geometric means', re: /insert|mean between/i }
+  ]
+};
 function coverageNote(c, packs) {
-  /* batch 759: mat-11-12 has no PYQ record anywhere in the app. The ledger says so in words and
-     keeps the PYQ column at zero; nothing is invented to fill it. */
+  /* batch 759: mat-11-12 has no PYQ record anywhere in the app; the ledger says so in words and keeps
+     the PYQ column at zero rather than inventing a record. */
   if (c.id === 'mat-11-12') {
     return 'Notes, formulas and questions are complete for the NTA 2026 chapter. PYQ records: 0. '
       + 'The app holds no previous-year question mapped to this chapter, so the PYQ column is empty and no record was invented.';
   }
-  if (c.id !== 'phy-11-02') return null;
+  const topics = SUBTOPICS[c.id];
+  if (!topics) return null;
   const stems = packs.flatMap(p => (p.questions || []).map(q => String(q[0])));
-  const missing = SYLLABUS_SUBTOPICS.filter(t => !stems.some(s => t.re.test(s))).map(t => t.name);
+  const missing = topics.filter(t => !stems.some(s => t.re.test(s))).map(t => t.name);
   return missing.length
     ? 'Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: ' + missing.join('; ') + '.'
     : 'Notes, formulas and questions cover the whole NTA 2026 chapter.';
 }
 const rows = real.map(c => {
   const packs = PACKS.filter(p => base(p) === c.id);
-  const partial = packs.some(p => /not a complete/i.test(String(p.scope || '')));
+  /* batch 760: a scope note that admits incompleteness must never read as present. The rule catches
+     the admission however it is phrased, and deliberately does NOT match "not covered", which is a
+     normal list of what sits outside the chapter and appears in most packs. */
+  const partial = packs.some(p => /not a (complete|full) (chapter|syllabus)|not the (complete|full) chapter|incomplete chapter|chapter is incomplete|only part of the chapter|covers only part/i.test(String(p.scope || '')));
   const notes = packs.reduce((a, p) => a + (p.sections || []).length, 0);
   const formulas = packs.reduce((a, p) => a + (p.formulas || []).length, 0);
   const byLevel = { Foundation: 0, Extension: 0, 'JEE-level': 0 };

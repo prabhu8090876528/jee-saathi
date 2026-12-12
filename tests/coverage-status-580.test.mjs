@@ -22,7 +22,7 @@ const covered = new Set(PACKS.filter(p => p.questions && p.questions.length)
 let pass = 0, fail = 0;
 const check = (ok, label) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}`); ok ? pass++ : fail++; };
 const EXPECT = {
-  'Physics|11': 14, 'Chemistry|11': 9, 'Maths|11': 15,   /* batch 757: mat-11-04 induction; batch 759: mat-11-12 intro3d */
+  'Physics|11': 14, 'Chemistry|11': 9, 'Maths|11': 15,   /* 757: mat-11-04; 759: mat-11-12 (this expectation was stale in the 760 workset) */
   'Physics|12': 5, 'Chemistry|12': 4, 'Maths|12': 5
 };
 const agg = {};

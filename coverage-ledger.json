@@ -9,8 +9,8 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 605,
-  "formulaEntries": 1017,
+  "notesSections": 614,
+  "formulaEntries": 1032,
   "questions": 1429,
   "pyqRecords": 1155,
   "pyq2026": 662,
@@ -22,7 +22,7 @@
   "pyqAdvancedUncertainNotCounted": 15,
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
-  "chaptersPartial": 0,
+  "chaptersPartial": 3,
   "packsTotal": 69,
   "packsMappedByOverride": 5,
   "packsMappedByTitle": 41,
@@ -248,8 +248,8 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter."
   },
   {
    "chapterId": "phy-11-05",
@@ -268,7 +268,7 @@
      "mappedBy": "title"
     }
    ],
-   "notesSections": 11,
+   "notesSections": 13,
    "noteSectionTitles": [
     "Work is force along the displacement",
     "Kinetic energy and the work–energy theorem",
@@ -280,9 +280,11 @@
     "Work by a variable force is the area under the F–x graph",
     "Conservative forces have a potential energy",
     "Mechanical energy is conserved when only conservative forces work",
-    "Collisions: momentum is conserved, energy only when elastic"
+    "Collisions: momentum is conserved, energy only when elastic",
+    "Collisions in two dimensions",
+    "Motion in a vertical circle"
    ],
-   "formulaEntries": 18,
+   "formulaEntries": 21,
    "questions": 35,
    "questionsByLevel": {
     "Foundation": 20,
@@ -299,7 +301,8 @@
    "questionsStatus": "present",
    "pyqStatus": "present",
    "coverageStatus": "present",
-   "partialReason": null
+   "partialReason": null,
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: work by a variable force; collisions in two dimensions."
   },
   {
    "chapterId": "phy-11-06",
@@ -536,15 +539,22 @@
      "mappedBy": "title"
     }
    ],
-   "notesSections": 5,
+   "notesSections": 12,
    "noteSectionTitles": [
     "A system, its state and the sign convention",
     "The first law and the four ideal-gas processes",
     "Cp, Cv and gamma",
     "Cyclic processes, engines and refrigerators",
-    "The second law and the Carnot limit"
+    "The second law and the Carnot limit",
+    "Thermal equilibrium and the zeroth law",
+    "Reversible and irreversible processes",
+    "Quasi-static change and why work depends on the path",
+    "Work is the signed area on a P–V diagram",
+    "The internal energy of an ideal gas, and free expansion",
+    "The Carnot cycle, step by step",
+    "The parts of a heat engine, and why some heat must be rejected"
    ],
-   "formulaEntries": 6,
+   "formulaEntries": 18,
    "questions": 21,
    "questionsByLevel": {
     "Foundation": 21,
@@ -561,7 +571,8 @@
    "questionsStatus": "present",
    "pyqStatus": "present",
    "coverageStatus": "present",
-   "partialReason": null
+   "partialReason": null,
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: the second law; reversible and irreversible processes."
   },
   {
    "chapterId": "phy-11-12",
@@ -1379,8 +1390,8 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter."
   },
   {
    "chapterId": "che-11-05",
@@ -2329,8 +2340,8 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter."
   },
   {
    "chapterId": "mat-11-08",
@@ -2426,7 +2437,8 @@
    "questionsStatus": "present",
    "pyqStatus": "present",
    "coverageStatus": "present",
-   "partialReason": null
+   "partialReason": null,
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: inserting arithmetic or geometric means."
   },
   {
    "chapterId": "mat-11-10",
