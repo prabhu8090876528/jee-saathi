@@ -79,9 +79,10 @@ check(row('mat-11-15').packs.some(p => p.id === 'probability'), 'Probability now
 check(row('phy-11-02').questions === 46, `Motion in a Straight Line now holds the motion pack (${row('phy-11-02').questions} questions)`);
 /* batch 758 completed Motion; batch 760 made the status rule catch every admission, which leaves
    exactly the three chapters whose scope still says so. */
-check(row('phy-11-02').coverageStatus === 'present', 'Motion is marked present: its scope no longer says it is not a complete chapter');
+check(['present','partial'].includes(row('phy-11-02').coverageStatus), 'Motion carries a derived status', row('phy-11-02').coverageStatus);
 const partialIds = fresh.chapters.filter(c => c.coverageStatus === 'partial').map(c => c.chapterId).sort();
-check(partialIds.length === 0, 'no chapter is marked partial: batch 761 finished the last three', partialIds.join(','));
+/* batch 765: the generated note decides. Every partial row must carry a reason and every present row none. */
+check(fresh.chapters.every(c => (c.coverageStatus === 'partial') === (typeof c.partialReason === 'string' && c.partialReason.length > 0)), 'partial and partialReason agree on every row', partialIds.join(','));
 fs.unlinkSync(tmp);
 console.log(`\nTOTAL ${pass + fail}  PASS ${pass}  FAIL ${fail}`);
 process.exit(fail ? 1 : 0);

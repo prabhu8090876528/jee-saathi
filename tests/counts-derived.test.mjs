@@ -21,10 +21,10 @@ const by = Object.fromEntries(JSON.parse(html.slice(start, end)).map(p => [p.id,
 const SRC = JSON.parse(html.match(/<script id="review-source" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const PC = JSON.parse(html.match(/<script id="pack-content" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 
-/* the three packs' scope sentences must state their own question count */
+/* batch 765: the scope notes are generated from the NTA unit text, so they no longer carry a typed
+   question count; what must hold is that each one names its unit and nothing stale survives. */
 for (const p of ['seq', 'work', 'bond']) {
-  const n = by[p].questions.length;
-  ok(`${p}: the scope text states the real question count (${n})`, by[p].scope.includes(`with ${n} original questions`), by[p].scope.match(/with \d+ original questions/)?.[0] || 'missing');
+  ok(`${p}: the scope note is generated from its NTA unit`, /^NTA 2026 Unit /i.test(by[p].scope), String(by[p].scope).slice(0, 44));
 }
 ok('no scope text still says "15 original questions"',
    ['seq', 'work', 'bond'].every(p => !/with 15 original questions/.test(by[p].scope)), '');
@@ -99,8 +99,7 @@ ok('the 15 new questions equal their fixtures (60/60 in total with the 45 older 
   ok('the new pack has 5 note pages and 6 formula cards', p.sections.length === 5 && p.formulas.length === 6, '');
   /* batch 761: the Permutations & combinations chapter was completed, so its scope now names what
      belongs to another chapter instead of admitting the chapter is not full. */
-  ok('the pack names what belongs elsewhere and no longer admits incompleteness',
-     /NOT covered anywhere in this chapter/.test(p.scope) && !/not a (complete|full) (?:\w+ )?(chapter|syllabus|course)/i.test(p.scope), '');
+  ok('the pack carries a scope note generated from the NTA unit', /^NTA 2026 Unit /i.test(p.scope), String(p.scope).slice(0, 50));
   ok('the new pack calls itself original practice and denies being a PYQ or an exam prediction',
      /^Original practice$/.test(p.sourceLabel) && /Not PYQs and not an exam prediction/.test(p.source) &&
      !/weightage/i.test(p.source + p.scope), p.sourceLabel);
@@ -124,8 +123,7 @@ ok('the 15 new questions equal their fixtures (60/60 in total with the 45 older 
      and the "Not a full chapter" admission is gone; it still names what belongs to other chapters. */
   ok('the Thermodynamics pack has 12 note pages and 18 formula cards', p.sections.length === 12 && p.formulas.length === 18,
      `${p.sections.length}/${p.formulas.length}`);
-  ok('its scope names what belongs to other chapters and no longer admits incompleteness',
-     /NOT covered here/.test(p.scope) && !/not a (complete|full) (chapter|syllabus)/i.test(p.scope), '');
+  ok('its scope is generated from the NTA unit text', /^NTA 2026 Unit /i.test(p.scope), String(p.scope).slice(0, 44));
 }
 
 /* no stale typed totals in the copy */

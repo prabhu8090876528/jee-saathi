@@ -1,0 +1,1155 @@
+{
+ "source": "NTA, Syllabus for JEE (Main) - 2026, Paper 1 (B.E./B.Tech.), Mathematics / Physics / Chemistry units",
+ "sourceFile": "jee_Syllabus_2025_a16557f3cd.pdf (nta.gov.in)",
+ "sourceSha256": "7cad9da2a12065444828f744bd9f1a93a2dd0d9bd54c32a6d92d94a769e4f905",
+ "readOn": "2026-12-12",
+ "rule": "each entry is a comma-separated sub-topic of that unit, in the syllabus wording; the chapter attribution is the only editorial step",
+ "units": {
+  "Maths-1": {
+   "title": "Unit 1: SETS, RELATIONS AND FUNCTIONS",
+   "text": "SETS, RELATIONS AND FUNCTIONS: Sets and their representation; Union, intersection and complement of sets and their algebraic properties; Power set; Relations, type of relations, equivalence relations, functions; one-one, into and onto functions, the composition of functions."
+  },
+  "Maths-2": {
+   "title": "Unit 2: COMPLEX NUMBERS AND QUADRATIC EQUATIONS",
+   "text": "COMPLEX NUMBERS AND QUADRATIC EQUATIONS: Complex numbers as ordered pairs of reals, Representation of complex numbers in the form a + ib and their representation in a plane, Argand diagram, algebra of complex numbers, modulus and argument (or amplitude) of a complex number, Quadratic equations in real and complex number systems and their solutions; Relations between roots and coefficients, nature of roots, the formation of quadratic equations with given roots."
+  },
+  "Maths-3": {
+   "title": "Unit 3: MATRICES AND DETERMINANTS",
+   "text": "MATRICES AND DETERMINANTS: Matrices, algebra of matrices, type of matrices, determinants and matrices of order two and three, evaluation of determinants, area of triangles using determinants; Adjoint and inverse of a square matrix; Test of consistency and solution of simultaneous linear equations in two or three variables using matrices."
+  },
+  "Maths-4": {
+   "title": "Unit 4: PERMUTATIONS AND COMBINATIONS",
+   "text": "PERMUTATIONS AND COMBINATIONS: The fundamental principle of counting, permutations and combinations; Meaning of P(n, r) and C(n, r). Simple applications."
+  },
+  "Maths-5": {
+   "title": "Unit 5: BINOMIAL THEOREM AND ITS SIMPLE APPLICATIONS",
+   "text": "BINOMIAL THEOREM AND ITS SIMPLE APPLICATIONS: Binomial theorem for a positive integral index, general term and middle term and simple applications."
+  },
+  "Maths-6": {
+   "title": "Unit 6: SEQUENCE AND SERIES",
+   "text": "SEQUENCE AND SERIES: Arithmetic and Geometric progressions, insertion of arithmetic, geometric means between two given numbers, Relation between A.M and G.M."
+  },
+  "Maths-7": {
+   "title": "Unit 7: LIMIT, CONTINUITY AND DIFFERENTIABILITY",
+   "text": "LIMIT, CONTINUITY AND DIFFERENTIABILITY: Real–valued functions, algebra of functions; polynomial, rational, trigonometric, logarithmic and exponential functions; inverse functions. Graphs of simple functions. Limits, continuity and differentiability. Differentiation of the sum, difference, product and quotient of two functions. Differentiation of trigonometric, inverse trigonometric, logarithmic, exponential, composite and implicit functions; derivatives of order upto two, Applications of derivatives: Rate of change of quantities, monotonic-Increasing and decreasing functions, Maxima and minima of functions of one variable."
+  },
+  "Maths-8": {
+   "title": "Unit 8: INTEGRAL CALCULAS",
+   "text": "INTEGRAL CALCULAS: Integral as an anti-derivative, Fundamental integrals involving algebraic, trigonometric, exponential and logarithmic functions. Integration by substitution, by parts and by partial fractions. Integration using trigonometric identities. Evaluation of simple integrals of the type The fundamental theorem of calculus, properties of definite integrals. Evaluation of definite integrals, determining areas of the regions bounded by simple curves by simple curves in standard forms."
+  },
+  "Maths-9": {
+   "title": "Unit 9: DIFFRENTIAL EQUATIONS",
+   "text": "DIFFRENTIAL EQUATIONS : Ordinary differential equations, their order and degree, the solution of differential equation by the method of separation of variables, solution of a homogeneous and linear differential equation of the type �� ��+ ���= �(�)."
+  },
+  "Maths-10": {
+   "title": "Unit 10: CO-ORDINATE GEOMETRY",
+   "text": "CO-ORDINATE GEOMETRY : Cartesian system of rectangular coordinates in a plane, distance formula, sections formula, locus and its equation, the slope of a line, parallel and perpendicular lines, intercepts of a line on the co-ordinate axis. Straight line: Various forms of equations of a line, intersection of lines, angles between two lines, conditions for concurrence of three lines, the distance of a point form a line, co-ordinate of the centroid, orthocentre and circumcentre of a triangle. Circle, conic sections: A standard form of equations of a circle, the general form of the equation of a circle, its radius and centre, equation of a circle when the endpoints of a diameter are given, points of intersection of a line and a circle with the centre at the origin and sections of conics, equations of conic sections (parabola, ellipse and hyperbola) in standard forms."
+  },
+  "Maths-11": {
+   "title": "Unit 11: THREE DIMENSIONAL GEOMETRY",
+   "text": "THREE DIMENSIONAL GEOMETRY : Coordinates of a point in space, the distance between two points, section formula, direction ratios and direction cosines and the angle between two intersecting lines. Equation of a line; Skew lines, the shortest distance between them and its equation."
+  },
+  "Maths-12": {
+   "title": "Unit 12: VECTOR ALGEBRA",
+   "text": "VECTOR ALGEBRA : Vectors and scalars, the addition of vectors, components of a vector in two dimensions and three-dimensional spaces, scalar and vector products."
+  },
+  "Maths-13": {
+   "title": "Unit 13: STATISTICS AND PROBABILITY",
+   "text": "STATISTICS AND PROBABILITY : Measures of dispersion; calculation of mean, median, mode of grouped and ungrouped data, calculation of standard deviation, variance and mean deviation for grouped and ungrouped data. Probability: Probability of an event, addition and multiplication theorems of probability, Baye's theorem, probability distribution of a random variable."
+  },
+  "Maths-14": {
+   "title": "Unit 14: TRIGONOMETRY",
+   "text": "TRIGONOMETRY : Trigonometrical identities and trigonometrical functions, inverse trigonometrical functions their properties."
+  },
+  "Physics-1": {
+   "title": "Unit 1: Units and Measurements",
+   "text": "Units and Measurements Units of measurements, System of units, SI Units, fundamental and derived units, least count, significant figures, Errors in measurements. Dimensions of Physics quantities, dimensional analysis and its applications."
+  },
+  "Physics-2": {
+   "title": "Unit 2: Kinematics",
+   "text": "Kinematics The frame of reference, motion in a straight line, speed and velocity, uniform and non-uniform motion, average speed and instantaneous velocity, uniformly accelerated motion, velocity-time, position-time graph, relations for uniformly accelerated motion, relative velocity. Motion in a plane, projectile motion, uniform circular motion."
+  },
+  "Physics-3": {
+   "title": "Unit 3: Laws of Motion",
+   "text": "Laws of Motion Force and inertia, Newton’s first law of motion, momentum, Newton’s second Law of motion, impulse, Newton’s third Law of motion. Law of conservation of linear momentum and its applications, equilibrium of concurrent forces. Static and Kinetic friction, laws of friction, rolling friction. Dynamics of uniform circular motion, centripetal force and its applications: vehicle on a level circular road, vehicle on a banked road."
+  },
+  "Physics-4": {
+   "title": "Unit 4: Work, Energy and Power",
+   "text": "Work, Energy and Power Work done by a constant force and a variable force, kinetic and potential energies, work-energy theorem, power. The potential energy of a spring, conservation of mechanical energy, conservative and non- conservative forces, motion in a vertical circle. Elastic and inelastic collisions in one and two dimensions."
+  },
+  "Physics-5": {
+   "title": "Unit 5: Rotational Motion",
+   "text": "Rotational Motion Centre of mass of a two-particle system, centre of mass of a rigid body. Basic concepts of rotational motion, moment of a force, torque, angular momentum, conservation of angular momentum and its applications. The moment of inertia, the radius of gyration, values of moments of inertia for simple geometrical objects, parallel and perpendicular axes theorems and their applications. Equilibrium of rigid bodies, rigid body rotation and equations of rotational motion, comparison of linear and rotational motions."
+  },
+  "Physics-6": {
+   "title": "Unit 6: Gravitation",
+   "text": "Gravitation The universal law of gravitation. Acceleration due to gravity and its variation with altitude and depth. Kepler’s law of planetary motion. Gravitational potential energy, gravitational potential. Escape velocity, motion of a satellite, orbital velocity, time period and energy of satellite."
+  },
+  "Physics-7": {
+   "title": "Unit 7: Properties of Solids and Liquids",
+   "text": "Properties of Solids and Liquids Elastic behaviour, stress-strain relationship, Hooke's Law, Young's modulus, bulk modulus and modulus of rigidity. Pressure due to a fluid column, Pascal's law and its applications, effect of gravity on fluid pressure, viscosity, Stoke’s law, terminal velocity, streamline and turbulent flow, critical velocity, Bernoulli's principle and its applications. Surface energy and surface tension, angle of contact, excess of pressure across a curved surface, application of surface tension: drops, bubbles and capillary rise. Heat, temperature, thermal expansion, specific heat capacity, calorimetry, change of state, latent heat. Heat transfer: conduction, convection and radiation."
+  },
+  "Physics-8": {
+   "title": "Unit 8: Thermodynamics",
+   "text": "Thermodynamics Thermal equilibrium and the concept of temperature, zeroth law of thermodynamics, heat, work and internal energy. The first law of thermodynamics, isothermal and adiabatic processes. The second law of thermodynamics: reversible and irreversible processes."
+  },
+  "Physics-9": {
+   "title": "Unit 9: Kinetic Theory of Gases",
+   "text": "Kinetic Theory of Gases Equation of state of a perfect gas, work done on compressing a gas, kinetic theory of gases: assumptions, the concept of pressure, kinetic interpretation of temperature, RMS speed of gas molecules, degrees of freedom, law of equipartition of energy and applications to specific heat capacities of gases, mean free path, Avogadro's number."
+  },
+  "Physics-10": {
+   "title": "Unit 10: Oscillations and Waves",
+   "text": "Oscillations and Waves Oscillations and periodic motion: time period, frequency, displacement as a function of time, periodic functions. Simple harmonic motion (S.H.M.) and its equation, phase, oscillations of a spring: restoring force and force constant, energy in S.H.M.: kinetic and potential energies, simple pendulum: derivation of expression for its time period. Wave motion, longitudinal and transverse waves, speed of the travelling wave, displacement relation for a progressive wave, principle of superposition of waves, reflection of waves, standing waves in strings and organ pipes, fundamental mode and harmonics, beats."
+  },
+  "Physics-11": {
+   "title": "Unit 11: Electrostatics",
+   "text": "Electrostatics Electric charges: conservation of charge, Coulomb's law forces between two point charges, forces between multiple charges, superposition principle and continuous charge distribution. Electric field: electric field due to a point charge, electric field lines, electric dipole, electric field due to a dipole, torque on a dipole in a uniform electric field. Electric flux, Gauss's law and its applications to find field due to infinitely long uniformly charged straight wire, uniformly charged infinite plane sheet and uniformly charged thin spherical shell. Electric potential and its calculation for a point charge, electric dipole and system of charges, potential difference, equipotential surfaces, electrical potential energy of a system of two point charges and of electric dipole in an electrostatic field. Conductors and insulators, dielectrics and electric polarization, capacitors and capacitance, the combination of capacitors in series and parallel and capacitance of a parallel plate capacitor with and without dielectric medium between the plates, energy stored in a capacitor."
+  },
+  "Physics-12": {
+   "title": "Unit 12: Current Electricity",
+   "text": "Current Electricity Electric current: drift velocity, mobility and their relation with electric current, Ohm's law, electrical resistance, I-V characteristics of Ohmic and non-ohmic conductors, electrical energy and power, electrical resistivity and conductivity, series and parallel combinations of resistors, temperature dependence of resistance. Internal resistance, potential difference and emf of a cell, a combination of cells in series and parallel. Kirchhoff’s laws and their applications, Wheatstone bridge, Metre Bridge."
+  },
+  "Physics-13": {
+   "title": "Unit 13: Magnetic Effects of Current and Magnetism",
+   "text": "Magnetic Effects of Current and Magnetism Biot - Savart law and its application to the current carrying circular loop, Ampere's law and its applications to infinitely long current carrying straight wire and solenoid. Force on a moving charge in uniform magnetic and electric fields, force on a current-carrying conductor in a uniform magnetic field, the force between two parallel currents carrying conductors-definition of ampere, torque experienced by a current loop in a uniform magnetic field: Moving coil galvanometer, its sensitivity and conversion to ammeter and voltmeter. Current loop as a magnetic dipole and its magnetic dipole moment, bar magnet as an equivalent solenoid, magnetic field lines, magnetic field due to a magnetic dipole (bar magnet) along its axis and perpendicular to its axis, torque on a magnetic dipole in a uniform magnetic field, para-, dia- and ferromagnetic substances with examples, the effect of temperature on magnetic properties."
+  },
+  "Physics-14": {
+   "title": "Unit 14: Electromagnetic Induction and Alternating Currents",
+   "text": "Electromagnetic Induction and Alternating Currents Electromagnetic induction: Faraday's law, induced emf and current, Lenz’s law, eddy currents, self and mutual inductance. Alternating currents, peak and RMS value of alternating current/voltage, reactance and impedance, LCR series circuit, resonance, power in AC circuits, wattless current, AC generator and transformer."
+  },
+  "Physics-15": {
+   "title": "Unit 15: Electromagnetic Waves",
+   "text": "Electromagnetic Waves Displacement current, electromagnetic waves and their characteristics, transverse nature of electromagnetic waves, electromagnetic spectrum (radio waves, microwaves, infrared, visible, ultraviolet, X-rays, Gamma rays), applications of electromagnetic waves."
+  },
+  "Physics-16": {
+   "title": "Unit 16: Optics",
+   "text": "Optics Reflection of light, spherical mirrors, mirror formula. Refraction of light at plane and spherical surfaces, thin lens formula and lens maker formula, total internal reflection and its applications, magnification, power of a lens, combination of thin lenses in contact, refraction of light through a prism, microscope and astronomical telescope (reflecting and refracting ) and their magnifying powers. Wave optics: wavefront and Huygens ‘Principle, laws of reflection and refraction using Huygens principle. Interference: Young's double-slit experiment and expression for fringe width, coherent sources and sustained interference of light. Diffraction due to a single slit, width of central maximum. Polarization: plane-polarized light, Brewster's law, uses of plane- polarized light and Polaroid."
+  },
+  "Physics-17": {
+   "title": "Unit 17: Dual Nature of Matter and Radiation",
+   "text": "Dual Nature of Matter and Radiation Dual nature of radiation, Photoelectric effect, Hertz and Lenard's observations, Einstein's photoelectric equation, particle nature of light. Matter waves: wave nature of particle, de- Broglie relation."
+  },
+  "Physics-18": {
+   "title": "Unit 18: Atoms and Nuclei",
+   "text": "Atoms and Nuclei Alpha-particle scattering experiment, Rutherford's model of atom, Bohr model, energy levels, hydrogen spectrum. Composition and size of nucleus, atomic masses, mass-energy relation, mass defect, binding energy per nucleon and its variation with mass number, nuclear fission and fusion."
+  },
+  "Physics-19": {
+   "title": "Unit 19: Electronic Devices",
+   "text": "Electronic Devices Semiconductors, semiconductor diode: I-V characteristics in forward and reverse bias, diode as a rectifier; I-V characteristics of LED, the photodiode, solar cell, Zener diode, Zener diode as a voltage regulator. Logic gates (OR. AND. NOT. NAND and NOR)."
+  },
+  "Chemistry-1": {
+   "title": "Unit 1: SOME BASIC CONCEPTS IN CHEMISTRY",
+   "text": "SOME BASIC CONCEPTS IN CHEMISTRY Matter and its nature, Dalton's atomic theory, Concept of atom, molecule, element and compound, Laws of chemical combination, Atomic and molecular masses, mole concept, molar mass, percentage composition, empirical and molecular formulae, Chemical equations and stoichiometry."
+  },
+  "Chemistry-2": {
+   "title": "Unit 2: ATOMIC STRUCTURE",
+   "text": "ATOMIC STRUCTURE Nature of electromagnetic radiation, photoelectric effect, spectrum of the hydrogen atom, Bohr model of a hydrogen atom - its postulates, derivation of the relations for the energy of the electron and radii of the different orbits, limitations of Bohr's model, dual nature of matter, de Broglie's relationship, Heisenberg uncertainty principle, elementary ideas of quantum mechanics, the quantum mechanical model of the atom and its important features, concept of atomic orbitals as one-electron wave functions, variation of �and � 2 with r for 1s and 2s orbitals, various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance, shapes of s, p and d - orbitals, electron spin and spin quantum number, rules for filling electrons in orbitals – Aufbau principle, Pauli's exclusion principle and Hund's rule, electronic configuration of elements and extra stability of half-filled and completely filled orbitals."
+  },
+  "Chemistry-3": {
+   "title": "Unit 3: CHEMICAL BONDING AND MOLECULAR STRUCTURE",
+   "text": "CHEMICAL BONDING AND MOLECULAR STRUCTURE Kossel-Lewis approach to chemical bond formation, the concept of ionic and covalent bonds. Ionic Bonding: Formation of ionic bonds, factors affecting the formation of ionic bonds; calculation of lattice enthalpy. Covalent Bonding: Concept of electronegativity, Fajan’s rule, dipole moment, Valence Shell Electron Pair Repulsion (VSEPR ) theory and shapes of simple molecules. Quantum mechanical approach to covalent bonding: Valence bond theory - its important features, the concept of hybridization involving s, p and d orbitals, resonance. Molecular Orbital Theory - Its important features, LCAOs, types of molecular orbitals (bonding, antibonding), sigma and pi-bonds, molecular orbital electronic configurations of homonuclear diatomic molecules, the concept of bond order, bond length and bond energy. Elementary idea of metallic bonding, hydrogen bonding and its applications."
+  },
+  "Chemistry-4": {
+   "title": "Unit 4: CHEMICAL THERMODYNAMICS",
+   "text": "CHEMICAL THERMODYNAMICS Fundamentals of thermodynamics: System and surroundings, extensive and intensive properties, state functions, entropy, types of processes. The first law of thermodynamics - Concept of work, heat, internal energy and enthalpy, heat capacity, molar heat capacity, Hess’s law of constant heat summation, Enthalpies of bond dissociation, combustion, formation, atomization, sublimation, phase transition, hydration, ionization and solution. The second law of thermodynamics - Spontaneity of processes, ΔS of the universe and ΔG of the system as criteria for spontaneity. ΔG°(Standard Gibbs energy change) and equilibrium constant."
+  },
+  "Chemistry-5": {
+   "title": "Unit 5: SOLUTIONS",
+   "text": "SOLUTIONS Different methods for expressing the concentration of solution - molality, molarity, mole fraction, percentage (by volume and mass both), the vapour pressure of solutions and Raoult's Law - Ideal and non- ideal solutions, vapour pressure - composition, plots for ideal and non- ideal solutions, Colligative properties of dilute solutions - a relative lowering of vapour pressure, depression of freezing point, the elevation of boiling point and osmotic pressure, determination of molecular mass using colligative properties, abnormal value of molar mass, van’t Hoff factor and its significance."
+  },
+  "Chemistry-6": {
+   "title": "Unit 6: EQUILIBRIUM",
+   "text": "EQUILIBRIUM Meaning of equilibrium is the concept of dynamic equilibrium. Equilibria involving physical processes: Solid-liquid, liquid-gas, gas-gas and solid-gas equilibria, Henry's law. General characteristics of equilibrium involving physical processes. Equilibrium involving chemical processes: Law of chemical equilibrium, equilibrium constants (Kp and Kc) and their significance, the significance of ΔG and ΔG° in chemical equilibrium, factors affecting equilibrium concentration, pressure, temperature, the effect of catalyst, Le Chatelier’s principle. Ionic equilibrium: Weak and strong electrolytes, ionization of electrolytes, various concepts of acids and bases (Arrhenius, Bronsted - Lowry and Lewis) and their ionization, acid-base equilibria (including multistage ionization) and ionization constants, ionization of water, pH scale, common ion effect, hydrolysis of salts and pH of their solutions, the solubility of sparingly soluble salts, solubility products and buffer solutions."
+  },
+  "Chemistry-7": {
+   "title": "Unit 7: REDOX REACTIONS AND ELECTROCHEMISTRY",
+   "text": "REDOX REACTIONS AND ELECTROCHEMISTRY Electronic concepts of oxidation and reduction, redox reactions, oxidation number, rules for assigning oxidation number and balancing of redox reactions. Electrolytic and metallic conduction, conductance in electrolytic solutions, molar conductivities and their variation with concentration, Kohlrausch’s law and its applications. Electrochemical cells - Electrolytic and Galvanic cells, different types of electrodes, electrode potentials including standard electrode potential, half-cell and cell reactions, emf of a Galvanic cell and its measurement, Nernst equation and its applications, relationship between cell potential and Gibbs' energy change, dry cell and lead accumulator, fuel cells."
+  },
+  "Chemistry-8": {
+   "title": "Unit 8: CHEMICAL KINETICS",
+   "text": "CHEMICAL KINETICS Rate of a chemical reaction, factors affecting the rate of reactions: concentration, temperature, pressure and catalyst, elementary and complex reactions, order and molecularity of reactions, rate law, rate constant and its units, differential and integral forms of zero and first-order reactions, their characteristics and half-lives, the effect of temperature on the rate of reactions, Arrhenius theory, activation energy and its calculation, collision theory of bi-molecular gaseous reactions (no derivation). INORGANIC CHEMISTRY"
+  },
+  "Chemistry-9": {
+   "title": "Unit 9: CLASSIFICATION OF ELEMENTS AND PERIODICITY IN PROPERTIES",
+   "text": "CLASSIFICATION OF ELEMENTS AND PERIODICITY IN PROPERTIES Modern periodic law and present form of the periodic table, s, p. d and f block elements, periodic trends in properties of elements atomic and ionic radii, ionization enthalpy, electron gain enthalpy, valence, oxidation states and chemical reactivity."
+  },
+  "Chemistry-11": {
+   "title": "Unit 11: d - and f- BLOCK ELEMENTS",
+   "text": "d - and f- BLOCK ELEMENTS Transition Elements - General introduction, electronic configuration, occurrence and characteristics, general trends in properties of the first-row transition elements - physical properties, ionization enthalpy, oxidation states, atomic radii, colour, catalytic behaviour, magnetic properties, complex formation, interstitial compounds, alloy formation, preparation, properties and uses of K2Cr2O7 and KMnO4. Inner Transition Elements Lanthanoids - Electronic configuration, oxidation states and Lanthanoid contraction. Actinoids - Electronic configuration and oxidation states."
+  },
+  "Chemistry-12": {
+   "title": "Unit 12: COORDINATION COMPOUNDS",
+   "text": "COORDINATION COMPOUNDS Introduction to coordination compounds. Werner's theory, ligands, coordination number, denticity, chelation, IUPAC nomenclature of mononuclear co-ordination compounds, isomerism, Bonding: Valence bond approach and basic ideas of Crystal field theory, colour and magnetic properties, importance of coordination compounds (in qualitative analysis, extraction of metals and in biological systems). ORGANIC CHEMISTRY"
+  },
+  "Chemistry-16": {
+   "title": "Unit 16: ORGANIC COMPOUNDS CONTAINING HALOGENS",
+   "text": "ORGANIC COMPOUNDS CONTAINING HALOGENS General methods of preparation, properties and reactions, nature of C-X bond, mechanisms of substitution reactions. Uses, environmental effects of chloroform, iodoform, freons and DDT."
+  },
+  "Chemistry-17": {
+   "title": "Unit 17: ORGANIC COMPOUNDS CONTAINING OXYGEN",
+   "text": "ORGANIC COMPOUNDS CONTAINING OXYGEN General methods of preparation, properties, reactions and uses. ALCOHOLS,PHENOLS AND ETHERS Alcohols: Identification of primary, secondary and tertiary alcohols, mechanism of dehydration. Phenols: Acidic nature, electrophilic substitution reactions, halogenation, nitration and sulphonation, Reimer - Tiemann reaction. Ethers: Structure. Aldehyde and Ketones: Nature of carbonyl group, nucleophilic addition to >C=O group, relative reactivities of aldehydes and ketones, important reactions such as - Nucleophilic addition reactions (addition of HCN, NH3 and its derivatives), Grignard reagent, oxidation, reduction (Wolf Kishner and Clemmensen), the acidity of �-hydrogen. Aldol condensation, Cannizzaro reaction, Haloform reaction, chemical tests to distinguish between aldehydes and ketones. Carboxylic Acids: Acidic strength and factors affecting it."
+  },
+  "Chemistry-18": {
+   "title": "Unit 18: ORGANIC COMPOUNDS CONTAINING NITROGEN",
+   "text": "ORGANIC COMPOUNDS CONTAINING NITROGEN General methods of preparation, properties, reactions and uses. Amines: Nomenclature, classification, structure, basic character and identification of primary, secondary and tertiary amines and their basic character. Diazonium Salts: Importance in synthetic organic chemistry."
+  },
+  "Chemistry-19": {
+   "title": "Unit 19: BIOMOLECULES",
+   "text": "BIOMOLECULES General introduction and importance of biomolecules. CARBOHYDRATES – Classification, aldoses and ketoses, monosaccharides (glucose and fructose) and constituent monosaccharides of oligosaccharides (sucrose, lactose and maltose). PROTEINS - Elementary idea of �-amino acids, peptide bond, polypeptides, proteins: primary, secondary, tertiary and quaternary structure (qualitative idea only), denaturation of proteins, enzymes. VITAMINS – Classification and functions. NUCLEIC ACIDS – Chemical constitution of DNA and RNA, biological functions of nucleic acids. Hormones (General introduction)"
+  }
+ },
+ "chapters": {
+  "phy-11-01": {
+   "unit": "Physics-1",
+   "unitTitle": "Unit 1: Units and Measurements",
+   "phrases": [
+    "Units of measurements",
+    "System of units",
+    "SI Units",
+    "fundamental and derived units",
+    "least count",
+    "significant figures",
+    "Errors in measurements",
+    "Dimensions of Physics quantities",
+    "dimensional analysis and its applications"
+   ]
+  },
+  "phy-11-02": {
+   "unit": "Physics-2",
+   "unitTitle": "Unit 2: Kinematics",
+   "phrases": [
+    "The frame of reference",
+    "motion in a straight line",
+    "speed and velocity",
+    "uniform and non-uniform motion",
+    "average speed and instantaneous velocity",
+    "uniformly accelerated motion",
+    "position-time graph",
+    "relations for uniformly accelerated motion",
+    "relative velocity"
+   ]
+  },
+  "phy-11-03": {
+   "unit": "Physics-2",
+   "unitTitle": "Unit 2: Kinematics",
+   "phrases": [
+    "Motion in a plane",
+    "projectile motion",
+    "uniform circular motion"
+   ]
+  },
+  "phy-11-04": {
+   "unit": "Physics-3",
+   "unitTitle": "Unit 3: Laws of Motion",
+   "phrases": [
+    "Force and inertia",
+    "Newton’s first law of motion",
+    "Newton’s second Law of motion",
+    "Newton’s third Law of motion",
+    "Law of conservation of linear momentum and its applications",
+    "equilibrium of concurrent forces",
+    "Static and Kinetic friction",
+    "laws of friction",
+    "rolling friction",
+    "Dynamics of uniform circular motion",
+    "centripetal force and its applications: vehicle on a level circular road",
+    "vehicle on a banked road"
+   ]
+  },
+  "phy-11-05": {
+   "unit": "Physics-4",
+   "unitTitle": "Unit 4: Work, Energy and Power",
+   "phrases": [
+    "Work done by a constant force and a variable force",
+    "kinetic and potential energies",
+    "work-energy theorem",
+    "The potential energy of a spring",
+    "conservation of mechanical energy",
+    "conservative and non- conservative forces",
+    "motion in a vertical circle",
+    "Elastic and inelastic collisions in one and two dimensions"
+   ]
+  },
+  "phy-11-06": {
+   "unit": "Physics-5",
+   "unitTitle": "Unit 5: Rotational Motion",
+   "phrases": [
+    "Centre of mass of a two-particle system",
+    "centre of mass of a rigid body",
+    "Basic concepts of rotational motion",
+    "moment of a force",
+    "angular momentum",
+    "conservation of angular momentum and its applications",
+    "The moment of inertia",
+    "the radius of gyration",
+    "values of moments of inertia for simple geometrical objects",
+    "parallel and perpendicular axes theorems and their applications",
+    "Equilibrium of rigid bodies",
+    "rigid body rotation and equations of rotational motion",
+    "comparison of linear and rotational motions"
+   ]
+  },
+  "phy-11-07": {
+   "unit": "Physics-6",
+   "unitTitle": "Unit 6: Gravitation",
+   "phrases": [
+    "The universal law of gravitation",
+    "Acceleration due to gravity and its variation with altitude and depth",
+    "Kepler’s law of planetary motion",
+    "Gravitational potential energy",
+    "gravitational potential",
+    "Escape velocity",
+    "motion of a satellite",
+    "orbital velocity",
+    "time period and energy of satellite"
+   ]
+  },
+  "phy-11-08": {
+   "unit": "Physics-7",
+   "unitTitle": "Unit 7: Properties of Solids and Liquids",
+   "phrases": [
+    "Elastic behaviour",
+    "stress-strain relationship",
+    "Hooke's Law",
+    "Young's modulus",
+    "bulk modulus and modulus of rigidity"
+   ]
+  },
+  "phy-11-09": {
+   "unit": "Physics-7",
+   "unitTitle": "Unit 7: Properties of Solids and Liquids",
+   "phrases": [
+    "Pressure due to a fluid column",
+    "Pascal's law and its applications",
+    "effect of gravity on fluid pressure",
+    "Stoke’s law",
+    "terminal velocity",
+    "streamline and turbulent flow",
+    "critical velocity",
+    "Bernoulli's principle and its applications",
+    "Surface energy and surface tension",
+    "angle of contact",
+    "excess of pressure across a curved surface",
+    "application of surface tension: drops",
+    "bubbles and capillary rise"
+   ]
+  },
+  "phy-11-10": {
+   "unit": "Physics-7",
+   "unitTitle": "Unit 7: Properties of Solids and Liquids",
+   "phrases": [
+    "thermal expansion",
+    "specific heat capacity",
+    "change of state",
+    "latent heat",
+    "Heat transfer: conduction",
+    "convection and radiation"
+   ]
+  },
+  "phy-11-11": {
+   "unit": "Physics-8",
+   "unitTitle": "Unit 8: Thermodynamics",
+   "phrases": [
+    "Thermal equilibrium and the concept of temperature",
+    "zeroth law of thermodynamics",
+    "work and internal energy",
+    "The first law of thermodynamics",
+    "isothermal and adiabatic processes",
+    "The second law of thermodynamics: reversible and irreversible processes"
+   ]
+  },
+  "phy-11-12": {
+   "unit": "Physics-9",
+   "unitTitle": "Unit 9: Kinetic Theory of Gases",
+   "phrases": [
+    "Equation of state of a perfect gas",
+    "work done on compressing a gas",
+    "kinetic theory of gases: assumptions",
+    "the concept of pressure",
+    "kinetic interpretation of temperature",
+    "RMS speed of gas molecules",
+    "degrees of freedom",
+    "law of equipartition of energy and applications to specific heat capacities of gases",
+    "mean free path",
+    "Avogadro's number"
+   ]
+  },
+  "phy-11-13": {
+   "unit": "Physics-10",
+   "unitTitle": "Unit 10: Oscillations and Waves",
+   "phrases": [
+    "Oscillations and periodic motion: time period",
+    "displacement as a function of time",
+    "periodic functions",
+    "Simple harmonic motion (S.H.M.) and its equation",
+    "oscillations of a spring: restoring force and force constant",
+    "energy in S.H.M.: kinetic and potential energies",
+    "simple pendulum: derivation of expression for its time period"
+   ]
+  },
+  "phy-11-14": {
+   "unit": "Physics-10",
+   "unitTitle": "Unit 10: Oscillations and Waves",
+   "phrases": [
+    "Wave motion",
+    "longitudinal and transverse waves",
+    "speed of the travelling wave",
+    "displacement relation for a progressive wave",
+    "principle of superposition of waves",
+    "reflection of waves",
+    "standing waves in strings and organ pipes",
+    "fundamental mode and harmonics"
+   ]
+  },
+  "phy-12-01": {
+   "unit": "Physics-11",
+   "unitTitle": "Unit 11: Electrostatics",
+   "phrases": [
+    "Electric charges: conservation of charge",
+    "Coulomb's law forces between two point charges",
+    "forces between multiple charges",
+    "superposition principle and continuous charge distribution",
+    "Electric field: electric field due to a point charge",
+    "electric field lines",
+    "electric dipole",
+    "electric field due to a dipole",
+    "torque on a dipole in a uniform electric field",
+    "Electric flux",
+    "Gauss's law and its applications to find field due to infinitely long uniformly charged straight wire",
+    "uniformly charged infinite plane sheet and uniformly charged thin spherical shell",
+    "Electric potential and its calculation for a point charge",
+    "electric dipole and system of charges",
+    "Conductors and insulators"
+   ]
+  },
+  "phy-12-02": {
+   "unit": "Physics-11",
+   "unitTitle": "Unit 11: Electrostatics",
+   "phrases": [
+    "potential difference",
+    "equipotential surfaces",
+    "dielectrics and electric polarization",
+    "capacitors and capacitance",
+    "energy stored in a capacitor"
+   ]
+  },
+  "phy-12-03": {
+   "unit": "Physics-12",
+   "unitTitle": "Unit 12: Current Electricity",
+   "phrases": [
+    "Electric current: drift velocity",
+    "mobility and their relation with electric current",
+    "Ohm's law",
+    "electrical resistance",
+    "I-V characteristics of Ohmic and non-ohmic conductors",
+    "electrical energy and power",
+    "electrical resistivity and conductivity",
+    "series and parallel combinations of resistors",
+    "temperature dependence of resistance",
+    "Internal resistance",
+    "potential difference and emf of a cell",
+    "a combination of cells in series and parallel",
+    "Kirchhoff’s laws and their applications",
+    "Wheatstone bridge",
+    "Metre Bridge"
+   ]
+  },
+  "phy-12-04": {
+   "unit": "Physics-13",
+   "unitTitle": "Unit 13: Magnetic Effects of Current and Magnetism",
+   "phrases": [
+    "Biot - Savart law and its application to the current carrying circular loop",
+    "Ampere's law and its applications to infinitely long current carrying straight wire and solenoid",
+    "Force on a moving charge in uniform magnetic and electric fields",
+    "the force between two parallel currents carrying conductors-definition of ampere",
+    "torque experienced by a current loop in a uniform magnetic field: Moving coil galvanometer",
+    "its sensitivity and conversion to ammeter and voltmeter",
+    "bar magnet as an equivalent solenoid"
+   ]
+  },
+  "phy-12-05": {
+   "unit": "Physics-13",
+   "unitTitle": "Unit 13: Magnetic Effects of Current and Magnetism",
+   "phrases": [
+    "force on a current-carrying conductor in a uniform magnetic field",
+    "Current loop as a magnetic dipole and its magnetic dipole moment",
+    "magnetic field lines",
+    "torque on a magnetic dipole in a uniform magnetic field",
+    "dia- and ferromagnetic substances with examples",
+    "the effect of temperature on magnetic properties"
+   ]
+  },
+  "phy-12-06": {
+   "unit": "Physics-14",
+   "unitTitle": "Unit 14: Electromagnetic Induction and Alternating Currents",
+   "phrases": [
+    "Electromagnetic induction: Faraday's law",
+    "induced emf and current",
+    "Lenz’s law",
+    "eddy currents",
+    "self and mutual inductance"
+   ]
+  },
+  "phy-12-07": {
+   "unit": "Physics-14",
+   "unitTitle": "Unit 14: Electromagnetic Induction and Alternating Currents",
+   "phrases": [
+    "Alternating currents",
+    "peak and RMS value of alternating current/voltage",
+    "reactance and impedance",
+    "LCR series circuit",
+    "power in AC circuits",
+    "wattless current",
+    "AC generator and transformer"
+   ]
+  },
+  "phy-12-08": {
+   "unit": "Physics-15",
+   "unitTitle": "Unit 15: Electromagnetic Waves",
+   "phrases": [
+    "Displacement current",
+    "electromagnetic waves and their characteristics",
+    "transverse nature of electromagnetic waves",
+    "electromagnetic spectrum (radio waves, microwaves, infrared, visible, ultraviolet, X-rays, Gamma rays)",
+    "applications of electromagnetic waves"
+   ]
+  },
+  "phy-12-09": {
+   "unit": "Physics-16",
+   "unitTitle": "Unit 16: Optics",
+   "phrases": [
+    "Reflection of light",
+    "spherical mirrors",
+    "mirror formula",
+    "Refraction of light at plane and spherical surfaces",
+    "thin lens formula and lens maker formula",
+    "total internal reflection and its applications",
+    "power of a lens",
+    "combination of thin lenses in contact",
+    "refraction of light through a prism",
+    "microscope and astronomical telescope (reflecting and refracting ) and their magnifying powers",
+    "laws of reflection and refraction using Huygens principle"
+   ]
+  },
+  "phy-12-10": {
+   "unit": "Physics-16",
+   "unitTitle": "Unit 16: Optics",
+   "phrases": [
+    "Wave optics: wavefront and Huygens ‘Principle",
+    "Interference: Young's double-slit experiment and expression for fringe width",
+    "coherent sources and sustained interference of light",
+    "Diffraction due to a single slit",
+    "width of central maximum",
+    "Polarization: plane-polarized light",
+    "Brewster's law",
+    "uses of plane- polarized light and Polaroid"
+   ]
+  },
+  "phy-12-11": {
+   "unit": "Physics-17",
+   "unitTitle": "Unit 17: Dual Nature of Matter and Radiation",
+   "phrases": [
+    "Dual nature of radiation",
+    "Photoelectric effect",
+    "Hertz and Lenard's observations",
+    "Einstein's photoelectric equation",
+    "particle nature of light",
+    "Matter waves: wave nature of particle",
+    "de- Broglie relation"
+   ]
+  },
+  "phy-12-12": {
+   "unit": "Physics-18",
+   "unitTitle": "Unit 18: Atoms and Nuclei",
+   "phrases": [
+    "Alpha-particle scattering experiment",
+    "Rutherford's model of atom",
+    "Bohr model",
+    "energy levels",
+    "hydrogen spectrum"
+   ]
+  },
+  "phy-12-13": {
+   "unit": "Physics-18",
+   "unitTitle": "Unit 18: Atoms and Nuclei",
+   "phrases": [
+    "Composition and size of nucleus",
+    "atomic masses",
+    "mass-energy relation",
+    "mass defect",
+    "binding energy per nucleon and its variation with mass number",
+    "nuclear fission and fusion"
+   ]
+  },
+  "phy-12-14": {
+   "unit": "Physics-19",
+   "unitTitle": "Unit 19: Electronic Devices",
+   "phrases": [
+    "semiconductor diode: I-V characteristics in forward and reverse bias",
+    "diode as a rectifier",
+    "I-V characteristics of LED",
+    "the photodiode",
+    "solar cell",
+    "Zener diode",
+    "Zener diode as a voltage regulator",
+    "Logic gates (OR. AND. NOT. NAND and NOR)"
+   ]
+  },
+  "che-11-01": {
+   "unit": "Chemistry-1",
+   "unitTitle": "Unit 1: SOME BASIC CONCEPTS IN CHEMISTRY",
+   "phrases": [
+    "Matter and its nature",
+    "Dalton's atomic theory",
+    "Concept of atom",
+    "element and compound",
+    "Laws of chemical combination",
+    "Atomic and molecular masses",
+    "mole concept",
+    "molar mass",
+    "percentage composition",
+    "empirical and molecular formulae",
+    "Chemical equations and stoichiometry"
+   ]
+  },
+  "che-11-02": {
+   "unit": "Chemistry-2",
+   "unitTitle": "Unit 2: ATOMIC STRUCTURE",
+   "phrases": [
+    "Nature of electromagnetic radiation",
+    "photoelectric effect",
+    "spectrum of the hydrogen atom",
+    "Bohr model of a hydrogen atom - its postulates",
+    "derivation of the relations for the energy of the electron and radii of the different orbits",
+    "limitations of Bohr's model",
+    "dual nature of matter",
+    "de Broglie's relationship",
+    "Heisenberg uncertainty principle",
+    "elementary ideas of quantum mechanics",
+    "the quantum mechanical model of the atom and its important features",
+    "concept of atomic orbitals as one-electron wave functions",
+    "variation of �and � 2 with r for 1s and 2s orbitals",
+    "various quantum numbers (principal, angular momentum and magnetic quantum numbers) and their significance",
+    "shapes of s",
+    "p and d - orbitals",
+    "electron spin and spin quantum number",
+    "rules for filling electrons in orbitals – Aufbau principle",
+    "Pauli's exclusion principle and Hund's rule",
+    "electronic configuration of elements and extra stability of half-filled and completely filled orbitals"
+   ]
+  },
+  "che-11-03": {
+   "unit": "Chemistry-9",
+   "unitTitle": "Unit 9: CLASSIFICATION OF ELEMENTS AND PERIODICITY IN PROPERTIES",
+   "phrases": [
+    "Modern periodic law and present form of the periodic table",
+    "d and f block elements",
+    "periodic trends in properties of elements atomic and ionic radii",
+    "ionization enthalpy",
+    "electron gain enthalpy",
+    "oxidation states and chemical reactivity"
+   ]
+  },
+  "che-11-04": {
+   "unit": "Chemistry-3",
+   "unitTitle": "Unit 3: CHEMICAL BONDING AND MOLECULAR STRUCTURE",
+   "phrases": [
+    "Kossel-Lewis approach to chemical bond formation",
+    "the concept of ionic and covalent bonds",
+    "Ionic Bonding: Formation of ionic bonds",
+    "factors affecting the formation of ionic bonds",
+    "calculation of lattice enthalpy",
+    "Covalent Bonding: Concept of electronegativity",
+    "Fajan’s rule",
+    "dipole moment",
+    "Valence Shell Electron Pair Repulsion (VSEPR ) theory and shapes of simple molecules",
+    "Quantum mechanical approach to covalent bonding: Valence bond theory - its important features",
+    "the concept of hybridization involving s",
+    "p and d orbitals",
+    "Molecular Orbital Theory - Its important features",
+    "types of molecular orbitals (bonding, antibonding)",
+    "sigma and pi-bonds",
+    "molecular orbital electronic configurations of homonuclear diatomic molecules",
+    "the concept of bond order",
+    "bond length and bond energy",
+    "Elementary idea of metallic bonding",
+    "hydrogen bonding and its applications"
+   ]
+  },
+  "che-11-05": {
+   "unit": "Chemistry-4",
+   "unitTitle": "Unit 4: CHEMICAL THERMODYNAMICS",
+   "phrases": [
+    "Fundamentals of thermodynamics: System and surroundings",
+    "extensive and intensive properties",
+    "state functions",
+    "types of processes",
+    "The first law of thermodynamics - Concept of work",
+    "internal energy and enthalpy",
+    "heat capacity",
+    "molar heat capacity",
+    "Hess’s law of constant heat summation",
+    "Enthalpies of bond dissociation",
+    "phase transition",
+    "ionization and solution",
+    "The second law of thermodynamics - Spontaneity of processes",
+    "ΔS of the universe and ΔG of the system as criteria for spontaneity",
+    "ΔG°(Standard Gibbs energy change) and equilibrium constant"
+   ]
+  },
+  "che-11-06": {
+   "unit": "Chemistry-6",
+   "unitTitle": "Unit 6: EQUILIBRIUM",
+   "phrases": [
+    "Meaning of equilibrium is the concept of dynamic equilibrium",
+    "Equilibria involving physical processes: Solid-liquid",
+    "gas-gas and solid-gas equilibria",
+    "Henry's law",
+    "General characteristics of equilibrium involving physical processes",
+    "Equilibrium involving chemical processes: Law of chemical equilibrium",
+    "equilibrium constants (Kp and Kc) and their significance",
+    "the significance of ΔG and ΔG° in chemical equilibrium",
+    "factors affecting equilibrium concentration",
+    "the effect of catalyst",
+    "Le Chatelier’s principle",
+    "Ionic equilibrium: Weak and strong electrolytes",
+    "ionization of electrolytes",
+    "various concepts of acids and bases (Arrhenius, Bronsted - Lowry and Lewis) and their ionization",
+    "acid-base equilibria (including multistage ionization) and ionization constants",
+    "ionization of water",
+    "pH scale",
+    "common ion effect",
+    "hydrolysis of salts and pH of their solutions",
+    "the solubility of sparingly soluble salts",
+    "solubility products and buffer solutions"
+   ]
+  },
+  "che-11-07": {
+   "unit": "Chemistry-7",
+   "unitTitle": "Unit 7: REDOX REACTIONS AND ELECTROCHEMISTRY",
+   "phrases": [
+    "Electronic concepts of oxidation and reduction",
+    "redox reactions",
+    "oxidation number",
+    "rules for assigning oxidation number and balancing of redox reactions"
+   ]
+  },
+  "che-12-02": {
+   "unit": "Chemistry-7",
+   "unitTitle": "Unit 7: REDOX REACTIONS AND ELECTROCHEMISTRY",
+   "phrases": [
+    "Electrolytic and metallic conduction",
+    "conductance in electrolytic solutions",
+    "molar conductivities and their variation with concentration",
+    "Kohlrausch’s law and its applications",
+    "Electrochemical cells - Electrolytic and Galvanic cells",
+    "different types of electrodes",
+    "electrode potentials including standard electrode potential",
+    "half-cell and cell reactions",
+    "emf of a Galvanic cell and its measurement",
+    "Nernst equation and its applications",
+    "relationship between cell potential and Gibbs' energy change",
+    "dry cell and lead accumulator",
+    "fuel cells"
+   ]
+  },
+  "che-12-01": {
+   "unit": "Chemistry-5",
+   "unitTitle": "Unit 5: SOLUTIONS",
+   "phrases": [
+    "Different methods for expressing the concentration of solution - molality",
+    "mole fraction",
+    "percentage (by volume and mass both)",
+    "the vapour pressure of solutions and Raoult's Law - Ideal and non- ideal solutions",
+    "vapour pressure - composition",
+    "plots for ideal and non- ideal solutions",
+    "Colligative properties of dilute solutions - a relative lowering of vapour pressure",
+    "depression of freezing point",
+    "the elevation of boiling point and osmotic pressure",
+    "determination of molecular mass using colligative properties",
+    "abnormal value of molar mass",
+    "van’t Hoff factor and its significance"
+   ]
+  },
+  "che-12-03": {
+   "unit": "Chemistry-8",
+   "unitTitle": "Unit 8: CHEMICAL KINETICS",
+   "phrases": [
+    "Rate of a chemical reaction",
+    "factors affecting the rate of reactions: concentration",
+    "pressure and catalyst",
+    "elementary and complex reactions",
+    "order and molecularity of reactions",
+    "rate law",
+    "rate constant and its units",
+    "differential and integral forms of zero and first-order reactions",
+    "their characteristics and half-lives",
+    "the effect of temperature on the rate of reactions",
+    "Arrhenius theory",
+    "activation energy and its calculation",
+    "collision theory of bi-molecular gaseous reactions (no derivation)"
+   ]
+  },
+  "che-12-04": {
+   "unit": "Chemistry-11",
+   "unitTitle": "Unit 11: d - and f- BLOCK ELEMENTS",
+   "phrases": [
+    "Transition Elements - General introduction",
+    "electronic configuration",
+    "occurrence and characteristics",
+    "general trends in properties of the first-row transition elements - physical properties",
+    "ionization enthalpy",
+    "oxidation states",
+    "atomic radii",
+    "catalytic behaviour",
+    "magnetic properties",
+    "complex formation",
+    "interstitial compounds",
+    "alloy formation",
+    "properties and uses of K2Cr2O7 and KMnO4",
+    "Inner Transition Elements Lanthanoids - Electronic configuration",
+    "oxidation states and Lanthanoid contraction",
+    "Actinoids - Electronic configuration and oxidation states"
+   ]
+  },
+  "che-12-05": {
+   "unit": "Chemistry-12",
+   "unitTitle": "Unit 12: COORDINATION COMPOUNDS",
+   "phrases": [
+    "Introduction to coordination compounds",
+    "Werner's theory",
+    "coordination number",
+    "IUPAC nomenclature of mononuclear co-ordination compounds",
+    "Bonding: Valence bond approach and basic ideas of Crystal field theory",
+    "colour and magnetic properties",
+    "importance of coordination compounds (in qualitative analysis, extraction of metals and in biological systems)"
+   ]
+  },
+  "che-12-06": {
+   "unit": "Chemistry-16",
+   "unitTitle": "Unit 16: ORGANIC COMPOUNDS CONTAINING HALOGENS",
+   "phrases": [
+    "General methods of preparation",
+    "properties and reactions",
+    "nature of C-X bond",
+    "mechanisms of substitution reactions",
+    "environmental effects of chloroform",
+    "freons and DDT"
+   ]
+  },
+  "che-12-07": {
+   "unit": "Chemistry-17",
+   "unitTitle": "Unit 17: ORGANIC COMPOUNDS CONTAINING OXYGEN",
+   "phrases": [
+    "General methods of preparation",
+    "reactions and uses",
+    "PHENOLS AND ETHERS Alcohols: Identification of primary",
+    "secondary and tertiary alcohols",
+    "mechanism of dehydration",
+    "Phenols: Acidic nature",
+    "electrophilic substitution reactions",
+    "nitration and sulphonation",
+    "Reimer - Tiemann reaction",
+    "Ethers: Structure"
+   ]
+  },
+  "che-12-08": {
+   "unit": "Chemistry-17",
+   "unitTitle": "Unit 17: ORGANIC COMPOUNDS CONTAINING OXYGEN",
+   "phrases": [
+    "Aldehyde and Ketones: Nature of carbonyl group",
+    "nucleophilic addition to >C=O group",
+    "relative reactivities of aldehydes and ketones",
+    "important reactions such as - Nucleophilic addition reactions (addition of HCN, NH3 and its derivatives)",
+    "Grignard reagent",
+    "reduction (Wolf Kishner and Clemmensen)",
+    "the acidity of �-hydrogen",
+    "Aldol condensation",
+    "Cannizzaro reaction",
+    "Haloform reaction",
+    "chemical tests to distinguish between aldehydes and ketones",
+    "Carboxylic Acids: Acidic strength and factors affecting it"
+   ]
+  },
+  "che-12-09": {
+   "unit": "Chemistry-18",
+   "unitTitle": "Unit 18: ORGANIC COMPOUNDS CONTAINING NITROGEN",
+   "phrases": [
+    "General methods of preparation",
+    "reactions and uses",
+    "Amines: Nomenclature",
+    "basic character and identification of primary",
+    "secondary and tertiary amines and their basic character",
+    "Diazonium Salts: Importance in synthetic organic chemistry"
+   ]
+  },
+  "che-12-10": {
+   "unit": "Chemistry-19",
+   "unitTitle": "Unit 19: BIOMOLECULES",
+   "phrases": [
+    "General introduction and importance of biomolecules",
+    "CARBOHYDRATES – Classification",
+    "aldoses and ketoses",
+    "monosaccharides (glucose and fructose) and constituent monosaccharides of oligosaccharides (sucrose, lactose and maltose)",
+    "PROTEINS - Elementary idea of �-amino acids",
+    "peptide bond",
+    "proteins: primary",
+    "tertiary and quaternary structure (qualitative idea only)",
+    "denaturation of proteins",
+    "VITAMINS – Classification and functions",
+    "NUCLEIC ACIDS – Chemical constitution of DNA and RNA",
+    "biological functions of nucleic acids",
+    "Hormones (General introduction)"
+   ]
+  },
+  "mat-11-01": {
+   "unit": "Maths-1",
+   "unitTitle": "Unit 1: SETS, RELATIONS AND FUNCTIONS",
+   "phrases": [
+    "Sets and their representation",
+    "intersection and complement of sets and their algebraic properties",
+    "Power set"
+   ]
+  },
+  "mat-11-02": {
+   "unit": "Maths-1",
+   "unitTitle": "Unit 1: SETS, RELATIONS AND FUNCTIONS",
+   "phrases": [
+    "type of relations",
+    "equivalence relations",
+    "into and onto functions",
+    "the composition of functions"
+   ]
+  },
+  "mat-12-01": {
+   "unit": "Maths-1",
+   "unitTitle": "Unit 1: SETS, RELATIONS AND FUNCTIONS",
+   "phrases": []
+  },
+  "mat-11-03": {
+   "unit": "Maths-14",
+   "unitTitle": "Unit 14: TRIGONOMETRY",
+   "phrases": [
+    "Trigonometrical identities and trigonometrical functions",
+    "inverse trigonometrical functions their properties"
+   ]
+  },
+  "mat-12-02": {
+   "unit": "Maths-14",
+   "unitTitle": "Unit 14: TRIGONOMETRY",
+   "phrases": []
+  },
+  "mat-11-05": {
+   "unit": "Maths-2",
+   "unitTitle": "Unit 2: COMPLEX NUMBERS AND QUADRATIC EQUATIONS",
+   "phrases": [
+    "Complex numbers as ordered pairs of reals",
+    "Representation of complex numbers in the form a + ib and their representation in a plane",
+    "Argand diagram",
+    "algebra of complex numbers",
+    "modulus and argument (or amplitude) of a complex number",
+    "Quadratic equations in real and complex number systems and their solutions",
+    "Relations between roots and coefficients",
+    "nature of roots",
+    "the formation of quadratic equations with given roots"
+   ]
+  },
+  "mat-11-07": {
+   "unit": "Maths-4",
+   "unitTitle": "Unit 4: PERMUTATIONS AND COMBINATIONS",
+   "phrases": [
+    "The fundamental principle of counting",
+    "permutations and combinations",
+    "Meaning of P(n, r) and C(n, r)",
+    "Simple applications"
+   ]
+  },
+  "mat-11-08": {
+   "unit": "Maths-5",
+   "unitTitle": "Unit 5: BINOMIAL THEOREM AND ITS SIMPLE APPLICATIONS",
+   "phrases": [
+    "Binomial theorem for a positive integral index",
+    "general term and middle term and simple applications"
+   ]
+  },
+  "mat-11-09": {
+   "unit": "Maths-6",
+   "unitTitle": "Unit 6: SEQUENCE AND SERIES",
+   "phrases": [
+    "Arithmetic and Geometric progressions",
+    "insertion of arithmetic",
+    "geometric means between two given numbers",
+    "Relation between A.M and G.M."
+   ]
+  },
+  "mat-11-10": {
+   "unit": "Maths-10",
+   "unitTitle": "Unit 10: CO-ORDINATE GEOMETRY",
+   "phrases": [
+    "Cartesian system of rectangular coordinates in a plane",
+    "distance formula",
+    "sections formula",
+    "locus and its equation",
+    "the slope of a line",
+    "parallel and perpendicular lines",
+    "intercepts of a line on the co-ordinate axis",
+    "Straight line: Various forms of equations of a line",
+    "intersection of lines",
+    "angles between two lines",
+    "conditions for concurrence of three lines",
+    "the distance of a point form a line",
+    "co-ordinate of the centroid",
+    "orthocentre and circumcentre of a triangle",
+    "its radius and centre"
+   ]
+  },
+  "mat-11-11": {
+   "unit": "Maths-10",
+   "unitTitle": "Unit 10: CO-ORDINATE GEOMETRY",
+   "phrases": [
+    "conic sections: A standard form of equations of a circle",
+    "the general form of the equation of a circle",
+    "equation of a circle when the endpoints of a diameter are given",
+    "equations of conic sections (parabola, ellipse and hyperbola) in standard forms"
+   ]
+  },
+  "mat-11-12": {
+   "unit": "Maths-11",
+   "unitTitle": "Unit 11: THREE DIMENSIONAL GEOMETRY",
+   "phrases": [
+    "Coordinates of a point in space",
+    "the distance between two points",
+    "section formula",
+    "direction ratios and direction cosines and the angle between two intersecting lines"
+   ]
+  },
+  "mat-12-11": {
+   "unit": "Maths-11",
+   "unitTitle": "Unit 11: THREE DIMENSIONAL GEOMETRY",
+   "phrases": [
+    "Equation of a line",
+    "Skew lines",
+    "the shortest distance between them and its equation"
+   ]
+  },
+  "mat-11-13": {
+   "unit": "Maths-7",
+   "unitTitle": "Unit 7: LIMIT, CONTINUITY AND DIFFERENTIABILITY",
+   "phrases": [
+    "Real–valued functions",
+    "algebra of functions",
+    "logarithmic and exponential functions",
+    "inverse functions",
+    "Graphs of simple functions",
+    "continuity and differentiability",
+    "product and quotient of two functions",
+    "inverse trigonometric",
+    "composite and implicit functions",
+    "derivatives of order upto two",
+    "Applications of derivatives: Rate of change of quantities"
+   ]
+  },
+  "mat-12-05": {
+   "unit": "Maths-7",
+   "unitTitle": "Unit 7: LIMIT, CONTINUITY AND DIFFERENTIABILITY",
+   "phrases": [
+    "Differentiation of the sum",
+    "Differentiation of trigonometric"
+   ]
+  },
+  "mat-12-06": {
+   "unit": "Maths-7",
+   "unitTitle": "Unit 7: LIMIT, CONTINUITY AND DIFFERENTIABILITY",
+   "phrases": [
+    "monotonic-Increasing and decreasing functions",
+    "Maxima and minima of functions of one variable"
+   ]
+  },
+  "mat-11-14": {
+   "unit": "Maths-13",
+   "unitTitle": "Unit 13: STATISTICS AND PROBABILITY",
+   "phrases": [
+    "Measures of dispersion",
+    "calculation of mean",
+    "mode of grouped and ungrouped data",
+    "calculation of standard deviation",
+    "variance and mean deviation for grouped and ungrouped data"
+   ]
+  },
+  "mat-11-15": {
+   "unit": "Maths-13",
+   "unitTitle": "Unit 13: STATISTICS AND PROBABILITY",
+   "phrases": [
+    "Probability: Probability of an event",
+    "addition and multiplication theorems of probability",
+    "Baye's theorem",
+    "probability distribution of a random variable"
+   ]
+  },
+  "mat-12-13": {
+   "unit": "Maths-13",
+   "unitTitle": "Unit 13: STATISTICS AND PROBABILITY",
+   "phrases": []
+  },
+  "mat-12-03": {
+   "unit": "Maths-3",
+   "unitTitle": "Unit 3: MATRICES AND DETERMINANTS",
+   "phrases": [
+    "algebra of matrices",
+    "type of matrices",
+    "determinants and matrices of order two and three",
+    "evaluation of determinants",
+    "area of triangles using determinants",
+    "Adjoint and inverse of a square matrix",
+    "Test of consistency and solution of simultaneous linear equations in two or three variables using matrices"
+   ]
+  },
+  "mat-12-04": {
+   "unit": "Maths-3",
+   "unitTitle": "Unit 3: MATRICES AND DETERMINANTS",
+   "phrases": []
+  },
+  "mat-12-07": {
+   "unit": "Maths-8",
+   "unitTitle": "Unit 8: INTEGRAL CALCULAS",
+   "phrases": [
+    "Integral as an anti-derivative",
+    "Fundamental integrals involving algebraic",
+    "exponential and logarithmic functions",
+    "Integration by substitution",
+    "by parts and by partial fractions",
+    "Integration using trigonometric identities",
+    "Evaluation of simple integrals of the type The fundamental theorem of calculus",
+    "properties of definite integrals",
+    "Evaluation of definite integrals"
+   ]
+  },
+  "mat-12-08": {
+   "unit": "Maths-8",
+   "unitTitle": "Unit 8: INTEGRAL CALCULAS",
+   "phrases": [
+    "determining areas of the regions bounded by simple curves by simple curves in standard forms"
+   ]
+  },
+  "mat-12-09": {
+   "unit": "Maths-9",
+   "unitTitle": "Unit 9: DIFFRENTIAL EQUATIONS",
+   "phrases": [
+    "Ordinary differential equations",
+    "their order and degree",
+    "the solution of differential equation by the method of separation of variables",
+    "solution of a homogeneous and linear differential equation of the type �� ��+ ���= �(�)"
+   ]
+  },
+  "mat-12-10": {
+   "unit": "Maths-12",
+   "unitTitle": "Unit 12: VECTOR ALGEBRA",
+   "phrases": [
+    "Vectors and scalars",
+    "the addition of vectors",
+    "components of a vector in two dimensions and three-dimensional spaces",
+    "scalar and vector products"
+   ]
+  }
+ }
+}

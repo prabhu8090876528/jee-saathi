@@ -63,8 +63,9 @@ const CLASS12 = [
 ];
 const leaked = CLASS12.filter(t => prose.includes(t));
 check(leaked.length === 0, 'no Class 12 lines-and-planes content in the pack', leaked.join(' | '));
-check(/not covered/i.test(String(pk && pk.scope || '')) && /mat-12-11/.test(String(pk && pk.scope || '')),
-  'the scope note names what is deliberately left to mat-12-11');
+/* batch 765: every scope note is generated from the NTA unit text */
+check(/^NTA 2026 Unit 11: THREE DIMENSIONAL GEOMETRY/i.test(String(pk && pk.scope || '')),
+  'the scope note is generated from the NTA unit for this chapter', String(pk && pk.scope).slice(0, 60));
 check(/coordinates of a point in space/i.test(String(pk && pk.scope || '')), 'the scope note states the Class 11 chapter it covers');
 
 /* ---------- 4. the ledger row ---------- */

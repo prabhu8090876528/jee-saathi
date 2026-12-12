@@ -22,7 +22,7 @@
   "pyqAdvancedUncertainNotCounted": 15,
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
-  "chaptersPartial": 0,
+  "chaptersPartial": 28,
   "packsTotal": 69,
   "packsMappedByOverride": 5,
   "packsMappedByTitle": 41,
@@ -131,9 +131,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null,
-   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: relative velocity in one dimension; free fall under gravity; stopping distance and reaction time; displacement in the nth second."
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: The frame of reference."
   },
   {
    "chapterId": "phy-11-03",
@@ -402,9 +402,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null,
-   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: Kepler's laws; the energy of a satellite."
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: motion of a satellite."
   },
   {
    "chapterId": "phy-11-08",
@@ -634,8 +634,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: work done on compressing a gas."
   },
   {
    "chapterId": "phy-11-13",
@@ -677,8 +678,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: periodic functions."
   },
   {
    "chapterId": "phy-11-14",
@@ -722,8 +724,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Wave motion."
   },
   {
    "chapterId": "phy-12-01",
@@ -765,8 +768,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: electric dipole; Conductors and insulators."
   },
   {
    "chapterId": "phy-12-02",
@@ -835,8 +839,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Metre Bridge."
   },
   {
    "chapterId": "phy-12-04",
@@ -878,8 +883,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: its sensitivity and conversion to ammeter and voltmeter; bar magnet as an equivalent solenoid."
   },
   {
    "chapterId": "phy-12-05",
@@ -1314,8 +1320,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: dual nature of matter; variation of �and � 2 with r for 1s and 2s orbitals; shapes of s."
   },
   {
    "chapterId": "che-11-03",
@@ -1414,9 +1421,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null,
-   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: octet exceptions; five- and six-domain shapes; hydrogen bonding."
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Quantum mechanical approach to covalent bonding: Valence bond theory - its important features; the concept of hybridization involving s; Elementary idea of metallic bonding."
   },
   {
    "chapterId": "che-11-05",
@@ -1458,8 +1465,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: extensive and intensive properties; types of processes; phase transition; ionization and solution."
   },
   {
    "chapterId": "che-11-06",
@@ -1515,8 +1523,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Henry's law; factors affecting equilibrium concentration; pH scale."
   },
   {
    "chapterId": "che-11-07",
@@ -1701,8 +1710,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: abnormal value of molar mass."
   },
   {
    "chapterId": "che-12-02",
@@ -1744,8 +1754,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: different types of electrodes; dry cell and lead accumulator; fuel cells."
   },
   {
    "chapterId": "che-12-03",
@@ -1787,8 +1798,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: collision theory of bi-molecular gaseous reactions (no derivation)."
   },
   {
    "chapterId": "che-12-04",
@@ -1857,8 +1869,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: importance of coordination compounds (in qualitative analysis, extraction of metals and in biological systems)."
   },
   {
    "chapterId": "che-12-06",
@@ -2106,8 +2119,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: equivalence relations."
   },
   {
    "chapterId": "mat-11-03",
@@ -2159,8 +2173,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: inverse trigonometrical functions their properties."
   },
   {
    "chapterId": "mat-11-04",
@@ -2269,8 +2284,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Representation of complex numbers in the form a + ib and their representation in a plane."
   },
   {
    "chapterId": "mat-11-06",
@@ -2365,9 +2381,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null,
-   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: arrangements of identical objects; selection followed by arrangement."
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Meaning of P(n, r) and C(n, r)."
   },
   {
    "chapterId": "mat-11-08",
@@ -2506,8 +2522,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Cartesian system of rectangular coordinates in a plane; distance formula; sections formula; locus and its equation; intersection of lines; conditions for concurrence of three lines; co-ordinate of the centroid; orthocentre and circumcentre of a triangle; its radius and centre."
   },
   {
    "chapterId": "mat-11-11",
@@ -2549,8 +2566,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: equation of a circle when the endpoints of a diameter are given."
   },
   {
    "chapterId": "mat-11-12",
@@ -2641,8 +2659,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: inverse functions; Graphs of simple functions; inverse trigonometric; derivatives of order upto two; Applications of derivatives: Rate of change of quantities."
   },
   {
    "chapterId": "mat-11-14",
@@ -2684,8 +2703,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: calculation of mean; mode of grouped and ungrouped data."
   },
   {
    "chapterId": "mat-11-15",
@@ -2727,8 +2747,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Baye's theorem; probability distribution of a random variable."
   },
   {
    "chapterId": "mat-12-01",
@@ -2824,8 +2845,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: algebra of matrices; evaluation of determinants; area of triangles using determinants; Test of consistency and solution of simultaneous linear equations in two or three variables using matrices."
   },
   {
    "chapterId": "mat-12-04",
@@ -2910,8 +2932,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Differentiation of trigonometric."
   },
   {
    "chapterId": "mat-12-06",
@@ -2980,8 +3003,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "present",
-   "partialReason": null
+   "coverageStatus": "partial",
+   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Fundamental integrals involving algebraic."
   },
   {
    "chapterId": "mat-12-08",

@@ -109,7 +109,20 @@ const SUBTOPICS = {
     { name: 'convection', re: /convect/i }
   ]
 };
+/* batch 765: a partial chapter's note names what its own generated scope says is missing, so the
+   ledger and the scope note cannot disagree. */
+function missingFromScope(packs) {
+  for (const p of packs) {
+    const m = /names ([\s\S]*?), which this pack does not teach/i.exec(String(p.scope || ''));
+    if (m) return m[1].trim();
+  }
+  return null;
+}
 function coverageNote(c, packs) {
+  if (packs.some(p => /not a (complete|full) (?:\w+ )?(chapter|syllabus|course)/i.test(String(p.scope || '')))) {
+    const miss = missingFromScope(packs);
+    if (miss) return 'Not covered by this chapter, from its own NTA 2026 unit: ' + miss + '.';
+  }
   /* batch 759: mat-11-12 has no PYQ record anywhere in the app; the ledger says so in words and keeps
      the PYQ column at zero rather than inventing a record. */
   if (c.id === 'mat-11-12') {
