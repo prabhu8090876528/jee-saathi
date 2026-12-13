@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 684,
-  "formulaEntries": 1098,
-  "questions": 1520,
+  "notesSections": 685,
+  "formulaEntries": 1099,
+  "questions": 1523,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -22,15 +22,15 @@
   "pyqAdvancedUncertainNotCounted": 15,
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
-  "chaptersPartial": 18,
+  "chaptersPartial": 17,
   "packsTotal": 70,
   "packsMappedByOverride": 6,
   "packsMappedByTitle": 41,
   "packsMappedByChapterId": 23,
   "packsUnmapped": 0,
-  "questionsInLedger": 1520,
+  "questionsInLedger": 1523,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1520
+  "questionsInPacks": 1523
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -2437,9 +2437,9 @@
      "id": "complexno",
      "level": "Extension",
      "mappedBy": "title",
-     "notesSections": 9,
-     "formulaEntries": 16,
-     "questions": 27
+     "notesSections": 10,
+     "formulaEntries": 17,
+     "questions": 30
     },
     {
      "id": "complexnoplus",
@@ -2450,7 +2450,7 @@
      "questions": 21
     }
    ],
-   "notesSections": 23,
+   "notesSections": 24,
    "noteSectionTitles": [
     "First put the equation in standard form",
     "Discriminant predicts real crossings",
@@ -2466,6 +2466,7 @@
     "Square roots of negative real numbers",
     "The reciprocal of a complex number",
     "Reading real and imaginary parts",
+    "The Argand plane as a working tool: rotation and scaling",
     "Modulus and argument",
     "Algebra of complex numbers",
     "Division and rationalising",
@@ -2476,11 +2477,11 @@
     "Real and imaginary parts",
     "Modulus of a quotient and a product"
    ],
-   "formulaEntries": 37,
-   "questions": 54,
+   "formulaEntries": 38,
+   "questions": 57,
    "questionsByLevel": {
     "Foundation": 6,
-    "Extension": 27,
+    "Extension": 30,
     "JEE-level": 21
    },
    "pyqRecords": 19,
@@ -2492,9 +2493,8 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Representation of complex numbers in the form a + ib and their representation in a plane."
+   "coverageStatus": "present",
+   "partialReason": null
   },
   {
    "chapterId": "mat-11-06",
