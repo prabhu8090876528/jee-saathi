@@ -1,0 +1,69 @@
+BATCH 817 — print-all PDF ka poora measurement. Kuch fix NAHI kiya, sirf list.
+
+Base: s816, candidate.html sha256 831f29bb20556ca8a502cd0fec418a14396cc3d81a8d75ebd079e1dc44aa76b2
+After:  candidate.html sha256 831f29bb2055... (BADLA NAHI)
+sw.js untouched. No deploy, no publish. pack-content.json byte-identical, PACK_PIN untouched.
+Koi content, pin ya PACK_PIN nahi chhua.
+
+=====================================================================
+PDF KAISE BANA
+=====================================================================
+Chromium headless, A4, printBackground, margins 14/16/12/12 mm, displayHeaderFooter true.
+Header: "JEE SAATHI — Formula cards" | Footer: "Page N of 146".
+File: printall817.pdf (146 pages)
+
+=====================================================================
+NAAP
+=====================================================================
+  pages bane                     146
+  blank pages                    0
+  chapter titles maujood         70 of 70
+  header har page par            haan
+  footer har page par            146 of 146 (koi page chhoota nahi)
+  cards per page (average)       1.7 eyebrows — par neeche dekho, ye galat lagta hai
+
+=====================================================================
+GALATIYAN JO MILI — is batch me FIX NAHI KI
+=====================================================================
+1. SIRF 32 PACKS KE CARDS PRINT HO RAHE HAIN, 70 NAHI
+   PDF me card eyebrows (jaise "M07 · 14") 637 mile, unique 594. App me 1,144 cards hain.
+   Distinct pack codes sirf 32 — jabki 70 packs hain.
+   Matlab 38 packs ke cards PDF me aate hi nahi, chahe unke chapter headings maujood hain (70/70).
+   DOM me 1,144 cards the (measure kiya), isliye ye print CSS/render ka issue lagta hai, data ka nahi.
+
+2. PAGE NUMBER DO BAAR
+   Page ke top-left me app ka apna page number ("73") chhapta hai, aur footer me bhi
+   "Page 73 of 146". Screenshot me dono dikh rahe hain.
+
+3. #printall COLD LOAD PAR RENDER NAHI HOTA
+   Seedha URL kholne par (candidate.html#printall) home page render hota hai, print-all nahi.
+   Pehle PDF isi wajah se GALAT bana tha — home page ka, 146 pages ka. Hash change se route
+   khulta hai tab 1,144 cards aate hain. Student ke liye matlab: bookmark/link se print view
+   nahi khulega.
+
+4. CARD SPLIT — is PDF me koi card do pages me toota nahi dikha (page 73 sample me sab cards poore).
+   Poora automated split-check nahi kiya ja saka kyunki cards hi adhoore aa rahe hain; jab #1 theek
+   ho jaye tab ye dobara naapna chahiye.
+
+=====================================================================
+MIDDLE PAGE SCREENSHOT
+=====================================================================
+  shot-817-midpage.png   — page 73 of 146 (A4, 110 dpi). Isme dikhta hai: 3 cards M07 · 14/15/16,
+                           phir "Sequences and series: extension" heading, phir M09 · 1..5 cards,
+                           header top-left, footer "Page 73 of 146" bottom-right, aur upar wala
+                           duplicate "73".
+
+=====================================================================
+TESTS (sab ROOT '.' se)
+=====================================================================
+  eligibility-815  TOTAL 10 PASS 10 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  pins-810      TOTAL 8  PASS 8  FAIL 0
+  cards-802     TOTAL 8  PASS 8  FAIL 0
+  solutions-806 TOTAL 12 PASS 12 FAIL 0
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  baseline-caps-808 TOTAL 7  PASS 7  FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+
+Zip me printall817.pdf, shot-817-midpage.png, tools/ aur tests/ hain.
