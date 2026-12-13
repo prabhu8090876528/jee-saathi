@@ -108,7 +108,8 @@ if (led) {
 /* batch 780 moved che-11-09 off this list: 22 of the original 32 remain at 9/16 */
 /* batch 788 moved mat-11-13 off this list: 21 of the original 32 remain at 9/16 */
 /* batch 791 moved mat-11-10 off this list: 20 of the original 32 remain at 9/16 */
-check(nineAndSixteen.length === 20, 'the chapters still at 9 notes and 16 formulas: 20 left of the original 32', String(nineAndSixteen.length));
+/* batch 792 moved mat-11-15 off this list: 19 of the original 32 remain at 9/16 */
+check(nineAndSixteen.length === 19, 'the chapters still at 9 notes and 16 formulas: 19 left of the original 32', String(nineAndSixteen.length));
   check(!nineAndSixteen.some(c => c.chapterId === 'mat-11-12'), 'the new chapter is not one of them');
   check(['phy-11-07', 'phy-11-08', 'phy-11-09', 'phy-11-10'].every(id => !nineAndSixteen.some(c => c.chapterId === id)),
     'the four chapters raised in batch 762 have left that group');

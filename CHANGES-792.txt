@@ -1,0 +1,88 @@
+BATCH 792 — scope-765 ka khula fail band, phir mat-11-15 Probability.
+
+Base: s791b, candidate.html sha256 c23badb864984c84e12e6860b65eb048f724fad4ca3f1bc22d003aedce5b1f98
+After:  candidate.html sha256 5bf6b15163d4... (poora delivery message me)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+
+=====================================================================
+KAAM 1 — scope-765 ka fail (straightline) — suite 24/24
+=====================================================================
+Assertion kamzor nahi ki. data/nta-2026-scopes.json ke forcedMissing me mat-11-10 ke liye char entries
+daali, har ek ke saath reason (lib pehle se forcedMissing padhta hai, to lib me kuch badalna nahi pada):
+  - "the family of lines through the point of intersection of two lines"
+  - "the angle between two lines"
+  - "the distance of a point from a line"
+  - "the general and normal forms"
+Har reason me likha hai ki pack ke notes/formulas me ye nahi hain (jo questions unhe chhoote hain unke
+numbers bhi diye hain).
+
+Saath me mat-11-15 ke liye do entries daali (isi kaam ka hissa, warna probability ka note bhi mismatch
+karta):
+  - "variance of a random variable"
+  - "Bernoulli trials with the binomial distribution"
+
+scope-765 TOTAL 24 PASS 24 FAIL 0. Baaki kisi chapter ka status nahi badla.
+
+=====================================================================
+KAAM 2 — MAT-11-15 PROBABILITY
+=====================================================================
+Pack wahi (id probability, code M16), sirf badhaya:
+  title     "Probability: extension"
+  time      30 -> 45 min
+  tags      Probability, Conditional probability, Bayes, Random variable
+  sections  9 -> 13    (4 naye, har ek 5 element [title, body, worked, trap, recall question + jawab])
+  formulas  16 -> 22   (6 naye)
+  questions 21 -> 33   (12 naye, indices 0-1-2-3-1-2-3-0-2-3-0-1, koi lagatar teen same nahi,
+                        aur sahi jawab ka text usi index par hai)
+
+Naye sections: conditional probability / Baye's theorem (1-in-1000 disease ka classic test) /
+random variable aur uski probability distribution / mean of a random variable.
+Naye formulas: P(A|B) = P(A ∩ B)/P(B); multiplication rule; total probability; Baye's theorem;
+E(X) = Σ x P(x); Σ P(x) = 1.
+Naye questions (har jawab verify): 1/3; 1/221; P(A ∩ B)/P(B); 0.02; prior; 0.3; 1/4,1/2,1/4; E(X)=1;
+2.3; 1; negative probability wala table; likelihood.
+
+Chapter row mat-11-15: 9/16/21 -> 13/22/33, status partial (variance aur binomial abhi baaki hain).
+Totals: 700/1123/1561 -> 704/1129/1573.
+
+SCOPE (pehle 15 / aakhri 15 shabd):
+  "NTA 2026 Unit 15: PROBABILITY. This pack teaches the idea of probability and the classical"
+  "listed as missing, and the chapter is marked partial until a content batch fills them."
+Missing list me sirf: variance of a random variable, aur Bernoulli trials with the binomial distribution.
+
+=====================================================================
+TESTS (sab ROOT '.' se)
+=====================================================================
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  content-759   TOTAL 40 PASS 40 FAIL 0    (9/16 literal 20 -> 19)
+  status-760    TOTAL 47 PASS 47 FAIL 0    (question total literal 1561 -> 1573)
+  scope-765     TOTAL 24 PASS 24 FAIL 0    (ab khula fail nahi)
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  cards-701     TOTAL 17 PASS 17 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 209 FAIL 1   (purana motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing)
+
+Zip me tools/ aur tests/ dono hain.
+
+=====================================================================
+SCREENSHOT (430 x 900, device scale 2)
+=====================================================================
+  shot-792-bayes.png   page 12, "Random variable and its probability distribution", recall panel ke
+                       saath, eyebrow "Maths / M16 / Extension".

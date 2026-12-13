@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 700,
-  "formulaEntries": 1123,
-  "questions": 1561,
+  "notesSections": 704,
+  "formulaEntries": 1129,
+  "questions": 1573,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -28,9 +28,9 @@
   "packsMappedByTitle": 42,
   "packsMappedByChapterId": 22,
   "packsUnmapped": 0,
-  "questionsInLedger": 1561,
+  "questionsInLedger": 1573,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1561
+  "questionsInPacks": 1573
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -2973,12 +2973,12 @@
      "id": "probability",
      "level": "Extension",
      "mappedBy": "override",
-     "notesSections": 9,
-     "formulaEntries": 16,
-     "questions": 21
+     "notesSections": 13,
+     "formulaEntries": 22,
+     "questions": 33
     }
    ],
-   "notesSections": 9,
+   "notesSections": 13,
    "noteSectionTitles": [
     "Random experiments and sample space",
     "Equally likely outcomes",
@@ -2988,13 +2988,17 @@
     "Independent events",
     "Counting outcomes",
     "Selections without replacement",
-    "Reading a probability"
+    "Reading a probability",
+    "Conditional probability",
+    "Baye's theorem",
+    "Random variable and its probability distribution",
+    "Mean of a random variable"
    ],
-   "formulaEntries": 16,
-   "questions": 21,
+   "formulaEntries": 22,
+   "questions": 33,
    "questionsByLevel": {
     "Foundation": 0,
-    "Extension": 21,
+    "Extension": 33,
     "JEE-level": 0
    },
    "pyqRecords": 6,
@@ -3008,7 +3012,7 @@
    "pyqStatus": "present",
    "coverageStatus": "partial",
    "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Baye's theorem; probability distribution of a random variable."
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: the variance of a random variable and Bernoulli trials with the binomial distribution."
   },
   {
    "chapterId": "mat-12-01",
