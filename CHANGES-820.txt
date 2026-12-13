@@ -1,0 +1,69 @@
+BATCH 820 — answer-key machine check poore app par, aur last page ka hara band.
+
+Base: s819 / 13ba8e42. Content (PACKS, pins, pack-content.json, PACK_PIN) byte-identical.
+Sirf print CSS + sw.js BUILD sha + naya test.
+
+=====================================================================
+A. NAYA TEST — tests/answerkey-820.test.mjs
+=====================================================================
+Static (browser nahi), ROOT absolute, saare numbers PACKS se derive (koi hard-coded 1609/70 nahi).
+Har question par 5 checks: key index range, solution ka option letter, solution ka final value, duplicate
+options, khaali solution/clue. Har failure ek line me: pack, q index, keyIndex, kaunsa check, wajah.
+
+NATIJA: questions checked 1609 across 70 packs.
+  Pehle run: 26 failures (duplicate option 1, solution letter mismatch 11, value mismatch 14)
+  Parser tighten karne ke baad: 3 failures — aur teeno VERIFIED FALSE POSITIVES hain:
+
+  1. motion q15 [key 2] "solution letter mismatch — solution says 'answer a'"
+     Solution me "answer a" jaisa koi option-letter nahi hai; ye reason ke prose se match hua. Key 2 = "4 m"
+     sahi hai (E = 4 m, solution wahi kehta hai).
+  2. forces q3 [key 2] "solution ends '8 N' which is option 0 but key is 2"
+     Solution: "N = 20 N, so fₛ,max = 8 N. Only 5 N is needed to balance the pull." Key 2 = "5 N" sahi hai —
+     block nahi hilta, friction = 5 N. Parser "8 N" (friction ka maximum) utha raha hai.
+  3. trig q4 [key 2] "solution ends '0' which is option 0 but key is 2"
+     Solution: "At 90°, sin = 1 and cos = 0. Division by zero is undefined." Key 2 = "Undefined" sahi hai.
+
+  In teeno ko flag karne ke liye parser ko aur dheela karna padta, isliye maine nahi kiya — test RED hai
+  aur CHANGES me list hai, jaisa brief kehta hai. Aage ka kaam: solution ke answering clause ko sentence
+  boundary se pehchanana, taaki "N = 20 N, so fₛ,max = 8 N. Only 5 N is needed" me se "5 N" utha jaye.
+
+  Jhoothi positive jo maine pehle pakdi aur theek ki (26 -> 3):
+    - "(A)" ko option letter maana ja raha tha; "N(A)" Avogadro ka number hai. Ab sirf explicit
+      "option X" / "Answer: X" wale patterns.
+    - "x = 3" (intermediate step) ko final value maana ja raha tha; ab answering clause ("so", "hence",
+      "thus", "the answer is") dekha jata hai.
+    - "2⁵" ko "25" normalize kar diya ja raha tha; ab superscript "^5" rehta hai, duplicate flag nahi.
+    - Value check ab sirf tab jab solution ke answering clause me ek hi number ho.
+
+Test ke 7 fake cases sab bite karte hain: key out of range, letter mismatch, value mismatch, duplicate
+option, empty solution, empty reason, aur ek well-formed question pass.
+
+=====================================================================
+B. LAST PAGE KA HARA BAND
+=====================================================================
+Wajah: app ka halka hara page background (fill 0.918, 0.941, 0.910) last page ki khaali tail par chauda band
+ban kar chhapta tha — last card ke neeche.
+Fix: print CSS me `html,body,#content,.pa-wrap{background:#fff!important}`.
+Verify: naye PDF ke last page par coloured bands 0 (pehle 1 tha).
+
+=====================================================================
+PDF (144 pages, wahi recipe)
+=====================================================================
+  pages total 144 | blank 0 | coloured band on last page 0 | card labels 1144 | residue 0
+  headings 70/70
+
+=====================================================================
+TESTS (sab ROOT '.', absolute)
+=====================================================================
+  print-771        TOTAL 19 PASS 19 FAIL 0
+  printall-818     TOTAL 12 PASS 12 FAIL 0
+  answerkey-820    TOTAL 9  PASS 8  FAIL 1   (3 verified false positives, list upar)
+  eligibility-815  TOTAL 10 PASS 10 FAIL 0
+  practice-763     TOTAL 16 PASS 16 FAIL 0
+  pins-810         TOTAL 8  PASS 8  FAIL 0
+  cards-802        TOTAL 8  PASS 8  FAIL 0
+  solutions-806    TOTAL 12 PASS 12 FAIL 0
+  cards-798        TOTAL 10 PASS 10 FAIL 0
+  answer-key-790   TOTAL 9  PASS 9  FAIL 0
+  baseline-caps-808 TOTAL 7 PASS 7 FAIL 0
+  hinglish-audit   TOTAL 18 PASS 18 FAIL 0

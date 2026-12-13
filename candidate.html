@@ -508,6 +508,9 @@ body.pdf-reading .topbar{position:relative}body.pdf-reading #content{max-width:n
   /* batch 819: the first-time setup sheet sits directly under <body>, outside #content, so the rule above
      could not reach it — it printed alone on the last page. It never belongs on paper. */
   [data-onb-sheet],.modal,.modal-root,#modal-root{display:none!important}
+  /* batch 820: the app's pale green page background painted the empty tail of the last page as a wide green
+     band under the final card. Paper is white. */
+  html,body,#content,.pa-wrap{background:#fff!important}
   .pa-sheet,.pa-sheet-num,[data-pa-sheet]{display:none!important}
   .storage-banner,#storage-banner{display:none!important}
   .modal,.modal-root,#modal-root,[data-first-run],.onboarding{display:none!important}
