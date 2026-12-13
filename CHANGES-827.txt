@@ -56,3 +56,26 @@ TESTS (ROOT absolute, TOTAL lines)
   printall-797     TOTAL 15 PASS 15 FAIL 0
   pins-810         TOTAL 8  PASS 8  FAIL 0
   cards-802        TOTAL 8  PASS 8  FAIL 0
+
+=====================================================================
+4. UPDATE — build green, deploy GitHub ke queue par atka
+=====================================================================
+ARTIFACT FIX KAAM KAR GAYA: build step do run me "success" raha (pehle "Upload artifact" par fail hota tha).
+20 MB kam hone se wo timeout chala gaya — yahi asli fix tha.
+
+Uske baad naye commit 221841d3 (CHANGES commit) par run 49159272750:
+  build               : success
+  report-build-status : success
+  deploy              : FAILURE at "Deploy to GitHub Pages"
+  log: "Created deployment for 221841d3... / Current status: deployment_queued / ... /
+        ##[error]Deployment failed, try again later."
+
+Matlab ab problem Pages ke DEPLOY backend par hai, code ya artifact par nahi — deployment queue me atak kar
+"try again later" deta hai. Ye GitHub ke side ka issue lagta hai; retry par aksar theek ho jata hai.
+
+Aapke liye: Actions me run 49159272750 ka deploy job "Re-run failed jobs" se dobara chalaiye, ya ek khaali
+commit bhejiye. Live sha aap match kijiye:
+  expected d883a125747de289541d394e57aa71a3379eabe9c84979a40972d4052b2ed311 (11,387,603 bytes)
+
+Mera sandbox github.io tak nahi pahunchta, aur App ke paas Actions rerun ka permission nahi
+("Resource not accessible by integration") — isliye ye step aap hi kar sakte hain.
