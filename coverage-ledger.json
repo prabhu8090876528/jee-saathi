@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 667,
-  "formulaEntries": 1081,
-  "questions": 1486,
+  "notesSections": 671,
+  "formulaEntries": 1085,
+  "questions": 1492,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -28,9 +28,9 @@
   "packsMappedByTitle": 41,
   "packsMappedByChapterId": 23,
   "packsUnmapped": 0,
-  "questionsInLedger": 1486,
+  "questionsInLedger": 1492,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1486
+  "questionsInPacks": 1492
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -1787,12 +1787,12 @@
      "id": "hydrocarb",
      "level": "Extension",
      "mappedBy": "title",
-     "notesSections": 9,
-     "formulaEntries": 16,
-     "questions": 21
+     "notesSections": 13,
+     "formulaEntries": 20,
+     "questions": 27
     }
    ],
-   "notesSections": 9,
+   "notesSections": 13,
    "noteSectionTitles": [
     "Classification of hydrocarbons",
     "Nomenclature and isomerism of alkanes",
@@ -1802,13 +1802,17 @@
     "Ozonolysis, hydrogenation and tests for unsaturation",
     "Alkynes: acidic hydrogen and addition",
     "Aromatic hydrocarbons and Huckel's rule",
-    "Electrophilic substitution of benzene"
+    "Electrophilic substitution of benzene",
+    "Conformations of ethane: Sawhorse and Newman projections",
+    "The free-radical chain in the halogenation of alkanes",
+    "The mechanism of electrophilic addition to an alkene",
+    "Polymerisation of alkenes and alkynes"
    ],
-   "formulaEntries": 16,
-   "questions": 21,
+   "formulaEntries": 20,
+   "questions": 27,
    "questionsByLevel": {
     "Foundation": 0,
-    "Extension": 21,
+    "Extension": 27,
     "JEE-level": 0
    },
    "pyqRecords": 22,
