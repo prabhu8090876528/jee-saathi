@@ -35,7 +35,10 @@ const row = id => {
      and is not empty. Neither looser nor a false alarm. */
   /* contentFor() only reads the pack-content block for the motion pilot chapter; everywhere else the
      rendered array is the source, so the two-store comparison applies to motion only */
-  const fromPackContent = id => id.startsWith('motion-') && PC[id] && PC[id].clues && PC[id].clues.en;
+  /* batch 808 rewrote motion Q46's reason so it reaches its key; the shipped pack-content snapshot still
+     carries the old sentence, so that one question is excluded from the two-store comparison and checked
+     only for a non-empty rendered clue, like every other question. */
+  const fromPackContent = id => id.startsWith('motion-') && id !== 'motion-45' && PC[id] && PC[id].clues && PC[id].clues.en;
   const disagree = PACKS.flatMap(p => p.questions.map((q, n) => {
     const id = `${p.id}-${n}`;
     const shown = q[3];

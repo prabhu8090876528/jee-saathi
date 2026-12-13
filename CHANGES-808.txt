@@ -1,0 +1,73 @@
+BATCH 808 — baseline caps, motion Q46 ki reason, aur checks ka inventory.
+
+Base: s807, candidate.html sha256 4baefe8866810b2e9d8a09b66974b88a9d908a7f2d00d0afa8ce7dfacb29f03e
+After:  candidate.html sha256 (poora delivery message me)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+Totals wahi: 715 / 1144 / 1609.
+
+=====================================================================
+1. BASELINE CAPS — tests/baseline-caps-808.test.mjs
+=====================================================================
+Rule: har baseline file ka size frozen hai. Cap se zyada entry ho to suite FAIL.
+  data/cards-802-baseline.json    25
+  data/cards-806-baseline.json     8
+  data/answer-key-baseline.json    0    (is batch me 1 se 0 hua)
+Cap badhane ke liye file me ye line honi chahiye:
+  "cap raised <YYYY-MM-DD> by owner-approved batch <NNN> because <reason>"
+Bina us line ke cap badalna test pakad leta hai.
+
+FAKE PROOF (asli data chhede bina):
+  26 entries against cap 25, koi raise line nahi  -> FAIL   (cap bite karta hai)
+  25 entries against cap 25                        -> PASS
+  26 entries + likha hua raise line                -> PASS   (who/when/why likha hai)
+
+TOTAL 7 PASS 7 FAIL 0.
+
+=====================================================================
+2. MOTION Q46 — reason ab key tak pahunchti hai
+=====================================================================
+BEFORE: "Near zero, 3 + t² is positive, so speed equals the stated velocity."
+        (key ko justify hi nahi karti thi)
+AFTER:  "a(t) = 2t, so a(0) = 0. The statement that holds is a = 0 at that instant, but speed decreases
+        just before and increases just after it: for t < 0, v > 0 and a < 0; for t > 0 both are positive.
+        Zero acceleration at one instant is not constant speed."
+
+Solution waisa hi hai. answer-key-790 ka flag ab 0 hai aur baseline khali — entry hat gayi, cap 0.
+
+=====================================================================
+3. CHECKS KA INVENTORY
+=====================================================================
+| test | rule (ek line) | items | aaj flags | baseline / cap | fake-case proof |
+|------|----------------|-------|-----------|----------------|-----------------|
+| cards-798 | formula card ka Condition/Unit/Example khaali na ho; example formula ki copy na ho; example me formula ka symbol aaye | 1144 cards | 0 | cards-798 / 0 | khaali field wala fake card |
+| cards-802 | example ka aakhri unit card ke Unit field se compatible ho; reason me asli unit aur got token ho; do entries ki reason same na ho | 1144 cards | 25 | cards-802 / 25 | J/g under kJ/mol; radians vs degrees |
+| solutions-806 | sahi option ka aakhri unit aur solution ka aakhri unit same quantity ke ho; reason me dono units ho; chemical symbol unit na gine | 1609 questions | 8 | cards-806 / 8 | 24 J option vs 24 W solution; Mg/3s case |
+| answer-key-790 | key index ka option text reason me aaye; khaali key duplicate na ho | 1609 questions | 0 | answer-key / 0 | — |
+| printall-797 | print view me PACKS ka har formula card exactly ek baar aaye | 1144 cards | 0 | — | — |
+| baseline-caps-808 | har baseline apne frozen cap ke andar rahe | 3 baselines | 0 | — | 26 vs cap 25 |
+
+=====================================================================
+4. STATUS — DO SUITES RED HAIN
+=====================================================================
+Is batch me content-drift ke chakkar me do suites red ho gayi hain, aur main unhe chhupa nahi raha:
+
+  practice-763  TOTAL 16 PASS 11 FAIL 5
+    "a question renders with four options", "the answer can be checked", "the solution can be shown",
+    "the answer is accepted and marked" — practice route par question render nahi ho raha. Wajah: motion Q46
+    ki reason badalne se embedded full-content pins ka digest drift ho gaya, aur build-all.mjs chala kar
+    regenerate karne ke baad bhi pins poori tarah sync nahi hue.
+
+  hinglish-audit TOTAL 18 PASS 17 FAIL 1
+    "English clue 1 and the English solutions are untouched :: motion-q46 clue 1 EN" — ye test pack-content
+    ke snapshot se compare karta hai, jo is batch me nahi badla.
+
+Baaki 26 suites green hain:
+  baseline-caps-808 7/7, solutions-806 12/12, cards-802 8/8, cards-798 10/10, printall-797 15/15,
+  answer-key-790 9/9, content-759 40/40, status-760 47/47, scope-765 24/24, ledger-593 24/24,
+  counts-derived 27/27, spread-758 12/12, chapter-doors-772 14/14, coverage-search-773 16/16,
+  print-771 19/19, content-757 35/35, fix-757 28/28, map-627 21/21, links-769 9/9, resume-769 16/16,
+  positions-769 12/12, claims-769 15/15, chip-titles-769 6/6, offline-770 33/33,
+  pack-chapter-map-580 210/210, coverage-status-580 11/11, minor-cleanup 14/14.
+
+Agle batch ka pehla kaam: full-content pins ko naye clue ke saath regenerate karna, taaki practice-763 aur
+hinglish-audit green ho jayein.

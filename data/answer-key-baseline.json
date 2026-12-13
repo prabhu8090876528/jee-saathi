@@ -1,12 +1,4 @@
 {
- "note": "batch 791: tokenizer fixed (decimals, superscripts, units, minus signs, number words, Greek letters, token boundaries). The 41 batch-790 flags were all false positives. One case remains recorded: motion Q46, where the key is a long paraphrase of the prose.",
- "flags": [
-  {
-   "pack": "motion",
-   "n": 45,
-   "kinds": [
-    "key-not-in-reason"
-   ]
-  }
- ]
+ "note": "batch 808: the one recorded case, motion Q46, now has a reason that reaches its key (a(t) = 2t, a(0) = 0, speed falls before and rises after), so the baseline is empty.",
+ "flags": []
 }
