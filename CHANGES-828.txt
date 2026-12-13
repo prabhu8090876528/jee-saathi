@@ -1,0 +1,92 @@
+BATCH 828 — gap plan ke COVERED mappings index ke saath theek, aur test sachcha.
+
+Base: s827 / da8582cf. candidate.html d883a125747d... (BADLA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Koi content edit nahi.
+
+=====================================================================
+KYA GALAT THA — aap sahi the
+=====================================================================
+Purana test sirf itna check karta tha ki naam wala section pack me KAHIN maujood hai. Isliye galat mapping
+bhi pass ho gayi. Aapne jo pakda:
+  - straightline [14] "Centroid, orthocentre and circumcentre" ko plan ne [7] "Lines through the origin and
+    the axes" par map kiya tha.
+  - limits [15] "Derivatives of order two", [16] "Rate of change of quantities", [17] "Derivative of an
+    inverse function", [18] "The derivative of an implicit function" — chaaron ko plan ne [9] "The
+    derivative as a limit" par map kiya tha.
+
+=====================================================================
+AB KYA HAI — sahi mappings
+=====================================================================
+straightline (15 sections) — 12 subtopics, 10 covered / 2 missing
+  Cartesian plane + distance formula   -> [9]  The Cartesian plane and distance
+  Section formula and midpoint         -> [10] Section formula
+  Slope and forms                      -> [11] Slope and forms of a line
+  Intersection and concurrence         -> [12] Intersection of two lines
+  Locus                                -> [13] Locus and its equation
+  Centroid, orthocentre, circumcentre  -> [14] Centroid, orthocentre and circumcentre   <- PEHLE GALAT [7]
+  Angle between two lines              -> [4]  Angle between two lines
+  Distance of a point from a line      -> [5]  Distance of a point from a line
+  General form                         -> [1]  Forms of the equation of a line          (wajah neeche)
+  Normal form                          -> MISSING (searched: normal form, x cos alpha, perpendicular
+                                        distance from origin) — kisi section ke title ya body me nahi
+  Family of lines through intersection -> MISSING (searched: family of lines, family, through the
+                                        intersection) — kisi section me "family" nahi
+
+limits (20 sections) — 13 subtopics, 12 covered / 1 missing
+  Derivative as a limit                -> [9]  The derivative as a limit
+  Standard derivatives                 -> [10] Standard derivatives
+  Sum, difference, constant multiple   -> [11] Sum, difference and constant multiple
+  Product rule                         -> [12] The product rule
+  Quotient rule                        -> [13] The quotient rule
+  Derivatives of order two             -> [15] Derivatives of order two        <- PEHLE GALAT [9]
+  Rate of change of quantities         -> [16] Rate of change of quantities    <- PEHLE GALAT [9]
+  Derivative of an inverse function    -> [17] Derivative of an inverse function <- PEHLE GALAT [9]
+  Derivative of an implicit function   -> [18] The derivative of an implicit function <- PEHLE GALAT [9]
+  Graphs of simple functions           -> MISSING (searched: graph, plot, sketch) — "graph" kahin nahi
+
+probability (13 sections) — 9 subtopics, 7 covered / 2 missing
+  Classical definition                 -> [1]  Equally likely outcomes
+  Conditional probability + mult rule  -> [9]  Conditional probability
+  Total probability rule               -> [9]  Conditional probability
+  Baye's theorem                       -> [10] Baye's theorem
+  Random variable + distribution       -> [11] Random variable and its probability distribution
+  Probabilities sum to 1               -> [11] Random variable and its probability distribution
+  Mean E(X)                            -> [12] Mean of a random variable
+  Variance of a random variable        -> MISSING (searched: variance, E(X squared), standard deviation)
+  Bernoulli trials + binomial          -> MISSING (searched: bernoulli, binomial)
+
+GENERAL FORM KA FAISLA (aapne mujhe chhod diya tha): "general form" sections [1], [3], [6] aur [8] ke body
+me aata hai, par dedicated section nahi hai. [1] "Forms of the equation of a line" hi wo jagah hai jahan
+forms sikhaye jaate hain, isliye use COVERED [1] gina — par plan me likh diya hai ki ek dedicated "general
+form" section agle content batch me banao, tabhi ye row poori tarah theek hogi.
+
+TOTALS (plan ki apni rows se derive): 48 sections today, 34 subtopics, 29 covered, 5 missing ->
+5 nayi sections, 12 cards, 24 questions.
+
+=====================================================================
+TEST SACHCHA — tests/plan-826.test.mjs
+=====================================================================
+Ab test plan se section INDEX padhta hai aur us index ka asli title aur body check karta hai:
+  1. COVERED row ka index valid, aur us index ka title plan ke title se match kare
+  2. us subtopic ke keywords me se kam se kam ek us section ke title ya body me ho
+     (per-subtopic keyword list test me define hai)
+  3. MISSING row: kam se kam do search terms, aur unme se koi bhi us pack ke KISI section ke title ya body
+     me na ho — test khud search karta hai, plan par bharosa nahi
+  4. totals row add up ho (covered + missing = subtopics)
+  5. Naye bite-tests:
+     - galat index par COVERED -> FAIL
+     - aisa subtopic MISSING likha ho jo pack sach me padhata hai -> FAIL
+     - sahi index par COVERED -> pass
+
+  TOTAL 13 PASS 13 FAIL 0
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  plan-826         TOTAL 13 PASS 13 FAIL 0    <- GREEN
+  content-823      TOTAL 16 PASS 16 FAIL 0
+  answerkey-820    TOTAL 14 PASS 14 FAIL 0
+  print-771        TOTAL 19 PASS 19 FAIL 0
+  printall-818     TOTAL 12 PASS 12 FAIL 0
+  pins-810         TOTAL 8  PASS 8  FAIL 0
+  cards-802        TOTAL 8  PASS 8  FAIL 0
