@@ -482,8 +482,9 @@ body.pdf-reading .topbar{position:relative}body.pdf-reading #content{max-width:n
   .pa-meta{flex-direction:column;gap:4px}
 }
 @media print{
-  @page{size:A4;margin:14mm 12mm;
-    @bottom-center{content:counter(page)}}
+  /* batch 818: the page number came out twice. This margin box drew the app's own centred number while the
+     browser footer drew "Page N of M"; the footer carries the total, so the margin box is gone. */
+  @page{size:A4;margin:14mm 12mm}
   .pa-wrap{max-width:none;padding:0;margin:0}
   .pa-screen-only{display:none!important}
   .pa-head h1{font-size:18pt;margin:0 0 2mm}
@@ -495,7 +496,16 @@ body.pdf-reading .topbar{position:relative}body.pdf-reading #content{max-width:n
   .pa-card{border:.5pt solid #999;border-radius:0;padding:2.5mm 3mm;margin:0 0 2.5mm;
     break-inside:avoid!important;page-break-inside:avoid!important}
   .pa-card-head{margin-bottom:1mm}
-  .pa-num{font-size:7pt;color:#444}
+  /* batch 818: the page number came out twice — once from this sheet marker and once from the browser's
+     own footer ("Page N of 146"). The browser footer carries the total, so this one is hidden in print. */
+  .pa-num{display:none!important}
+  /* batch 818: only the print-all section may reach paper. Anything the app appended after it (coverage
+     filters, hub tools, catch-up panels) is hidden here as well, so a stray panel cannot land on the last
+     page even if some later code adds one. */
+  #content > *:not(.pa-wrap){display:none!important}
+  .pa-sheet,.pa-sheet-num,[data-pa-sheet]{display:none!important}
+  .storage-banner,#storage-banner{display:none!important}
+  .modal,.modal-root,#modal-root,[data-first-run],.onboarding{display:none!important}
   .pa-name{font-size:9.5pt}
   .pa-formula{font-size:10.5pt;margin:1mm 0 1.5mm}
   .pa-meta{font-size:8pt;gap:6mm;margin-bottom:1mm}
@@ -9394,6 +9404,9 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
 
   /* ---- wiring: render into the Hub after the existing tools, and handle the actions ---- */
   function paint() {
+    /* batch 818: the formula print-all view must carry nothing but the cards — these hub tools used to be
+       appended after it, so the app's own panels printed on the last pages of the PDF. */
+    if ((location.hash || '').indexOf('printall') !== -1) return;
     var host = document.querySelector('[data-fd-screen="today"], #content');
     if (!host) return;
     if (!document.querySelector('[data-h583-tool]')) {
@@ -9574,6 +9587,8 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
   }
   /* ---- render into the hub, right after the batch-583 tools ---- */
   function paint() {
+    /* batch 818: same rule as the tools above — nothing of the app's own chrome belongs in the print-all view */
+    if ((location.hash || '').indexOf('printall') !== -1) return;
     var host = document.querySelector('#content');
     if (!host) return;
     if (document.querySelector('[data-h584-wrap]')) return;
