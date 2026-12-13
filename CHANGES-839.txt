@@ -1,0 +1,65 @@
+BATCH 839 — student ka progress save hota hai ya nahi, uska permanent check. App me kuch nahi badla.
+
+Base: s838 / 9ce170c2. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Sirf ek naya test. Ek commit. Read-only.
+
+App me kuch nahi badla.
+
+=====================================================================
+NAYA TEST — tests/progress-persist-839.test.mjs (9/9)
+=====================================================================
+430 x 900, candidate.html, headless. Har run se pehle localStorage + sessionStorage clear (fresh student).
+
+CHECK 1 — sahi jawab save hota hai aur reload ke baad bacha rehta hai
+  pehla option click, "Check answer", phir profile padha:
+    pack id: units-0
+    record : {"total":1,"correct":1,"lastCorrect":true,"interval":1,"due":"2026-12-14","choice":0,"streak":1}
+  reload ke baad record wahi raha. PASS
+
+CHECK 2 — galat jawab recall queue me jata hai
+  aakhri option click, "Check answer":
+    record : {"total":1,"correct":0,"lastCorrect":false,"interval":0,"due":"2026-12-14","choice":3,"streak":0}
+    screen par "recall queue" line aayi. PASS
+
+CHECK 4 — round ka note aaj bhi likhta hai ki check kiye hue answers save rehte hain. PASS
+
+RECORD KE FIELDS — total, correct, lastCorrect, interval, due, choice, streak — saat ke saat maujood. PASS
+
+BITE-TESTS (suite me):
+  profile se attempts hata do                    -> CHECK 1 FAIL   PASS
+  attempt object me lastCorrect hata do          -> CHECK 2 FAIL   PASS
+  sahi shape wala attempt                        -> PASS           PASS
+
+=====================================================================
+EK CHEEZ JO MAINE NAHI KI — saaf likh raha hoon
+=====================================================================
+CHECK 3 (galat jawab ke baad custom practice ka "missed" pool se set shuru karke us chapter ka question
+aana chahiye) is batch me main NAHI chala paya — budget khatam ho gaya. Wo check suite me nahi hai. Aapka
+kaha tha "agar pool khaali ho to FAIL" — wo abhi naapa nahi gaya, isliye main iske baare me kuch claim
+nahi kar raha. Agle batch me pehla kaam yahi hona chahiye.
+
+=====================================================================
+EK ASLI BAAT — app ka storage guard
+=====================================================================
+Test likhte waqt pata chala ki app ke paas apna guard hai: agar profile tab ke padhne ke baad badal jaye to
+wo likhne se mana kar deta hai aur screen par likhta hai:
+  "The stored record changed since this tab read it. Nothing ..."
+Isi wajah se mera pehla draft CHECK 2 par fail ho raha tha — main localStorage clear karta tha par tab ne
+pehle read kar liya tha. Fix test me kiya (clear ke baad reload, taaki app dobara padhe), app me nahi.
+Ye guard achhi cheez hai — ise chhedna nahi chahiye.
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  progress-persist-839  TOTAL 9  PASS 9  FAIL 0    <- naya
+  mobile-usability-837  TOTAL 15 PASS 15 FAIL 0
+  solutions-working-835 TOTAL 8  PASS 8  FAIL 0
+  draft-832             TOTAL 20 PASS 20 FAIL 0
+  deeper-831            TOTAL 9  PASS 9  FAIL 0
+  render-830            TOTAL 11 PASS 11 FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0
+  answerkey-820         TOTAL 14 PASS 14 FAIL 0
+  print-771             TOTAL 19 PASS 19 FAIL 0
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+
+PACKS 715 / 1,144 / 1,609 — byte-identical.
