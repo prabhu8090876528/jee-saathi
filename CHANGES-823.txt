@@ -1,0 +1,73 @@
+BATCH 823 — notes aur formula cards ka permanent machine check, aur answerkey me skip-count.
+
+Base: s822 / 7216a6a7. candidate.html 9f9638650121... (badla nahi — sirf tests).
+Answer-key check aur print side chhua nahi. PACKS, pins, pack-content.json, PACK_PIN byte-identical.
+
+=====================================================================
+A. NAYA TEST — tests/content-823.test.mjs
+=====================================================================
+Static (browser nahi), ROOT absolute, saare numbers PACKS se derive.
+
+NOTES (section = 5 strings: title, body, example, trap, question) — 5 checks:
+  field count 5, koi field khaali nahi, placeholder nahi (TODO/TBD/lorem/coming soon/xxx/placeholder/.../-),
+  ek pack me do section ka title same nahi, title 6..120 chars aur body >= 40, har pack me >= 1 section.
+
+CARDS (card = 5 strings: title, expression, condition, unit, example) — 4 checks:
+  field count 5, koi field khaali nahi, placeholder nahi, (title+expression) duplicate nahi,
+  expression me non-space char, example me digit ya maths symbol.
+
+11 bite-tests sab PASS (short title, short body, empty field, placeholder, wrong field count, example
+without maths, duplicate section title, duplicate card, aur do well-formed pass cases).
+
+=====================================================================
+NATIJA — 1363 failures, aur ye ASLI findings hain
+=====================================================================
+  notes checked: 715 across 70 packs with sections
+  cards checked: 1144 across 70 packs
+
+  breakdown:
+    section field count      568   <- SABSE BADA
+    empty section field      551   (isi ka nateeja)
+    example without maths    242
+    duplicate card             1
+    section title length       1
+
+  Section field counts jo mile: 5 fields -> 147 sections, 4 fields -> 551, 8 fields -> 13, 9 fields -> 3,
+  10 fields -> 1. Cards sab 5-field hain (1144/1144) — cards par koi structural problem nahi.
+
+  Matlab: brief kehta section 5 strings ka ho, par asli content me 551 sections 4-field hain (purana format)
+  aur 17 sections 8-10 field ke. Ye content ka asli structural gap hai, isliye 568 "field count" aur 551
+  "empty field" failures ek hi wajah se hain.
+
+  TEST GREEN NAHI HUA — 1363 entries ko KNOWN list me daalna bekaar hota (koi bhi naya failure us bheed me
+  kho jata), aur brief kehta known list sirf ASLI defect ke liye. Isliye maine list nahi banayi, aur test
+  RED hai. Ye chhupaya nahi. Aage ka faisla aapka: ya sections ko 5-field format me lao (content batch),
+  ya brief ka "5 fields" rule sach ke hisaab se 4-ya-5 karo.
+
+  NOTE: "example without maths 242" bhi dekhna padega — kai cards ke example me sirf shabd hain, digit ya
+  symbol nahi.
+
+=====================================================================
+B. ANSWERKEY-820 me do chhoti cheezein
+=====================================================================
+  - label theek kiya: "(one pinned duplicate option)" -> "(three pinned duplicate options)".
+  - skip-count print joda:
+      value check skipped: 1524 of 1609 questions (no single distinct number in the answering sentence)
+    Matlab 85 questions par hi value comparison chala. Ye coverage ka number hai, failure nahi.
+  - TOTAL 14 PASS 14 FAIL 0 (GREEN), failures 3 (wahi teen known duplicate options).
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  content-823      TOTAL 12 PASS 11 FAIL 1   (failure-set assertion; 1363 asli findings, list upar)
+  answerkey-820    TOTAL 14 PASS 14 FAIL 0   (GREEN, skip-count 1524)
+  print-771        TOTAL 19 PASS 19 FAIL 0
+  printall-818     TOTAL 12 PASS 12 FAIL 0
+  printall-797     TOTAL 15 PASS 15 FAIL 0
+  eligibility-815  TOTAL 10 PASS 10 FAIL 0
+  pins-810         TOTAL 8  PASS 8  FAIL 0
+  cards-802        TOTAL 8  PASS 8  FAIL 0
+  solutions-806    TOTAL 12 PASS 12 FAIL 0
+  answer-key-790   TOTAL 9  PASS 9  FAIL 0
+  baseline-caps-808 TOTAL 7 PASS 7 FAIL 0
+  hinglish-audit   TOTAL 18 PASS 18 FAIL 0

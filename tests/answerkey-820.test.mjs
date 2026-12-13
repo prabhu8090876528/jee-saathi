@@ -224,17 +224,22 @@ function questionFailures(packId, i, q) {
 
 /* ---- run over the real data ---- */
 const failures = [];
-let total = 0;
+let total = 0, valueSkipped = 0;
 for (const p of packs) {
   (p.questions || []).forEach((q, i) => {
     total++;
     failures.push(...questionFailures(p.id, i, q));
+    /* coverage: a question is skipped by the value check when its answering sentence carries no single
+       distinct number, so the value comparison never ran */
+    const sent = answeringSentence(String(q[4] || ''));
+    if (!sent || distinctValues(sent).length !== 1) valueSkipped++;
   });
 }
 
 const kinds = {};
 for (const f of failures) kinds[f.kind] = (kinds[f.kind] || 0) + 1;
 console.log('      questions checked: ' + total + ' across ' + packs.length + ' packs');
+console.log('      value check skipped: ' + valueSkipped + ' of ' + total + ' questions (no single distinct number in the answering sentence)');
 console.log('      failures: ' + failures.length +
   (Object.keys(kinds).length ? ' (' + Object.keys(kinds).sort().map(k => k + ' ' + kinds[k]).join(', ') + ')' : ''));
 for (const f of failures) {
@@ -281,7 +286,7 @@ const KNOWN = [
 const got = failures.map(f => f.pack + ':' + f.idx + ':' + f.kind).sort();
 const want = KNOWN.map(k => k.pack + ':' + k.idx + ':' + k.kind).sort();
 check(JSON.stringify(got) === JSON.stringify(want),
-  'the failure set equals the known list exactly (one pinned duplicate option)',
+  'the failure set equals the known list exactly (three pinned duplicate options)',
   'got [' + got.join(', ') + '] want [' + want.join(', ') + ']');
 
 check(total > 0, 'the suite found questions to check');
