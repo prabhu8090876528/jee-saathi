@@ -1,0 +1,58 @@
+BATCH 827 — Pages artifact upload ka timeout: build ab SUCCESS, deploy chal raha hai.
+
+Base: s826 / 5b66008c. candidate.html d883a125747d... (BADLA NAHI — is batch me app code nahi chhua).
+PACKS, pins, pack-content.json, PACK_PIN untouched.
+
+=====================================================================
+1. PEHLE RE-RUN — permission nahi thi
+=====================================================================
+`gh run rerun 49157841091 --failed` ->
+  "run 49157841091 cannot be rerun; Resource not accessible by integration"
+GitHub App ke paas Actions rerun ka permission nahi hai, isliye main purana run dobara nahi chala saka.
+Isliye seedha step 2 (artifact chhota karna) kiya — jo asal mein zaroori tha.
+
+=====================================================================
+2. ARTIFACT CHHOTA KIYA
+=====================================================================
+Repo root me audit ke bade files pade the jo publish ke liye zaroori nahi the:
+  printall817.pdf  2,649,748 bytes
+  printall818.pdf  2,252,895
+  printall819.pdf  2,415,510
+  printall820.pdf  2,412,989
+  + 59 purane shot-7xx/8xx screenshots
+
+  TOTAL HATAYA: 63 files, ~20 MB
+
+DHYAN: pehle `rm *.png` ne icon-192.png aur icon-512.png bhi hata diye the — turant `git checkout` se
+restore kar diye (4,092 aur 11,810 bytes, waise hi hain). App ke assets ko kuch nahi hua.
+
+Commit: da8582cf089db48f1993b148173781a33f5a340b
+
+=====================================================================
+3. NATIJA — build green
+=====================================================================
+  Run URL: https://github.com/prabhu8090876528/jee-saathi/actions/runs/49158217802
+  commit  da8582cf
+
+  build               : completed success     <- PEHLE "Upload artifact" par FAIL hota tha, ab pass
+  report-build-status : completed success
+  deploy              : in_progress           <- chal raha hai
+
+  Pages API: "building da8582cf"
+
+Matlab artifact upload ka timeout chala gaya — 20 MB kam hone se build step andar aa gaya. Deploy job abhi
+chal raha hai; wo poora hone ke baad live sha aap match kar lijiye:
+  expected d883a125747de289541d394e57aa71a3379eabe9c84979a40972d4052b2ed311 (11,387,603 bytes)
+Mera sandbox github.io tak nahi pahunchta, isliye live confirm aap hi kar sakte hain.
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  plan-826         TOTAL 17 PASS 17 FAIL 0
+  content-823      TOTAL 16 PASS 16 FAIL 0
+  answerkey-820    TOTAL 14 PASS 14 FAIL 0
+  print-771        TOTAL 19 PASS 19 FAIL 0
+  printall-818     TOTAL 12 PASS 12 FAIL 0
+  printall-797     TOTAL 15 PASS 15 FAIL 0
+  pins-810         TOTAL 8  PASS 8  FAIL 0
+  cards-802        TOTAL 8  PASS 8  FAIL 0
