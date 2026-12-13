@@ -98,6 +98,14 @@ const SUBTOPICS = {
     { name: 'selection followed by arrangement',
       re: /select.{0,20}arrang|choos.{0,20}arrang|arrang.{0,20}select|chosen.{0,40}then|then one of|captain/i }
   ],
+  'mat-11-10': [
+    /* batch 794: the chapter is partial because its notes do not teach these four, even though some
+       questions test three of them. The probes look at question stems, which is why the note names them. */
+    { name: 'the family of lines through the point of intersection of two lines', re: /family of lines|through the (point of )?intersection/i },
+    { name: 'the angle between two lines', re: /angle between|meet at an angle|acute angle/i },
+    { name: 'the distance of a point from a line', re: /perpendicular distance/i },
+    { name: 'the general and normal forms', re: /general form|normal form/i }
+  ],
   'phy-11-07': [
     /* batch 788 audit: grav 1 and grav 15 ask the period ratio T² ∝ r³, which is Kepler's third law,
        and grav 8/13/17 ask the energy of a satellite in words the older probes missed. */
@@ -142,7 +150,7 @@ function coverageNote(c, packs) {
   const stems = packs.flatMap(p => (p.questions || []).map(q => String(q[0])));
   const missing = topics.filter(t => !stems.some(s => t.re.test(s))).map(t => t.name);
   return missing.length
-    ? 'Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: ' + missing.join('; ') + '.'
+    ? 'Notes and formulas cover the whole NTA 2026 chapter, but this pack does not teach: ' + missing.join('; ') + '.'
     : 'Notes, formulas and questions cover the whole NTA 2026 chapter.';
 }
 const rows = real.map(c => {

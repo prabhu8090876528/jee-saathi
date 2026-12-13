@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 707,
-  "formulaEntries": 1133,
-  "questions": 1583,
+  "notesSections": 710,
+  "formulaEntries": 1137,
+  "questions": 1593,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -22,15 +22,15 @@
   "pyqAdvancedUncertainNotCounted": 15,
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
-  "chaptersPartial": 16,
+  "chaptersPartial": 14,
   "packsTotal": 70,
   "packsMappedByOverride": 6,
   "packsMappedByTitle": 42,
   "packsMappedByChapterId": 22,
   "packsUnmapped": 0,
-  "questionsInLedger": 1583,
+  "questionsInLedger": 1593,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1583
+  "questionsInPacks": 1593
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -142,7 +142,7 @@
    "pyqStatus": "present",
    "coverageStatus": "present",
    "partialReason": null,
-   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: stopping distance and reaction time; displacement in the nth second."
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter, but this pack does not teach: stopping distance and reaction time; displacement in the nth second."
   },
   {
    "chapterId": "phy-11-03",
@@ -274,7 +274,7 @@
    "pyqStatus": "present",
    "coverageStatus": "present",
    "partialReason": null,
-   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: Newton's first law and inertia; Newton's third law pairs."
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter, but this pack does not teach: Newton's first law and inertia; Newton's third law pairs."
   },
   {
    "chapterId": "phy-11-05",
@@ -333,7 +333,7 @@
    "pyqStatus": "present",
    "coverageStatus": "present",
    "partialReason": null,
-   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: work by a variable force; collisions in two dimensions."
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter, but this pack does not teach: work by a variable force; collisions in two dimensions."
   },
   {
    "chapterId": "phy-11-06",
@@ -587,7 +587,7 @@
    "pyqStatus": "present",
    "coverageStatus": "present",
    "partialReason": null,
-   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: convection."
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter, but this pack does not teach: convection."
   },
   {
    "chapterId": "phy-11-11",
@@ -637,7 +637,7 @@
    "pyqStatus": "present",
    "coverageStatus": "present",
    "partialReason": null,
-   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: the second law; reversible and irreversible processes."
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter, but this pack does not teach: the second law; reversible and irreversible processes."
   },
   {
    "chapterId": "phy-11-12",
@@ -2706,7 +2706,7 @@
    "pyqStatus": "present",
    "coverageStatus": "present",
    "partialReason": null,
-   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: inserting arithmetic or geometric means."
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter, but this pack does not teach: inserting arithmetic or geometric means."
   },
   {
    "chapterId": "mat-11-10",
@@ -2759,7 +2759,7 @@
    "pyqStatus": "present",
    "coverageStatus": "partial",
    "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: the family of lines through the point of intersection of two lines, the angle between two lines, the distance of a point from a line, and the general and normal forms."
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter, but this pack does not teach: the family of lines through the point of intersection of two lines."
   },
   {
    "chapterId": "mat-11-11",
@@ -2771,12 +2771,12 @@
      "id": "conics",
      "level": "Extension",
      "mappedBy": "title",
-     "notesSections": 9,
-     "formulaEntries": 16,
-     "questions": 21
+     "notesSections": 12,
+     "formulaEntries": 20,
+     "questions": 31
     }
    ],
-   "notesSections": 9,
+   "notesSections": 12,
    "noteSectionTitles": [
     "The circle",
     "The parabola",
@@ -2786,13 +2786,16 @@
     "Eccentricity",
     "Completing the square",
     "Position of a point",
-    "Tangents and normals at a point"
+    "Tangents and normals at a point",
+    "Circle from the endpoints of a diameter",
+    "General equation of a circle",
+    "Condition for a line to touch a circle"
    ],
-   "formulaEntries": 16,
-   "questions": 21,
+   "formulaEntries": 20,
+   "questions": 31,
    "questionsByLevel": {
     "Foundation": 0,
-    "Extension": 21,
+    "Extension": 31,
     "JEE-level": 0
    },
    "pyqRecords": 64,
@@ -2804,9 +2807,8 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: equation of a circle when the endpoints of a diameter are given."
+   "coverageStatus": "present",
+   "partialReason": null
   },
   {
    "chapterId": "mat-11-12",
@@ -2962,9 +2964,8 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: the range."
+   "coverageStatus": "present",
+   "partialReason": null
   },
   {
    "chapterId": "mat-11-15",
