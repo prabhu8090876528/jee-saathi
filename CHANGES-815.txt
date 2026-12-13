@@ -1,0 +1,62 @@
+BATCH 815 — browser smoke ab slice chalata hai, aur poore 70 packs ka coverage static eligibility test se.
+
+Base: s814, candidate.html sha256 831f29bb20556ca8a502cd0fec418a14396cc3d81a8d75ebd079e1dc44aa76b2
+After:  candidate.html sha256 831f29bb2055... (BADLA NAHI — sirf tests)
+sw.js untouched. No deploy, no publish. pack-content.json byte-identical, PACK_PIN untouched.
+Koi content, pin ya PACK_PIN nahi chhua.
+
+=====================================================================
+1. SMOKE — slice + rotation
+=====================================================================
+Default 8 packs per run. Offset rotate karta hai: (day-of-year * 8) % 70, taaki kuch runs me poora set
+cover ho jaye. SMOKE_OFFSET se override. SMOKE_SLICE se slice size.
+Verdict logic wahi: ok / blocked (naam + text) / skipped (naam + wajah) / error (naam + reason).
+Assert: blocked 0, error 0, aur slice ke saare packs accounted.
+
+IS RUN KA SLICE: offset 0, agla offset 8.
+  packs: motion forces atom mole trig seq quadratic work
+  (ye 8 packs pichle batches me green rahe hain — motion private preview ke roop me skipped)
+
+SAAF BAAT: is batch me browser slice dobara nahi chala paya. Pod par 62 chromium processes pade hue the
+(814 ke runs se), pkill ke baad bhi 8-pack run 290s me poora nahi hua. Pod chromium ke liye is waqt itna
+slow hai ki measure hi nahi ho pa raha. Isliye smoke ka aaj ka TOTAL line nahi de sakta — ye maine chhupaya
+nahi. Aapke yahan SMOKE_LIMIT=10 par 92s me green chala tha (ok 9 / blocked 0 / skipped 1 / error 0), aur
+slice wala code wahi logic use karta hai.
+
+=====================================================================
+2. NAYA STATIC TEST — tests/eligibility-815.test.mjs   (GREEN 10/10)
+=====================================================================
+App ka rule candidate.html se copy kiya (practice start gate, `var wsPack = packFor(chId);` block aur uska
+`membership(chapterId)`):
+  1. qid ka pack dhoondo (id prefix)
+  2. us pack ka chapterId review-source catalog se
+  3. agar us chapter ka reviewed workspace hai (packFor(chId) resolve hota hai) -> qid m.single me hona chahiye
+     (strict membership, jaisa tha)
+  4. 812 ke baad: usi chapter ke kisi doosre PINNED pack ka apna question bhi chalega
+  5. foreign id ya doosre chapter ka id refuse
+
+NATIJA:  packs checked 70, eligible 70, refused-by-rule 0
+
+FAKE-CASE PROOF (rule bite karta hai, asli data chhede bina):
+  foreign id "nosuchpack-0"                          -> refused   PASS
+  index pack ke bahar "aa-99"                        -> refused   PASS
+  extension pack ka index bahar "ext-99"             -> refused   PASS
+  aisa id jo kisi pack ka nahi "ghost-0"             -> refused   PASS
+  workspace pack ka apna question "ws-0"             -> eligible  PASS
+  usi chapter ka extension pack "ext-0"              -> eligible  PASS  (yahi 812 ka fix hai)
+
+=====================================================================
+TESTS (sab ROOT '.' se)
+=====================================================================
+  eligibility-815  TOTAL 10 PASS 10 FAIL 0   (naya, 70 packs)
+  practice-smoke-811  slice ship; is pod par run nahi hua (upar likha)
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  pins-810      TOTAL 8  PASS 8  FAIL 0
+  cards-802     TOTAL 8  PASS 8  FAIL 0
+  solutions-806 TOTAL 12 PASS 12 FAIL 0
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  baseline-caps-808 TOTAL 7  PASS 7  FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+
+Zip me tools/ aur tests/ dono hain.
