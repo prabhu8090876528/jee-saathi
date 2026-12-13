@@ -397,7 +397,7 @@ In 10 Bernoulli trials with p = 0.3, what are the mean and the variance of the n
 **Clue:** Multiply each value by its probability and add.
 **Solution:** E(X) = 0(0.2) + 1(0.5) + 2(0.3) = 0 + 0.5 + 0.6 = 1.1, so the answer is 1.1.
 
-**Q2.** subtopic: Variance of a random variable — For the same X, Var(X) is:
+**Q2.** subtopic: Variance of a random variable — X takes 0, 1, 2 with probabilities 0.2, 0.5 and 0.3. Var(X) is:
 
 - A. 0.7
 - B. 1.7

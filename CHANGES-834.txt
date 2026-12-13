@@ -1,0 +1,66 @@
+BATCH 834 — draft ke do defect theek, aur ek naya permanent check.
+
+Base: s833 / 2dcadd37. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN ko haath nahi lagaya. Sirf DRAFT file + test. Ek commit.
+
+=====================================================================
+1. DEFECT — mat-11-15 Q2 apne padosi par tika tha
+=====================================================================
+PEHLE: "For the same X, Var(X) is:" — ye sirf tab samajh aata tha jab Q1 seedha upar ho. Practice me student
+ko question akela mil sakta hai, us waqt "the same X" ka koi matlab nahi tha.
+
+AB: "X takes 0, 1, 2 with probabilities 0.2, 0.5 and 0.3. Var(X) is:"
+Distribution dobara likh di. Options, key (A, index 0), clue aur solution wahi — 0.49. Koi doosra question
+nahi badla.
+
+=====================================================================
+2. DEFECT — distribution check ginti par tha, content par nahi
+=====================================================================
+PEHLE: "har letter 4..9 baar" — 24 questions par sahi, par agla draft 10 ya 40 questions ka hota to ye rule
+content par nahi, ginti par fail hota.
+
+AB: band relative hai — har letter kam se kam 15% aur zyada se zyada 35% questions ka.
+  24 par: 4 se 8.4, yani 4..8. Abhi A6 B6 C6 D6 hai — green.
+  App ka apna distribution 28 / 25 / 24 / 23% hai, isliye 15..35% uske aas-paas ki azaadi deta hai —
+  ye number app ke apne data se nikale hain, hawa me nahi.
+
+BITE-TESTS (dono):
+  (a) 24 answers sab A                    -> FAIL  PASS
+  (b) 10 answers 3/3/2/2                   -> PASS  PASS
+      (purana 4..9 rule is par jhootha fail karta tha — isliye ye test zaroori hai)
+
+=====================================================================
+3. NAYA PERMANENT CHECK — koi stem pichle question par nahi tikega
+=====================================================================
+Check: draft ke kisi bhi stem me aisa reference na ho jo pichle question ke bina bekaar ho. Phrases:
+  "for the same", "the same X", "previous question", "as above", "from Q", "in the previous part",
+  "same data", "same distribution"
+Fail par stem number print hota hai.
+Bite-test: fake stem "For the same X, Var(X) is:" -> FAIL hota hai. PASS.
+
+=====================================================================
+4. ASLI FINDING — live PACKS me 53 stems aise hain
+=====================================================================
+Informational (fail nahi): app ke 1,609 live questions me 53 stems pichle question par tike hain.
+  live stems leaning on a previous question (informational): 53 of 1609
+  e.g. forcelaw, forcelaw, mathsets, relfunc, seqseries
+
+Ye theek karna PACK_PIN ke jawab ke baad hi hoga — pinned content hai. Is batch me sirf ginti record ki.
+
+=====================================================================
+5. TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  draft-832        TOTAL 20 PASS 20 FAIL 0    <- 17 + 3 naye
+  deeper-831       TOTAL 9  PASS 9  FAIL 0
+  render-830       TOTAL 11 PASS 11 FAIL 0
+  content-823      TOTAL 18 PASS 18 FAIL 0
+  answerkey-820    TOTAL 14 PASS 14 FAIL 0
+  print-771        TOTAL 19 PASS 19 FAIL 0
+  pins-810         TOTAL 8  PASS 8  FAIL 0
+
+PACKS abhi bhi 715 sections / 1,144 cards / 1,609 questions.
+
+=====================================================================
+6. STATUS
+=====================================================================
+Draft PACKS me nahi daala, PACK_PIN ka jawab aane tak rukega.

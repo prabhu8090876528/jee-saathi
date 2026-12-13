@@ -107,21 +107,43 @@ for (const L of keyLetters) dist[L] = (dist[L] || 0) + 1;
 console.log('      draft key distribution: A ' + dist.A + ' B ' + dist.B + ' C ' + dist.C + ' D ' + dist.D +
   ' of ' + keyLetters.length);
 
+/* batch 834: the band is relative to the number of questions, not a fixed 4..9 count, so a draft of ten
+   or forty questions is judged on its own shape. 15%..35% per letter; the app itself sits at 28/25/24/23%. */
 function distributionProblems(letters) {
   const c = { A: 0, B: 0, C: 0, D: 0 };
   for (const L of letters) c[L] = (c[L] || 0) + 1;
+  const n = letters.length || 1;
   const bad = [];
-  for (const L of 'ABCD') if (c[L] < 4 || c[L] > 9) bad.push(L + ' appears ' + c[L] + ' times (need 4..9)');
-  const half = letters.length / 2;
-  for (const L of 'ABCD') if (c[L] > half) bad.push(L + ' takes more than half the answers');
+  for (const L of 'ABCD') {
+    const pct = (c[L] / n) * 100;
+    if (pct < 15 || pct > 35) bad.push(L + ' is ' + pct.toFixed(1) + '% (need 15..35%)');
+  }
   return bad;
 }
 check(distributionProblems(keyLetters).length === 0,
-  'the key is spread across A-D (each letter 4 to 9 times)', distributionProblems(keyLetters).join('; '));
+  'the key is spread across A-D (each letter 15..35% of the questions)', distributionProblems(keyLetters).join('; '));
 
-/* the bite-test: a draft whose keys are all A must fail */
+/* bite-tests: all-A must fail; a small draft of 3/3/2/2 must pass (the old 4..9 rule failed it wrongly) */
 check(distributionProblems(Array(24).fill('A')).length > 0,
   'the check bites: twenty-four answers all on A fail');
+check(distributionProblems(['A','A','A','B','B','B','C','C','D','D']).length === 0,
+  'a ten-question draft spread 3/3/2/2 passes — the band is relative, not a fixed count');
+
+/* ---- 4c. no stem may lean on the question before it ---- */
+const LEANING = [/\bfor the same\b/i, /\bthe same X\b/i, /\bprevious question\b/i, /\bas above\b/i,
+  /\bfrom Q\d/i, /\bin the previous part\b/i, /\bsame data\b/i, /\bsame distribution\b/i];
+function leaningStems(stems) {
+  const bad = [];
+  stems.forEach((st, i) => {
+    for (const re of LEANING) if (re.test(st)) { bad.push('Q' + (i + 1) + ': "' + re.source + '"'); break; }
+  });
+  return bad;
+}
+const stems = [...d.matchAll(/^\*\*Q\d+\.\*\* (.+)$/gm)].map(m => m[1]);
+const lean = leaningStems(stems);
+check(lean.length === 0, 'no stem leans on the question before it', lean.join(' | '));
+check(leaningStems(['For the same X, Var(X) is:']).length > 0,
+  'the check bites: a stem that says "For the same X" fails');
 
 /* ---- 5. no placeholder ---- */
 check(!/\b(TODO|TBD|lorem ipsum|placeholder|coming soon|xxx)\b/i.test(d), 'the draft carries no placeholder text');
@@ -150,6 +172,13 @@ const appDist = { A: 0, B: 0, C: 0, D: 0 };
 for (const L of allKeys) if (appDist[L] !== undefined) appDist[L]++;
 console.log('      app key distribution (informational): A ' + appDist.A + ' B ' + appDist.B +
   ' C ' + appDist.C + ' D ' + appDist.D + ' of ' + allKeys.length);
+
+/* informational: how many live stems lean on a previous question */
+const liveStems = [];
+for (const p3 of packs) for (const q of (p3.questions || [])) liveStems.push({ pack: p3.id, stem: String(q[0] || '') });
+const liveLean = liveStems.filter(x => LEANING.some(re => re.test(x.stem)));
+console.log('      live stems leaning on a previous question (informational): ' + liveLean.length +
+  ' of ' + liveStems.length + (liveLean.length ? ' — e.g. ' + liveLean.slice(0, 5).map(x => x.pack).join(', ') : ''));
 
 console.log('      PACKS now: ' + sectionsNow + ' sections, ' + cardsNow + ' cards, ' + qsNow + ' questions');
 check(sectionsNow === 715 && cardsNow === 1144 && qsNow === 1609,
