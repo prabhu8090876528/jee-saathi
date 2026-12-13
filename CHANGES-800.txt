@@ -1,0 +1,97 @@
+BATCH 800 — 799 ke do checks ki precision theek, baseline 325 se 9, aur integrals card 3 ka asli example.
+
+Base: s799b, candidate.html sha256 0083e62e5b6b382b317f45b189964ed4938fe392cda80edf47749d78062953a6
+After:  candidate.html sha256 b584efa36ebc... (poora delivery message me)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+
+=====================================================================
+CHECK A — copy check: BEFORE -> AFTER
+=====================================================================
+BEFORE: "example ka 90% shabd formula me hain" par hi FAIL ho jata tha. Isliye "i³ = −i" for "i² = −1",
+        "n = 2 → C₂H₂" for "C(n)H(2n−2)", "sin A = 1/2 → cos 2A = 1/2" for the double-angle formula —
+        sab jhoothi flag thi. 9 copy flags me se 8 jhoothi.
+
+AFTER:  FAIL sirf tab jab example formula ka hi text ho (normalise karke bilkul barabar). Chhote formula
+        par asli worked use ab pass hota hai.
+
+NATIJA: copy flags 9 -> 0. Sirf integrals card 3 asli dud tha, aur wo bhi theek kar diya (neeche).
+
+=====================================================================
+CHECK B — no-variable: BEFORE -> AFTER
+=====================================================================
+BEFORE: variable nikaalne ka tareeka tootа tha — "v_AB", "V₁", "ΔH", "ω" jaise naam variable nahi gine
+        jate the, aur words ke letters bhi variable ban jate the. Isliye 316 jhoothi flags.
+
+AFTER:  symbol sirf maths naam hai — Greek letter, underscore wala naam (v_AB), subscript wala (V₁), ya
+        akela capital letter (F, W). Ordinary words kabhi symbol nahi. Aur check sirf tab chalta hai jab
+        (a) formula kam se kam teen symbol de, AUR (b) example me koi number na ho — kyunki numbers se
+        substitute karna bhi asli worked use hai ("2 M × 50 mL = 0.5 M × 200 mL" for c₁V₁ = c₂V₂).
+
+NATIJA: no-variable flags 316 -> 9.
+
+=====================================================================
+BASELINE — 325 se 9
+=====================================================================
+Har bachi entry asli gap hai, aur har ek ka reason baseline file me likha hai:
+  units card 6 (Gravitational constant) — example dimensional formula deta hai, F/G/m₁/m₂ me se kuch nahi
+  rotext card 3 (Motion of the centre of mass) — "spring between two blocks: a(centre) unchanged"
+  rotext card 6 (Conservation of angular momentum) — "skater: I halves → ω doubles"
+  fluids card 10 (Terminal velocity) — "grows as r²"
+  atomstr card 10 (Heisenberg uncertainty) — "a tighter position gives a wider momentum"
+  magnetic card 11 (Force between parallel wires) — "same direction attracts"
+  emi card 10 (Transformer current) — numbers ke bina
+  statistics card 14 (Combined mean) — m₁/m₂/n₁/n₂ me se kuch nahi
+  determinants card 14 (Cramer's rule) — D/D₁/D₂ me se kuch nahi
+Ye 9 agle content batch ke liye khule hain; suite inhe recorded maanta hai aur NAYE flags par fail hota hai.
+
+=====================================================================
+INTEGRALS CARD 3 — asli example
+=====================================================================
+BEFORE: formula "∫eˣ dx = eˣ + C", example bhi wahi "∫eˣ dx = eˣ + C" — koi worked use nahi.
+AFTER:  "∫e²ˣ dx = e²ˣ/2 + C, and checking by differentiating gives d/dx(e²ˣ/2) = e²ˣ."
+Ab example formula ka instance hai, uski copy nahi, aur differentiation se check bhi dikhata hai.
+
+=====================================================================
+PROOF — checks 798 ke build par fail hote hain
+=====================================================================
+798 build (s798b) par naye checks: TOTAL 10 PASS 4 FAIL 6
+  FAIL no NEW example repeats its own formula verbatim :: integrals card 3
+  FAIL no card is newly flagged beyond the recorded baseline :: integrals card 3
+  FAIL the constant-pressure work example carries the expansion sign
+  FAIL the mean-speed card gives the mean speed, not the rms
+  FAIL the exponential-integral card no longer repeats its formula
+  FAIL the exponential-integral example carries real numbers
+800 build par: TOTAL 10 PASS 10 FAIL 0.
+
+=====================================================================
+TESTS (sab ROOT '.' se)
+=====================================================================
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  printall-797  TOTAL 15 PASS 15 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  content-759   TOTAL 40 PASS 40 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 209 FAIL 1   (purana motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing)
+
+Zip me tools/ aur tests/ dono hain. Koi content change nahi — sirf ek formula example (integrals card 3)
+badla, baaki sab checks aur baseline.

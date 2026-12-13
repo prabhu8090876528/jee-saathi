@@ -1,6 +1,15 @@
-/* BATCH 798, extended in BATCH 799 — no formula card may ship with an empty Condition, Unit or Example,
-   no combining mark may sit on a whole word, no example may be a verbatim copy of its own formula, and
-   every example must name at least one variable the formula uses.
+/* BATCH 798, extended in BATCH 799, precision fixed in BATCH 800 — no formula card may ship with an
+   empty Condition, Unit or Example; no combining mark may sit on a whole word; no example may repeat its
+   own formula verbatim; and an example that carries no number at all must still name a symbol the formula
+   uses.
+
+   800 me dono naye checks ki precision theek ki:
+     - copy check sirf tab fail karta hai jab example formula ka hi text ho (normalise karke barabar). Ek
+       chhote formula par asli worked use (jaise "i³ = −i" for "i² = −1") ab pass hota hai.
+     - variable check sirf tab chalta hai jab formula kam se kam teen maths naam de AUR example me koi
+       number na ho — kyunki numbers se substitute karna bhi asli worked use hai. Naam me Greek, underscore
+       wale, subscript wale aur single capital letters aate hain (v_AB, V₁, ΔH, i, ω).
+
    node tests/cards-798.test.mjs <ROOT> [PAGE] [TAG] */
 import fs from 'fs';
 import path from 'path';
@@ -29,8 +38,6 @@ const packs = JSON.parse((() => {
 })());
 
 const COMB = /[\u0300-\u036f\u20d0-\u20ff]/;
-/* only lowercase letters count towards "a word": a capital Greek prefix like the delta in Δr⃗ marks one
-   vector quantity, not a word, so Δr⃗ stays legal while speed̄ does not */
 const LETTER = /[a-z\u03b1-\u03c9]/;
 
 /* ---- empty fields ---- */
@@ -75,11 +82,20 @@ for (const p of packs) {
 }
 check(marked.length === 0, 'no combining mark sits on a whole word', marked.slice(0, 6).join(' | '));
 
-/* ---- BATCH 799 A and B ---- */
-const words = s => String(s || '').toLowerCase().replace(/[^a-z0-9\u03b1-\u03c9\u03c0]+/g, ' ').trim().split(/\s+/).filter(Boolean);
-/* a variable worth checking is a capital Latin letter, a Greek letter, or a letter with a subscript;
-   lowercase single letters are skipped because a, t, x, m are also English words and units */
-const VAR = /(?<![A-Za-z])([A-Z][\u2080-\u2089]?|[\u0391-\u03a9\u03b1-\u03c9][\u2080-\u2089]?)(?![A-Za-z])/g;
+const flat = s => String(s || '').toLowerCase()
+  .replace(/[\u2080-\u2089]/g, m => String(m.charCodeAt(0) - 0x2080))
+  .replace(/\s+/g, ' ').trim();
+const hasNumber = s => /[0-9]/.test(flat(s));
+
+/* a symbol is a maths name, not a word: a Greek letter, a letter with an underscore or a subscript, or a
+   single capital Latin letter standing alone. Ordinary words are never symbols. */
+function symbolsOf(s) {
+  const out = new Set();
+  for (const m of String(s || '').matchAll(/[\u0391-\u03c9][A-Za-z0-9\u2080-\u2089]*|[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9]+|[A-Za-z][\u2080-\u2089]+|[A-Z](?![A-Za-z])/g)) {
+    out.add(m[0]);
+  }
+  return out;
+}
 
 const flagged = [];
 for (const p of packs) {
@@ -87,25 +103,25 @@ for (const p of packs) {
     const key = p.id + ':' + (n + 1);
     const formula = String(f[1] || '');
     const example = String(f[4] || '');
-    const a = words(formula), b = words(example);
-    if (a.length && b.length) {
-      const setA = new Set(a);
-      const shared = b.filter(w => setA.has(w)).length;
-      const ratio = shared / b.length;
-      if (a.join(' ') === b.join(' ') || ratio >= 0.9) {
-        flagged.push({ card: key, kind: 'copy', text: p.id + ' card ' + (n + 1) + ' (' + (f[0] || '?') + '): ' + Math.round(ratio * 100) + '% of the formula' });
-      }
+
+    /* A: only an exact repeat of the formula is a copy */
+    if (formula.trim() && flat(formula) === flat(example)) {
+      flagged.push({ card: key, kind: 'copy', text: p.id + ' card ' + (n + 1) + ' (' + (f[0] || '?') + '): the example repeats the formula verbatim' });
     }
-    const fv = new Set(formula.match(VAR) || []);
-    const ev = new Set(example.match(VAR) || []);
-    if (fv.size && ![...fv].some(v => ev.has(v))) {
-      flagged.push({ card: key, kind: 'no-variable', text: p.id + ' card ' + (n + 1) + ' (' + (f[0] || '?') + '): none of [' + [...fv].slice(0, 6).join(' ') + ']' });
+
+    /* B: a numberless example must still name a symbol the formula uses */
+    const fsym = [...symbolsOf(formula)];
+    if (fsym.length >= 3 && !hasNumber(example)) {
+      const esym = symbolsOf(example);
+      const flatEx = flat(example);
+      const hit = fsym.some(s => esym.has(s) || flatEx.includes(flat(s)));
+      if (!hit) {
+        flagged.push({ card: key, kind: 'no-variable', text: p.id + ' card ' + (n + 1) + ' (' + (f[0] || '?') + '): none of [' + fsym.slice(0, 6).join(' ') + ']' });
+      }
     }
   });
 }
 
-/* the cards written before this check existed are recorded, so the suite fails on a NEW regression and
-   never on the recorded ones. The recorded list is for a later content batch. */
 const basePath = path.join(ROOT, 'data', 'cards-798-baseline.json');
 let baseFlags = [];
 if (fs.existsSync(basePath)) baseFlags = JSON.parse(fs.readFileSync(basePath, 'utf8')).flags || [];
@@ -116,28 +132,32 @@ const noVar = flagged.filter(f => f.kind === 'no-variable');
 const baseCopies = baseFlags.filter(f => f.kind === 'copy').length;
 const baseNoVar = baseFlags.filter(f => f.kind === 'no-variable').length;
 
-check(copies.length === baseCopies, 'no NEW example is a verbatim copy of its own formula',
+check(copies.length === baseCopies, 'no NEW example repeats its own formula verbatim',
   fresh.filter(f => f.kind === 'copy').slice(0, 5).map(f => f.text).join(' | '));
-check(noVar.length === baseNoVar, 'no NEW example fails to name a variable from its formula',
+check(noVar.length === baseNoVar, 'no NEW numberless example fails to name a symbol from its formula',
   fresh.filter(f => f.kind === 'no-variable').slice(0, 5).map(f => f.text).join(' | '));
 check(fresh.length === 0, 'no card is newly flagged beyond the recorded baseline',
   fresh.slice(0, 5).map(f => f.text).join(' | '));
-console.log('      recorded before this batch: ' + baseFlags.length
-  + ' (copies ' + baseCopies + ', no-variable ' + baseNoVar + ')');
+console.log('      baseline: ' + baseFlags.length + ' (copies ' + baseCopies + ', no-variable ' + baseNoVar + ')');
+console.log('      live flags: ' + flagged.length + ' (copies ' + copies.length + ', no-variable ' + noVar.length + ')');
 
-/* ---- the cards this batch fixed stay fixed ---- */
+/* ---- the cards fixed in 798, 799 and 800 stay fixed ---- */
 const motion = packs.find(p => p.id === 'motion');
 const avgSpeed = motion.formulas.find(f => /average speed/i.test(String(f[0])));
 check(avgSpeed && !COMB.test(String(avgSpeed[1])), 'the average-speed card carries no stray overline',
   avgSpeed ? String(avgSpeed[1]) : 'card not found');
 
 const ktg = packs.find(p => p.id === 'ktg');
-const work = ktg.formulas[16];
-check(/-\s?506|\u2212\s?506/.test(String(work[4])), 'the constant-pressure work example carries the expansion sign',
-  String(work[4]));
-const meanSpeed = ktg.formulas[18];
-check(/v\(mean\)/.test(String(meanSpeed[4])), 'the mean-speed card gives the mean speed, not the rms',
-  String(meanSpeed[4]));
+check(/-\s?506|\u2212\s?506/.test(String(ktg.formulas[16][4])), 'the constant-pressure work example carries the expansion sign',
+  String(ktg.formulas[16][4]));
+check(/v\(mean\)/.test(String(ktg.formulas[18][4])), 'the mean-speed card gives the mean speed, not the rms',
+  String(ktg.formulas[18][4]));
+
+const integrals = packs.find(p => p.id === 'integrals');
+const expCard = integrals.formulas[2];
+check(flat(expCard[1]) !== flat(expCard[4]), 'the exponential-integral card no longer repeats its formula',
+  String(expCard[4]));
+check(hasNumber(expCard[4]), 'the exponential-integral example carries real numbers', String(expCard[4]));
 
 console.log('      formula cards checked: ' + cards + ' across ' + packs.length + ' packs');
 console.log('\nTOTAL ' + (pass + fail) + '  PASS ' + pass + '  FAIL ' + fail + '  [' + TAG + ']');
