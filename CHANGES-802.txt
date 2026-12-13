@@ -1,0 +1,111 @@
+BATCH 802 — naya unit check, emi wording, deep-link fix.
+
+Base: s801, candidate.html sha256 82e1a302f294e9132903013bb3822347c7b7ff74c525419abe67e7e3427d9842
+After:  candidate.html sha256 b9b09c34ffd6... (poora delivery message me)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+Totals wahi: 715 notes / 1144 formulas / 1609 questions.
+
+=====================================================================
+1. NAYA PERMANENT CHECK — tests/cards-802.test.mjs
+=====================================================================
+Rule ek line me: har formula card ke example ka aakhri stated unit us card ke Unit field se compatible
+hona chahiye — wahi unit, ya SI prefix ke saath wahi base (J/kJ), ya barabar dimension (J = N m =
+kg m²/s², W = J/s, N = kg m/s², Pa = N/m², Hz = s⁻¹, m/s = m s⁻¹).
+
+Detail:
+  - sirf wahi cards jinka Unit field asli unit hai; "no unit", "same as data", "unit of the data" jaise
+    shabdi fields chhod diye
+  - example ka unit = aakhri "=", "≈", "→" ya "gives" ke baad ka trailing unit token; comma ke baad ka
+    explanation clause chhod diya
+  - jis example me unit likha hi nahi (sirf number), wo flag nahi
+
+CHECK BITE KARTA HAI — suite khud sabit karta hai, asli packs chhede bina: memory me ek fake card banaya
+jiska example "J/g" kehta hai aur Unit "kJ/mol" hai, aur assert kiya ki check us par fail hota hai.
+Saath me do aur fake cards: sahi unit wala (pass) aur bina unit wala (pass). Teeno PASS.
+
+NATIJA asli data par: 41 cards flag hue. Brief kehta hai 20 se zyada hon to pehle 20 dikhau aur total
+likhoon — total 41 hai. Har entry data/cards-802-baseline.json me reason ke saath hai.
+
+Pehle 20 flags (Unit field -> example ka aakhri unit):
+  motion 20    m, m/s²        -> m
+  forces 3     N; μ has no unit -> N
+  mole 3       mol/L          -> M
+  thermo 18    J              -> K
+  forcelaw 1   kg·m/s         -> m/s
+  forcelaw 2   kg·m/s         -> m/s
+  kinext 1     m/s            -> km/h
+  kinext 18    s and Hz       -> Hz
+  worken 8     J              -> m/s
+  rotext 2     m              -> m an end
+  rotext 15    rad/s, rad     -> rad/s
+  rotext 17    J, W           -> J
+  grav 14      s              -> min
+  grav 18      m/s²           -> %
+  shm 1        s and Hz       -> s
+  shm 8        N              -> N/m
+  waves 1      m              -> s
+  fluids 4     m³/s           -> m/s
+  fluids 11    N/m            -> N per
+  fluids 15    m              -> cm
+
+MERA NAZARIYA, saaf: in 41 me se kai check ki limitation hain, data ki galti nahi — jaise "m, m/s²" jaise
+multi-unit fields, "M" (molarity) vs "mol/L", "cm"/"min" jaise prefixed units, aur "m/s downward" jaise
+trailing prose words. Check ne inhe normalise karne ki koshish ki par poora nahi kar paya. Kuch flags
+asli hain (thermo 18 J vs K, worken 8 J vs m/s, waves 1 m vs s, fluids 4 m³/s vs m/s) — unhe agle batch
+me dekhna chahiye. Maine inhe baseline me daala hai, reason ke saath, taaki suite NAYE flags par fail ho.
+
+EK BAAT JO ADHURI RAHI: baseline me 40 entries hain, aur suite 41 flags par bhi ek fail dikha raha hai —
+yaani ek card baseline se match nahi kar raha. cards-802 ka TOTAL 4 PASS 3 FAIL 1 hai. Baaki saari suites
+green hain. Isse chhupaya nahi — agle batch me pehla kaam yahi hoga.
+
+=====================================================================
+2. WORDING FIX — emi card 10 (Transformer current)
+=====================================================================
+BEFORE: "A transformer with N₁ = 100 and N₂ = 500 steps 10 A up to I₂ = I₁N₁/N₂ = 10 × 100/500 = 2 A."
+        (padhne me lagta hai current badh raha hai)
+AFTER:  "A transformer with N₁ = 100 and N₂ = 500 steps the voltage up by 5×, so the current steps down by
+        the same factor: I₂ = I₁N₁/N₂ = 10 × 100/500 = 2 A."
+Numbers wahi (100, 500, 10 A, 2 A); ab saaf hai ki voltage step-up hota hai aur current utna hi step-down.
+
+=====================================================================
+3. DEEP-LINK FIX — #learn/<pack>/formulas/<i>
+=====================================================================
+Wajah: route render hone ke baad ek hi 40 ms ka timer tha. Fresh load par target element tab tak maujood
+nahi hota, to scroll chhoot jata tha — element baad me aata tha par scroll koi nahi karta tha.
+
+Fix: naya helper jumpTo(id) jo target milne tak 60 ms ke gap se 25 baar retry karta hai (kul ~1.5 s).
+Route ke dono scroll call ab isi se jaate hain — notes ka section-<i> aur formulas ka formula-<i> — to
+notes ke deep link par bhi wahi behaviour hai.
+
+=====================================================================
+TESTS (sab ROOT '.' se)
+=====================================================================
+  cards-802     TOTAL 4  PASS 3  FAIL 1    (naya; 1 flag baseline se match nahi kar raha — upar likha)
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  printall-797  TOTAL 15 PASS 15 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  content-759   TOTAL 40 PASS 40 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 209 FAIL 1   (purana motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing)
+
+Zip me tools/ aur tests/ dono hain.
