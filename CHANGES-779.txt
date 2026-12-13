@@ -1,0 +1,113 @@
+BATCH 779 — Part A: orgbasic ka scope string theek. Part B: NTA Unit 13 ka naya pack "purif".
+
+Base: s778b, candidate.html sha256 5be52268160db4bdf0cf95a5a2c51d6cce2484d62eabbf4ac484a21454cba6d3
+After:  candidate.html sha256 b8b59f7f21fc... (poora delivery message me)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+
+=====================================================================
+PART A — ORGBASIC KA SCOPE STRING
+=====================================================================
+PEHLE: "...and the three types of organic reactions. NOT covered: stereochemistry and chirality,
+conformational analysis, aromaticity and EAS, reaction mechanisms in detail with energy profiles, and
+the full purification and qualitative analysis procedures."
+AB: "NTA 2026 Unit 14: SOME BASIC PRINCIPLES OF ORGANIC CHEMISTRY. This pack teaches the tetravalence of
+carbon and the shapes of simple molecules; structural representations; the classification of organic
+compounds, including homologous series; IUPAC nomenclature and the trivial names still in use; isomerism,
+both structural and stereoisomerism (geometrical and optical); the fission of covalent bonds, with the
+stability of carbocations and free radicals; nucleophiles and electrophiles, with the inductive,
+electromeric, resonance and hyperconjugation effects; and the four types of organic reaction,
+substitution, addition, elimination and rearrangement. NOT covered here: conformational analysis in
+quantitative form, aromaticity and electrophilic aromatic substitution (those belong to the hydrocarbons
+pack), detailed mechanisms with energy profiles, and purification and characterisation, which now has its
+own pack beside this one."
+Row ke counts nahi hile: che-11-08 ka orgbasic hissa 13/20/27 hi hai.
+
+=====================================================================
+PART B — NAYA PACK "purif"
+=====================================================================
+  id purif · Chemistry · klass 11 · level Extension · code C13 · colour #2f6fa8 · 40 min
+  title: Purification and characterisation of organic compounds
+  subtitle: how an organic compound is purified, what it contains, and how much of each element it has.
+  mapped: che-11-08 ka doosra pack (packs: [orgbasic, purif], mappedBy chapterId). Koi naya chapter
+  row nahi — ledger 75 chapters hi rakhta hai.
+
+Scope string: NTA Unit 13 ka poora text, phir ek line: "Every sub-topic this unit names is taught in
+this pack."
+
+13 SECTIONS, har ek EXACTLY 5 element (script ne assert kiya):
+ 1. Why purify, and what "pure" means
+ 2. Crystallisation
+ 3. Sublimation
+ 4. Simple distillation
+ 5. Fractional distillation
+ 6. Steam distillation
+ 7. Differential extraction
+ 8. Chromatography
+ 9. Detection of nitrogen, sulphur and halogens
+10. Detection of phosphorus
+11. Estimation of carbon and hydrogen
+12. Estimation of nitrogen
+13. Empirical and molecular formula
+
+18 FORMULA CARDS (har ek condition ke saath):
+  Rf; %C; %H; %N (Kjeldahl); %N (Dumas); %Cl; %Br; %I; %S; %P; moles from mass %; empirical formula;
+  molecular formula = EF × n; % recovery; distribution coefficient K; 143.5 g AgCl = 35.5 g Cl;
+  188 g AgBr = 80 g Br aur 235 g AgI = 127 g I; 233 g BaSO4 = 32 g S.
+Arithmetic check: 35.5 + 108 = 143.5; 80 + 108 = 188; 127 + 108 = 235; 137 + 32 + 64 = 233.
+
+27 SAWAAL (original, koi PYQ nahi), spread:
+ 8 purification par (crystallisation, distillation ke teen roop, extraction, Rf arithmetic, recovery)
+ 8 qualitative par (Lassaigne, Prussian blue, PbS, silver halide, phosphorus, excess sodium ka trap)
+ 7 quantitative par (C, H, Dumas, Kjeldahl, Cl, S, aur Dumas vs Kjeldahl ka farq)
+ 4 empirical/molecular formula par (CH2O → C6H12O6, CH2Cl, 1:1.5 ratio rule)
+Answer spread: A 7, B 7, C 7, D 6 (spread-758 yahi check karta hai).
+
+=====================================================================
+LEDGER DIFF — SIRF che-11-08
+=====================================================================
+  packs: [orgbasic] -> [orgbasic, purif]
+  notesSections 13 -> 26, formulaEntries 20 -> 38, questions 27 -> 54 (dono packs ka jod)
+  coverageStatus present (waisa hi)
+  Totals: 654/1063/1459 -> 667/1081/1486, packsTotal 69 -> 70, chaptersWithAPack 52 aur
+  chaptersPartial 23 jaise the. Koi doosra row nahi hila.
+
+Ledger builder me ek visible entry add hui: OVERRIDES me `purif: 'che-11-08'`, kyunki pack ka title
+COVERAGE chapter ke title se match nahi karta aur pack-content me bhi ye pack nahi hai.
+
+=====================================================================
+TESTS (sab ROOT '.' se, zip ke files se)
+=====================================================================
+  content-759   TOTAL 40 PASS 40 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0    (question total literal 1459 -> 1486)
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0    (pack literal 69 -> 70)
+  ledger-593    TOTAL 24 PASS 24 FAIL 0    (packsTotal literal 69 -> 70)
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0    (purif ke answers A par jhuke the — 20 options rotate kiye)
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  cards-701     TOTAL 17 PASS 17 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 209 FAIL 1   (purana motion title; purif ka alias add hua)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing, Physics 13 of 14)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing, clue-1 parity)
+
+Zip me tools/ (3 files) aur tests/ (build-ledger-593, lib-build, server sab) shamil hain.
+
+=====================================================================
+SCREENSHOTS (430 x 900, device scale 2)
+=====================================================================
+  shot-779-lassaigne.png   page 9, "Detection of nitrogen, sulphur and halogens".
+  shot-779-formula.png     page 13, "Empirical and molecular formula" (CH2O -> C6H12O6 numerical).
+
+Look untouched: content only.

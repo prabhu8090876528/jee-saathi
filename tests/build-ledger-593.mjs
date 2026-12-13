@@ -41,7 +41,8 @@ const OVERRIDES = {
   statistics: 'mat-11-14',   /* Statistics — its pack row says mat-11-15-ext, which is Probability */
   waves: 'phy-11-14',        /* Waves — its pack row says phy-11-15-ext, which does not exist */
   probability: 'mat-11-15',  /* Probability — its pack row says mat-11-16-ext, which does not exist */
-  motion: 'phy-11-02'        /* Motion in a straight line — no pack-content chapterId at all */
+  motion: 'phy-11-02',       /* Motion in a straight line — no pack-content chapterId at all */
+  purif: 'che-11-08'         /* Purification and characterisation — batch 779's second pack for this chapter */
 };
 const norm = t => String(t || '').replace(/: extension|: JEE-level set/g, '').trim().toLowerCase().replace(/\s+/g, ' ');
 const titleIndex = {};

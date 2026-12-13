@@ -66,7 +66,8 @@ const packQuestions = PACKS.reduce((a, p) => a + (p.questions || []).length, 0);
 const inLedger = fresh.chapters.reduce((a, c) => a + c.questions, 0);
 const unmapped = (fresh.unmappedPacks || []).reduce((a, p) => a + p.questions, 0);
 check(inLedger + unmapped === packQuestions, `every pack question is accounted for (${inLedger} in the ledger + ${unmapped} unmapped = ${packQuestions} in PACKS)`);
-check(fresh.totals.packsTotal === 69, `all 69 packs are considered (${fresh.totals.packsTotal})`); /* 757 induction, 759 intro3d */
+/* batch 779 added the purif pack: 69 + 1 */
+check(fresh.totals.packsTotal === 70, `all 70 packs are considered (${fresh.totals.packsTotal})`); /* 757 induction, 759 intro3d */
 check(fresh.totals.chaptersWithAPack === 52, `52 chapters now carry a pack (${fresh.totals.chaptersWithAPack})`); /* 759: mat-11-12 */
 const OV = fresh.overrides || {};
 check(OV.shm === 'phy-11-13' && OV.statistics === 'mat-11-14' && OV.waves === 'phy-11-14' && OV.probability === 'mat-11-15' && OV.motion === 'phy-11-02',

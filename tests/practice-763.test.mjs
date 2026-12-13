@@ -125,7 +125,8 @@ const counts = await page.evaluate(() => {
 console.log(`      counts: catalog ${counts.catalog} / baseline ${counts.baseline} (declared ${counts.baselineCount}) / manifest ${counts.manifest} · ${counts.packs} packs · ${counts.chapters} chapters`);
 check(counts.catalog === counts.baseline && counts.baseline === counts.baselineCount && counts.baseline === counts.manifest,
   'the catalog, baseline and manifest all describe the same resource set', `${counts.catalog}/${counts.baseline}/${counts.manifest}`);
-check(counts.packs === 69, 'the catalog pins the 69 shipped packs', String(counts.packs));
+/* batch 779 added the purif pack: 69 + 1 */
+check(counts.packs === 70, 'the catalog pins the 70 shipped packs', String(counts.packs));
 
 check(errors.length === 0, 'no page errors on either path', errors.slice(0, 2).join(' | '));
 

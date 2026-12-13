@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 654,
-  "formulaEntries": 1063,
-  "questions": 1459,
+  "notesSections": 667,
+  "formulaEntries": 1081,
+  "questions": 1486,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -23,14 +23,14 @@
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
   "chaptersPartial": 23,
-  "packsTotal": 69,
-  "packsMappedByOverride": 5,
+  "packsTotal": 70,
+  "packsMappedByOverride": 6,
   "packsMappedByTitle": 41,
   "packsMappedByChapterId": 23,
   "packsUnmapped": 0,
-  "questionsInLedger": 1459,
+  "questionsInLedger": 1486,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1459
+  "questionsInPacks": 1486
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -38,7 +38,8 @@
   "statistics": "mat-11-14",
   "waves": "phy-11-14",
   "probability": "mat-11-15",
-  "motion": "phy-11-02"
+  "motion": "phy-11-02",
+  "purif": "che-11-08"
  },
  "unmappedPacks": [],
  "chapters": [
@@ -1718,9 +1719,17 @@
      "notesSections": 13,
      "formulaEntries": 20,
      "questions": 27
+    },
+    {
+     "id": "purif",
+     "level": "Foundation",
+     "mappedBy": "override",
+     "notesSections": 13,
+     "formulaEntries": 18,
+     "questions": 27
     }
    ],
-   "notesSections": 13,
+   "notesSections": 26,
    "noteSectionTitles": [
     "Tetravalence of carbon and the shapes of simple molecules",
     "Structural representations",
@@ -1734,12 +1743,25 @@
     "Stereoisomerism: geometrical and optical",
     "Stability of carbocations and free radicals",
     "The electromeric effect",
-    "Rearrangement reactions and trivial names"
+    "Rearrangement reactions and trivial names",
+    "Why purify, and what \"pure\" means",
+    "Crystallisation",
+    "Sublimation",
+    "Simple distillation",
+    "Fractional distillation",
+    "Steam distillation",
+    "Differential extraction",
+    "Chromatography",
+    "Detection of nitrogen, sulphur and halogens",
+    "Detection of phosphorus",
+    "Estimation of carbon and hydrogen",
+    "Estimation of nitrogen",
+    "Empirical and molecular formula"
    ],
-   "formulaEntries": 20,
-   "questions": 27,
+   "formulaEntries": 38,
+   "questions": 54,
    "questionsByLevel": {
-    "Foundation": 0,
+    "Foundation": 27,
     "Extension": 27,
     "JEE-level": 0
    },
