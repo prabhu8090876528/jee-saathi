@@ -1,0 +1,80 @@
+BATCH 826 — deploy clear karne ki koshish, aur teen partial chapters ka gap plan.
+
+Base: s825 / e3b4609c. candidate.html d883a125747d... (BADLA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Sirf naya plan file, naya test, .nojekyll, aur CHANGES.
+
+=====================================================================
+0. DEPLOY — asli wajah mili, par fix mere haath me nahi
+=====================================================================
+PEHLE jo pata chala: Pages ke teen deployments "in_progress"/"queued" nahi the — wo ERRORED hain.
+  gh api .../pages/builds ->
+    errored e2b0a7b5   errored e3b4609c   errored cc5fec05   errored 5078d99c   errored d2a3a403
+    error.message: "Page build failed."   duration: 0
+  Pages config: build_type "legacy", source branch smoke-757, path "/", status "errored"
+
+Matlab queue atka nahi tha — har build fail ho raha hai, isliye live purana build (9f963865..., 820 wala)
+de raha hai.
+
+MAINE KYA KIYA: `.nojekyll` add kiya aur push kiya (commit e2b0a7b5), kyunki legacy Pages build Jekyll
+chalata hai aur `.nojekyll` usse rokta hai.
+
+NATIJA: abhi bhi errored — e2b0a7b5 bhi "errored" hai. Matlab `.nojekyll` se ye legacy build theek nahi
+hota. Mere paas Pages settings badalne ka rasta nahi (build_type "legacy" -> "GitHub Actions" karna padega,
+ya Settings > Pages me source badalna padega) — wo owner ka kaam hai.
+
+Aapke liye: GitHub par Settings > Pages kholiye, "Build and deployment" ka Source "Deploy from a branch"
+se "GitHub Actions" par kar dijiye (ya ek workflow add kijiye). Uske baad live sha match karke dekh lijiye:
+expected d883a125747de289541d394e57aa71a3379eabe9c84979a40972d4052b2ed311.
+
+PENDING BUILDS (sab errored): e2b0a7b5, e3b4609c, cc5fec05, 5078d99c, d2a3a403
+NAYA COMMIT is batch ka: neeche push ke baad (plan + test).
+
+=====================================================================
+1. GAP PLAN — PLAN-class11-gaps.md
+=====================================================================
+Class 11 me sirf teen chapters partial hain (baaki 35 present, koi empty nahi), teeno ka partialReason:
+"The pack's own scope note says it is not a complete chapter."
+
+Subtopics sirf app ke apne scope notes se liye — naya syllabus invent nahi kiya.
+
+mat-11-10 Straight Lines (pack straightline) — 12 subtopics, 9 COVERED / 3 MISSING
+  MISSING: general form, normal form, family of lines through an intersection point
+  plan: 2 sections ("The general form and the normal form", "A family of lines through an intersection
+  point"), 4 cards, 8 questions
+
+mat-11-13 Limits and Derivatives (pack limits) — 13 subtopics, 12 COVERED / 1 MISSING
+  MISSING: Graphs of simple functions
+  plan: 1 section ("Reading a limit off a graph"), 3 cards, 6 questions
+
+mat-11-15 Probability (pack probability) — 9 subtopics, 7 COVERED / 2 MISSING
+  MISSING: variance of a random variable, Bernoulli trials with the binomial distribution
+  plan: 2 sections ("Variance of a random variable", "Bernoulli trials and the binomial distribution"),
+  5 cards, 10 questions
+
+TOTAL: 6 missing subtopics, 5 new sections, 12 new cards, 24 new questions — uske baad teeno chapter
+partial se present ho jayenge.
+
+EK BAAT PLAN ME LIKHI HAI: straightline ke scope note me "angle between two lines" aur "distance of a point
+from a line" missing likhe hain, par pack me dono ke sections maujood hain — isliye plan me unhe COVERED
+gina gaya. Scope note ka wo vaakya purana hai, agle content batch me theek hona chahiye.
+
+=====================================================================
+2. TEST — tests/plan-826.test.mjs
+=====================================================================
+Static. 17 checks: plan file maujood, teeno chapter ids, har chapter me >= 3 subtopics, har subtopic par
+COVERED/MISSING, har COVERED row ka section title us pack me maujood ho, har subtopic pack ke scope note se
+traceable ho, totals row, aur "no content edited" line.
+  TOTAL 17 PASS 17 FAIL 0
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  plan-826         TOTAL 17 PASS 17 FAIL 0    <- GREEN
+  content-823      TOTAL 16 PASS 16 FAIL 0
+  answerkey-820    TOTAL 14 PASS 14 FAIL 0
+  print-771        TOTAL 19 PASS 19 FAIL 0
+  printall-818     TOTAL 12 PASS 12 FAIL 0
+  printall-797     TOTAL 15 PASS 15 FAIL 0
+  pins-810         TOTAL 8  PASS 8  FAIL 0
+  cards-802        TOTAL 8  PASS 8  FAIL 0
+  eligibility-815  TOTAL 10 PASS 10 FAIL 0
