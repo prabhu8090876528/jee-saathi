@@ -103,45 +103,45 @@ Why does every point of intersection of the two starting lines satisfy the famil
 
 **Q2.** subtopic: General form — The slope of the line 2x − 3y + 6 = 0 is:
 
-- A. 2/3
-- B. −2/3
+- A. −2/3
+- B. 2/3
 - C. 3/2
 - D. −3/2
 
-**Key:** A (index 0)
+**Key:** B (index 1)
 **Clue:** From Ax + By + C = 0 the slope is −A/B.
 **Solution:** With A = 2 and B = −3, the slope is −A/B = −2/(−3) = 2/3, so the answer is 2/3.
 
 **Q3.** subtopic: Normal form — The normal form of x + y = 2 has p equal to:
 
-- A. √2
-- B. 2
-- C. 1
+- A. 2
+- B. 1
+- C. √2
 - D. 2√2
 
-**Key:** A (index 0)
+**Key:** C (index 2)
 **Clue:** Divide by √(1² + 1²) = √2.
 **Solution:** Dividing x + y = 2 by √2 gives x/√2 + y/√2 = 2/√2, so p = 2/√2 = √2, and the answer is √2.
 
 **Q4.** subtopic: General form — The x-intercept of 5x + 2y = 10 is:
 
-- A. 2
-- B. 5
-- C. 10
-- D. 2.5
+- A. 5
+- B. 10
+- C. 2.5
+- D. 2
 
-**Key:** A (index 0)
+**Key:** D (index 3)
 **Clue:** Put y = 0 and solve for x.
 **Solution:** Setting y = 0 in 5x + 2y = 10 gives 5x = 10, so x = 2, and the x-intercept is 2.
 
 **Q5.** subtopic: Family of lines — For the family (x + y − 3) + λ(2x − y) = 0, the member through (1, 1) has λ equal to:
 
-- A. 1
-- B. −1
+- A. −1
+- B. 1
 - C. 2
 - D. 0
 
-**Key:** A (index 0)
+**Key:** B (index 1)
 **Clue:** Substitute (1, 1) into the family equation.
 **Solution:** Substituting x = 1, y = 1 gives (1 + 1 − 3) + λ(2 − 1) = −1 + λ. Setting this to zero gives
 λ = 1, so the answer is 1.
@@ -159,24 +159,24 @@ Why does every point of intersection of the two starting lines satisfy the famil
 
 **Q7.** subtopic: General form — The lines 2x + 3y = 5 and 4x + 6y = 7 are:
 
-- A. parallel
-- B. perpendicular
-- C. coincident
+- A. perpendicular
+- B. coincident
+- C. parallel
 - D. intersecting at exactly one point
 
-**Key:** A (index 0)
+**Key:** C (index 2)
 **Clue:** Compare the ratio A₁/A₂ with B₁/B₂ and then with C₁/C₂.
 **Solution:** Here 2/4 = 3/6 = 1/2 but 5/7 ≠ 1/2. Equal ratios for A and B with an unequal ratio for C is the
 condition for parallel lines, so the answer is parallel.
 
 **Q8.** subtopic: Normal form — In the normal form of 3x + 4y = 10, the value of p is:
 
-- A. 2
-- B. 10
-- C. 5
-- D. 2.5
+- A. 10
+- B. 5
+- C. 2.5
+- D. 2
 
-**Key:** A (index 0)
+**Key:** D (index 3)
 **Clue:** Divide through by √(A² + B²) = 5.
 **Solution:** Dividing 3x + 4y = 10 by 5 gives (3/5)x + (4/5)y = 2, so p = 2 and the answer is 2.
 
@@ -230,12 +230,12 @@ A graph jumps from a height of 0 to a height of 1 at x = 1. What is the limit th
 
 **Q1.** subtopic: Graphs of simple functions — A curve approaches a height of 3 from both sides at x = 2, and the graph has a solid dot at (2, 5). The limit as x tends to 2 is:
 
-- A. 3
-- B. 5
-- C. does not exist
+- A. 5
+- B. does not exist
+- C. 3
 - D. 0
 
-**Key:** A (index 0)
+**Key:** C (index 2)
 **Clue:** The limit reads the approach, not the dot.
 **Solution:** From the left the height approaches 3 and from the right it also approaches 3, so both one-sided
 limits agree and the limit is 3. The dot at (2, 5) gives f(2) = 5, which is a different question. The answer
@@ -255,48 +255,48 @@ number, and these two differ, so the limit does not exist. The answer is does no
 
 **Q3.** subtopic: Graphs of simple functions — The graph of y = 2x + 1 is a straight line. The limit as x tends to 1 is:
 
-- A. 3
-- B. 1
+- A. 1
+- B. 3
 - C. 2
 - D. 5
 
-**Key:** A (index 0)
+**Key:** B (index 1)
 **Clue:** Read the height of the line at x = 1.
 **Solution:** On the line y = 2x + 1 the height at x = 1 is 2(1) + 1 = 3. The line is continuous, so the
 approach from either side settles at the same height, and the limit is 3.
 
 **Q4.** subtopic: Graphs of simple functions — A curve has a hole at x = 2 where the height would be 4, and f(2) is not defined. The limit as x tends to 2 is:
 
-- A. 4
-- B. 0
-- C. does not exist
-- D. 2
+- A. 0
+- B. does not exist
+- C. 2
+- D. 4
 
-**Key:** A (index 0)
+**Key:** D (index 3)
 **Clue:** A hole does not stop the curve approaching its height.
 **Solution:** From both sides the curve comes down to a height of 4, so both one-sided limits equal 4 and the
 limit is 4. The missing point means f(2) does not exist, but that does not affect the limit. The answer is 4.
 
 **Q5.** subtopic: Graphs of simple functions — A graph is flat at height 5 on both sides of x = 1, and f(1) = 0. The limit as x tends to 1 is:
 
-- A. 5
-- B. 0
-- C. does not exist
+- A. 0
+- B. does not exist
+- C. 5
 - D. 1
 
-**Key:** A (index 0)
+**Key:** C (index 2)
 **Clue:** Read the height the curve approaches, not the isolated value.
 **Solution:** Both the left and the right approach settle at a height of 5, so the limit is 5. The value
 f(1) = 0 is a single point and does not change the approach. The answer is 5.
 
 **Q6.** subtopic: Graphs of simple functions — As x grows without bound, a curve settles down towards a height of 0. The limit as x tends to infinity is:
 
-- A. 0
-- B. infinity
+- A. infinity
+- B. 0
 - C. 1
 - D. does not exist
 
-**Key:** A (index 0)
+**Key:** B (index 1)
 **Clue:** The question asks where the curve settles, not how far x goes.
 **Solution:** The curve approaches a height of 0 as x grows, and it stays close to 0 from then on, so the limit
 is 0. It is x that grows without bound, not the height of the curve. The answer is 0.
@@ -399,36 +399,36 @@ In 10 Bernoulli trials with p = 0.3, what are the mean and the variance of the n
 
 **Q2.** subtopic: Variance of a random variable — For the same X, Var(X) is:
 
-- A. 0.49
-- B. 0.7
-- C. 1.7
-- D. 1.21
+- A. 0.7
+- B. 1.7
+- C. 1.21
+- D. 0.49
 
-**Key:** A (index 0)
+**Key:** D (index 3)
 **Clue:** Var(X) = E(X²) − (E(X))².
 **Solution:** E(X²) = 0(0.2) + 1(0.5) + 4(0.3) = 1.7 and E(X) = 1.1, so
 Var(X) = 1.7 − 1.21 = 0.49. The answer is 0.49.
 
 **Q3.** subtopic: Variance of a random variable — X takes 1 and 2 with probabilities 0.4 and 0.6. Var(X) is:
 
-- A. 0.24
-- B. 0.48
-- C. 2.8
+- A. 0.48
+- B. 2.8
+- C. 0.24
 - D. 1.6
 
-**Key:** A (index 0)
+**Key:** C (index 2)
 **Clue:** Find E(X) first, then E(X²).
 **Solution:** E(X) = 1(0.4) + 2(0.6) = 1.6 and E(X²) = 1(0.4) + 4(0.6) = 2.8, so
 Var(X) = 2.8 − 2.56 = 0.24. The answer is 0.24.
 
 **Q4.** subtopic: Variance of a random variable — A random variable has variance 0.25. Its standard deviation is:
 
-- A. 0.5
-- B. 0.25
+- A. 0.25
+- B. 0.5
 - C. 0.0625
 - D. 5
 
-**Key:** A (index 0)
+**Key:** B (index 1)
 **Clue:** The standard deviation is the square root of the variance.
 **Solution:** σ = √0.25 = 0.5, so the answer is 0.5.
 
@@ -446,35 +446,35 @@ Var(X) = 0.7 − 0.49 = 0.21. The answer is 0.21.
 
 **Q6.** subtopic: Variance of a random variable — If Var(X) = 4, then Var(2X) is:
 
-- A. 16
-- B. 8
-- C. 4
-- D. 2
+- A. 8
+- B. 4
+- C. 2
+- D. 16
 
-**Key:** A (index 0)
+**Key:** D (index 3)
 **Clue:** Var(aX) = a² Var(X).
 **Solution:** Scaling by 2 multiplies the variance by 2² = 4, so Var(2X) = 4 × 4 = 16. The answer is 16.
 
 **Q7.** subtopic: Bernoulli trials with the binomial distribution — A coin lands heads with probability 0.4 and is tossed 5 times. The probability of exactly 2 heads is:
 
-- A. 0.3456
-- B. 0.2304
-- C. 0.16
+- A. 0.2304
+- B. 0.16
+- C. 0.3456
 - D. 0.6
 
-**Key:** A (index 0)
+**Key:** C (index 2)
 **Clue:** C(5, 2) × (0.4)² × (0.6)³.
 **Solution:** C(5, 2) = 10, (0.4)² = 0.16 and (0.6)³ = 0.216, so the probability is
 10 × 0.16 × 0.216 = 0.3456. The answer is 0.3456.
 
 **Q8.** subtopic: Bernoulli trials with the binomial distribution — A fair coin is tossed 4 times. The probability of exactly 2 heads is:
 
-- A. 0.375
-- B. 0.25
+- A. 0.25
+- B. 0.375
 - C. 0.5
 - D. 0.625
 
-**Key:** A (index 0)
+**Key:** B (index 1)
 **Clue:** C(4, 2) × (0.5)² × (0.5)².
 **Solution:** C(4, 2) = 6 and (0.5)⁴ = 0.0625, so the probability is 6 × 0.0625 = 0.375. The answer is 0.375.
 
@@ -491,12 +491,12 @@ Var(X) = 0.7 − 0.49 = 0.21. The answer is 0.21.
 
 **Q10.** subtopic: Bernoulli trials with the binomial distribution — In 10 Bernoulli trials with p = 0.3, the variance of the number of successes is:
 
-- A. 2.1
-- B. 3
-- C. 0.21
-- D. 7
+- A. 3
+- B. 0.21
+- C. 7
+- D. 2.1
 
-**Key:** A (index 0)
+**Key:** D (index 3)
 **Clue:** The variance of a binomial count is npq with q = 1 − p.
 **Solution:** q = 1 − 0.3 = 0.7, so the variance is npq = 10 × 0.3 × 0.7 = 2.1. The answer is 2.1.
 

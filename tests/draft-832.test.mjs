@@ -100,6 +100,29 @@ qBlocks.forEach((b, i) => {
 check(numericBad.length === 0, 'every numeric question states its keyed answer in the solution',
   numericBad.slice(0, 4).join(' | '));
 
+/* ---- 4b. key distribution: every letter 4..9 times, none over half ---- */
+const keyLetters = [...d.matchAll(/\*\*Key:\*\*\s*([A-D])/g)].map(m => m[1]);
+const dist = { A: 0, B: 0, C: 0, D: 0 };
+for (const L of keyLetters) dist[L] = (dist[L] || 0) + 1;
+console.log('      draft key distribution: A ' + dist.A + ' B ' + dist.B + ' C ' + dist.C + ' D ' + dist.D +
+  ' of ' + keyLetters.length);
+
+function distributionProblems(letters) {
+  const c = { A: 0, B: 0, C: 0, D: 0 };
+  for (const L of letters) c[L] = (c[L] || 0) + 1;
+  const bad = [];
+  for (const L of 'ABCD') if (c[L] < 4 || c[L] > 9) bad.push(L + ' appears ' + c[L] + ' times (need 4..9)');
+  const half = letters.length / 2;
+  for (const L of 'ABCD') if (c[L] > half) bad.push(L + ' takes more than half the answers');
+  return bad;
+}
+check(distributionProblems(keyLetters).length === 0,
+  'the key is spread across A-D (each letter 4 to 9 times)', distributionProblems(keyLetters).join('; '));
+
+/* the bite-test: a draft whose keys are all A must fail */
+check(distributionProblems(Array(24).fill('A')).length > 0,
+  'the check bites: twenty-four answers all on A fail');
+
 /* ---- 5. no placeholder ---- */
 check(!/\b(TODO|TBD|lorem ipsum|placeholder|coming soon|xxx)\b/i.test(d), 'the draft carries no placeholder text');
 
@@ -120,6 +143,14 @@ const packs = JSON.parse(packsJson);
 const sectionsNow = packs.reduce((a, p) => a + (p.sections || []).length, 0);
 const cardsNow = packs.reduce((a, p) => a + (p.formulas || []).length, 0);
 const qsNow = packs.reduce((a, p) => a + (p.questions || []).length, 0);
+/* informational: the app's own distribution, for the record */
+const allKeys = [];
+for (const p2 of packs) for (const q of (p2.questions || [])) allKeys.push('ABCD'[q[2]] || '?');
+const appDist = { A: 0, B: 0, C: 0, D: 0 };
+for (const L of allKeys) if (appDist[L] !== undefined) appDist[L]++;
+console.log('      app key distribution (informational): A ' + appDist.A + ' B ' + appDist.B +
+  ' C ' + appDist.C + ' D ' + appDist.D + ' of ' + allKeys.length);
+
 console.log('      PACKS now: ' + sectionsNow + ' sections, ' + cardsNow + ' cards, ' + qsNow + ' questions');
 check(sectionsNow === 715 && cardsNow === 1144 && qsNow === 1609,
   'PACKS is untouched (715 / 1144 / 1609)', sectionsNow + ' / ' + cardsNow + ' / ' + qsNow);

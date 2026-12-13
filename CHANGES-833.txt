@@ -1,0 +1,52 @@
+BATCH 833 — draft ke 24 answers A se A-D me faile. Content ka matlab nahi badla.
+
+Base: s832 / 2bf8553e. candidate.html fb30ddaf4c65... (BADLA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Sirf DRAFT file + test. Ek commit.
+
+=====================================================================
+PROBLEM — aap sahi the
+=====================================================================
+DRAFT-class11-newcontent.md me key distribution thi: A = 24, B = 0, C = 0, D = 0. Har sahi jawab pehla
+option. Student "hamesha A" seekh leta. App ka apna distribution healthy hai:
+  A 455 / B 407 / C 383 / D 364 of 1,609 (28 / 25 / 24 / 23%).
+
+=====================================================================
+FIX — options shuffle
+=====================================================================
+Har question me:
+  - sahi jawab ka TEXT wahi, sirf position badli
+  - galat options ka text bhi wahi
+  - key index update
+  - solution me koi option-letter likha hi nahi tha (sirf value), isliye wahan kuch badalna nahi pada —
+    ye jaan-boojh kar aisa rakha gaya hai, taaki shuffle se solution kabhi na toote
+  - numbers, working, matlab bilkul wahi
+
+NAYI DISTRIBUTION: A 6, B 6, C 6, D 6 (24) — plan ka 6/6/6/6 balance, aur har letter 4..9 ke andar.
+
+Pattern jaan-boojh kar cycle nahi rakha (A,B,C,D,A,B,C,D nahi) — A B C D B A C D C A B D C B A D C B A D C B A D C,
+taaki koi "har chautha option" pattern bhi na bane.
+
+=====================================================================
+TEST — tests/draft-832.test.mjs (17/17)
+=====================================================================
+Naye checks:
+  1. key distribution: har letter 4..9 baar, aur koi letter aadhe se zyada nahi
+  2. bite-test: ek fake draft jisme saare 24 keys A hain — FAIL hota hai
+  3. informational (fail nahi): app ke apne 1,609 questions ka distribution print hota hai
+       app key distribution (informational): A 455 B 407 C 383 D 364 of 1609
+
+Baki purane checks waise hi: 4 options, valid key, clue, solution, duplicate option VALUE nahi, counts
+5/12/24, PACKS byte-identical (715/1144/1609).
+
+  TOTAL 17 PASS 17 FAIL 0
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  draft-832        TOTAL 17 PASS 17 FAIL 0    <- GREEN
+  deeper-831       TOTAL 9  PASS 9  FAIL 0
+  render-830       TOTAL 11 PASS 11 FAIL 0
+  content-823      TOTAL 18 PASS 18 FAIL 0
+  answerkey-820    TOTAL 14 PASS 14 FAIL 0
+  print-771        TOTAL 19 PASS 19 FAIL 0
+  pins-810         TOTAL 8  PASS 8  FAIL 0
