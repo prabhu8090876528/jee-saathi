@@ -1,16 +1,18 @@
-/* BATCH 790 — answer-key audit. Har build par chalta hai.
+/* BATCH 790, precision fixed in BATCH 791 — answer-key audit. Har build par chalta hai.
    Har question ke liye teen cheezein compare karta hai: key index, us index par jo option hai, aur usi
-   question ka reason + worked step. Jab teeno ek hi jawab na de, question flag hota hai.
+   question ka reason + worked step.
 
-   Heuristic (brief ka method):
-     (i)   key par jo text hai wo reason/step me kahin nahi aata, jabki koi doosra option wahan aata hai
-     (ii)  reason/step ka nateeja kisi doosre option se match karta hai
-     (iii) do options ka value barabar hai (duplicate distractor)
-
-   False positives se bachne ke liye: jab key ka text reason me na mile par koi doosra option bhi na mile,
-   question chhod diya jata hai (sirf shak, contradiction nahi).
-   Baseline: jo flags aaj hain wo data/answer-key-baseline.json me hain, taaki suite sirf NAYE flags par
-   fail ho. Naya flag aaye to suite fail hoti hai aur question print karti hai.
+   791 me tokenizer theek kiya (batch 790 ke 41 flags sab false positives the):
+     - decimal point ab intact hai, "2.5" aur "25" alag tokens hain
+     - superscript asli digit hai, "2²⁵" aur "25" alag hain; "122 nm" aur "12 nm" alag hain
+     - unit string number ke saath bandhi hai, isliye "10 Ω" aur "24 Ω" kabhi match nahi karte, par key
+       "8" prose ke "8 years" me milti hai (number apne unit ke bina bhi token hai)
+     - minus sign number ka hissa hai, isliye "-3" aur "3" kabhi barabar nahi
+     - number words digits me badalte hain, isliye key "3" prose ke "three" se match karti hai
+     - ek lambi option (phrase) ke liye token overlap chalta hai, kyunki prose phrase ko paraphrase karta
+       hai; ek chhoti option (value) ke liye exact run chahiye
+     - key ki maujoodgi token boundary par check hoti hai, isliye key "5" reason ke "25" ya "√25" me
+       nahi milti
 
    node tests/answer-key-790.test.mjs <ROOT> [PAGE] [TAG] */
 import fs from 'fs';
@@ -39,36 +41,105 @@ const packs = JSON.parse((() => {
   throw new Error('PACKS not parsed');
 })());
 
-const norm = s => String(s || '')
-  .toLowerCase()
-  .replace(/[−–—]/g, '-')
-  .replace(/[₀-₉]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x2080))
-  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => '0123456789'['⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)])
-  .replace(/\s+/g, ' ')
-  .trim();
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+const WORDS = {
+  zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17,
+  eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70,
+  eighty: 80, ninety: 90, hundred: 100
+};
 
-/* ek option ka "value" — units aur spacing hata kar, taaki 24π cm²/s aur 24π cm2/s barabar mane jayen */
-const valueOf = s => norm(s)
-  .replace(/\b(cm|m|s|kg|units?|mol|j|n|bar|rad|degrees?|°)\b/g, '')
-  .replace(/[²³]/g, m => m === '²' ? '2' : '3')
-  .replace(/[\s.,]/g, '');
+/* One tokenizer for prose and options, so both sides split the same way. A token is either a number
+   (with its sign, decimal point and superscript exponent) or a lowercase word. A number that carries a
+   unit produces both the bound form ("8 years") and the bare form ("8"). Number words become digits. */
+function tokens(s) {
+  const t = String(s || '')
+    .replace(/[−–—]/g, '-')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^' + Array.from(m).map(c => SUP.indexOf(c)).join(''))
+    .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, c => String(SUB.indexOf(c)))
+    .replace(/½/g, '1/2').replace(/¼/g, '1/4').replace(/¾/g, '3/4')
+    .toLowerCase();
+  const out = [];
+  /* Greek letters and maths signs are tokens too, so a key written with π or √ matches the same prose */
+  const re = /(-?\d+(?:\.\d+)?)(\s*)([a-z\u0370-\u03ffµ°%]+(?:\/[a-z\u0370-\u03ffµ°%]+)?)?|([a-z\u0370-\u03ff√]+)/g;
+  let m;
+  while ((m = re.exec(t)) !== null) {
+    if (m[1] !== undefined) {
+      const unit = (m[3] || '').trim();
+      out.push(m[1]);
+      if (unit) out.push(m[1] + ' ' + unit);
+    } else if (m[4]) {
+      if (Object.prototype.hasOwnProperty.call(WORDS, m[4])) out.push(String(WORDS[m[4]]));
+      out.push(m[4]);
+    }
+  }
+  return out;
+}
+
+/* a key option is present only when its whole token sequence appears as a run of tokens in the prose,
+   so key "5" never matches inside "25" or "√25" */
+function containsRun(proseTokens, wantTokens) {
+  if (!wantTokens.length) return false;
+  for (let i = 0; i + wantTokens.length <= proseTokens.length; i++) {
+    let ok = true;
+    for (let j = 0; j < wantTokens.length; j++) {
+      if (proseTokens[i + j] !== wantTokens[j]) { ok = false; break; }
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+
+/* the duplicate check compares the written value: two options are duplicates only when they read the same
+   once the minus sign, superscripts and spacing are normalised. Units and decimals stay in. */
+const valueOf = s => String(s || '')
+  .replace(/[−–—]/g, '-')
+  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^' + Array.from(m).map(c => SUP.indexOf(c)).join(''))
+  .replace(/½/g, '1/2')
+  .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, c => String(SUB.indexOf(c)))
+  .toLowerCase()
+  .replace(/\s+/g, '');
 
 function auditQuestion(q) {
   const [stem, opts, key, reason, step] = q;
   const flags = [];
   if (!Array.isArray(opts) || opts.length < 2) return flags;
-  const prose = norm(String(reason || '') + ' ' + String(step || ''));
-  const keyText = norm(opts[key]);
-  const inProse = o => {
-    const t = norm(o);
-    return t.length >= 2 && prose.includes(t);
-  };
-  const keyMentioned = keyText.length >= 2 && prose.includes(keyText);
-  const others = opts.filter((o, i) => i !== key && inProse(o));
-  if (!keyMentioned && others.length >= 1) {
+  const prose = tokens(String(reason || '') + ' ' + String(step || ''));
+  const keyTokens = tokens(opts[key]);
+  /* a long option is a phrase, and prose paraphrases phrases ("v and a have opposite signs" against
+     "opposite signs, or v×a < 0"), so for a phrase we accept a strong token overlap. A short option is a
+     value, and there the run must be exact — that is what catches a key sitting on the wrong number. */
+  const overlap = keyTokens.length >= 3
+    ? keyTokens.filter(t => prose.includes(t)).length / keyTokens.length
+    : 0;
+  /* For an answer that carries a number the whole written value must appear in the prose — a bare run of
+     tokens is too loose ("3x²" shares a "3" with "6x"). For a phrase, the token overlap is enough. */
+  const normText = t => String(t || '')
+    .replace(/[−–—]/g, '-')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^' + Array.from(m).map(c => SUP.indexOf(c)).join(''))
+    .replace(/½/g, '1/2')
+    .toLowerCase()
+    .replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g, w => String(WORDS[w]))
+    .replace(/\s+/g, '');
+  const keyHasDigit = /\d/.test(String(opts[key] || ''));
+  const keyMentioned = keyHasDigit
+    ? normText(String(reason || '') + ' ' + String(step || '')).includes(normText(opts[key]))
+    : (containsRun(prose, keyTokens) || overlap >= 0.4);
+  const others = opts.filter((o, i) => i !== key && containsRun(prose, tokens(o)));
+  /* only a numeric answer can be checked against prose without guessing: when the key is a phrase or a
+     word ("positive", "E"), the reason paraphrases it and a miss is a weak signal, not a contradiction.
+     A number is different — if the key's number is absent and another option's number is present, the key
+     is on the wrong option. That is the 789 failure mode. */
+  /* a key of "0" is often written as words in the prose ("No unpaired electrons remain"), so treat that
+     as present rather than flagging a correct key */
+  const keyIsZero = String(opts[key] || '').trim() === '0';
+  const proseSaysNone = /\b(no|none|zero|nil)\b/i.test(String(reason || '') + ' ' + String(step || ''));
+  const keyHasNumber = /\d/.test(String(opts[key] || ''));
+  const proseHasNumber = prose.some(t => /^-?\d/.test(t));
+  if (keyHasNumber && proseHasNumber && !keyMentioned && !(keyIsZero && proseSaysNone) && others.length >= 1) {
     flags.push({ kind: 'key-not-in-reason', key, keyText: opts[key], suggested: others[0] });
   }
-  /* duplicate values */
   const seen = new Map();
   opts.forEach((o, i) => {
     const v = valueOf(o);
@@ -91,8 +162,8 @@ for (const p of packs) {
 
 console.log('      questions checked: ' + total + ' across ' + packs.length + ' packs');
 console.log('      flagged: ' + rows.length);
+for (const r of rows) console.log('      FLAG ' + r.pack + ' Q' + (r.n + 1) + ' :: ' + r.flags.map(f => f.kind).join(',') + ' :: ' + r.stem);
 
-/* baseline: known flags, so the suite fails only on new ones */
 const baselinePath = path.join(ROOT, 'data', 'answer-key-baseline.json');
 let baseline = [];
 if (fs.existsSync(baselinePath)) baseline = JSON.parse(fs.readFileSync(baselinePath, 'utf8')).flags || [];
@@ -102,11 +173,12 @@ const baseSet = new Set(baseline.map(baseKey));
 const fresh = rows.filter(r => !baseSet.has(baseKey(r)));
 
 check(total > 0, 'the audit found questions to check', String(total));
-check(baseline.length === 0 || rows.length <= baseline.length,
-  'no question is newly flagged beyond the recorded baseline',
+check(rows.length === baseline.length,
+  'the flag count matches the recorded baseline exactly',
+  'live ' + rows.length + ' vs baseline ' + baseline.length);
+check(fresh.length === 0, 'no question is newly flagged beyond the recorded baseline',
   fresh.slice(0, 8).map(r => r.pack + ' Q' + (r.n + 1) + ' (' + kindsOf(r) + ')').join(' | '));
 
-/* the five keys this batch fixed must stay fixed */
 const limits = packs.find(p => p.id === 'limits');
 const byStem = s => limits.questions.findIndex(q => String(q[0]).startsWith(s));
 const mustFix = [

@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 694,
-  "formulaEntries": 1115,
-  "questions": 1547,
+  "notesSections": 700,
+  "formulaEntries": 1123,
+  "questions": 1561,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -28,9 +28,9 @@
   "packsMappedByTitle": 42,
   "packsMappedByChapterId": 22,
   "packsUnmapped": 0,
-  "questionsInLedger": 1547,
+  "questionsInLedger": 1561,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1547
+  "questionsInPacks": 1561
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -2718,12 +2718,12 @@
      "id": "straightline",
      "level": "Extension",
      "mappedBy": "title",
-     "notesSections": 9,
-     "formulaEntries": 16,
-     "questions": 21
+     "notesSections": 15,
+     "formulaEntries": 24,
+     "questions": 35
     }
    ],
-   "notesSections": 9,
+   "notesSections": 15,
    "noteSectionTitles": [
     "Slope of a line",
     "Forms of the equation of a line",
@@ -2733,13 +2733,19 @@
     "Distance of a point from a line",
     "Distance between parallel lines",
     "Lines through the origin and the axes",
-    "Choosing the right form"
+    "Choosing the right form",
+    "The Cartesian plane and distance",
+    "Section formula",
+    "Slope and forms of a line",
+    "Intersection of two lines",
+    "Locus and its equation",
+    "Centroid, orthocentre and circumcentre"
    ],
-   "formulaEntries": 16,
-   "questions": 21,
+   "formulaEntries": 24,
+   "questions": 35,
    "questionsByLevel": {
     "Foundation": 0,
-    "Extension": 21,
+    "Extension": 35,
     "JEE-level": 0
    },
    "pyqRecords": 13,
@@ -2753,7 +2759,7 @@
    "pyqStatus": "present",
    "coverageStatus": "partial",
    "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Cartesian system of rectangular coordinates in a plane; distance formula; sections formula; locus and its equation; intersection of lines; conditions for concurrence of three lines; co-ordinate of the centroid; orthocentre and circumcentre of a triangle; its radius and centre."
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: the family of lines through the point of intersection of two lines, the angle between two lines, the distance of a point from a line, and the general and normal forms."
   },
   {
    "chapterId": "mat-11-11",
