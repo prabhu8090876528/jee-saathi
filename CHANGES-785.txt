@@ -1,0 +1,100 @@
+BATCH 785 — mat-11-03 Trigonometric Functions: inverse functions gap band.
+
+Base: s784b, candidate.html sha256 98caecddf9a9195fa7faff535af0280feb8d7192c0dd3c7244358ef718771d8b
+After:  candidate.html sha256 098443ffb7fd... (poora delivery message me)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+
+=====================================================================
+LEDGER DIFF — SIRF mat-11-03
+=====================================================================
+  trigfunc:       9/16/21 -> 12/19/27
+  chapter row:    14/22/27 -> 17/25/33
+  coverageStatus  partial -> present, partialReason aur coverageNote clear
+  Totals: 681/1095/1514 -> 684/1098/1520, chaptersPartial 19 -> 18. packsTotal 70 aur chapters 75 waisa hi.
+  Koi doosra row nahi hila.
+
+=====================================================================
+TEEN NAYE SECTIONS (page 10-12, har ek exactly 5 element)
+=====================================================================
+10. Inverse trigonometric functions and their principal values — sin⁻¹x ka matlab wahi angle jiska sine x
+    hai, par function tabhi hai jab sine ko one-one piece par restrict karein; principal ranges
+    sin⁻¹ ∈ [−π/2, π/2], cos⁻¹ ∈ [0, π], tan⁻¹ ∈ (−π/2, π/2); input sin⁻¹/cos⁻¹ ke liye [−1, 1].
+    Worked: sin⁻¹(1/2) = π/6, 5π/6 nahi (range ke bahar).
+11. The properties of the inverse functions — sin⁻¹(−x) = −sin⁻¹x, cos⁻¹(−x) = π − cos⁻¹x,
+    tan⁻¹(−x) = −tan⁻¹x; sin⁻¹x + cos⁻¹x = π/2 aur tan⁻¹x + cot⁻¹x = π/2, har ek apni range ke saath.
+    Worked: cos⁻¹(−1/2) = 2π/3.
+12. Evaluating inverse expressions and combining two angles — standard values ulti taraf se, aur
+    tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) jab xy < 1, xy > 1 par π jodna. Worked: tan⁻¹1 + tan⁻¹2 =
+    tan⁻¹(−3) + π = π − tan⁻¹3 ≈ 108.4°.
+
+Symbols proper form me: π, ⁻¹, ∈, ≤, √, − (app ke baaki pages jaise).
+
+=====================================================================
+TEEN NAYE FORMULA CARDS
+=====================================================================
+  sin⁻¹x ∈ [−π/2, π/2], cos⁻¹x ∈ [0, π], tan⁻¹x ∈ (−π/2, π/2)
+  sin⁻¹x + cos⁻¹x = π/2  (x ∈ [−1, 1])
+  tan⁻¹x + tan⁻¹y = tan⁻¹((x + y)/(1 − xy)), xy > 1 par π jodkar
+
+=====================================================================
+CHHE NAYE SAWAAL (original, koi PYQ nahi)
+=====================================================================
+1. sin⁻¹(1/2) — π/6.
+2. cos⁻¹(−1/2) — 2π/3.
+3. sin⁻¹(−x) — −sin⁻¹x.
+4. cos⁻¹(−x) — π − cos⁻¹x, −cos⁻¹x nahi.
+5. sin⁻¹(3/5) + cos⁻¹(3/5) — π/2.
+6. tan⁻¹1 + tan⁻¹2 — π − tan⁻¹3 ≈ 108°.
+
+Dono packs ke purane questions byte-identical.
+
+=====================================================================
+SCOPE STRINGS (standing check: pehle aur aakhri pandrah shabd)
+=====================================================================
+trigfunc PEHLE 15: "NTA 2026 Unit 14: TRIGONOMETRY. This pack teaches Trigonometrical identities and trigonometrical functions; inverse trigonometrical"
+trigfunc AAKHRI 15: "reduction to the first quadrant. Every sub-topic this unit names is taught in this pack."
+
+trig PEHLE 15: "NTA 2026 Unit 14: TRIGONOMETRY. This pack teaches Trigonometrical identities and trigonometrical functions; inverse trigonometrical"
+trig AAKHRI 15: "and their properties are taught in the Extension pack for this same chapter, not here."
+
+trigfunc apne taught list me inverse functions aur unki properties rakhta hai; trig Extension pack ki taraf
+point karta hai. Note: scope generator har pack ka string overwrite karta hai, isliye generator ke baad
+dono strings dobara set ki — CHANGES me quoted text wahi hai jo build me hai.
+
+=====================================================================
+TESTS (sab ROOT '.' se, zip ke files se)
+=====================================================================
+  content-759   TOTAL 40 PASS 40 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0    (question total literal 1514 -> 1520)
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  cards-701     TOTAL 17 PASS 17 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 209 FAIL 1   (purana motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing, Physics 13 of 14)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing, clue-1 parity)
+
+Zip me tools/ (3 files) aur tests/ (build-ledger-593, lib-build, server sab) shamil hain.
+
+=====================================================================
+SCREENSHOTS (430 x 900, device scale 2)
+=====================================================================
+  shot-785-principal.png   page 10, "Inverse trigonometric functions and their principal values".
+  shot-785-combining.png   page 12, "Evaluating inverse expressions and combining two angles".
+
+Look untouched: content only.
