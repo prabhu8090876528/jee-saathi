@@ -1,11 +1,1 @@
-{
- "note": "batch 837: the tap targets under 44x44 on the home screen today. Recorded, not fixed — the look is the owner's call.",
- "entries": [
-  {
-   "label": "Search all notes and formulas",
-   "w": 32,
-   "h": 44,
-   "reason": "the notes search input is 32 px wide; it sits in a narrow column on the home screen and widening it changes the layout"
-  }
- ]
-}
+{"note":"batch 838: tap targets under 44x44, recorded per screen. The notes search input is the only one the settled measurement finds.","entries":[{"screen":"landing","label":"Search all notes and formulas","w":32,"h":44,"reason":"the notes search input is 32 px wide; widening it changes the home layout"},{"screen":"today","label":"Search all notes and formulas","w":32,"h":44,"reason":"the notes search input is 32 px wide; widening it changes the home layout"},{"screen":"section","label":"Search all notes and formulas","w":32,"h":44,"reason":"the notes search input is 32 px wide; widening it changes the home layout"},{"screen":"practice","label":"Search all notes and formulas","w":32,"h":44,"reason":"the notes search input is 32 px wide; widening it changes the home layout"}]}

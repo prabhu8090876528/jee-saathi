@@ -1,0 +1,73 @@
+BATCH 838 — usability naap deterministic ki. Look nahi badla.
+
+Base: s837 / 0118c11a. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Sirf test + known list. Ek commit.
+
+App ka look nahi badla — na font size, na padding, na colour, na layout.
+
+=====================================================================
+1. SETTLE — naapne se pehle page ko rukne do
+=====================================================================
+PEHLE (837): domcontentloaded ke baad 900 ms wait, phir naap. Isliye mid-render numbers report hote the —
+aapne khud "70 foundation packs · scope & source" 190x12 aur ek select 43.6 px pakda, jo settle hone ke baad
+hote hi nahi.
+
+AB: har screen par
+  - domcontentloaded ke baad await document.fonts.ready
+  - phir do sample 500 ms ke gap par; jab tak control-set + scrollWidth barabar na ho, 500 ms aur wait
+    (max 6 second, phir last sample)
+  - sirf settled sample par checks
+  - log me "settled after <ms> ms" har screen ke liye
+
+=====================================================================
+2. TOLERANCE — 43.6 ko 44 maano
+=====================================================================
+Control chhota tabhi maana jata hai jab w < 43.5 ya h < 43.5 ho (0.5 px sub-pixel chhoot).
+Bite-tests: 43.6 px PASS, 43.0 px FAIL. Dono green.
+
+=====================================================================
+3. CHAAR SCREENS — sirf home nahi
+=====================================================================
+Tap-target check ab chaar screens par: landing (koi hash nahi), #today, #learn/units/notes/0,
+#learn/units/practice. Known list per-screen hai: {screen, label, w, h, reason}.
+
+SETTLED NUMBERS:
+  landing   272 controls, under 44x44: 1  — "Search all notes and formulas" 32x44
+  today     272 controls, under 44x44: 1  — wahi
+  section   265 controls, under 44x44: 1  — wahi
+  practice   25 controls, under 44x44: 1  — wahi
+
+Matlab chaaron screens par sirf notes search input 32x44 hai — aapke settle naape se match karta hai.
+Koi doosra chhota control kisi screen par nahi mila.
+
+SCROLL: chaaron screens par scrollWidth 430 vs innerWidth 430. Koi sideways scroll nahi.
+
+=====================================================================
+4. TRANSIENT LOG (informational, fail nahi)
+=====================================================================
+Jo numbers pehle sample me the aur settled sample me nahi hain, wo "transient (not a failure)" ke roop me
+log hote hain. Is run me settled sample me koi transient entry nahi bachi — matlab 837 ke phantom numbers
+race ki wajah se the, asli defect nahi.
+
+=====================================================================
+5. CHHOTA TEXT (informational, fail nahi)
+=====================================================================
+Settled sample par, aakhri screen (#learn/units/practice):
+  9 px: 122  — e.g. "0.02", "0.02"
+  11 px: 13  — e.g. "Units and measurements: ", "RETAINED UNITS AND MEASU"
+9 px ka 122 ab aapke 122 se match karta hai (837 me maine 244 bataya tha — wo teen screens ka jod tha).
+
+=====================================================================
+6. TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  mobile-usability-837  TOTAL 15 PASS 15 FAIL 0    <- ab 15 checks
+  solutions-working-835 TOTAL 8  PASS 8  FAIL 0
+  draft-832             TOTAL 20 PASS 20 FAIL 0
+  deeper-831            TOTAL 9  PASS 9  FAIL 0
+  render-830            TOTAL 11 PASS 11 FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0
+  answerkey-820         TOTAL 14 PASS 14 FAIL 0
+  print-771             TOTAL 19 PASS 19 FAIL 0
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+
+PACKS 715 / 1,144 / 1,609 — byte-identical.
