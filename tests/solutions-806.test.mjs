@@ -103,8 +103,6 @@ function bareTokens(text) {
 function lastUnit(text) {
   const withNum = unitTokens(text);
   if (withNum.length) return withNum[withNum.length - 1].unit;
-  const bare = bareTokens(text);
-  if (bare.length) return bare[bare.length - 1].unit;
   return null;
 }
 
@@ -185,6 +183,10 @@ check(solutionFlags(fakeOk).length === 0, 'the check passes a fake question whos
 const fakeSilent = [{ id: 'zz-silent', questions: [['A fake count question', ['2', '3', '4', '5'], 0,
   'Divide the mass by the molar mass.', 'The answer is 2.']] }];
 check(solutionFlags(fakeSilent).length === 0, 'a question with no unit on either side is not a flag');
+/* a chemical symbol is not a unit: "Mg has 3s2 filled" must not read as seconds */
+const fakeChem = [{ id: 'zz-chem', questions: [['A fake orbital question', ['3s', '3p', '4s', '4p'], 0,
+  'Count the electrons.', 'Mg has 3s2 filled.']] }];
+check(solutionFlags(fakeChem).length === 0, 'a chemical symbol in the solution is not read as a unit');
 
 /* ---- the real questions ---- */
 const flagged = solutionFlags(packs);
@@ -229,6 +231,32 @@ const fakeGuardGood = [{ pack: 'zz-g', n: 1, optUnit: 'J', solUnit: 'W', reason:
 check(reasonGuard(fakeGuardPack, fakeGuardGood).length === 0, 'the guard passes a reason that names both units');
 check(reasonGuard(packs, baseFlags).length === 0, 'every baseline reason names its option unit and its solution unit',
   reasonGuard(packs, baseFlags).slice(0, 6).join(' | '));
+
+/* ---- BATCH 807 structural guard: no two baseline entries may share one reason text ---- */
+function templateGuard(flags) {
+  const seen = new Map();
+  const bad = [];
+  for (const f of flags) {
+    const key = String(f.reason || '').trim().toLowerCase();
+    if (!key) { bad.push(f.card + ': empty reason'); continue; }
+    if (seen.has(key)) bad.push(f.card + ' repeats the reason of ' + seen.get(key));
+    else seen.set(key, f.card);
+  }
+  return bad;
+}
+const fakeBase = [{ card: 'a:1', reason: 'same sentence' }, { card: 'b:2', reason: 'same sentence' }];
+check(templateGuard(fakeBase).length === 1, 'the structural guard bites: two entries with one reason are rejected');
+check(templateGuard([{ card: 'a:1', reason: 'first reason' }, { card: 'b:2', reason: 'second reason' }]).length === 0,
+  'the structural guard passes two entries with their own reasons');
+check(templateGuard(baseFlags).length === 0, 'no two solutions baseline entries share a reason text',
+  templateGuard(baseFlags).slice(0, 4).join(' | '));
+/* the same structural guard covers the formula-card baseline, so a template sentence cannot creep back there */
+const cardsBasePath = path.join(ROOT, 'data', 'cards-802-baseline.json');
+let cardsFlags = [];
+if (fs.existsSync(cardsBasePath)) cardsFlags = JSON.parse(fs.readFileSync(cardsBasePath, 'utf8')).flags || [];
+check(templateGuard(cardsFlags).length === 0, 'no two formula-card baseline entries share a reason text',
+  templateGuard(cardsFlags).slice(0, 4).join(' | '));
+console.log('      card baseline entries checked: ' + cardsFlags.length);
 
 console.log('\nTOTAL ' + (pass + fail) + '  PASS ' + pass + '  FAIL ' + fail + '  [' + TAG + ']');
 process.exit(fail ? 1 : 0);

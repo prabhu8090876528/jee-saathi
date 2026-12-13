@@ -1,0 +1,92 @@
+BATCH 807 — solutions-806 ka parser theek, baseline 21 se 8, aur template reason par structural guard.
+
+Base: s806, candidate.html sha256 4baefe8866810b2e9d8a09b66974b88a9d908a7f2d00d0afa8ce7dfacb29f03e
+After:  candidate.html sha256 4baefe886681... (badla nahi — sirf tests aur baselines)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN untouched.
+Totals wahi: 715 / 1144 / 1609. Koi question, solution, formula card, section ya ledger nahi chhua.
+
+=====================================================================
+1. PARSER — bare token unit nahi hai
+=====================================================================
+BEFORE: lastUnit() pehle number+unit pair dhoondta tha, aur na mile to bareTokens() par gir jata tha. Us
+fallback ne "A slows down and B speeds up" se A ko ampere, "Mg" ko unit, "N(A)" se A, "h" (height) ko
+hours, "m₁m₂" se m padh liya — 21 jhoothi entries.
+
+AFTER: fallback hata diya. Unit sirf tab maana jata hai jab wo kisi number ke saath laga ho, aur text me
+AAKHRI number+unit pair liya jata hai (pehla nahi). Koi pair na mile to "koi unit nahi likha" — flag nahi.
+
+Ek flagged question ka udaharan: mole Q5 "0.20 mol solute in 500 mL final solution has molarity:" — sahi
+option "0.40 M" (unit M), solution "c = n/V = 0.20/0.500 = 0.40 mol/L" (aakhri pair mol/L). Ab parser M aur
+mol/L hi uthata hai, pehle wale "500 mL" ko nahi.
+
+=====================================================================
+2. BASELINE — 21 se 8, har entry ki apni sach reason
+=====================================================================
+  mole:5         option 0.40 M (molarity symbol), solution 0.40 mol/L — same quantity, symbol against unit
+  waves:21       option 1.47 ms (period), solution me aakhri number Hz par — period aur frequency alag reading
+  fluids:13      option 2.8 cm, solution 0.028 m — prefixed form of the same length
+  chemi:16       option 0.5 m (molality symbol), solution mol/kg — same quantity
+  chemthermo:16  option +8.0 kJ/mol (molar enthalpy), solution ka aakhri pair temperature — alag quantity
+  magnetic:21    option 0.2 N (force), solution ka aakhri pair angle in ° — alag quantity
+  atomstr:8      option 121.5 nm, solution 1.215 × 10⁻⁷ m — prefixed form of the same length
+  atomstr:9      option 656 nm, solution 6.56 × 10⁻⁷ m — prefixed form of the same length
+
+Koi template sentence nahi — teen entries me units bilkul alag quantity ke hain (period vs frequency,
+enthalpy vs temperature, force vs angle), aur paanch me prefix ya symbol ka farak hai.
+
+=====================================================================
+3. STRUCTURAL GUARD — template reason pass na ho
+=====================================================================
+Naya assertion: kisi baseline me do entries ki reason text identical nahi ho sakti. Agar ho to suite FAIL.
+
+FAKE PROOF (asli data chhede bina):
+  fake baseline [{a:1, "same sentence"}, {b:2, "same sentence"}] -> guard FAIL karta hai   PASS
+  do alag reasons -> guard pass                                                          PASS
+
+Guard dono baselines par chalta hai:
+  - data/cards-806-baseline.json (8 entries)  -> PASS
+  - data/cards-802-baseline.json (25 entries) -> PASS
+
+Jab maine pehle cards baseline par chalaya to guard ne turant chaar duplicate pairs pakde
+(chemi:14 vs mole:3, solutions:4 vs chemi:15, moleplus:10 vs solutions:3, redoxplus:9 vs
+electrochemistry:3) — un aath entries ki reasons card-specific kar di, ab guard pass karta hai.
+
+=====================================================================
+4. FAKE CASE — chemical symbol unit nahi hai
+=====================================================================
+Naya fake question: sahi option "3s", solution "Mg has 3s2 filled." — ye flag NAHI hona chahiye, kyunki
+"Mg" magnesium ka symbol hai aur "3s" orbital label hai, unit nahi. Test PASS.
+
+=====================================================================
+TESTS (sab ROOT '.' se) — POORI SUITE GREEN
+=====================================================================
+  solutions-806 TOTAL 12 PASS 12 FAIL 0
+  cards-802     TOTAL 8  PASS 8  FAIL 0
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  printall-797  TOTAL 15 PASS 15 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  content-759   TOTAL 40 PASS 40 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 210 FAIL 0
+  coverage-status-580   TOTAL 11  PASS 11  FAIL 0
+  minor-cleanup         TOTAL 14  PASS 14  FAIL 0
+
+Zip me tools/ aur tests/ dono hain.

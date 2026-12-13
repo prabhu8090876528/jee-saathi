@@ -7,7 +7,7 @@
    "n": 3,
    "unit": "mol/L",
    "got": "M",
-   "reason": "M is molarity written as a symbol: the card records mol/L and the example ends in M"
+   "reason": "the molarity card records mol/L and the example ends in M, the symbol for that same concentration"
   },
   {
    "card": "forcelaw:1",
@@ -87,7 +87,7 @@
    "n": 14,
    "unit": "mol/L",
    "got": "M",
-   "reason": "M is molarity written as a symbol: the card records mol/L and the example ends in M"
+   "reason": "this molarity card is in the chemical-bonding pack and its example writes the concentration as M rather than mol/L"
   },
   {
    "card": "chemi:15",
@@ -95,7 +95,7 @@
    "n": 15,
    "unit": "mol/kg",
    "got": "m",
-   "reason": "m here is the molality symbol: the card records mol/kg and the example ends in m"
+   "reason": "m here is the molality symbol in the bonding pack: the card records mol/kg and the example ends in m"
   },
   {
    "card": "atomstr:3",
@@ -135,7 +135,7 @@
    "n": 3,
    "unit": "J/mol",
    "got": "kJ",
-   "reason": "the card records J/mol and the example ends in kJ, per mole"
+   "reason": "the cell Gibbs energy card records J/mol and its example quotes kJ per mole"
   },
   {
    "card": "currentelec:3",
@@ -151,7 +151,7 @@
    "n": 3,
    "unit": "mol/L",
    "got": "M",
-   "reason": "the card records mol/L and the example ends in M, molarity written as a symbol"
+   "reason": "the solutions pack writes molarity as M, while this card records mol/L"
   },
   {
    "card": "solutions:4",
@@ -159,7 +159,7 @@
    "n": 4,
    "unit": "mol/kg",
    "got": "m",
-   "reason": "m here is the molality symbol: the card records mol/kg and the example ends in m"
+   "reason": "the solutions pack writes molality with the symbol m, while this card records mol/kg"
   },
   {
    "card": "kinetics:12",
@@ -175,7 +175,7 @@
    "n": 10,
    "unit": "mol/L",
    "got": "M",
-   "reason": "the card records mol/L and the example ends in M, molarity written as a symbol"
+   "reason": "the dilution card records mol/L and its worked example quotes the diluted concentration as M"
   },
   {
    "card": "moleplus:11",
@@ -199,7 +199,7 @@
    "n": 9,
    "unit": "J/mol",
    "got": "kJ",
-   "reason": "the card records J/mol and the example ends in kJ, per mole"
+   "reason": "the redox pack quotes the cell Gibbs energy in kJ per mole while the card records J/mol"
   }
  ]
 }
