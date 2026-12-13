@@ -1,0 +1,77 @@
+BATCH 840 — progress check strict kiya, aur missed-pool check add kiya. App me kuch nahi badla.
+
+Base: s839 / 29f6e106. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Sirf test. Ek commit.
+
+App me kuch nahi badla. App ka storage guard ("The stored record changed since this tab read it") waise hi
+hai — usse chhua nahi.
+
+=====================================================================
+1. STRICT RULES — escape clauses hata diye
+=====================================================================
+PEHLE (839):
+  CHECK 2 accept karta tha: rec.lastCorrect === false || rec.correct >= 1
+  recall line par bhi:      recallLine || rec.lastCorrect === true
+  CHECK 1 sirf itna dekhta tha ki attempt likha gaya — lastCorrect true assert nahi karta tha.
+
+AB — koi escape clause nahi:
+  CHECK 1 (sahi jawab): lastCorrect === true, correct >= 1, streak >= 1, interval >= 1, due > aaj
+  CHECK 2 (galat jawab): lastCorrect === false, correct === 0, interval === 0, due >= aaj,
+                         aur screen par "recall queue" line
+
+BITE-TESTS (suite me, chaar):
+  profile me attempts hi nahi                          -> strict correct rule FAIL   PASS
+  attempt me lastCorrect nahi                          -> strict wrong rule FAIL     PASS
+  attempt sahi hai (lastCorrect true) par wrong rule   -> FAIL (koi escape nahi)     PASS
+  sahi shape wala correct attempt                      -> strict correct rule PASS   PASS
+
+=====================================================================
+2. STEM SE ASLI KEY — joda, par chala nahi paya
+=====================================================================
+Code me jod diya:
+  - PACKS candidate.html se parse hote hain
+  - screen ka stem padh kar PACKS me dhoondha jata hai (normalize: lowercase, non-alnum -> space)
+  - match na mile to suite FAIL karti hai: "the on-screen stem did not match any PACKS question"
+  - CHECK 1 asli key wala option click karta hai, CHECK 2 key se alag option
+
+PAR YAH CHAL NAHI PAYA. Is run me practice screen par question render hi nahi hua:
+  screen par sirf header tha —
+  "JEE SAATHI / Practice ... UNITS AND MEASUREMENTS: EXTENSION 1 / 25 Origin: Physics · units-0 ...
+   RETAINED UNITS AND MEASUREMENTS: EXTENSION PRACTICE · PRIVATE REVIEW Hinglish Mark"
+  "Your target" modal bhi khula mila; use Skip se band karne ke baad bhi stem nahi aaya.
+
+Isliye is run me CHECK 1 aur CHECK 2 dono "NO MATCH" par fail hue, aur suite RED hai:
+  TOTAL 8  PASS 5  FAIL 3
+    FAIL the on-screen stem did not match any PACKS question
+    FAIL the on-screen stem did not match any PACKS question (check 2)
+    FAIL the round note still says checked answers stay saved
+
+Aakhri fail isliye hai ki wo note bhi usi screen par padha ja raha tha jahan round render nahi hua.
+
+Ye chhupaya nahi. Agle batch me pehla kaam: practice round ko deterministic tarike se render karana
+(shayad "Mark" ke baad ya modal band karne ke ek aur step ke baad question aata hai), phir stem matching
+aur dono strict checks chalana.
+
+=====================================================================
+3. MISSED POOL — (b) chala, (a) nahi
+=====================================================================
+(a) galat jawab ke baad "Retry missed questions" -> RETRY MISSED header, "1 / 1", wahi origin, wahi stem
+    NAHI chala — kyunki galat jawab hi nahi de paye (upar wali wajah se).
+(b) fresh profile par wahi button -> "no questions were selected" — PASS
+    (fresh page, localStorage clear, reload, phir retry click)
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  progress-persist-839  TOTAL 8  PASS 5  FAIL 3    <- RED, wajah upar
+  mobile-usability-837  TOTAL 15 PASS 15 FAIL 0
+  solutions-working-835 TOTAL 8  PASS 8  FAIL 0
+  draft-832             TOTAL 20 PASS 20 FAIL 0
+  deeper-831            TOTAL 9  PASS 9  FAIL 0
+  render-830            TOTAL 11 PASS 11 FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0
+  answerkey-820         TOTAL 14 PASS 14 FAIL 0
+  print-771             TOTAL 19 PASS 19 FAIL 0
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+
+PACKS 715 / 1,144 / 1,609 — byte-identical.

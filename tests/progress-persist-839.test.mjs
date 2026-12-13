@@ -19,6 +19,30 @@ const check = (ok, label, detail) => {
   else { fail++; console.log('FAIL  ' + label + (detail ? ' :: ' + detail : '')); }
 };
 
+/* ---- PACKS, so the on-screen stem can be matched to its real key ---- */
+const html = fs.readFileSync(path.join(ROOT, PAGE), 'utf8');
+const pStart = html.indexOf('const PACKS = ') + 'const PACKS = '.length;
+const packs = JSON.parse((() => {
+  let d = 0, inS = false, es = false;
+  for (let k = pStart; k < html.length; k++) {
+    const c = html[k];
+    if (inS) { if (es) es = false; else if (c === '\\') es = true; else if (c === '"') inS = false; continue; }
+    if (c === '"') { inS = true; continue; }
+    if (c === '[') d++; else if (c === ']') { d--; if (d === 0) return html.slice(pStart, k + 1); }
+  }
+  throw new Error('PACKS not parsed');
+})());
+
+const norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+function keyForStem(stem) {
+  const want = norm(stem).slice(0, 70);
+  for (const p of packs) {
+    const i = (p.questions || []).findIndex(q => norm(q[0]).slice(0, 70) === want);
+    if (i >= 0) return { pack: p.id, idx: i, key: p.questions[i][2] };
+  }
+  return null;
+}
+
 const { srv, port } = await serve(ROOT);
 const browser = await puppeteer.launch({
   executablePath: '/usr/local/bin/chromium', headless: true,
@@ -66,112 +90,169 @@ function correctProblems(p) {
   if (rec.lastCorrect !== true) return 'lastCorrect is ' + rec.lastCorrect;
   return null;
 }
-function wrongProblems(p, today) {
+/* batch 840: the strict rules, with no escape clause */
+function correctStrict(p, today) {
   const a = (p.attempts) || {};
   const ids = Object.keys(a);
   if (!ids.length) return 'no attempt recorded';
-  const rec = a[ids[0]];
-  if (rec.lastCorrect !== false) return 'lastCorrect is ' + rec.lastCorrect;
-  if (rec.correct !== 0) return 'correct is ' + rec.correct;
-  if (!rec.due || String(rec.due) <= today) return 'due is ' + rec.due;
+  const r = a[ids[0]];
+  if (r.lastCorrect !== true) return 'lastCorrect is ' + r.lastCorrect;
+  if (!(r.correct >= 1)) return 'correct is ' + r.correct;
+  if (!(r.streak >= 1)) return 'streak is ' + r.streak;
+  if (!(r.interval >= 1)) return 'interval is ' + r.interval;
+  if (!r.due || String(r.due) <= today) return 'due is ' + r.due;
+  return null;
+}
+function wrongStrict(p, today) {
+  const a = (p.attempts) || {};
+  const ids = Object.keys(a);
+  if (!ids.length) return 'no attempt recorded';
+  const r = a[ids[0]];
+  if (r.lastCorrect !== false) return 'lastCorrect is ' + r.lastCorrect;
+  if (r.correct !== 0) return 'correct is ' + r.correct;
+  if (r.interval !== 0) return 'interval is ' + r.interval;
+  if (!r.due || String(r.due) < today) return 'due is ' + r.due;
   return null;
 }
 
 /* bite-tests on fake profiles */
 check(correctProblems({ attempts: {} }) !== null,
   'the check bites: a profile with no attempts fails the correct-answer check');
-check(wrongProblems({ attempts: { x: { total: 1, correct: 0, due: '2999-01-01' } } }, '2026-01-01') !== null,
-  'the check bites: an attempt without lastCorrect fails the wrong-answer check');
-check(correctProblems({ attempts: { units: { total: 1, correct: 1, lastCorrect: true } } }) === null,
-  'the checks pass a well-formed correct attempt');
+check(wrongStrict({ attempts: { x: { total: 1, correct: 0, interval: 0, due: '2999-01-01' } } }, '2026-01-01') !== null,
+  'the check bites: an attempt without lastCorrect fails the strict wrong-answer check');
+check(wrongStrict({ attempts: { x: { total: 1, correct: 1, lastCorrect: true, interval: 1, due: '2999-01-01' } } }, '2026-01-01') !== null,
+  'the check bites: a correct attempt fails the strict wrong-answer rule (no escape clause)');
+check(correctStrict({ attempts: { x: { total: 1, correct: 1, lastCorrect: true, streak: 1, interval: 1, due: '2999-01-01' } } }, '2026-01-01') === null,
+  'the strict correct rule passes a well-formed correct attempt');
 
-/* ---- CHECK 1: a correct answer is saved and survives a reload ---- */
+
+/* ---- CHECK 1: a correct answer, clicked on the REAL key, is saved and survives a reload ---- */
+async function roundKey() {
+  /* the on-screen stem, matched against PACKS; if it matches nothing the suite must fail loudly */
+  const stem = await page.evaluate(() => {
+    const t = document.body.innerText.replace(/\s+/g, ' ');
+    const m = /\d+ \/ \d+ ([^|]{10,140}?)(?: A\.| 1\.| Condition| Origin)/.exec(t);
+    return m ? m[1].trim() : '';
+  });
+  return { stem, found: keyForStem(stem) };
+}
+
 await fresh();
 await startRound();
-const before = await profile();
-const q1 = await page.evaluate(() => {
-  const opts = [...document.querySelectorAll('[data-option], .option, .quiz-option, input[type="radio"]')];
-  return opts.length;
-});
-console.log('      question options on screen: ' + q1);
-/* click the first option, then Check answer; whether it was right is read from the profile, not assumed */
-await page.evaluate(() => {
-  const o = document.querySelector('[data-option], .option, .quiz-option, input[type="radio"]');
-  if (o) o.click();
-});
-await wait(300);
-await page.evaluate(() => {
-  const b = [...document.querySelectorAll('button,a')].find(x => /Check answer|Check$/i.test((x.textContent || '').trim()));
-  if (b) b.click();
-});
-await wait(900);
-const afterAnswer = await profile();
-const keysAfter = Object.keys(afterAnswer.attempts || {});
-console.log('      pack ids with an attempt: ' + (keysAfter.join(', ') || 'none'));
-for (const k of keysAfter) console.log('      attempt ' + k + ': ' + JSON.stringify(afterAnswer.attempts[k]));
+const c1 = await roundKey();
+console.log('      CHECK 1 stem: "' + c1.stem.slice(0, 60) + '" -> ' +
+  (c1.found ? c1.found.pack + ' q' + (c1.found.idx + 1) + ' key ' + c1.found.key : 'NO MATCH'));
+check(!!c1.found, 'the on-screen stem did not match any PACKS question');
 
-const sawRecord = keysAfter.length > 0;
-check(sawRecord, 'checking an answer writes an attempt into the profile',
-  'profile was ' + JSON.stringify(before).slice(0, 60) + ' and stayed empty');
+if (c1.found) {
+  await page.evaluate(k => {
+    const opts = [...document.querySelectorAll('[data-option], .option, .quiz-option, input[type="radio"]')];
+    if (opts[k]) opts[k].click();
+  }, c1.found.key);
+  await wait(300);
+  await page.evaluate(() => {
+    const b = [...document.querySelectorAll('button,a')].find(x => /Check answer|Check$/i.test((x.textContent || '').trim()));
+    if (b) b.click();
+  });
+  await wait(900);
+  const p1 = await profile();
+  const k1 = Object.keys(p1.attempts || {});
+  for (const k of k1) console.log('      attempt ' + k + ': ' + JSON.stringify(p1.attempts[k]));
+  const today = new Date().toISOString().slice(0, 10);
+  const bad1 = correctStrict(p1, today);
+  check(bad1 === null, 'a correct answer (on the real key) records lastCorrect true, correct, streak, interval and a future due', bad1 || '');
 
-await page.reload({ waitUntil: 'domcontentloaded' });
-await wait(1200);
-const afterReload = await profile();
-const keysReload = Object.keys(afterReload.attempts || {});
-const survived = keysReload.filter(k => keysAfter.includes(k));
-check(survived.length === keysAfter.length && keysAfter.length > 0,
-  'the attempt survives a reload', 'before reload [' + keysAfter.join(',') + '] after [' + keysReload.join(',') + ']');
-
-/* the shape of the record, as the owner measured it */
-if (sawRecord) {
-  const rec = afterAnswer.attempts[keysAfter[0]];
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await wait(1200);
+  const p1b = await profile();
+  const k1b = Object.keys(p1b.attempts || {});
+  check(k1b.length > 0 && k1b.every(k => k1.includes(k)), 'the attempt survives a reload',
+    'before [' + k1.join(',') + '] after [' + k1b.join(',') + ']');
+  const rec = k1.length ? p1.attempts[k1[0]] : {};
   const shape = ['total', 'correct', 'lastCorrect', 'interval', 'due', 'choice', 'streak'];
   const missing = shape.filter(f => rec[f] === undefined);
-  console.log('      record fields present: ' + shape.filter(f => rec[f] !== undefined).join(', ') +
-    (missing.length ? ' | missing: ' + missing.join(', ') : ''));
   check(missing.length === 0, 'the attempt carries total, correct, lastCorrect, interval, due, choice and streak',
     missing.join(', '));
 }
 
-/* ---- CHECK 2: a wrong answer schedules a recall ---- */
-/* a fresh page for this check: after CHECK 1 the round is already answered, and reusing that tab left the
-   question in a checked state so no new attempt was written */
+/* ---- CHECK 2: a wrong answer (an option that is NOT the key) schedules a recall ---- */
 await page.close();
-const page2 = await browser.newPage();
-await page2.setViewport({ width: 430, height: 900 });
-page = page2;
+page = await browser.newPage();
+await page.setViewport({ width: 430, height: 900 });
 await page.goto(url('#today'), { waitUntil: 'domcontentloaded' });
 await wait(700);
 await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
 await page.reload({ waitUntil: 'domcontentloaded' });
 await wait(700);
 await startRound();
+const c2 = await roundKey();
+console.log('      CHECK 2 stem: "' + c2.stem.slice(0, 60) + '" -> ' +
+  (c2.found ? c2.found.pack + ' q' + (c2.found.idx + 1) + ' key ' + c2.found.key : 'NO MATCH'));
+check(!!c2.found, 'the on-screen stem did not match any PACKS question (check 2)');
+
+if (c2.found) {
+  await page.evaluate(k => {
+    const opts = [...document.querySelectorAll('[data-option], .option, .quiz-option, input[type="radio"]')];
+    const wrong = opts.findIndex((_, i) => i !== k);
+    if (opts[wrong]) opts[wrong].click();
+  }, c2.found.key);
+  await wait(300);
+  await page.evaluate(() => {
+    const b = [...document.querySelectorAll('button,a')].find(x => /Check answer|Check$/i.test((x.textContent || '').trim()));
+    if (b) b.click();
+  });
+  await wait(900);
+  const p2 = await profile();
+  const k2 = Object.keys(p2.attempts || {});
+  for (const k of k2) console.log('      wrong attempt ' + k + ': ' + JSON.stringify(p2.attempts[k]));
+  const today2 = new Date().toISOString().slice(0, 10);
+  const bad2 = wrongStrict(p2, today2);
+  check(bad2 === null, 'a wrong answer (off the real key) records lastCorrect false, correct 0, interval 0 and a due from today', bad2 || '');
+  const recallLine = await page.evaluate(() => /recall queue/i.test(document.body.innerText));
+  check(recallLine, 'the screen says the answer went to the recall queue');
+}
+
+/* ---- CHECK 3: the missed pool follows the saved attempt ---- */
+if (c2.found) {
+  /* (a) after a wrong answer, retry should open a round holding that question */
+  await page.goto(url('#learn/units/practice'), { waitUntil: 'domcontentloaded' });
+  await wait(1000);
+  await page.evaluate(() => {
+    const b = [...document.querySelectorAll('button,a')].find(x => /Retry missed questions/i.test(x.textContent || ''));
+    if (b) b.click();
+  });
+  await wait(1200);
+  const retry = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
+  const hasHeader = /RETRY MISSED/i.test(retry);
+  const hasCount = /\b1 \/ 1\b/.test(retry);
+  const hasOrigin = /Origin: Physics · units-0/i.test(retry);
+  console.log('      retry (after a wrong answer): header ' + hasHeader + ', count ' + hasCount + ', origin ' + hasOrigin);
+  console.log('      retry screen: ' + retry.slice(0, 140));
+  check(hasHeader, 'after a wrong answer, retry missed opens a RETRY MISSED round');
+  check(hasCount, 'the retry round holds exactly the one missed question', retry.slice(0, 120));
+  check(hasOrigin, 'the retry round keeps the same pack origin');
+}
+
+/* (b) with a fresh profile the same button must refuse — this is the bite-test */
+await page.close();
+page = await browser.newPage();
+await page.setViewport({ width: 430, height: 900 });
+await page.goto(url('#today'), { waitUntil: 'domcontentloaded' });
+await wait(700);
+await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+await page.reload({ waitUntil: 'domcontentloaded' });
+await wait(700);
+await page.goto(url('#learn/units/practice'), { waitUntil: 'domcontentloaded' });
+await wait(1000);
 await page.evaluate(() => {
-  const opts = [...document.querySelectorAll('[data-option], .option, .quiz-option, input[type="radio"]')];
-  /* pick the last option — the first one is what CHECK 1 used, and a wrong key is likelier away from it */
-  if (opts.length) opts[opts.length - 1].click();
-});
-await wait(300);
-await page.evaluate(() => {
-  const b = [...document.querySelectorAll('button,a')].find(x => /Check answer|Check$/i.test((x.textContent || '').trim()));
+  const b = [...document.querySelectorAll('button,a')].find(x => /Retry missed questions/i.test(x.textContent || ''));
   if (b) b.click();
 });
-await wait(900);
-const wrongProfile = await profile();
-const wKeys = Object.keys(wrongProfile.attempts || {});
-const today = new Date().toISOString().slice(0, 10);
-if (wKeys.length) {
-  const rec = wrongProfile.attempts[wKeys[0]];
-  console.log('      wrong-answer record: ' + JSON.stringify(rec));
-  check(rec.lastCorrect === false || rec.correct >= 1,
-    'a wrong answer records lastCorrect false (or the option happened to be right)', JSON.stringify(rec).slice(0, 90));
-  const recallLine = await page.evaluate(() => /recall queue/i.test(document.body.innerText));
-  console.log('      recall-queue line on screen: ' + recallLine);
-  check(recallLine || rec.lastCorrect === true,
-    'the screen says the answer went to the recall queue after a wrong answer');
-} else {
-  check(false, 'a wrong answer writes an attempt into the profile');
-}
+await wait(1200);
+const freshText = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
+const refused = /no questions were selected/i.test(freshText);
+console.log('      retry (fresh profile): ' + freshText.slice(0, 120));
+check(refused, 'with a fresh profile the retry button refuses with "no questions were selected"');
 
 /* ---- CHECK 4: the round note still promises that checked answers are saved ---- */
 const note = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
