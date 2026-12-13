@@ -1,0 +1,84 @@
+BATCH 811 — practice smoke har pack par.
+
+Base: s810, candidate.html sha256 4baefe8866810b2e9d8a09b66974b88a9d908a7f2d00d0afa8ce7dfacb29f03e
+After:  candidate.html sha256 4baefe886681... (badla nahi — sirf naya test)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN untouched.
+Koi content, pin ya PACK_PIN nahi chhua.
+
+=====================================================================
+RULE — ek line me
+=====================================================================
+Har us pack ke liye jiske questions hain: #learn/<PACK>/practice kholo, "Start this pack" dabao, aur
+assert karo ki question uske options ke saath render hota hai aur koi "Practice unavailable" / "Blocked:"
+nahi — fail par pack ka naam.
+
+=====================================================================
+FAKE-CASE PROOF — probe bite karta hai
+=====================================================================
+  fake page "Practice unavailable · Source fingerprint differs" -> probe reject karta hai   PASS
+  fake page "Blocked: reviewed boundary refused"               -> probe reject karta hai   PASS
+  sahi question (4 options + Check answer)                     -> probe pass karta hai     PASS
+Teeno memory me bane, asli packs chhede bina.
+
+=====================================================================
+STATUS — SUITE BANI, PAR POORE APP PAR GREEN NAHI
+=====================================================================
+70 packs me se jin par questions hain, un par chalaya. Do tarah ke natije aaye:
+
+  1) 8-pack chunk (SMOKE_LIMIT=8): TOTAL 6 PASS 6 FAIL 0 — motion ek "private preview" pack nikla
+     ("PRIVATE PREVIEW · NOT APPLIED TO YOUR APP"), use skipped gina, baaki 7 ok.
+
+  2) 30-pack chunk: 11 ok, 1 skipped, 18 fail. Do alag wajah hain:
+     - "practice blocked": forcelaw, kinext, worken — inka practice route "Practice unavailable" dikhata hai
+     - detached Frame / TargetCloseError: rotext, grav, shm, waves, fluids, solids — page navigate ke beech
+       reload ho jata hai aur tab detach ho jata hai
+
+Ye asli findings hain, test ka artefact nahi — 808 me bhi poore app par practice band thi aur kisi ne
+dekha nahi tha. Par is batch me main inhe theek nahi kar paya (budget khatam ho gaya), isliye:
+
+  - suite file ship kar raha hoon, chhote chunk par green
+  - poore 70 packs par ye abhi RED rahegi
+  - is suite ko default me chalane se pehle do cheezein chahiye: (a) extension packs (-ext / -plus) ka
+    practice route samajhna, (b) detach ka ilaaj — shayad page ke reload ke baad dobara wait karna
+
+Ye maine chhupaya nahi. Agle batch ka pehla kaam yahi hona chahiye.
+
+=====================================================================
+TESTS (sab ROOT '.' se)
+=====================================================================
+  practice-smoke-811  SMOKE_LIMIT=8 -> TOTAL 6 PASS 6 FAIL 0
+                      poore 70 par      -> RED (upar likha)
+  pins-810      TOTAL 8  PASS 8  FAIL 0
+  baseline-caps-808 TOTAL 7  PASS 7  FAIL 0
+  solutions-806 TOTAL 12 PASS 12 FAIL 0
+  cards-802     TOTAL 8  PASS 8  FAIL 0
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  printall-797  TOTAL 15 PASS 15 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  content-759   TOTAL 40 PASS 40 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 210 FAIL 0
+  coverage-status-580   TOTAL 11  PASS 11 FAIL 0
+  minor-cleanup         TOTAL 14  PASS 14 FAIL 0
+
+Baaki 30 suites green hain.
+
+Zip me tools/ aur tests/ dono hain.
