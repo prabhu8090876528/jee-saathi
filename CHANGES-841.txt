@@ -1,0 +1,70 @@
+BATCH 841 — 840 ka harness fix. App theek tha, test apne hi first-run modal pe atak raha tha.
+
+Base: s840 / 42db3877. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Sirf test. Ek commit.
+
+App me kuch nahi badla.
+
+=====================================================================
+WAJAH — aap sahi the
+=====================================================================
+Fresh profile (localStorage clear) par app apna first-run "Your target" sheet kholta hai
+([data-onb-sheet]), jo practice screen ke upar hota hai. "Start this pack" ka click button tak pahunchta hi
+nahi tha — round shuru nahi hota, stem khaali, dono stem-match fail, aur round-note check bhi galat screen
+padh leta tha. Isliye 840 me 5 pass / 3 fail.
+
+=====================================================================
+FIX — naye selectors aur steps
+=====================================================================
+1. MODAL: profile clear + reload ke baad dismissFirstRun() —
+     const s = [...document.querySelectorAll('button,a')].find(b => /^\s*Skip\s*$/i.test(b.textContent || ''));
+     if (s) s.click();
+   phir 450 ms wait. Modal na dikhe to bhi theek (click skip ho jata hai).
+
+2. ROUTE: "Start this pack" ke baad poll (200 ms, max 5 s) jab tak location.hash === '#practice/session'
+   na ho jaye. Na ho to FAIL: "the round did not start (#practice/session never appeared)" — label ab
+   "the round started (#practice/session appeared)" hai, kyunki wo PASS par bhi chalta hai.
+
+3. STEM: body text par regex nahi — document.querySelector('.quiz-q').textContent.trim()
+   Isi ko PACKS se match karta hai (lowercase, non-alnum -> space). Match na mile to FAIL.
+
+4. OPTIONS: [...document.querySelectorAll('.option')] — authored order, shuffle nahi. Option index = key
+   index. CHECK 1 me .option[key], CHECK 2 me key se alag option.
+
+5. ROUND NOTE: usi session screen par padha jata hai jahan .quiz-q maujood ho.
+
+=====================================================================
+NATIJA — suite GREEN
+=====================================================================
+  TOTAL 20 PASS 20 FAIL 0
+
+  CHECK 1 stem: "The dimensional formula of force is:" -> units q1 key 0
+    attempt units-0: {"total":1,"correct":1,"lastCorrect":true,"interval":1,"due":"2026-12-14","choice":0,"streak":1}
+    reload ke baad record wahi raha
+  CHECK 2 stem: "The dimensional formula of force is:" -> units q1 key 0
+    wrong attempt units-0: {"total":1,"correct":0,"lastCorrect":false,"interval":0,"due":"2026-12-14","choice":1,"streak":0}
+    screen par "recall queue" line aayi
+  CHECK 3(a) retry (galat jawab ke baad):
+    header RETRY MISSED true, count "1 / 1" true, origin "Origin: Physics · units-0" true,
+    same stem true — chaaron PASS
+  CHECK 3(b) retry (fresh profile): "no questions were selected" — PASS
+  CHECK 4 round note: "answers you have already checked stay saved" — PASS
+
+  Strict rules bina escape clause: CHECK 1 (lastCorrect true, correct>=1, streak>=1, interval>=1, due>aaj)
+  aur CHECK 2 (lastCorrect false, correct===0, interval===0, due>=aaj). Chaar bite-tests green.
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  progress-persist-839  TOTAL 20 PASS 20 FAIL 0    <- GREEN
+  mobile-usability-837  TOTAL 15 PASS 15 FAIL 0
+  solutions-working-835 TOTAL 8  PASS 8  FAIL 0
+  draft-832             TOTAL 20 PASS 20 FAIL 0
+  deeper-831            TOTAL 9  PASS 9  FAIL 0
+  render-830            TOTAL 11 PASS 11 FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0
+  answerkey-820         TOTAL 14 PASS 14 FAIL 0
+  print-771             TOTAL 19 PASS 19 FAIL 0
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+
+PACKS 715 / 1,144 / 1,609 — byte-identical.

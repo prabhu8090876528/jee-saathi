@@ -61,6 +61,20 @@ async function fresh() {
      it"), so it has to re-read after the clear — a reload, not just a hash change */
   await page.reload({ waitUntil: 'domcontentloaded' });
   await wait(700);
+  await dismissFirstRun();
+}
+
+/* batch 841: a fresh profile opens the first-run "Your target" sheet, which sits over the practice screen
+   and swallows the Start click. Dismiss it before anything else. */
+async function dismissFirstRun() {
+  const had = await page.evaluate(() => !!document.querySelector('[data-onb-sheet]'));
+  await page.evaluate(() => {
+    const s = [...document.querySelectorAll('button,a')].find(b => /^\s*Skip\s*$/i.test(b.textContent || ''));
+    if (s) s.click();
+  });
+  await wait(450);
+  const gone = await page.evaluate(() => !document.querySelector('[data-onb-sheet]'));
+  return { had, gone };
 }
 
 async function profile() {
@@ -74,6 +88,43 @@ async function startRound() {
   await wait(900);
   await page.evaluate(() => {
     const b = [...document.querySelectorAll('button,a')].find(x => /Start this pack/i.test(x.textContent || ''));
+    if (b) b.click();
+  });
+  /* the round is live only when the route becomes #practice/session */
+  for (let i = 0; i < 25; i++) {
+    const h = await page.evaluate(() => location.hash);
+    if (h === '#practice/session') break;
+    await wait(200);
+  }
+  const h = await page.evaluate(() => location.hash);
+  await wait(400);
+  return h === '#practice/session';
+}
+
+/* the stem lives in one element, not in the body text */
+async function stemOf() {
+  return await page.evaluate(() => {
+    const e = document.querySelector('.quiz-q');
+    return e ? (e.textContent || '').trim() : '';
+  });
+}
+async function optionsOf() {
+  return await page.evaluate(() => [...document.querySelectorAll('.option')].map(o => (o.textContent || '').trim()));
+}
+async function roundKey() {
+  const stem = await stemOf();
+  return { stem, found: keyForStem(stem), options: await optionsOf() };
+}
+async function clickOption(i) {
+  await page.evaluate(k => {
+    const o = [...document.querySelectorAll('.option')][k];
+    if (o) o.click();
+  }, i);
+  await wait(250);
+}
+async function pressCheck() {
+  await page.evaluate(() => {
+    const b = [...document.querySelectorAll('button,a')].find(x => /Check answer|Check$/i.test((x.textContent || '').trim()));
     if (b) b.click();
   });
   await wait(900);
@@ -127,40 +178,27 @@ check(correctStrict({ attempts: { x: { total: 1, correct: 1, lastCorrect: true, 
 
 
 /* ---- CHECK 1: a correct answer, clicked on the REAL key, is saved and survives a reload ---- */
-async function roundKey() {
-  /* the on-screen stem, matched against PACKS; if it matches nothing the suite must fail loudly */
-  const stem = await page.evaluate(() => {
-    const t = document.body.innerText.replace(/\s+/g, ' ');
-    const m = /\d+ \/ \d+ ([^|]{10,140}?)(?: A\.| 1\.| Condition| Origin)/.exec(t);
-    return m ? m[1].trim() : '';
-  });
-  return { stem, found: keyForStem(stem) };
-}
-
 await fresh();
-await startRound();
+const started1 = await startRound();
+check(started1, 'the round started (#practice/session appeared)');
 const c1 = await roundKey();
 console.log('      CHECK 1 stem: "' + c1.stem.slice(0, 60) + '" -> ' +
   (c1.found ? c1.found.pack + ' q' + (c1.found.idx + 1) + ' key ' + c1.found.key : 'NO MATCH'));
+console.log('      options on screen: ' + JSON.stringify(c1.options.map(o => o.slice(0, 24))));
 check(!!c1.found, 'the on-screen stem did not match any PACKS question');
+check(c1.options.length === 4, 'four options are on screen', c1.options.length + '');
 
-if (c1.found) {
-  await page.evaluate(k => {
-    const opts = [...document.querySelectorAll('[data-option], .option, .quiz-option, input[type="radio"]')];
-    if (opts[k]) opts[k].click();
-  }, c1.found.key);
-  await wait(300);
-  await page.evaluate(() => {
-    const b = [...document.querySelectorAll('button,a')].find(x => /Check answer|Check$/i.test((x.textContent || '').trim()));
-    if (b) b.click();
-  });
-  await wait(900);
+if (c1.found && c1.options.length === 4) {
+  await clickOption(c1.found.key);
+  await pressCheck();
   const p1 = await profile();
   const k1 = Object.keys(p1.attempts || {});
   for (const k of k1) console.log('      attempt ' + k + ': ' + JSON.stringify(p1.attempts[k]));
   const today = new Date().toISOString().slice(0, 10);
   const bad1 = correctStrict(p1, today);
-  check(bad1 === null, 'a correct answer (on the real key) records lastCorrect true, correct, streak, interval and a future due', bad1 || '');
+  check(bad1 === null,
+    'a correct answer (on the real key) records lastCorrect true, correct, streak, interval and a future due',
+    bad1 || '');
 
   await page.reload({ waitUntil: 'domcontentloaded' });
   await wait(1200);
@@ -184,56 +222,64 @@ await wait(700);
 await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
 await page.reload({ waitUntil: 'domcontentloaded' });
 await wait(700);
-await startRound();
+await dismissFirstRun();
+const started2 = await startRound();
+check(started2, 'the round started for check 2 (#practice/session appeared)');
 const c2 = await roundKey();
 console.log('      CHECK 2 stem: "' + c2.stem.slice(0, 60) + '" -> ' +
   (c2.found ? c2.found.pack + ' q' + (c2.found.idx + 1) + ' key ' + c2.found.key : 'NO MATCH'));
 check(!!c2.found, 'the on-screen stem did not match any PACKS question (check 2)');
 
-if (c2.found) {
-  await page.evaluate(k => {
-    const opts = [...document.querySelectorAll('[data-option], .option, .quiz-option, input[type="radio"]')];
-    const wrong = opts.findIndex((_, i) => i !== k);
-    if (opts[wrong]) opts[wrong].click();
-  }, c2.found.key);
-  await wait(300);
-  await page.evaluate(() => {
-    const b = [...document.querySelectorAll('button,a')].find(x => /Check answer|Check$/i.test((x.textContent || '').trim()));
-    if (b) b.click();
-  });
-  await wait(900);
+if (c2.found && c2.options.length === 4) {
+  const wrongIdx = c2.found.key === 0 ? 1 : 0;
+  await clickOption(wrongIdx);
+  await pressCheck();
   const p2 = await profile();
   const k2 = Object.keys(p2.attempts || {});
   for (const k of k2) console.log('      wrong attempt ' + k + ': ' + JSON.stringify(p2.attempts[k]));
   const today2 = new Date().toISOString().slice(0, 10);
   const bad2 = wrongStrict(p2, today2);
-  check(bad2 === null, 'a wrong answer (off the real key) records lastCorrect false, correct 0, interval 0 and a due from today', bad2 || '');
+  check(bad2 === null,
+    'a wrong answer (off the real key) records lastCorrect false, correct 0, interval 0 and a due from today',
+    bad2 || '');
   const recallLine = await page.evaluate(() => /recall queue/i.test(document.body.innerText));
   check(recallLine, 'the screen says the answer went to the recall queue');
-}
 
-/* ---- CHECK 3: the missed pool follows the saved attempt ---- */
-if (c2.found) {
-  /* (a) after a wrong answer, retry should open a round holding that question */
+  /* ---- CHECK 3(a): the missed pool follows the saved attempt ---- */
   await page.goto(url('#learn/units/practice'), { waitUntil: 'domcontentloaded' });
   await wait(1000);
   await page.evaluate(() => {
     const b = [...document.querySelectorAll('button,a')].find(x => /Retry missed questions/i.test(x.textContent || ''));
     if (b) b.click();
   });
-  await wait(1200);
-  const retry = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
-  const hasHeader = /RETRY MISSED/i.test(retry);
-  const hasCount = /\b1 \/ 1\b/.test(retry);
-  const hasOrigin = /Origin: Physics · units-0/i.test(retry);
-  console.log('      retry (after a wrong answer): header ' + hasHeader + ', count ' + hasCount + ', origin ' + hasOrigin);
-  console.log('      retry screen: ' + retry.slice(0, 140));
+  for (let i = 0; i < 25; i++) {
+    const h = await page.evaluate(() => location.hash);
+    if (h === '#practice/session') break;
+    await wait(200);
+  }
+  await wait(500);
+  const retryText = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
+  const retryStem = await stemOf();
+  const hasHeader = /RETRY MISSED/i.test(retryText);
+  const hasCount = /\b1 \/ 1\b/.test(retryText);
+  const hasOrigin = /Origin: Physics · units-0/i.test(retryText);
+  const sameStem = retryStem && c2.stem && retryStem.slice(0, 40) === c2.stem.slice(0, 40);
+  console.log('      retry (after a wrong answer): header ' + hasHeader + ', count ' + hasCount +
+    ', origin ' + hasOrigin + ', same stem ' + !!sameStem);
+  console.log('      retry screen: ' + retryText.slice(0, 140));
   check(hasHeader, 'after a wrong answer, retry missed opens a RETRY MISSED round');
-  check(hasCount, 'the retry round holds exactly the one missed question', retry.slice(0, 120));
+  check(hasCount, 'the retry round holds exactly the one missed question', retryText.slice(0, 120));
   check(hasOrigin, 'the retry round keeps the same pack origin');
+  check(!!sameStem, 'the retry round shows the same question that was answered wrong',
+    '"' + retryStem.slice(0, 40) + '" vs "' + c2.stem.slice(0, 40) + '"');
+
+  /* ---- CHECK 4: the round note, read on the session screen ---- */
+  const note = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
+  check(/answers you have already checked stay saved/i.test(note) || /stay saved/i.test(note),
+    'the round note still says checked answers stay saved', note.slice(0, 120));
 }
 
-/* (b) with a fresh profile the same button must refuse — this is the bite-test */
+/* ---- CHECK 3(b): with a fresh profile the retry button refuses — the bite-test ---- */
 await page.close();
 page = await browser.newPage();
 await page.setViewport({ width: 430, height: 900 });
@@ -242,6 +288,7 @@ await wait(700);
 await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
 await page.reload({ waitUntil: 'domcontentloaded' });
 await wait(700);
+await dismissFirstRun();
 await page.goto(url('#learn/units/practice'), { waitUntil: 'domcontentloaded' });
 await wait(1000);
 await page.evaluate(() => {
@@ -253,12 +300,6 @@ const freshText = await page.evaluate(() => document.body.innerText.replace(/\s+
 const refused = /no questions were selected/i.test(freshText);
 console.log('      retry (fresh profile): ' + freshText.slice(0, 120));
 check(refused, 'with a fresh profile the retry button refuses with "no questions were selected"');
-
-/* ---- CHECK 4: the round note still promises that checked answers are saved ---- */
-const note = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
-check(/answers you have already checked stay saved/i.test(note) || /stay saved/i.test(note),
-  'the round note still says checked answers stay saved',
-  note.slice(0, 120));
 
 await browser.close();
 srv.close();
