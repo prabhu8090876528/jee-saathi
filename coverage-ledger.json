@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 646,
-  "formulaEntries": 1055,
-  "questions": 1447,
+  "notesSections": 650,
+  "formulaEntries": 1059,
+  "questions": 1453,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -22,15 +22,15 @@
   "pyqAdvancedUncertainNotCounted": 15,
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
-  "chaptersPartial": 24,
+  "chaptersPartial": 23,
   "packsTotal": 69,
   "packsMappedByOverride": 5,
   "packsMappedByTitle": 41,
   "packsMappedByChapterId": 23,
   "packsUnmapped": 0,
-  "questionsInLedger": 1447,
+  "questionsInLedger": 1453,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1447
+  "questionsInPacks": 1453
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -1538,12 +1538,12 @@
      "id": "chemthermo",
      "level": "Extension",
      "mappedBy": "chapterId",
-     "notesSections": 9,
-     "formulaEntries": 16,
-     "questions": 21
+     "notesSections": 13,
+     "formulaEntries": 20,
+     "questions": 27
     }
    ],
-   "notesSections": 9,
+   "notesSections": 13,
    "noteSectionTitles": [
     "System, surroundings and state functions",
     "Work and the first law",
@@ -1553,13 +1553,17 @@
     "Bond enthalpy and its limits",
     "Entropy and the second law",
     "Gibbs energy and spontaneity",
-    "Putting the signs together"
+    "Putting the signs together",
+    "Extensive and intensive properties",
+    "Types of processes",
+    "Phase transition",
+    "Ionisation and solution"
    ],
-   "formulaEntries": 16,
-   "questions": 21,
+   "formulaEntries": 20,
+   "questions": 27,
    "questionsByLevel": {
     "Foundation": 0,
-    "Extension": 21,
+    "Extension": 27,
     "JEE-level": 0
    },
    "pyqRecords": 16,
@@ -1571,9 +1575,8 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: extensive and intensive properties; types of processes; phase transition; ionization and solution."
+   "coverageStatus": "present",
+   "partialReason": null
   },
   {
    "chapterId": "che-11-06",

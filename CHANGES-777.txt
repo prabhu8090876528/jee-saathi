@@ -1,0 +1,106 @@
+BATCH 777 — che-11-05 Chemical Thermodynamics: gap closed, and one wrong cause fixed in che-11-03
+
+Base: s776b, candidate.html sha256 d2a11a07cca9a04fcdd8c7118cb0eb2c1abbbd41642d0891ef7cd484bcdb5252
+After:  candidate.html sha256 0cf3b9d2d219... (delivery message me poora)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+
+=====================================================================
+PART A — LEDGER DIFF, ONLY che-11-05
+=====================================================================
+  notesSections    9 -> 13
+  formulaEntries  16 -> 20
+  questions       21 -> 27
+  coverageStatus  partial -> present
+  partialReason   "The pack's own scope note says it is not a complete chapter." -> hata diya
+  coverageNote    "Not covered by this chapter, from its own NTA 2026 unit: extensive and intensive
+                  properties; types of processes; phase transition; ionization and solution." -> hata
+                  diya; scope note regenerate hui aur chaaron sub-topics ab taught list me hain.
+
+  Totals: 646/1055/1447 -> 650/1059/1453, chaptersPartial 24 -> 23. Koi doosra row nahi hila.
+
+=====================================================================
+CHAAR NAYE SECTIONS (page 10-13)
+=====================================================================
+10. Extensive and intensive properties — amount par depend karta hai ya nahi; mass/volume/heat capacity
+    vs temperature/pressure/density/molar volume; do extensive ka ratio intensive; tables per mole
+    kyun hoti hain.
+11. Types of processes — isothermal, adiabatic, isobaric, isochoric, cyclic; har ek me q, w, ΔU;
+    reversible vs irreversible (reversible maximum work); free expansion; cycle me ΔU = 0.
+12. Phase transition — fusion/vaporisation/sublimation; q = n ΔH(trans); ΔS = ΔH/T; equilibrium
+    transition par ΔG = 0; supercooled/superheated par ΔG ≠ 0.
+13. Ionisation and solution — ionisation enthalpy (endothermic) aur electron gain (usually exothermic);
+    lattice + hydration; ΔH(sol) = ΔH(lattice) + ΔH(hydration); endothermic hone par bhi entropy se
+    dissolve hona.
+
+=====================================================================
+CHAAR NAYE FORMULA CARDS
+=====================================================================
+  w = −n R T ln(V₂/V₁) = −2.303 n R T log(V₂/V₁)   reversible isothermal, ideal gas, T constant
+  q = n ΔH(trans), ΔS(trans) = ΔH(trans)/T(trans)   equilibrium transition temperature par
+  ΔH(solution) = ΔH(lattice) + ΔH(hydration)        ionic solid; lattice +, hydration −
+  q = 0, so ΔU = w                                   adiabatic process
+
+=====================================================================
+CHHE NAYE SAWAAL (original, koi PYQ nahi, har ek me arithmetic)
+=====================================================================
+1. Intensive property kaun — molar volume (baaki teen extensive hain).
+2. 1 mol ideal gas, 300 K, 10 L -> 20 L reversible isothermal: w = −8.31 × 300 × ln 2 = −1.73 kJ.
+3. Adiabatic 200 J work: ΔU = −200 J, gas thanda hota hai.
+4. Water, 373 K, ΔH(vap) = 40.7 kJ/mol: ΔS = 40,700/373 = 109 J/(mol K).
+5. Lattice +780, hydration −800: ΔH(sol) = −20 kJ/mol, beaker garam.
+6. Free expansion vacuum me: w = 0, q = 0, ΔU = 0, ΔT = 0.
+
+Purane 21 chemthermo questions aur saare 27 periodic questions byte-identical hain.
+
+=====================================================================
+PART B — che-11-03 SECTION 13 KI GALAT WAJAH
+=====================================================================
+PEHLE:
+  "Because the inner subshell is screened from the nucleus by the outer electrons, d and f block
+   elements show several oxidation states and form coloured ions, unlike the main-group elements."
+
+AB:
+  "Two reasons, not screening: several oxidation states appear because the (n − 1)d and ns orbitals are
+   close in energy, so electrons from both take part in bonding and the d electrons are not all
+   equivalent; coloured ions appear because a partly filled d subshell lets an electron move between d
+   orbitals by absorbing visible light (a d–d transition), and the colour seen is the light not absorbed."
+
+Section ka title aur baaki text wahi hai; us row ke counts 13/20/27 jaise the waise hain.
+
+=====================================================================
+TESTS (sab ROOT '.' se, zip ke files se)
+=====================================================================
+  content-759   TOTAL 40 PASS 40 FAIL 0    (9/16 literal 25 -> 24, batch 777 ne che-11-05 hata diya)
+  status-760    TOTAL 47 PASS 47 FAIL 0    (question total literal 1447 -> 1453)
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  cards-701     TOTAL 17 PASS 17 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 207 PASS 206 FAIL 1   (pre-existing, motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing, Physics 13 of 14)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing, clue-1 parity)
+
+Zip me tools/ (3 files) aur tests/ (build-ledger-593, lib-build, server sab) shamil hain.
+
+=====================================================================
+SCREENSHOTS (430 x 900, device scale 2)
+=====================================================================
+  shot-777-processes.png    page 11, "Types of processes".
+  shot-777-ionisation.png   page 13, "Ionisation and solution".
+
+Look untouched: content only.
