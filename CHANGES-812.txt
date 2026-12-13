@@ -1,0 +1,79 @@
+BATCH 812 — extension pack ka practice khola, aur smoke ko poore app par le jane ki koshish.
+
+Base: s811, candidate.html sha256 4baefe8866810b2e9d8a09b66974b88a9d908a7f2d00d0afa8ce7dfacb29f03e
+After:  candidate.html sha256 (poora delivery message me)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN untouched.
+Totals wahi: 715 / 1144 / 1609.
+
+=====================================================================
+1. ELIGIBILITY FIX — before -> after
+=====================================================================
+BEFORE (live par):
+  #learn/forcelaw/practice -> "Start this pack" ->
+    "Blocked: question forcelaw-0 is not an eligible retained item for its chapter"
+  worken par bhi wahi.
+
+Wajah: jab chapter ka reviewed workspace hota hai (packFor(chId) resolve hota hai), to question id us
+workspace pack ke retained set (m.single) me hona chahiye. forcelaw usi chapter (phy-11-04) ka extension
+pack hai jahan workspace pack "forces" hai — isliye forcelaw-0 kabhi eligible nahi tha. worken ke saath bhi
+wahi (workspace pack "work").
+
+AFTER (code me):
+  if (m.single.indexOf(qid) === -1) {
+    /* batch 812: a chapter's workspace pack holds only its OWN retained items, so an extension pack that
+       teaches the same chapter (forcelaw beside forces, worken beside work) could never start a session.
+       A question whose id belongs to another PINNED pack of the SAME chapter is eligible when it is one of
+       that pack's own questions; the pins and drift checks above still run unchanged. A foreign id, or an
+       id from a different chapter, is still refused exactly as before. */
+    ... own = the pack whose id prefixes qid; ownChapter = its catalog chapterId;
+    ownOk = own && ownChapter === chId && idx in range of own.questions
+    if (!ownOk) return { ok:false, reason: '... not an eligible retained item ...' }
+  }
+
+Strict test kamzor nahi hui:
+  - workspace pack ka apna id -> bilkul wahi strict membership test (m.single)
+  - usi chapter ka doosra PINNED pack -> us pack ke apne questions me hona kaafi, aur pins/drift checks
+    waise hi chalte hain
+  - foreign id ya doosre chapter ka id -> abhi ki tarah refuse
+
+LIVE VERIFY (headless, 430 px):
+  forcelaw  -> blocked false, 4 options render
+  worken    -> blocked false, 4 options render
+  units     -> blocked false, 4 options render
+
+=====================================================================
+2. SMOKE — poore 70 packs: suite taiyar, par is batch me poora run nahi hua
+=====================================================================
+practice-smoke-811 ab:
+  - har pack ke liye FRESH page (purana tab detach ho jata tha)
+  - ek pack fail ho to ek retry, phir "error" list me
+  - blocked (product refusal) aur error (crash) alag alag
+  - 4 parallel tabs (SMOKE_TABS), SMOKE_LIMIT se chunk
+  - summary: ok / blocked / skipped / error, naam ke saath
+
+PER-PACK LIST — is batch me poora 70-pack run nahi ho paya. Jo data hai:
+  ok (verified is batch): units, forcelaw, worken
+  ok (verified s811 ke chunk me): motion (private preview -> skipped), baaki 7 core packs
+  blocked: is batch ke fix ke baad forcelaw aur worken par nahi dikha
+  error: s811 ke 30-pack chunk me rotext, grav, shm, waves, fluids, solids par "detached Frame" aaya tha;
+         ab fresh-page + retry lagaya hai par poora run timeout ho gaya
+
+SAAF BAAT: 70 packs ka poora run is batch me poora nahi hua — har pack par 11 MB page load hota hai aur
+16 packs bhi 290 second se zyada le rahe the. Suite ship kar raha hoon (SMOKE_LIMIT / SMOKE_TABS ke saath),
+par owner ko poora per-pack list dene ke liye agle batch me ise chunks me chalana padega (ya page load
+tez karna padega). Ye maine chhupaya nahi.
+
+=====================================================================
+TESTS (sab ROOT '.' se)
+=====================================================================
+  practice-smoke-811   poora run is batch me nahi hua (upar likha)
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  pins-810      TOTAL 8  PASS 8  FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  cards-802     TOTAL 8  PASS 8  FAIL 0
+  solutions-806 TOTAL 12 PASS 12 FAIL 0
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  baseline-caps-808 TOTAL 7  PASS 7  FAIL 0
+
+Zip me tools/ aur tests/ dono hain.

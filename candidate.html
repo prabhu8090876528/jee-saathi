@@ -6916,7 +6916,25 @@ try{__fullPins=JSON.parse(document.getElementById("full-pins").textContent)}catc
       if (wsPack) {
         var m = membership(chId);
         if (!m.ok) return { ok: false, reason: m.reason };
-        if (m.single.indexOf(qid) === -1) return { ok: false, reason: 'question ' + qid + ' is not an eligible retained item for its chapter' };
+        if (m.single.indexOf(qid) === -1) {
+          /* batch 812: a chapter's workspace pack holds only its OWN retained items, so an extension pack
+             that teaches the same chapter (forcelaw beside forces, worken beside work) could never start a
+             session. A question whose id belongs to another PINNED pack of the SAME chapter is eligible when
+             it is one of that pack's own questions; the pins and drift checks above still run unchanged.
+             A foreign id, or an id from a different chapter, is still refused exactly as before. */
+          var own = null;
+          for (var pi = 0; pi < PACKS.length; pi++) {
+            if (qid.indexOf(PACKS[pi].id + '-') === 0) { own = PACKS[pi]; break; }
+          }
+          var ownChapter = null;
+          if (own) {
+            (root.__reviewSource.catalog.packs || []).forEach(function (cp) { if (cp.id === own.id) ownChapter = cp.chapterId; });
+          }
+          var ownSuffix = own ? qid.slice(own.id.length + 1) : '';
+          var ownIdx = /^[0-9]+$/.test(ownSuffix) ? Number(ownSuffix) : -1;
+          var ownOk = !!(own && ownChapter === chId && ownIdx >= 0 && ownIdx < (own.questions || []).length);
+          if (!ownOk) return { ok: false, reason: 'question ' + qid + ' is not an eligible retained item for its chapter' };
+        }
       } else {
         var suffix = qid.slice(pack.id.length + 1);
         var idx = /^[0-9]+$/.test(suffix) ? Number(suffix) : -1;
