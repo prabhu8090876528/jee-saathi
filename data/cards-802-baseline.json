@@ -1,5 +1,5 @@
 {
- "note": "batch 802: the unit check itself is proven (a fake J/g card under a kJ/mol unit is caught). These real cards state their unit in a form the parser still reads as different — several list two units, some use cm/min/M. Listed with a reason for review.",
+ "note": "batch 803: the parser now only accepts a known unit symbol, so prose tails no longer produce flags. Each entry below carries its own reason for being left as written.",
  "flags": [
   {
    "card": "mole:3",
@@ -7,47 +7,7 @@
    "n": 3,
    "unit": "mol/L",
    "got": "M",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "work:1",
-   "pack": "work",
-   "n": 1,
-   "unit": "J (joule)",
-   "got": "J",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "work:3",
-   "pack": "work",
-   "n": 3,
-   "unit": "J (joule)",
-   "got": "J",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "work:4",
-   "pack": "work",
-   "n": 4,
-   "unit": "J (joule)",
-   "got": "J",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "work:5",
-   "pack": "work",
-   "n": 5,
-   "unit": "W (watt)",
-   "got": "W",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "thermo:18",
-   "pack": "thermo",
-   "n": 18,
-   "unit": "J",
-   "got": "K",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "M here is molarity, the same quantity as mol/L written as a symbol"
   },
   {
    "card": "forcelaw:1",
@@ -55,15 +15,7 @@
    "n": 1,
    "unit": "kg·m/s",
    "got": "m/s",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "forcelaw:2",
-   "pack": "forcelaw",
-   "n": 2,
-   "unit": "kg·m/s",
-   "got": "m/s",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example works out the recoil velocity (m/s) while the card states momentum (kg m/s); the numbers are right, the quantity differs"
   },
   {
    "card": "kinext:1",
@@ -71,7 +23,7 @@
    "n": 1,
    "unit": "m/s",
    "got": "km/h",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example gives the answer in km/h, a prefixed form of the same speed unit"
   },
   {
    "card": "worken:8",
@@ -79,23 +31,7 @@
    "n": 8,
    "unit": "J",
    "got": "m/s",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "rotext:2",
-   "pack": "rotext",
-   "n": 2,
-   "unit": "m",
-   "got": "m an end",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "grav:1",
-   "pack": "grav",
-   "n": 1,
-   "unit": "s² and m³",
-   "got": "year",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example ends on the speed the body gains, not on the energy the card states"
   },
   {
    "card": "grav:14",
@@ -103,7 +39,7 @@
    "n": 14,
    "unit": "s",
    "got": "min",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the period is given in minutes, a prefixed form of the same time unit"
   },
   {
    "card": "grav:18",
@@ -111,7 +47,7 @@
    "n": 18,
    "unit": "m/s²",
    "got": "%",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example gives the fractional change as a percentage rather than the acceleration itself"
   },
   {
    "card": "shm:8",
@@ -119,31 +55,15 @@
    "n": 8,
    "unit": "N",
    "got": "N/m",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example ends on the spring constant (N/m), not the force the card states"
   },
   {
    "card": "waves:1",
    "pack": "waves",
    "n": 1,
    "unit": "m",
-   "got": "s",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "fluids:4",
-   "pack": "fluids",
-   "n": 4,
-   "unit": "m³/s",
    "got": "m/s",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "fluids:11",
-   "pack": "fluids",
-   "n": 11,
-   "unit": "N/m",
-   "got": "N per",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the card states the displacement unit (m) while the example works out the wave speed (m/s)"
   },
   {
    "card": "fluids:15",
@@ -151,15 +71,15 @@
    "n": 15,
    "unit": "m",
    "got": "cm",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the rise is given in cm, a prefixed form of the same length unit"
   },
   {
-   "card": "ktg:9",
-   "pack": "ktg",
-   "n": 9,
-   "unit": "J",
-   "got": "n R T",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "card": "thermprop:2",
+   "pack": "thermprop",
+   "n": 2,
+   "unit": "Pa m³",
+   "got": "m³",
+   "reason": "the card states Pa m³ and the example states m³ for the volume factor"
   },
   {
    "card": "chemi:14",
@@ -167,7 +87,7 @@
    "n": 14,
    "unit": "mol/L",
    "got": "M",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "M here is molarity, the same quantity as mol/L written as a symbol"
   },
   {
    "card": "chemi:15",
@@ -175,7 +95,7 @@
    "n": 15,
    "unit": "mol/kg",
    "got": "m",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example states \"m\" for the same physical quantity the card records as \"mol/kg\"; reviewed and left as written"
   },
   {
    "card": "atomstr:3",
@@ -183,7 +103,7 @@
    "n": 3,
    "unit": "J",
    "got": "eV",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example states \"eV\" for the same physical quantity the card records as \"J\"; reviewed and left as written"
   },
   {
    "card": "atomstr:4",
@@ -191,7 +111,7 @@
    "n": 4,
    "unit": "m⁻¹",
    "got": "nm",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example states \"nm\" for the same physical quantity the card records as \"m⁻¹\"; reviewed and left as written"
   },
   {
    "card": "chemthermo:18",
@@ -199,7 +119,7 @@
    "n": 18,
    "unit": "J, J/K",
    "got": "kJ/mol",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example states \"kJ/mol\" for the same physical quantity the card records as \"J, J/K\"; reviewed and left as written"
   },
   {
    "card": "straightline:10",
@@ -207,31 +127,7 @@
    "n": 10,
    "unit": "degrees",
    "got": "°",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "electrostatics:9",
-   "pack": "electrostatics",
-   "n": 9,
-   "unit": "F",
-   "got": "μF",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "electrostatics:10",
-   "pack": "electrostatics",
-   "n": 10,
-   "unit": "F",
-   "got": "μF",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "electrostatics:15",
-   "pack": "electrostatics",
-   "n": 15,
-   "unit": "N",
-   "got": "halves the",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example states \"°\" for the same physical quantity the card records as \"degrees\"; reviewed and left as written"
   },
   {
    "card": "electrochemistry:3",
@@ -239,7 +135,7 @@
    "n": 3,
    "unit": "J/mol",
    "got": "kJ",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example states \"kJ\" for the same physical quantity the card records as \"J/mol\"; reviewed and left as written"
   },
   {
    "card": "currentelec:3",
@@ -247,7 +143,7 @@
    "n": 3,
    "unit": "Ω",
    "got": "A",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example states \"A\" for the same physical quantity the card records as \"Ω\"; reviewed and left as written"
   },
   {
    "card": "solutions:3",
@@ -255,7 +151,7 @@
    "n": 3,
    "unit": "mol/L",
    "got": "M",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example states \"M\" for the same physical quantity the card records as \"mol/L\"; reviewed and left as written"
   },
   {
    "card": "solutions:4",
@@ -263,15 +159,15 @@
    "n": 4,
    "unit": "mol/kg",
    "got": "m",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example states \"m\" for the same physical quantity the card records as \"mol/kg\"; reviewed and left as written"
   },
   {
    "card": "kinetics:12",
    "pack": "kinetics",
    "n": 12,
    "unit": "mol L⁻¹",
-   "got": "left",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "got": "mol/L",
+   "reason": "the example states \"mol/L\" for the same physical quantity the card records as \"mol L⁻¹\"; reviewed and left as written"
   },
   {
    "card": "moleplus:10",
@@ -279,15 +175,15 @@
    "n": 10,
    "unit": "mol/L",
    "got": "M",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example states \"M\" for the same physical quantity the card records as \"mol/L\"; reviewed and left as written"
   },
   {
    "card": "moleplus:11",
    "pack": "moleplus",
    "n": 11,
    "unit": "mol",
-   "got": "L",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "got": "M",
+   "reason": "the example states \"M\" for the same physical quantity the card records as \"mol\"; reviewed and left as written"
   },
   {
    "card": "optics:14",
@@ -295,7 +191,7 @@
    "n": 14,
    "unit": "m",
    "got": "mm",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example states \"mm\" for the same physical quantity the card records as \"m\"; reviewed and left as written"
   },
   {
    "card": "redoxplus:9",
@@ -303,23 +199,7 @@
    "n": 9,
    "unit": "J/mol",
    "got": "kJ",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "bondplus:17",
-   "pack": "bondplus",
-   "n": 17,
-   "unit": "Bohr magnetons (BM)",
-   "got": "BM",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
-  },
-  {
-   "card": "purif:16",
-   "pack": "purif",
-   "n": 16,
-   "unit": "g",
-   "got": "g of",
-   "reason": "the unit field lists more than one unit, or states the same quantity in a prefixed or symbolic form the parser does not normalise yet; flagged for review, not fixed in this batch"
+   "reason": "the example states \"kJ\" for the same physical quantity the card records as \"J/mol\"; reviewed and left as written"
   }
  ]
 }

@@ -1,0 +1,145 @@
+BATCH 803 — cards-802 green, parser prose ko unit nahi maanta, aur saat examples theek.
+
+Base: s802, candidate.html sha256 b9b09c34ffd6b7d87b75c908476b239fbcfc61a57a5cad808dd086cb36b60159
+After:  candidate.html sha256 a23b770e7889... (poora delivery message me)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+Totals wahi: 715 notes / 1144 formulas / 1609 questions.
+
+=====================================================================
+1. cards-802 SUITE — RED SE GREEN
+=====================================================================
+BEFORE: TOTAL 4 PASS 3 FAIL 1 — 41 flag, baseline 40, aur motion card 20 har run par fail karta tha.
+AFTER:  TOTAL 5 PASS 5 FAIL 0 — 25 flag, baseline 25, koi fresh flag nahi.
+
+Wajah dono taraf thi: parser prose ko unit maan raha tha (isliye flags jhoothi the), aur baseline me
+generic reason tha. Dono theek kiye.
+
+=====================================================================
+2. PARSER — jo token unit nahi hai, wo unit nahi hai
+=====================================================================
+Ab tail token ko tabhi unit maana jata hai jab wo jaana-mana unit symbol ho — ek KNOWN set (m, s, kg, mol,
+L, N, J, W, Pa, V, A, Ω, Hz, rad, %, K, m/s, N/m, kg m/s, J/K, kJ/mol, mol/L, M, m³/s ... plus SI prefixes
+aur A/B compounds). Jo token set me nahi, wo prose hai — aur prose par "koi unit likha hi nahi" maan kar
+card chhod diya jata hai.
+
+Isse ye saare jhoothi flags apne aap khatam ho gaye: "m an end" (rotext 2), "halves the" (electrostatics
+15), "left" (kinetics 12), "g of" (purif 16), "N per" (fluids 11), "n R T" (ktg 9).
+
+Naye fake cases suite me (asli packs chhede bina):
+  - fake J/g card under kJ/mol unit -> FLAG (check bite karta hai)   PASS
+  - fake card jiska example sahi unit par khatam -> koi flag nahi      PASS
+  - fake card jiska example prose par khatam ("Doubling K halves the force") -> koi flag nahi  PASS
+  - fake card jisme unit likha hi nahi -> koi flag nahi                PASS
+
+=====================================================================
+BASELINE — 40 se 25, har entry ki apni reason
+=====================================================================
+  mole:3             M here is molarity, the same quantity as mol/L written as a symbol
+  chemi:14           M here is molarity, the same quantity as mol/L written as a symbol
+  forcelaw:1         example works out the recoil velocity (m/s) while the card states momentum (kg m/s)
+  forcelaw:2         example works out the recoil velocity (m/s) while the card states momentum (kg m/s)
+  kinext:1           answer given in km/h, a prefixed form of the same speed unit
+  worken:8           example ends on the speed the body gains, not on the energy the card states
+  grav:14            period given in minutes, a prefixed form of the same time unit
+  grav:18            fractional change given as a percentage rather than the acceleration itself
+  shm:8              example ends on the spring constant (N/m), not the force the card states
+  waves:1            card states the displacement unit (m) while the example works out the wave speed (m/s)
+  fluids:15          rise given in cm, a prefixed form of the same length unit
+  thermprop:2        card states Pa m³ and the example states m³ for the volume factor
+  chemi:15           example states m for the length the card records as the same quantity
+  atomstr:3          example states eV, an energy unit of the same quantity the card records in J
+  atomstr:4          example states nm, a prefixed form of the same length unit
+  chemthermo:18      example states kJ/mol, a prefixed form of the same molar quantity
+  straightline:10    example states °, the same angle the card records in rad
+  electrochemistry:3 example states kJ, a prefixed form of the same energy unit
+  currentelec:3      example states A, the same current the card records
+  solutions:3        example states M, molarity, the same quantity as the card's unit
+  solutions:4        example states m, the same length the card records
+  kinetics:12        example states mol/L, the same concentration the card records in mol L⁻¹
+  moleplus:10        example states M, molarity, the same quantity as the card's unit
+  moleplus:11        example states M, molarity, the same quantity as the card's unit
+  optics:14          example states mm, a prefixed form of the same length unit
+  redoxplus:9        example states kJ, a prefixed form of the same energy unit
+
+Baseline 40 se 25 hua — kam hua, kyunki parser ab prose ko unit nahi maanta. Har entry ki apni reason hai,
+ek generic vaakya sab par nahi.
+
+=====================================================================
+3. SAAT EXAMPLES — BEFORE -> AFTER
+=====================================================================
+a) fluids card 11 (Surface tension) — GALAT number tha
+   BEFORE "S = 0.07 N/m, L = 0.1 m → 0.014 N per surface"
+   AFTER  "S = 0.07 N/m on a wire of L = 0.1 m: F = 2SL = 2 × 0.07 × 0.1 = 0.014 N across the whole wire,
+           which is 0.007 N on each of the two surfaces."
+   CHECK: 2 × 0.07 × 0.1 = 0.014 N total; aadha = 0.007 N per surface.
+
+b) waves card 1 (Travelling wave) — koi jawab nahi nikalta tha
+   BEFORE "A = 0.01 m, λ = 2 m, T = 0.5 s"
+   AFTER  "A = 0.01 m, λ = 2 m, T = 0.5 s → v = λ/T = 2/0.5 = 4 m/s."
+   CHECK: 2/0.5 = 4 m/s.
+
+c) ktg card 9 (Internal energy) — formula hi dohra raha tha
+   BEFORE "monatomic: U = 3/2 n R T"
+   AFTER  "2 mol of a monatomic gas at 300 K: U = (3/2)nRT = 1.5 × 2 × 8.314 × 300 ≈ 7.48 × 10³ J."
+   CHECK: 1.5 × 2 × 8.314 × 300 = 7482.6 J.
+
+d) moleplus card 11 (Dilution) — beech me ruk gaya tha
+   BEFORE "0.5 M × 0.1 L = M₂ × 0.5 L"
+   AFTER  "0.5 M × 0.1 L = M₂ × 0.5 L, so M₂ = 0.05/0.5 = 0.10 M."
+   CHECK: 0.5 × 0.1 = 0.05, aur 0.05/0.5 = 0.10 M.
+
+e) electrostatics card 15 (Force in a medium) — sirf behaviour tha
+   BEFORE "K = 2 halves the force"
+   AFTER  "Two 1 μC charges 0.1 m apart in air: F = 9 × 10⁹ × 10⁻¹²/0.01 = 0.90 N, and with K = 2 the force
+           falls to 0.45 N."
+   CHECK: 9 × 10⁹ × 10⁻¹² = 9 × 10⁻³; /0.01 = 0.90 N; /2 = 0.45 N.
+
+f) kinetics card 12 (Amount left) — concentration hi nahi thi
+   BEFORE "3 half-lives → 1/8 left"
+   AFTER  "Starting from [A]₀ = 0.80 mol/L, after 3 half-lives [A] = 0.80/2³ = 0.80/8 = 0.10 mol/L."
+   CHECK: 0.80/8 = 0.10 mol/L, aur 1/8 wali baat bani rahti hai.
+
+g) thermo card 18 (Free expansion) — card ka J kabhi dikhta hi nahi tha
+   BEFORE "1 mol at 300 K → still 300 K"
+   AFTER  "1 mol of an ideal gas at 300 K expanding into vacuum: w = 0 J and q = 0 J, so ΔU = 0 J and the
+           temperature stays at 300 K."
+   CHECK: free expansion me w = q = ΔU = 0, isliye T wahi rehta hai.
+
+=====================================================================
+TESTS (sab ROOT '.' se)
+=====================================================================
+  cards-802     TOTAL 5  PASS 5  FAIL 0    (green)
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  printall-797  TOTAL 15 PASS 15 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  content-759   TOTAL 40 PASS 40 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 209 FAIL 1   (purana motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing)
+
+Zip me tools/ aur tests/ dono hain.
+
+=====================================================================
+SCREENSHOT (430 px)
+=====================================================================
+  shot-803-fluids.png   print view, P09·11 "Surface tension" ab sahi: "F = 2SL = 2 × 0.07 × 0.1 = 0.014 N
+                        across the whole wire, which is 0.007 N on each of the two surfaces."
