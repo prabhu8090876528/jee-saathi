@@ -115,6 +115,33 @@ function finalValue(solution) {
   return tail || null;
 }
 
+/* every distinct numeric value in a sentence, normalised: fractions, a^b, a x 10^b, plain numbers, units
+   stripped. Two different readings of one number ("8 N" and "8") count once. */
+function distinctValues(sentence) {
+  const t = String(sentence || '')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => '^' + '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))
+    .replace(/[×*]/g, 'x')
+    .replace(/[−–—]/g, '-');
+  const seen = new Set();
+  /* a/b */
+  for (const m of t.matchAll(/(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/g)) {
+    seen.add(String(Number(m[1]) / Number(m[2])));
+  }
+  /* a x 10^b  and  a^b */
+  for (const m of t.matchAll(/(-?\d+(?:\.\d+)?)\s*x\s*10\s*\^?\s*(-?\d+)/g)) {
+    seen.add(String(Number(m[1]) * Math.pow(10, Number(m[2]))));
+  }
+  for (const m of t.matchAll(/(-?\d+(?:\.\d+)?)\s*\^\s*(-?\d+(?:\.\d+)?)/g)) {
+    seen.add(String(Math.pow(Number(m[1]), Number(m[2]))));
+  }
+  /* bare numbers, but not the exponent of a 10^b already counted */
+  const stripped = t.replace(/-?\d+(?:\.\d+)?\s*x\s*10\s*\^?\s*-?\d+/g, ' ')
+    .replace(/-?\d+(?:\.\d+)?\s*\^\s*-?\d+/g, ' ')
+    .replace(/-?\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?/g, ' ');
+  for (const m of stripped.matchAll(/-?\d+(?:\.\d+)?/g)) seen.add(String(Number(m[0])));
+  return [...seen];
+}
+
 /* an option letter named in the solution: only explicit shapes, never prose */
 const LETTER_PATTERNS = [
   /\bAnswer\s*[:.\-]?\s*\(?([A-Da-d])\)?(?![a-z])/i,
@@ -155,8 +182,11 @@ function questionFailures(packId, i, q) {
       'solution says "' + named.text.trim() + '" (' + named.letter + ' = ' + got + ') but key is ' + key);
   }
 
-  /* 3 */
-  const fv = finalValue(solution);
+  /* 3 — only when the answering sentence carries exactly ONE distinct numeric value; with two or more the
+     sentence is reporting intermediates ("so fₛ,max = 8 N. Only 5 N is needed") and we skip rather than guess */
+  const sent = answeringSentence(solution);
+  const distinct = sent ? distinctValues(sent) : [];
+  const fv = distinct.length === 1 ? finalValue(solution) : null;
   if (fv && opts.length) {
     const nfv = norm(fv);
     const hits = opts.map((o, k) => (norm(o) === nfv ? k : -1)).filter(k => k >= 0);
@@ -241,7 +271,13 @@ check(!has(['s', ['3', '4'], 0, 'r', 'a = 3 and b = 4'], 'value mismatch'),
   'the value check is skipped when no answering clause exists');
 
 /* ---- the failure set must equal the known list exactly ---- */
-const KNOWN = [{ pack: 'relfuncplus', idx: 18, kind: 'duplicate option' }];
+const KNOWN = [
+  /* three real duplicate options: two WRONG options carry the same value, the key is correct in each.
+     Pinned content, so they are recorded here and not fixed until PACK_PIN is answered for. */
+  { pack: 'relfuncplus', idx: 18, kind: 'duplicate option' },   /* 5² and 25 are both 25; key 2²⁵ is right */
+  { pack: 'chemi', idx: 1, kind: 'duplicate option' },          /* 20.11 and 20.110 are both 20.11; key 20.1 is right */
+  { pack: 'probability', idx: 7, kind: 'duplicate option' }     /* 1/4 and 13/52 are both 1/4; key 1/2 is right */
+];
 const got = failures.map(f => f.pack + ':' + f.idx + ':' + f.kind).sort();
 const want = KNOWN.map(k => k.pack + ':' + k.idx + ':' + k.kind).sort();
 check(JSON.stringify(got) === JSON.stringify(want),

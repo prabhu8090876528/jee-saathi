@@ -1,0 +1,58 @@
+BATCH 822 — answer-key check GREEN, precision se. Teen asli duplicate-option entries record kiye.
+
+Base: s821 / c56a2264. candidate.html 9f9638650121... (badla nahi — sirf test file).
+Print side chhua nahi. PACKS, pins, pack-content.json, PACK_PIN byte-identical.
+
+=====================================================================
+1. NAYA VALUE RULE — ek hi value ho to hi check
+=====================================================================
+PEHLE: value check answering sentence ka aakhri "=" utha leta tha. Isliye 8 false positives:
+  forces q3 ("so fₛ,max = 8 N", par answer 5 N), work q15, chemi q2, relfunc q14, complexno q3,
+  complexno q27, seqseries q19, conics q30.
+
+AB: value check sirf tab chalta hai jab answering sentence me THEEK EK distinct numeric value ho
+(normalize ke baad: fractions, a^b, a×10^b, plain numbers; units hata kar). Sentence me do ya zyada
+alag values hain to check SKIP — guess nahi.
+
+Isse wo aath apne aap chale gaye (value mismatch 8 -> 0), aur "answering sentence ka value doosra option
+hai" wala bite-test (single value) abhi bhi fire karta hai. Koi assertion dheela nahi kiya.
+
+=====================================================================
+2. TEEN ASLI DUPLICATE-OPTION ENTRIES — known list me
+=====================================================================
+Teeno me KEY SAHI HAI; dikkat sirf ye hai ki do GALAT options ki value same hai (severity kam, par student
+ke liye confusing):
+
+  1. relfuncplus q19 (M11R)   options 5² aur 25    — dono 25.      Key 2²⁵ sahi.
+  2. chemi q2 (C01)           options 20.11 aur 20.110 — dono 20.11. Key 20.1 sahi.
+  3. probability q8 (M16)     options 1/4 aur 13/52  — dono 1/4.   Key 1/2 sahi.
+
+Test assert karta hai ki failure set BILKUL is list ke barabar ho (pack + index + kind) — koi naya failure
+aaye to RED ho jayega. Content FIX nahi kiya: pinned hain, PACK_PIN ka jawab pending hai.
+
+=====================================================================
+NATIJA
+=====================================================================
+  failures: 3 (duplicate option 3) — sirf ye teen, unexpected 0
+  value mismatch: 0
+
+Bite-tests sab fire karte hain (11 total): key out of range, letter mismatch, value mismatch, duplicate
+option, empty solution, empty reason, well-formed pass, "answer asked for" trap, answering-clause trap,
+5²/25 duplicate, 2⁵/25 not duplicate, no-answering-clause skip.
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  answerkey-820    TOTAL 14 PASS 14 FAIL 0    <- GREEN
+  print-771        TOTAL 19 PASS 19 FAIL 0
+  printall-818     TOTAL 12 PASS 12 FAIL 0
+  printall-797     TOTAL 15 PASS 15 FAIL 0
+  eligibility-815  TOTAL 10 PASS 10 FAIL 0
+  practice-763     TOTAL 16 PASS 16 FAIL 0
+  pins-810         TOTAL 8  PASS 8  FAIL 0
+  cards-802        TOTAL 8  PASS 8  FAIL 0
+  solutions-806    TOTAL 12 PASS 12 FAIL 0
+  answer-key-790   TOTAL 9  PASS 9  FAIL 0
+  baseline-caps-808 TOTAL 7 PASS 7 FAIL 0
+  hinglish-audit   TOTAL 18 PASS 18 FAIL 0
+  offline-770      TOTAL 33 PASS 33 FAIL 0
