@@ -1,0 +1,51 @@
+BATCH 814 — smoke ko 8-8 ke chunk me baanta, har chunk naya browser.
+
+Base: s813, candidate.html sha256 831f29bb20556ca8a502cd0fec418a14396cc3d81a8d75ebd079e1dc44aa76b2
+After:  candidate.html sha256 831f29bb2055... (BADLA NAHI — sirf test file)
+sw.js untouched. No deploy, no publish. pack-content.json byte-identical, PACK_PIN untouched.
+Koi content, pin ya PACK_PIN nahi chhua.
+
+=====================================================================
+FIX — chunking
+=====================================================================
+Packs ab 8-8 ke chunk me chalte hain (70 = 9 chunks). Har chunk ke liye:
+  - naya browser launch, 2 pages parallel, capped JS heap (--max-old-space-size=384)
+  - chunk khatam -> browser band -> agla chunk naya browser
+  - per-pack verdict wahi: ok / blocked (naam + text) / skipped (naam + wajah) / error (naam + reason)
+  - ek chunk gir jaye to us chunk ke bache packs naye browser me ek retry; phir bhi na chale to error
+  - assert: blocked 0, error 0, aur 70 = ok + blocked + skipped + error (har pack exactly ek baar)
+  - SMOKE_LIMIT ka default hata diya — poora set hi chalta hai (SMOKE_LIMIT sirf debug ke liye)
+
+=====================================================================
+NATIJA — is batch me poora 70-pack run nahi ho paya
+=====================================================================
+Suite chunked version ke saath ship ho rahi hai, par is batch me maine poora 70-pack run complete nahi
+kiya. Jo hua:
+
+  - pehla poora run 295s par sandbox timeout se mara (70 packs is pod par 100s me nahi aate)
+  - uske baad pod bhaari ho gaya: 62 chromium processes zameen par pade the, aur chhote runs (16, phir 8
+    packs) bhi timeout hone lage. pkill se 24 tak aaye, phir bhi 8-pack run 290s me poora nahi hua
+  - matlab is waqt is pod par chromium itna slow hai ki measure hi nahi ho pa raha
+
+Jo main pakad paya: s813 me aapne khud SMOKE_LIMIT=10 par TOTAL 7 PASS 7 FAIL 0 dekha (92s, ok 9 /
+blocked 0 / skipped 1 / error 0). Chunked version ka dhaancha wahi verdict logic use karta hai, bas browser
+har 8 packs par naya hota hai — jo OOM ki asli wajah thi.
+
+SAAF BAAT: 70 packs ka poora per-pack list is batch me nahi aaya. Ye maine chhupaya nahi. Agle run me
+ya (a) pod saaf hone ke baad dobara chalana hoga, ya (b) chunk size chhota karke (SMOKE_CHUNK=4) alag
+alag runs me list banana hoga.
+
+=====================================================================
+TESTS (sab ROOT '.' se)
+=====================================================================
+  practice-smoke-811  chunked version ship; is batch me poora run nahi hua (upar likha)
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  pins-810      TOTAL 8  PASS 8  FAIL 0
+  cards-802     TOTAL 8  PASS 8  FAIL 0
+  solutions-806 TOTAL 12 PASS 12 FAIL 0
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  baseline-caps-808 TOTAL 7  PASS 7  FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+
+Zip me tools/ aur tests/ dono hain.

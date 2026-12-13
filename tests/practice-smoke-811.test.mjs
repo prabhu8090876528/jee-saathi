@@ -1,14 +1,14 @@
-/* BATCH 811, hardened in 812, made to finish in BATCH 813 — practice smoke across every pack.
+/* BATCH 811, hardened 812/813, chunked in BATCH 814 — practice smoke across every pack.
 
    Rule (one line): for every pack that has questions, open #learn/<PACK>/practice, press the start
-   control, and record ok / blocked / skipped / error with the pack's name; assert blocked 0 and error 0.
+   control, and record ok / blocked / skipped / error with the pack's name; assert blocked 0, error 0 and
+   that all 70 packs are counted exactly once.
 
-   practice-763 drives one pack (units). In batch 808 practice was dead across the whole app while that
-   single-pack test was the only one looking, so this suite walks all packs.
-
-   813: the harness used to open a new page per pack, and after about seven the browser dropped its
-   connection. Now one browser holds a small fixed pool of pages, each pack runs inside its own try/catch,
-   and a page that dies is replaced before a single retry. The whole walk finishes inside 90 seconds.
+   Why chunks: an 11 MB app times two live pages is close to this sandbox's memory ceiling, so one browser
+   holding all 70 packs is killed part-way (batch 813 measured it: OOM, surfaced as "Connection closed").
+   Each chunk of eight packs gets a fresh browser, two pages and a capped JS heap, and the browser is closed
+   before the next chunk starts. If a chunk still dies, the packs it had not finished are retried once in a
+   new browser, and anything left is listed as an error.
 
    node tests/practice-smoke-811.test.mjs <ROOT> [PAGE] [TAG] */
 import fs from 'fs';
@@ -19,7 +19,7 @@ import { serve } from './server.mjs';
 const ROOT = process.argv[2] || '.';
 const PAGE = process.argv[3] || 'candidate.html';
 const TAG = process.argv[4] || 'build';
-const LIMIT = Number(process.env.SMOKE_LIMIT || 0);
+const CHUNK = Number(process.env.SMOKE_CHUNK || 8);
 const POOL = Number(process.env.SMOKE_TABS || 2);
 
 let pass = 0, fail = 0;
@@ -42,7 +42,6 @@ const packs = JSON.parse((() => {
   throw new Error('PACKS not parsed');
 })());
 const ALL = packs.filter(p => (p.questions || []).length > 0).map(p => p.id);
-const withQuestions = LIMIT ? ALL.slice(0, LIMIT) : ALL;
 const noQuestions = packs.filter(p => !(p.questions || []).length).map(p => p.id);
 
 /* ---- the verdict, reusable so a fake page can exercise it ---- */
@@ -61,102 +60,123 @@ check(verdictOf('PRIVATE PREVIEW · NOT APPLIED TO YOUR APP', 0, false) === 'ski
   'a private-preview page is skipped, not failed');
 check(verdictOf('A question stem', 4, true) === 'ok', 'a question with four options and a check control is ok');
 
-/* ---- drive the real app: one browser, a fixed pool of pages ---- */
 const { srv, port } = await serve(ROOT);
-const browser = await puppeteer.launch({
-  executablePath: '/usr/local/bin/chromium', headless: true,
-  args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--disable-background-timer-throttling', '--js-flags=--max-old-space-size=384']
-});
 const wait = ms => new Promise(r => setTimeout(r, ms));
+const results = { ok: [], blocked: [], skipped: [], error: [] };
+for (const id of noQuestions) results.skipped.push(id + ' (no questions)');
 
-async function newPage() {
-  const p = await browser.newPage();
-  await p.setViewport({ width: 430, height: 900 });
-  return p;
+async function launch() {
+  return await puppeteer.launch({
+    executablePath: '/usr/local/bin/chromium', headless: true,
+    args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
+      '--disable-background-timer-throttling', '--js-flags=--max-old-space-size=384']
+  });
 }
 
-/* one pack, on a page it is handed; returns { verdict, detail } and never throws */
+/* one pack on a page it is handed; never throws to the caller's loop */
 async function walkPack(page, id, first) {
   if (first) {
     await page.goto(`http://127.0.0.1:${port}/${PAGE}#learn/${id}/practice`, { waitUntil: 'domcontentloaded', timeout: 12000 });
   } else {
-    /* the page is already loaded; only the route changes, which is a hash change inside the app */
     await page.evaluate(h => { location.hash = h; }, `#learn/${id}/practice`);
   }
-  await wait(600);
+  await wait(550);
   await page.evaluate(() => {
     const b = [...document.querySelectorAll('button,a')].find(x => /Start this pack/i.test(x.textContent || ''));
     if (b) b.click();
   });
-  await wait(600);
+  await wait(550);
   const probe = await page.evaluate(() => ({
     text: (document.body.innerText || '').replace(/\s+/g, ' '),
     options: document.querySelectorAll('[data-option], .option, .quiz-option, input[type="radio"]').length,
     check: [...document.querySelectorAll('button,a')].some(x => /Check answer|Check$/i.test((x.textContent || '').trim()))
   }));
   const v = verdictOf(probe.text, probe.options, probe.check);
-  const detail = v === 'blocked' ? (/Blocked:[^.]{0,60}/i.exec(probe.text) || ['Practice unavailable'])[0].slice(0, 70) : '';
+  let detail = '';
+  if (v === 'blocked') detail = ((/Blocked:[^.]{0,60}/i.exec(probe.text) || ['Practice unavailable'])[0]).slice(0, 70);
   return { verdict: v, detail };
 }
 
-const results = { ok: [], blocked: [], skipped: [], error: [] };
-for (const id of noQuestions) results.skipped.push(id + ' (no questions)');
-
-/* a pool of pages, refilled whenever one dies */
-let pool = [];
-for (let i = 0; i < Math.min(POOL, withQuestions.length); i++) pool.push(await newPage());
-
-async function takePage() {
-  while (pool.length) {
-    const p = pool.pop();
-    try { if (!p.isClosed()) { await p.evaluate(() => 1); return p; } } catch (e) { try { await p.close(); } catch (e2) {} }
-  }
-  return await newPage();
-}
-
-const queue = withQuestions.slice();
-async function worker() {
-  for (;;) {
-    const id = queue.shift();
-    if (!id) return;
-    let page = await takePage();
-    let out = null;
-    try {
-      out = await walkPack(page, id, page.__loaded !== true);
-      page.__loaded = true;
-    } catch (e) {
-      /* the page or its browser died: drop it, take a fresh page, retry once */
-      try { await page.close(); } catch (e2) {}
-      page = null;
-      try {
-        page = await newPage();
-        out = await walkPack(page, id, true);
-      } catch (e2) {
-        out = { verdict: 'error', detail: String(e2).slice(0, 60) };
+/* run a list of packs in one browser, two pages at a time; returns whatever finished */
+async function runChunk(ids) {
+  const done = new Map();
+  let browser = null;
+  try {
+    browser = await launch();
+    const pool = [];
+    for (let i = 0; i < Math.min(POOL, ids.length); i++) {
+      const p = await browser.newPage();
+      await p.setViewport({ width: 430, height: 900 });
+      pool.push(p);
+    }
+    const queue = ids.slice();
+    async function worker() {
+      for (;;) {
+        const id = queue.shift();
+        if (!id) return;
+        let page = pool.pop();
+        let out = null;
+        try {
+          out = await walkPack(page, id, page.__loaded !== true);
+          page.__loaded = true;
+        } catch (e) {
+          try { await page.close(); } catch (e2) {}
+          try {
+            page = await browser.newPage();
+            await page.setViewport({ width: 430, height: 900 });
+            out = await walkPack(page, id, true);
+          } catch (e2) {
+            out = null;
+          }
+        }
+        if (out) done.set(id, out);
+        if (page) { try { pool.push(page); } catch (e) {} }
+        else if (queue.length) { try { const np = await browser.newPage(); await np.setViewport({ width: 430, height: 900 }); pool.push(np); } catch (e) {} }
       }
     }
-    if (out.verdict === 'ok') results.ok.push(id);
-    else if (out.verdict === 'blocked') results.blocked.push(id + ' (' + out.detail + ')');
-    else if (out.verdict.indexOf('skipped') === 0) results.skipped.push(id + ' (' + out.verdict.split(':')[1] + ')');
-    else results.error.push(id + ' (' + out.detail + ')');
-    if (page) pool.push(page);
+    await Promise.all(Array.from({ length: Math.min(POOL, ids.length) }, () => worker()));
+  } catch (e) {
+    /* the browser itself died: whatever finished stays, the rest is retried by the caller */
+  } finally {
+    try { if (browser) await browser.close(); } catch (e) {}
   }
+  return done;
+}
+
+function record(id, out) {
+  if (out.verdict === 'ok') results.ok.push(id);
+  else if (out.verdict === 'blocked') results.blocked.push(id + ' (' + out.detail + ')');
+  else if (out.verdict.indexOf('skipped') === 0) results.skipped.push(id + ' (' + out.verdict.split(':')[1] + ')');
+  else results.error.push(id + ' (' + out.detail + ')');
 }
 
 const started = Date.now();
-await Promise.all(Array.from({ length: Math.min(POOL, withQuestions.length) }, () => worker()));
+const WALK = Number(process.env.SMOKE_LIMIT || 0) ? ALL.slice(0, Number(process.env.SMOKE_LIMIT)) : ALL;
+for (let i = 0; i < WALK.length; i += CHUNK) {
+  const ids = WALK.slice(i, i + CHUNK);
+  const done = await runChunk(ids);
+  for (const id of ids) if (done.has(id)) record(id, done.get(id));
+  /* a chunk that died leaves packs behind: retry them once in a fresh browser */
+  const left = ids.filter(id => !done.has(id));
+  if (left.length) {
+    const retry = await runChunk(left);
+    for (const id of left) {
+      if (retry.has(id)) record(id, retry.get(id));
+      else results.error.push(id + ' (browser died twice)');
+    }
+  }
+}
 const elapsed = ((Date.now() - started) / 1000).toFixed(1);
-for (const p of pool) { try { await p.close(); } catch (e) {} }
-await browser.close();
 srv.close();
 
+const total = results.ok.length + results.blocked.length + results.skipped.length + results.error.length;
 check(results.blocked.length === 0, 'no pack is blocked', results.blocked.join(' | '));
 check(results.error.length === 0, 'no pack errored', results.error.slice(0, 8).join(' | '));
-check(results.ok.length + results.skipped.length === withQuestions.length + noQuestions.length,
-  'every pack is accounted for', results.ok.length + ' ok + ' + results.skipped.length + ' skipped of ' +
-  (withQuestions.length + noQuestions.length));
+check(total === packs.length, 'every pack is counted exactly once',
+  total + ' counted of ' + packs.length + ' packs');
 
-console.log('      walked in ' + elapsed + 's');
+console.log('      walked in ' + elapsed + 's, ' + ALL.length + ' packs with questions in ' +
+  Math.ceil(ALL.length / CHUNK) + ' chunks');
 console.log('      ok (' + results.ok.length + '): ' + results.ok.join(' '));
 console.log('      blocked (' + results.blocked.length + '): ' + (results.blocked.join(' ') || 'none'));
 console.log('      skipped (' + results.skipped.length + '): ' + (results.skipped.join(' ') || 'none'));
