@@ -1,0 +1,99 @@
+BATCH 793 — mat-11-10 ke reasons sach, phir mat-11-14 Statistics me mode aur empirical relation.
+
+Base: s792b, candidate.html sha256 5bf6b15163d4b4ae492c2403efe1b81dffc76e3e83045b72e96ed7edba472d9c
+After:  candidate.html sha256 9f3c5730adbf... (poora delivery message me)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+
+=====================================================================
+KAAM 1 — mat-11-10 ke forcedMissing reasons
+=====================================================================
+BEFORE (galat — kehta tha koi question bhi nahi):
+  "the angle between two lines"        -> "no note, formula or question in the pack computes the angle..."
+  "the distance of a point from a line" -> "the perpendicular distance from a point to a line is not taught"
+  "the general and normal forms"       -> "...the general form and the normal form are not taught"
+
+AFTER (sach — questions me hain, notes/formulas me nahi):
+  "the angle between two lines"
+      "the questions cover it (straightline Q5 and Q15), but no note or formula teaches it"
+  "the distance of a point from a line"
+      "the questions cover it (straightline Q4, Q5 and Q14), but no note or formula teaches it"
+  "the general and normal forms"
+      "the questions cover it (straightline Q12 and Q13), but no note or formula teaches it"
+  "the family of lines through the point of intersection of two lines" — reason wahi raha, kyunki ye
+      sach me kahin nahi hai.
+
+Verify kiya: Q4 "The perpendicular distance from the point (3, 4) to the line 3x + 4y − 10 = 0",
+Q5 "The distance between the parallel lines 3x + 4y = 5 and 3x + 4y = 15", Q12/Q13 "Taking the general
+forms, the lines ... are", Q14 "The perpendicular distance from the origin to the line 3x + 4y = 10".
+
+SCOPE ME NAYI LINE (missing list ke baad judi):
+  "The questions in this pack do test the angle between two lines, the distance of a point from a line and
+   the general form, but no note or formula teaches them; the family of lines through the intersection is
+   not covered at all."
+
+SCOPE (pehle 15 / aakhri 15 shabd):
+  "NTA 2026 Unit 9: STRAIGHT LINES. This pack teaches the Cartesian system of rectangular coordinates"
+  "formula teaches them; the family of lines through the intersection is not covered at all."
+
+scope-765 TOTAL 24 PASS 24 FAIL 0 — koi assertion kamzor nahi ki.
+
+=====================================================================
+KAAM 2 — MAT-11-14 STATISTICS (sirf mode, baaki kuch nahi chhua)
+=====================================================================
+Pack wahi (id statistics), sirf mode aur empirical relation joda:
+  sections  9 -> 12   (3 naye, har ek 5 element [title, body, worked, trap, recall question + jawab])
+  formulas  16 -> 20  (4 naye)
+  questions 21 -> 31  (10 naye, indices 0-1-2-3-1-2-3-0-2-3, koi lagatar teen same nahi,
+                       sahi jawab ka text usi index par)
+
+Naye sections: Mode of ungrouped data / Mode of grouped data (l, f0, f1, f2, h sab nikal kar, answer
+16.25) / The empirical relation (Mode = 3 Median − 2 Mean).
+Naye formulas: mode of ungrouped data; modal class; Mode = l + ((f1 − f0)/(2f1 − f0 − f2)) × h; the
+empirical relation.
+Naye questions: mode 9; bimodal 3 aur 7; modal class 10–20; mode 16.25; l ka matlab; Mode 36;
+Median 22; mode ≈ 15.56; symmetric case; l se shuru.
+
+Chapter row mat-11-14: 9/16/21 -> 12/20/31, status partial (range abhi baaki hai).
+Totals: 704/1129/1573 -> 707/1133/1583.
+
+SCOPE (pehle 15 / aakhri 15 shabd):
+  "NTA 2026 Unit 16: STATISTICS. This pack teaches measures of central tendency: mean of ungrouped"
+  "listed as missing, and the chapter is marked partial until a content batch fills them."
+Missing list me sirf: the range.
+
+=====================================================================
+TESTS (sab ROOT '.' se)
+=====================================================================
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  content-759   TOTAL 40 PASS 40 FAIL 0    (9/16 literal 19 -> 18)
+  status-760    TOTAL 47 PASS 47 FAIL 0    (question total literal 1573 -> 1583)
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  cards-701     TOTAL 17 PASS 17 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 209 FAIL 1   (purana motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing)
+
+Zip me tools/ aur tests/ dono hain.
+
+=====================================================================
+SCREENSHOT (430 x 900, device scale 2)
+=====================================================================
+  shot-793-mode.png   page 11, "Mode of grouped data", poora worked example aur recall panel ke saath,
+                      eyebrow "Maths / M11S / Extension".

@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 704,
-  "formulaEntries": 1129,
-  "questions": 1573,
+  "notesSections": 707,
+  "formulaEntries": 1133,
+  "questions": 1583,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -28,9 +28,9 @@
   "packsMappedByTitle": 42,
   "packsMappedByChapterId": 22,
   "packsUnmapped": 0,
-  "questionsInLedger": 1573,
+  "questionsInLedger": 1583,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1573
+  "questionsInPacks": 1583
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -2926,12 +2926,12 @@
      "id": "statistics",
      "level": "Extension",
      "mappedBy": "override",
-     "notesSections": 9,
-     "formulaEntries": 16,
-     "questions": 21
+     "notesSections": 12,
+     "formulaEntries": 20,
+     "questions": 31
     }
    ],
-   "notesSections": 9,
+   "notesSections": 12,
    "noteSectionTitles": [
     "Measures of dispersion",
     "Variance and standard deviation",
@@ -2941,13 +2941,16 @@
     "The median and quartiles",
     "Combined mean and variance",
     "Mean deviation",
-    "Comparing two data sets"
+    "Comparing two data sets",
+    "Mode of ungrouped data",
+    "Mode of grouped data",
+    "The empirical relation"
    ],
-   "formulaEntries": 16,
-   "questions": 21,
+   "formulaEntries": 20,
+   "questions": 31,
    "questionsByLevel": {
     "Foundation": 0,
-    "Extension": 21,
+    "Extension": 31,
     "JEE-level": 0
    },
    "pyqRecords": 18,
@@ -2961,7 +2964,7 @@
    "pyqStatus": "present",
    "coverageStatus": "partial",
    "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: mode of grouped and ungrouped data."
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: the range."
   },
   {
    "chapterId": "mat-11-15",

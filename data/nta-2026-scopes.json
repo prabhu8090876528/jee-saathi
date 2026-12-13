@@ -1228,15 +1228,15 @@
    },
    {
     "phrase": "the angle between two lines",
-    "reason": "no note, formula or question in the pack computes the angle between two lines; the slope section gives the slope only"
+    "reason": "the questions cover it (straightline Q5 and Q15), but no note or formula teaches it"
    },
    {
     "phrase": "the distance of a point from a line",
-    "reason": "the pack's distance formula is between two points (section 'The Cartesian plane and distance'); the perpendicular distance from a point to a line is not taught"
+    "reason": "the questions cover it (straightline Q4, Q5 and Q14), but no note or formula teaches it"
    },
    {
     "phrase": "the general and normal forms",
-    "reason": "the pack teaches point-slope, two-point and intercept forms only; the general form and the normal form are not taught"
+    "reason": "the questions cover it (straightline Q12 and Q13), but no note or formula teaches it"
    }
   ],
   "mat-11-15": [
@@ -1247,6 +1247,12 @@
    {
     "phrase": "Bernoulli trials with the binomial distribution",
     "reason": "no note, formula or question in the pack treats repeated independent trials or the binomial distribution"
+   }
+  ],
+  "mat-11-14": [
+   {
+    "phrase": "the range",
+    "reason": "the pack teaches variance, standard deviation, mean deviation and the coefficient of variation, but no note, formula or question computes the range"
    }
   ]
  },
