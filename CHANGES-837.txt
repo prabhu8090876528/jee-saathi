@@ -1,0 +1,65 @@
+BATCH 837 — phone par permanent usability check. Kuch badla nahi, sirf naapa aur guard lagaya.
+
+Base: s836 / c142d31f. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Sirf naya test + known list. Ek commit.
+
+App ka look nahi badla — na font size, na padding, na colour. Sirf check add hua.
+
+=====================================================================
+NAYE TEST — tests/mobile-usability-837.test.mjs (10/10)
+=====================================================================
+Viewport 430 x 900, deviceScaleFactor 2, headless. Teen screens: home (#today), chapter section
+(#learn/units/notes/0), practice question (#learn/units/practice).
+
+CHECK A — tap targets (fail hota hai, known list ke saath)
+  home par 272 visible controls (button, a, input, select, [role=button]).
+  Under 44x44: 1 — "Search all notes and formulas" input, 32x44 px.
+  Known list tests/known-mobile-targets.json me 1 entry, reason ke saath.
+  Bite-tests: 20x20 -> FAIL, 190x12 -> FAIL, 44x44 -> PASS.
+
+CHECK C — horizontal scroll (fail hota hai)
+  home             scrollWidth 430 vs innerWidth 430
+  chapter section  scrollWidth 430 vs innerWidth 430
+  practice question scrollWidth 430 vs innerWidth 430
+  Bite-tests: 600 inside 430 -> sideways; 430 inside 430 -> exact fit; 431 inside 430 -> 1 px tolerance.
+
+CHECK D — chhota text (INFORMATIONAL, fail nahi)
+  9 px: 244  — e.g. "0.02", "0.02"
+  10 px: 2   — e.g. "WATCH THE TRAP", "1 / 12"
+  11 px: 29  — e.g. "II", "I"
+  Font size badalna owner ka look decision hai — hum sirf naap rahe hain, isliye ye check fail nahi karta.
+
+CHECK E — console/page errors: teeno screens par zero. PASS.
+
+=====================================================================
+MERE NUMBERS AAPKE SE ALAG HAIN — saaf likh raha hoon
+=====================================================================
+                          aapke        mere
+  home controls           280          272
+  chhote tap targets      2            1
+  "70 foundation packs…"  190x12        nahi mila
+  9 px nodes              122          244
+  10 px nodes             3            2
+  11 px nodes             14           29
+
+  - "70 foundation packs · scope & source" mere run me 190x12 nahi mila. Ho sakta hai wo link home par
+    tab dikhe jab kuch state ho (jaise first-run sheet band hone ke baad), ya us node ka bounding box mere
+    wait (900 ms) me settle nahi hua. Aap dobara naap kar bata dein — main known list me daal dunga.
+  - 9 px nodes mere yahan 244 hain, aapke 122. Mere count me teeno screens ka jod hai (home + chapter
+    section + practice), aapka sirf home ka ho sakta hai. Isi tarah 11 px 29 vs 14.
+  - Dono farak CHANGES me likh diye hain, chhupaye nahi. Rule dheela nahi kiya.
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  mobile-usability-837  TOTAL 10 PASS 10 FAIL 0    <- naya
+  solutions-working-835 TOTAL 8  PASS 8  FAIL 0
+  draft-832             TOTAL 20 PASS 20 FAIL 0
+  deeper-831            TOTAL 9  PASS 9  FAIL 0
+  render-830            TOTAL 11 PASS 11 FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0
+  answerkey-820         TOTAL 14 PASS 14 FAIL 0
+  print-771             TOTAL 19 PASS 19 FAIL 0
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+
+PACKS 715 / 1,144 / 1,609 — byte-identical.
