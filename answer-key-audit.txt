@@ -1,0 +1,212 @@
+ANSWER-KEY AUDIT — batch 790
+Base: s789b, candidate.html sha256 6c7dab5438e04ee2bce07451698c65c2fc65246b7be1cd7406d9cac5dbfb6393
+
+Method: for every question the suite compares three things — the key index, the option text at that
+index, and the question's own reason + worked step. Two checks:
+  (i)  key-not-in-reason: the key's text does not appear in the reason/step at all, while some other
+       option's text does appear there. That is the 789 failure mode (key on the wrong option while the
+       prose gives the right answer).
+  (ii) duplicate-option: two options carry the same value after units and formatting are stripped
+       (so "0" and "−sin 0", or "1/2" and "0.5", count as the same option).
+Cases where neither the key nor any other option appears in the prose are left alone: that is only
+a weak signal, not a contradiction, so it is not reported as a flag.
+
+Questions checked: 1547 across 70 packs.
+Flagged: 41
+
+Chapter-wise count:
+  mat-11-05: 7
+  che-11-05: 3
+  mat-11-09: 3
+  che-11-02: 2
+  che-11-06: 2
+  mat-11-03: 2
+  mat-11-04: 2
+  mat-12-04: 2
+  phy-11-07: 2
+  che-11-01: 1
+  che-11-03: 1
+  che-11-08: 1
+  che-12-01: 1
+  che-12-03: 1
+  mat-11-01: 1
+  mat-11-02: 1
+  mat-11-07: 1
+  mat-11-10: 1
+  mat-11-12: 1
+  mat-11-13: 1
+  mat-12-07: 1
+  phy-11-02: 1
+  phy-11-05: 1
+  phy-11-13: 1
+  phy-12-03: 1
+
+====================================================================================================
+che-11-01  |  moleplus  |  Q7  |  key 2 = "2.5"  |  duplicate-option
+    stem: Taking M(CaCO₃) = 100 g/mol, the number of moles in 250 g of calcium carbonate is:
+    duplicate value "25" in options 2 and 3
+
+che-11-02  |  atomplus  |  Q9  |  key 1 = "122 nm"  |  duplicate-option
+    stem: Taking the photon energy relation λ = 1240/ΔE with ΔE in electron volts, the wavelength fo
+    duplicate value "12nm" in options 1 and 4
+
+che-11-02  |  atomplus  |  Q11  |  key 1 = "higher ionisation energy"  |  key-not-in-reason
+    stem: Ionisation energy is compared for two elements in the same period. Taking the trend across
+    reason suggests: "the same"
+
+che-11-03  |  periodic  |  Q14  |  key 0 = "rises from carbon to fluorine"  |  key-not-in-reason
+    stem: Comparing the electronegativities of carbon, nitrogen, oxygen and fluorine in period 2, th
+    reason suggests: "stays the same"
+
+che-11-05  |  chemthermo  |  Q17  |  key 0 = "125 J"  |  duplicate-option
+    stem: 1 mol of an ideal gas with C(V) = 12.5 J/(mol K) is heated through 10 K at constant volume
+    duplicate value "125" in options 1 and 2
+    duplicate value "125" in options 1 and 4
+
+che-11-05  |  chemthermo  |  Q18  |  key 0 = "208 J"  |  duplicate-option
+    stem: For an ideal gas with C(p) = 20.8 J/(mol K), 1 mol heated through 10 K at constant pressur
+    duplicate value "208" in options 1 and 2
+
+che-11-05  |  chemthermo  |  Q21  |  key 2 = "positive"  |  key-not-in-reason
+    stem: For a spontaneous process at constant temperature and pressure, the total entropy change o
+    reason suggests: "negative"
+
+che-11-06  |  equil  |  Q9  |  key 3 = "3"  |  key-not-in-reason
+    stem: A solution has [H⁺] = 1.0 × 10⁻³ M at 298 K. Taking the solution as dilute, its pH is:
+    reason suggests: "10"
+
+che-11-06  |  equilplus  |  Q18  |  key 1 = "1 × 10⁻⁵"  |  key-not-in-reason
+    stem: A weak acid of concentration 0.1 M is 1 per cent dissociated. Taking Ka = Cα², its acid co
+    reason suggests: "1 × 10⁻⁴"
+
+che-11-08  |  purif  |  Q2  |  key 1 = "fractional distillation"  |  key-not-in-reason
+    stem: Benzene (80 °C) and toluene (111 °C) are best separated by:
+    reason suggests: "simple distillation"
+
+che-12-01  |  solutions  |  Q7  |  key 2 = "2.46 atm"  |  duplicate-option
+    stem: Taking R = 0.0821 L atm/(mol K), the osmotic pressure of a 0.1 M solution at 300 K is abou
+    duplicate value "246atm" in options 2 and 3
+
+che-12-03  |  kinetics  |  Q8  |  key 2 = "53.6 kJ/mol"  |  duplicate-option
+    stem: Taking R = 8.314 J/(mol K), a reaction has k doubled when the temperature rises from 300 K
+    duplicate value "536kj/" in options 1 and 2
+    duplicate value "536kj/" in options 1 and 3
+
+mat-11-01  |  mathsetsplus  |  Q7  |  key 3 = "6"  |  key-not-in-reason
+    stem: A set has n elements and the number of its subsets is 64. Taking the power set size as 2 t
+    reason suggests: "64"
+
+mat-11-02  |  relfuncplus  |  Q19  |  key 1 = "2²⁵"  |  duplicate-option
+    stem: A relation on a set of 5 elements is a subset of the ordered pairs of the set with itself.
+    duplicate value "25" in options 3 and 4
+
+mat-11-03  |  trigfunc  |  Q1  |  key 2 = "1"  |  key-not-in-reason
+    stem: The value of sin 30° + cos 60° is:
+    reason suggests: "1/2"
+
+mat-11-03  |  trigfunc  |  Q21  |  key 2 = "0"  |  key-not-in-reason
+    stem: The value of cos²45° − sin²45° is:
+    reason suggests: "1/2"
+
+mat-11-04  |  induction  |  Q9  |  key 0 = "8"  |  key-not-in-reason
+    stem: For every natural number n, 3^(2n + 2) − 8n − 9 is divisible by:
+    reason suggests: "12"
+
+mat-11-04  |  induction  |  Q12  |  key 3 = "9"  |  key-not-in-reason
+    stem: For every natural number n, n³ + (n + 1)³ + (n + 2)³ is divisible by:
+    reason suggests: "12"
+
+mat-11-05  |  complexno  |  Q3  |  key 2 = "0"  |  key-not-in-reason
+    stem: Taking i² = −1, the value of i⁴ + i⁶ is:
+    reason suggests: "−1"
+
+mat-11-05  |  complexno  |  Q9  |  key 3 = "5"  |  key-not-in-reason
+    stem: The modulus of 3 + 4i is:
+    reason suggests: "25"
+
+mat-11-05  |  complexno  |  Q11  |  key 2 = "i"  |  key-not-in-reason
+    stem: Taking i² = −1, the value of (1 + i)/(1 − i) is:
+    reason suggests: "−i"
+
+mat-11-05  |  complexno  |  Q17  |  key 3 = "1"  |  key-not-in-reason
+    stem: Taking i² = −1, the value of i³ · i⁵ is:
+    reason suggests: "−i"
+
+mat-11-05  |  complexno  |  Q26  |  key 3 = "0"  |  key-not-in-reason
+    stem: Taking i² = −1, the value of i + i² + i³ + i⁴ is:
+    reason suggests: "−1"
+
+mat-11-05  |  complexno  |  Q27  |  key 1 = "1"  |  key-not-in-reason
+    stem: Taking i² = −1, the modulus of the quotient (1 + i)/(1 − i) is:
+    reason suggests: "√2"
+
+mat-11-05  |  complexno  |  Q29  |  key 0 = "2"  |  key-not-in-reason
+    stem: (1 + i)(1 − i) equals:
+    reason suggests: "1 + i"
+
+mat-11-07  |  counting  |  Q9  |  key 0 = "9"  |  key-not-in-reason
+    stem: The number of diagonals of a polygon with 6 vertices is:
+    reason suggests: "15"
+
+mat-11-09  |  seq  |  Q16  |  key 2 = "7"  |  key-not-in-reason
+    stem: An AP has a₅ = 19 and a₁₀ = 34. Its first term is:
+    reason suggests: "19"
+
+mat-11-09  |  seq  |  Q17  |  key 1 = "6"  |  key-not-in-reason
+    stem: A GP starts at 3 with common ratio 2. How many terms are needed for its sum to reach 189?
+    reason suggests: "63"
+
+mat-11-09  |  seqseries  |  Q10  |  key 1 = "8"  |  key-not-in-reason
+    stem: The geometric mean of 4 and 16 is:
+    reason suggests: "64"
+
+mat-11-10  |  straightline  |  Q14  |  key 3 = "2"  |  key-not-in-reason
+    stem: The perpendicular distance from the origin to the line 3x + 4y = 10 is:
+    reason suggests: "10"
+
+mat-11-12  |  intro3d  |  Q1  |  key 0 = "5"  |  key-not-in-reason
+    stem: The distance between the points A(1, 2, 3) and B(4, 6, 3) is:
+    reason suggests: "25"
+
+mat-11-13  |  limits  |  Q42  |  key 0 = "2"  |  key-not-in-reason
+    stem: For y = x² + 3x, the second derivative is:
+    reason suggests: "2x + 3"
+
+mat-12-04  |  determinants  |  Q9  |  key 2 = "6"  |  key-not-in-reason
+    stem: Three points (0, 0), (4, 0) and (0, 3) form a triangle. Taking the area as half the absolu
+    reason suggests: "12"
+
+mat-12-04  |  determinants  |  Q11  |  key 3 = "non-singular and invertible"  |  key-not-in-reason
+    stem: A square matrix has a non-zero determinant. Such a matrix is called:
+    reason suggests: "singular"
+
+mat-12-07  |  integrals  |  Q21  |  key 0 = "9"  |  key-not-in-reason
+    stem: The area under y = x² from x = 0 to x = 3 is:
+    reason suggests: "27"
+
+phy-11-02  |  motion  |  Q44  |  key 2 = "v and a have opposite signs"  |  key-not-in-reason
+    stem: A particle has nonzero velocity on a fixed straight axis and is slowing down at the instan
+    reason suggests: "a < 0"
+
+phy-11-05  |  work  |  Q18  |  key 0 = "5 m/s"  |  duplicate-option
+    stem: A 0.2 kg block is pressed against a spring of constant 500 N/m, compressing it 0.1 m, then
+    duplicate value "25/" in options 2 and 3
+
+phy-11-07  |  grav  |  Q7  |  key 2 = "11.2 km/s"  |  duplicate-option
+    stem: Taking the Earth's mass as 6 × 10²⁴ kg and radius 6.4 × 10⁶ m, and G = 6.67 × 10⁻¹¹ N m²/k
+    duplicate value "112km/" in options 3 and 4
+
+phy-11-07  |  grav  |  Q18  |  key 1 = "K"  |  key-not-in-reason
+    stem: A satellite in a circular orbit of radius r has kinetic energy K. To escape the Earth from
+    reason suggests: "zero"
+
+phy-11-13  |  shm  |  Q12  |  key 0 = "E"  |  key-not-in-reason
+    stem: An ideal oscillator of total energy E passes through its mean position. Its kinetic energy
+    reason suggests: "zero"
+
+phy-12-03  |  currentelec  |  Q4  |  key 2 = "10 Ω"  |  duplicate-option
+    stem: The same resistors of 4 Ω and 6 Ω are joined in series. The equivalent resistance is:
+    duplicate value "24ω" in options 1 and 4
+
+Inhe is batch me theek NAHI kiya gaya (brief ka order): sirf 789 ke paanch keys aur Q44 theek hue.
+Agla batch poori list ek saath theek karega.
