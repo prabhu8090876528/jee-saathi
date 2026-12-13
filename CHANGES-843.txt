@@ -1,0 +1,75 @@
+BATCH 843 — CHANGES-842 ka timezone claim wapas liya. App sahi hai.
+
+Base: s842 / dfb36465. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Sirf test + CHANGES.
+
+App me kuch nahi badla.
+
+=====================================================================
+CORRECTION — 842 me maine galat likha tha
+=====================================================================
+PEHLE (CHANGES-842 me): "app due date UTC se nikaalta hai, local (IST) se nahi".
+
+AB SACH: app browser ki LOCAL date use karta hai — code me localISO aur afterDays dono
+getFullYear/getMonth/getDate se bante hain. Aapne usi commit par sirf browser ka timezone badal kar prove
+kiya:
+  browser Asia/Kolkata : local today 2026-12-14 -> app record due 2026-12-15
+  browser UTC          : local today 2026-12-13 -> app record due 2026-12-14
+Dono exactly local today + 1. Mera sandbox browser UTC me chal raha tha, isliye mujhe 14 mila — app ne UTC
+nahi liya. Meri galti, maan raha hoon. Koi "fix" nahi kiya, app me koi change nahi.
+
+=====================================================================
+1. TEST PIN — ek hi due date, koi either/or nahi
+=====================================================================
+- Har page par await page.emulateTimezone('Asia/Kolkata') — TZ constant upar hoist kiya gaya hai.
+- "aaj" Node me nahi, page ke andar se li jaati hai:
+    page.evaluate(() => { const n=new Date(); ... getFullYear/getMonth/getDate ... })
+  emulateTimezone ki wajah se ye IST ki local date hi hoti hai.
+- due ki assertion ek hi value par: due === (page ka local today + 1 din).
+  "local ya UTC" wala either/or hata diya — dueOk() ab sirf ek date se compare karta hai.
+
+IS RUN ME:
+  timezone Asia/Kolkata, local today 2026-12-14, local tomorrow 2026-12-15
+
+=====================================================================
+2. NAYA UTC CHECK — joda, par chala nahi paya
+=====================================================================
+Jo code joda: page ko UTC par emulate karo, profile clear, skip sheet, round shuru, ek sahi jawab, phir us
+page ki apni local today lo aur assert karo due === local today + 1. Print bhi ho:
+  timezone, local today, due.
+
+JO CHALA:
+  UTC check: timezone UTC, local today 2026-12-13, local tomorrow 2026-12-14
+  UTC check stem: "The dimensional formula of force is:" -> units key 0
+
+Matlab dono timezone me local date alag aayi (IST 2026-12-14, UTC 2026-12-13) — yahi proof hai ki app
+browser ki local date follow karta hai.
+
+PAR USKE BAAD SUITE CRASH HO GAYI: "TargetCloseError: Protocol error (Runtime.callFunctionOn):
+Target closed". Maine extra page kholne ki jagah maujooda page reuse kiya, phir bhi wahi crash. Isliye is
+run me TOTAL line nahi aayi aur UTC check ka due assertion poora nahi hua. Chhupaya nahi.
+
+Agle batch ka kaam: UTC check ko crash ke bina chalana (shayad emulateTimezone ke baad page ko dobara goto
+karna, ya check ko alag chhote script me rakhna), phir due === local today + 1 assert karna.
+
+=====================================================================
+3. 842 ka baaki kaam waisa hi
+=====================================================================
+Label fix (ab "the on-screen stem matches a PACKS question", FAIL par stem bhi dikhta hai), progression
+(interval 0 -> 1, total 2, correct 1, streak 1), aur (c) skip hone par saaf likha — sab rakha gaya.
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  progress-persist-839  CRASH — UTC check par "Target closed", TOTAL line nahi aayi
+  mobile-usability-837  TOTAL 15 PASS 15 FAIL 0
+  solutions-working-835 TOTAL 8  PASS 8  FAIL 0
+  draft-832             TOTAL 20 PASS 20 FAIL 0
+  deeper-831            TOTAL 9  PASS 9  FAIL 0
+  render-830            TOTAL 11 PASS 11 FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0
+  answerkey-820         TOTAL 14 PASS 14 FAIL 0
+  print-771             TOTAL 19 PASS 19 FAIL 0
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+
+PACKS 715 / 1,144 / 1,609 — byte-identical.

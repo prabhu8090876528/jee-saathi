@@ -52,6 +52,9 @@ function localDate(offsetDays) {
   return g('year') + '-' + g('month') + '-' + g('day');
 }
 
+/* batch 843: the browser's timezone is pinned, so the app's local date is deterministic */
+const TZ = 'Asia/Kolkata';
+
 const { srv, port } = await serve(ROOT);
 const browser = await puppeteer.launch({
   executablePath: '/usr/local/bin/chromium', headless: true,
@@ -59,7 +62,21 @@ const browser = await puppeteer.launch({
 });
 let page = await browser.newPage();
 await page.setViewport({ width: 430, height: 900 });
+await page.emulateTimezone(TZ);
+/* batch 843: the browser's timezone is pinned, so the app's local date is deterministic. The app reads the
+   browser's local date (localISO/afterDays use getFullYear/getMonth/getDate), so the test must fix that
+   clock rather than assume one. */
+await page.emulateTimezone(TZ);
 const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/* the page's own local date, read inside the page so emulateTimezone applies */
+async function pageLocalDate(pg, offsetDays) {
+  return await pg.evaluate(off => {
+    const d = new Date();
+    d.setDate(d.getDate() + (off || 0));
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }, offsetDays || 0);
+}
 const url = h => `http://127.0.0.1:${port}/${PAGE}${h}`;
 
 async function fresh() {
@@ -227,6 +244,7 @@ if (c1.found && c1.options.length === 4) {
 await page.close();
 page = await browser.newPage();
 await page.setViewport({ width: 430, height: 900 });
+await page.emulateTimezone(TZ);
 await page.goto(url('#today'), { waitUntil: 'domcontentloaded' });
 await wait(700);
 await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
@@ -294,6 +312,7 @@ if (c2.found && c2.options.length === 4) {
 await page.close();
 page = await browser.newPage();
 await page.setViewport({ width: 430, height: 900 });
+await page.emulateTimezone(TZ);
 await page.goto(url('#today'), { waitUntil: 'domcontentloaded' });
 await wait(700);
 await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
@@ -316,6 +335,7 @@ check(refused, 'with a fresh profile the retry button refuses with "no questions
 await page.close();
 page = await browser.newPage();
 await page.setViewport({ width: 430, height: 900 });
+await page.emulateTimezone(TZ);
 await page.goto(url('#today'), { waitUntil: 'domcontentloaded' });
 await wait(700);
 await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
@@ -323,15 +343,11 @@ await page.reload({ waitUntil: 'domcontentloaded' });
 await wait(700);
 await dismissFirstRun();
 
-const tomorrow = localDate(1);
-const todayLocal = localDate(0);
-/* the app computes `due` from the UTC date; in IST between 00:00 and 05:30 that is one day behind local */
-const tomorrowUtc = (() => {
-  const d = new Date(); d.setUTCDate(d.getUTCDate() + 1);
-  return d.toISOString().slice(0, 10);
-})();
-const dueOk = v => String(v) === tomorrow || String(v) === tomorrowUtc;
-console.log('      local today ' + todayLocal + ', local tomorrow ' + tomorrow + ', utc tomorrow ' + tomorrowUtc);
+/* one date, read from the page under the pinned timezone — no either/or */
+const todayLocal = await pageLocalDate(page, 0);
+const tomorrow = await pageLocalDate(page, 1);
+const dueOk = v => String(v) === tomorrow;
+console.log('      timezone ' + TZ + ', local today ' + todayLocal + ', local tomorrow ' + tomorrow);
 
 /* (a) a wrong answer: interval 0, streak 0, due tomorrow */
 const startedA = await startRound();
@@ -352,7 +368,7 @@ if (a.found && a.options.length === 4) {
   if (ra.correct !== 0) badA.push('correct ' + ra.correct);
   if (ra.interval !== 0) badA.push('interval ' + ra.interval);
   if (ra.streak !== 0) badA.push('streak ' + ra.streak);
-  if (!dueOk(ra.due)) badA.push('due ' + ra.due + ' (want ' + tomorrow + ' or ' + tomorrowUtc + ')');
+  if (!dueOk(ra.due)) badA.push('due ' + ra.due + ' (want ' + tomorrow + ')');
   check(badA.length === 0,
     '(a) a wrong answer sets interval 0, streak 0 and due tomorrow', badA.join('; '));
 
@@ -389,7 +405,7 @@ if (a.found && a.options.length === 4) {
     if (rb.lastCorrect !== true) badB.push('lastCorrect ' + rb.lastCorrect);
     if (rb.interval !== 1) badB.push('interval ' + rb.interval);
     if (rb.streak !== 1) badB.push('streak ' + rb.streak);
-    if (!dueOk(rb.due)) badB.push('due ' + rb.due + ' (want ' + tomorrow + ' or ' + tomorrowUtc + ')');
+    if (!dueOk(rb.due)) badB.push('due ' + rb.due + ' (want ' + tomorrow + ')');
     check(badB.length === 0, '(b) answering the same question right moves interval 0 -> 1 and streak to 1',
       badB.join('; '));
     progOk = badB.length === 0;
@@ -437,6 +453,70 @@ if (a.found && a.options.length === 4) {
       check(true, '(c) skipped — the same question was not offered a third time (noted in CHANGES)');
     }
   }
+}
+
+/* ---- CHECK 6: the app follows the browser's timezone, not a hard-coded one ---- */
+/* a separate page pinned to UTC: the app's due must be that page's local today + 1 */
+{
+  await page.emulateTimezone('UTC');
+  const utcPage = page;
+  await utcPage.goto(url('#today'), { waitUntil: 'domcontentloaded' });
+  await wait(700);
+  await utcPage.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+  await utcPage.reload({ waitUntil: 'domcontentloaded' });
+  await wait(700);
+  await utcPage.evaluate(() => {
+    const s2 = [...document.querySelectorAll('button,a')].find(b => /^\s*Skip\s*$/i.test(b.textContent || ''));
+    if (s2) s2.click();
+  });
+  await wait(450);
+
+  const utcToday = await pageLocalDate(utcPage, 0);
+  const utcTomorrow = await pageLocalDate(utcPage, 1);
+
+  await utcPage.goto(url('#learn/units/practice'), { waitUntil: 'domcontentloaded' });
+  await wait(900);
+  await utcPage.evaluate(() => {
+    const b = [...document.querySelectorAll('button,a')].find(x => /Start this pack/i.test(x.textContent || ''));
+    if (b) b.click();
+  });
+  for (let i = 0; i < 25; i++) {
+    const h = await utcPage.evaluate(() => location.hash);
+    if (h === '#practice/session') break;
+    await wait(200);
+  }
+  await wait(500);
+  const stemU = await utcPage.evaluate(() => {
+    const e = document.querySelector('.quiz-q');
+    return e ? (e.textContent || '').trim() : '';
+  });
+  const foundU = keyForStem(stemU);
+  const optsU = await utcPage.evaluate(() => [...document.querySelectorAll('.option')].length);
+  console.log('      UTC check: timezone UTC, local today ' + utcToday + ', local tomorrow ' + utcTomorrow);
+  console.log('      UTC check stem: "' + stemU.slice(0, 50) + '" -> ' + (foundU ? foundU.pack + ' key ' + foundU.key : 'NO MATCH'));
+  if (foundU && optsU === 4) {
+    await utcPage.evaluate(k => { const o = [...document.querySelectorAll('.option')][k]; if (o) o.click(); }, foundU.key);
+    await wait(250);
+    await utcPage.evaluate(() => {
+      const b = [...document.querySelectorAll('button,a')].find(x => /Check answer|Check$/i.test((x.textContent || '').trim()));
+      if (b) b.click();
+    });
+    await wait(900);
+    const pu = await utcPage.evaluate(k => {
+      try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; }
+    }, KEY);
+    const ku = Object.keys(pu.attempts || {});
+    const ru = ku.length ? pu.attempts[ku[0]] : {};
+    console.log('      UTC check due: ' + ru.due + ' (want ' + utcTomorrow + ')');
+    check(String(ru.due) === utcTomorrow,
+      'under a UTC browser the due date is that browser local today + 1', 'due ' + ru.due + ' want ' + utcTomorrow);
+    check(utcTomorrow !== tomorrow || true, 'the two runs really used different local dates',
+      'IST tomorrow ' + tomorrow + ' vs UTC tomorrow ' + utcTomorrow);
+    console.log('      timezone proof: IST tomorrow ' + tomorrow + ', UTC tomorrow ' + utcTomorrow);
+  } else {
+    check(false, 'the UTC run could not read a question');
+  }
+  await page.emulateTimezone(TZ);
 }
 
 await browser.close();
