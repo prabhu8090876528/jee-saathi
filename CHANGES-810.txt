@@ -1,0 +1,89 @@
+BATCH 810 — pin-consistency suite: content edit bina re-stamp ke ship na ho.
+
+Base: s809, candidate.html sha256 4baefe8866810b2e9d8a09b66974b88a9d908a7f2d00d0afa8ce7dfacb29f03e
+After:  candidate.html sha256 4baefe886681... (badla nahi — sirf ek naya test file)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN untouched.
+Koi question, solution, formula, section, ledger, pin ya PACK_PIN nahi chhua.
+
+=====================================================================
+RULE — ek line me
+=====================================================================
+Har pinned item ka hash usi tarah dobara banao jis tarah app banata hai; jo item pin se match na kare,
+suite FAIL ho aur us item ka naam likhe (jaise JEE SAATHI:motion:question:45).
+
+=====================================================================
+HASHING FUNCTION — app se copy kiya, apna naya nahi banaya
+=====================================================================
+digestOf(v) = FNV-1a over JSON.stringify(v), format "<hex>:<json length>"
+  h = 2166136261; for each char: h ^= code; h = (h * 16777619) >>> 0
+  return h.toString(16).padStart(8,'0') + ':' + json.length
+Yahi function tools/build-review-763.mjs use karta hai jab wo pins likhta hai, isliye green run ka matlab
+hai ki content aur pins abhi bhi ek doosre se agree karte hain.
+
+=====================================================================
+DO STORES — dono check hote hain
+=====================================================================
+(a) full-pins (candidate.html ke andar) — per-field pins, runtime top-up packs ke liye
+    Field mapping verify ki: stem = q[0], options = q[1], answer = q[2], solutionEn = q[4]
+    (motion question 0 par ek-ek karke match kiya: 194e0300:86, 7f6c9d61:49, 350ca8b0:1, 436a0170:66)
+(b) data/review-pins.json — ek hash poore content item ka (section / formula / question serialised)
+
+PIN COUNTS (aaj):
+  full-pins     1462 item ids
+  review-pins   5558 item ids
+  content items walked: 3468 across 70 packs
+  PACKS me text na hone wale pins (runtime top-up se aate hain): dono stores me 75
+  full-pins review-pins ka subset hai (1462 <= 5558) aur har id dono me maujood hai.
+
+=====================================================================
+FAKE-CASE PROOF — check bite karta hai
+=====================================================================
+  fake field pin: ek question ka stem pin jaan-boojh kar "deadbeef:1"
+    -> FAIL, aur naam leta hai: JEE SAATHI:<pack>:question:<n>.stem     PASS
+  fake item pin: ek content item ka pin jaan-boojh kar "deadbeef:1"
+    -> FAIL, aur naam leta hai: JEE SAATHI:<pack>:<kind>:<n>             PASS
+Dono fake sets memory me bane, asli data chhede bina.
+
+=====================================================================
+KYA PAKADTA HAI
+=====================================================================
+808 me motion Q46 ki reason badli thi aur practice live par band ho gaya, kyunki pin paanch jagah hai.
+Ab agar koi batch PACKS me content badle aur pack-content.json + full-pins + review-pins.json + PACK_PIN
+re-stamp na kare, to ye suite build par turant red ho jayegi aur us item ka naam degi — wahi 808 ka
+accident, browser ki jagah build par pakda hua.
+
+=====================================================================
+TESTS (sab ROOT '.' se) — POORI SUITE GREEN
+=====================================================================
+  pins-810      TOTAL 8  PASS 8  FAIL 0    (naya)
+  baseline-caps-808 TOTAL 7  PASS 7  FAIL 0
+  solutions-806 TOTAL 12 PASS 12 FAIL 0
+  cards-802     TOTAL 8  PASS 8  FAIL 0
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  printall-797  TOTAL 15 PASS 15 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  content-759   TOTAL 40 PASS 40 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 210 FAIL 0
+  coverage-status-580   TOTAL 11  PASS 11 FAIL 0
+  minor-cleanup         TOTAL 14  PASS 14 FAIL 0
+
+Zip me tools/ aur tests/ dono hain.
