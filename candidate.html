@@ -452,6 +452,59 @@ body.pdf-reading .topbar{position:relative}body.pdf-reading #content{max-width:n
   [data-formula-sheet="1"] { position: absolute; left: 0; top: 0; width: 100%; }
   [data-notes-tabs="1"], [data-formula-print="1"] { display: none !important; }
 </style>
+
+<style>
+/* batch 797: the print-all view. On screen it is one column at any width; on paper each card is a block
+   that never splits across a page. */
+.pa-wrap{max-width:960px;margin:0 auto;padding:0 4px 40px}
+.pa-head h1{font-size:26px;margin:6px 0 4px}
+.pa-sub{color:#555;margin:0 0 12px}
+.pa-screen-only{margin:0 0 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pa-back,.pa-print{font:inherit;padding:8px 14px;border-radius:10px;border:1px solid #cbd5d1;background:#fff;color:#12332b;text-decoration:none;cursor:pointer}
+.pa-chapter{margin:22px 0 6px}
+.pa-chapter h2{font-size:20px;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid #12332b}
+.pa-pack{margin:10px 0 16px}
+.pa-pack h3{font-size:15px;margin:0 0 8px;color:#12332b}
+.pa-code{font-weight:400;color:#6b7a76;font-size:12px;letter-spacing:.06em}
+.pa-card{border:1px solid #d8e0dd;border-radius:12px;padding:12px 14px;margin:0 0 10px;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.pa-card-head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.pa-num{font-size:11px;letter-spacing:.06em;color:#6b7a76;text-transform:uppercase}
+.pa-name{font-weight:600;font-size:14px}
+.pa-formula{font-size:15px;margin:4px 0 8px;overflow-wrap:anywhere;word-break:break-word}
+.pa-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#41524d;margin-bottom:6px}
+.pa-example{font-size:12.5px;color:#41524d;overflow-wrap:anywhere}
+@media(max-width:520px){
+  .pa-wrap{padding:0 2px 30px}
+  .pa-head h1{font-size:21px}
+  .pa-chapter h2{font-size:17px}
+  .pa-card{padding:10px 11px;border-radius:10px}
+  .pa-formula{font-size:14px}
+  .pa-meta{flex-direction:column;gap:4px}
+}
+@media print{
+  @page{size:A4;margin:14mm 12mm;
+    @bottom-center{content:counter(page)}}
+  .pa-wrap{max-width:none;padding:0;margin:0}
+  .pa-screen-only{display:none!important}
+  .pa-head h1{font-size:18pt;margin:0 0 2mm}
+  .pa-sub{font-size:9pt;margin:0 0 5mm;color:#333}
+  .pa-chapter{margin:0 0 4mm}
+  .pa-chapter h2{font-size:13pt;margin:0 0 2mm;border-bottom:1pt solid #000;break-after:avoid;page-break-after:avoid}
+  .pa-pack{margin:0 0 3mm;break-inside:auto}
+  .pa-pack h3{font-size:10pt;margin:0 0 1.5mm;break-after:avoid;page-break-after:avoid}
+  .pa-card{border:.5pt solid #999;border-radius:0;padding:2.5mm 3mm;margin:0 0 2.5mm;
+    break-inside:avoid!important;page-break-inside:avoid!important}
+  .pa-card-head{margin-bottom:1mm}
+  .pa-num{font-size:7pt;color:#444}
+  .pa-name{font-size:9.5pt}
+  .pa-formula{font-size:10.5pt;margin:1mm 0 1.5mm}
+  .pa-meta{font-size:8pt;gap:6mm;margin-bottom:1mm}
+  .pa-example{font-size:8pt}
+  /* running header and footer on paper */
+  body::before{content:"JEE Saathi — all formula cards";display:block;font-size:8pt;color:#444;
+    border-bottom:.5pt solid #999;padding-bottom:1mm;margin-bottom:3mm}
+}
+</style>
 </head><body><script data-resume769="1">
   /* ---- batch 769: the reading-position store ------------------------------------------------
      One store, one key (aaroh-chapter-resume-v1), one versioned payload, exposed as
@@ -3011,7 +3064,7 @@ function renderContent(){let [r,id,tab,sec]=getRoute();
        if(w&&w.ok===false&&typeof toast==='function')toast('Reading position not saved: '+w.reason);}
    }
  }
- let html;if(r==='planner')html=planPage();else if(r==='today')html=todayPage();else if(r==='library')html=libraryPage(id);else if(r==='learn')html=learnPage(id,tab,sec);else if(r==='cards')html=cardsPage();else if(r==='ai'&&id==='flashcards')html=hubFlashcardsPage();else if(r==='mistakes')html=mistakesPage();else if(r==='formulas')html=formulaDesk();else if(r==='mocktest')html=mockTestPage();else if(r==='practice')html=id==='blocked'?blockedNotice('Blocked: '+(fullPinsMissing()||'full content pins are missing')):(id==='session'?quizPage():practicePage());else if(r==='review')html=reviewPage();else if(r==='notebook')html=notebookPage(id);else if(r==='ai')html=aiPage();else if(r==='settings')html=settingsPage();else html=notFound();$('#content').innerHTML=html;if(r==='learn'&&pack(id)&&(!tab||tab==='notes')){updateLab(id);if(sec!==undefined)setTimeout(()=>document.getElementById('section-'+sec)?.scrollIntoView({block:'start'}),40)}if(r==='learn'&&tab==='formulas'&&sec!==undefined)setTimeout(()=>document.getElementById('formula-'+sec)?.scrollIntoView({block:'start'}),40);showStorage();}
+ let html;if(r==='planner')html=planPage();else if(r==='today')html=todayPage();else if(r==='library')html=libraryPage(id);else if(r==='learn')html=learnPage(id,tab,sec);else if(r==='cards')html=cardsPage();else if(r==='ai'&&id==='flashcards')html=hubFlashcardsPage();else if(r==='mistakes')html=mistakesPage();else if(r==='formulas')html=formulaDesk();else if(r==='printall')html=formulaPrintAll();else if(r==='mocktest')html=mockTestPage();else if(r==='practice')html=id==='blocked'?blockedNotice('Blocked: '+(fullPinsMissing()||'full content pins are missing')):(id==='session'?quizPage():practicePage());else if(r==='review')html=reviewPage();else if(r==='notebook')html=notebookPage(id);else if(r==='ai')html=aiPage();else if(r==='settings')html=settingsPage();else html=notFound();$('#content').innerHTML=html;if(r==='learn'&&pack(id)&&(!tab||tab==='notes')){updateLab(id);if(sec!==undefined)setTimeout(()=>document.getElementById('section-'+sec)?.scrollIntoView({block:'start'}),40)}if(r==='learn'&&tab==='formulas'&&sec!==undefined)setTimeout(()=>document.getElementById('formula-'+sec)?.scrollIntoView({block:'start'}),40);showStorage();}
 function render(){renderNav();renderContent();applyPinGuard();}
 /* with the full-content pins missing, question routes redirect to a refused view */
 function pinsRouteGuard(){
@@ -3196,7 +3249,47 @@ function packLevel(p){
   return 'Foundation';
 }
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target:null;if(!t||!t.hasAttribute||!t.hasAttribute('data-formula-more'))return;window.__formulaLimit=(window.__formulaLimit||40)+40;var box=document.querySelector('#formula-results');if(box)box.innerHTML=formulaRows();},true);
-function formulaDesk(){return head('THE FORMULA DESK','Find it. Know when to use it.','')+printButton('Print formula cards')+`<div class="notice">${packCounts().formulaCards} formula cards. Not a full JEE formula set.</div><div class="formula-tools"><div><label class="form-label" for="formula-search">Find a formula or a use</label><input id="formula-search" type="text" value="${esc(formulaQuery)}" placeholder="Try displacement, dilution, roots…" autocomplete="off"></div><div><label class="form-label" for="formula-subject">Subject</label><select id="formula-subject">${['All','Physics','Chemistry','Maths'].map(x=>`<option value="${x}" ${formulaSubject===x?'selected':''}>${x==='All'?'All subjects':x}</option>`).join('')}</select></div></div><div id="formula-results" aria-live="polite">${formulaRows()}</div>`}
+
+/* batch 797: print-all. Every formula card in the app, grouped by chapter, in one printable document.
+   The count is derived from PACKS at render time, never hard-coded. */
+function formulaPrintAll(){
+  var byChapter={}, order=[];
+  PACKS.forEach(function(p){
+    var cid=(typeof PACK_CHAPTERS==='object'&&PACK_CHAPTERS[p.id])||p.chapterId||p.id;
+    if(!byChapter[cid]){byChapter[cid]={title:p.chapterTitle||p.chapter||p.title, packs:[]};order.push(cid);}
+    if((p.formulas||[]).length)byChapter[cid].packs.push(p);
+  });
+  var total=0;
+  order.forEach(function(cid){byChapter[cid].packs.forEach(function(p){total+=(p.formulas||[]).length;});});
+  var out='<div class="pa-wrap">';
+  out+='<div class="pa-head"><h1>All formula cards</h1>'
+     +'<p class="pa-sub">'+total+' cards across the whole app, grouped by chapter. Printed from JEE Saathi.</p>'
+     +'<p class="pa-screen-only"><a class="pa-back" href="#formulas">&larr; Back to the formula desk</a> '
+     +'<button class="pa-print" onclick="window.print()">Print all cards</button></p></div>';
+  order.forEach(function(cid){
+    var ch=byChapter[cid];
+    if(!ch.packs.length)return;
+    out+='<section class="pa-chapter"><h2>'+esc(ch.title)+'</h2>';
+    ch.packs.forEach(function(p){
+      out+='<div class="pa-pack"><h3>'+esc(p.title)+' <span class="pa-code">'+esc(p.code||'')+'</span></h3>';
+      (p.formulas||[]).forEach(function(f,i){
+        out+='<article class="pa-card" data-pack="'+esc(p.id)+'" data-chapter="'+esc(cid)+'">'
+           +'<div class="pa-card-head"><span class="pa-num">'+esc(p.code||p.id)+' · '+(i+1)+'</span>'
+           +'<span class="pa-name">'+esc(f[0]||'')+'</span></div>'
+           +'<div class="pa-formula">'+esc(f[1]||'')+'</div>'
+           +'<div class="pa-meta"><span><b>Condition</b> '+esc(f[2]||'—')+'</span>'
+           +'<span><b>Unit</b> '+esc(f[3]||'—')+'</span></div>'
+           +'<div class="pa-example"><b>Example</b> '+esc(f[4]||'—')+'</div>'
+           +'</article>';
+      });
+      out+='</div>';
+    });
+    out+='</section>';
+  });
+  out+='</div>';
+  return out;
+}
+function formulaDesk(){return head('THE FORMULA DESK','Find it. Know when to use it.','')+printButton('Print formula cards')+`<p class="pa-screen-only" style="margin:0 0 10px"><a class="pa-back" href="#printall">Print all formula cards in one document &rarr;</a></p><div class="notice">${packCounts().formulaCards} formula cards. Not a full JEE formula set.</div><div class="formula-tools"><div><label class="form-label" for="formula-search">Find a formula or a use</label><input id="formula-search" type="text" value="${esc(formulaQuery)}" placeholder="Try displacement, dilution, roots…" autocomplete="off"></div><div><label class="form-label" for="formula-subject">Subject</label><select id="formula-subject">${['All','Physics','Chemistry','Maths'].map(x=>`<option value="${x}" ${formulaSubject===x?'selected':''}>${x==='All'?'All subjects':x}</option>`).join('')}</select></div></div><div id="formula-results" aria-live="polite">${formulaRows()}</div>`}
 function formulaRows(){let q=formulaQuery.trim().toLowerCase(),items=PACKS.flatMap(p=>p.formulas.map((f,i)=>({p,f,i}))).filter(({p,f})=>(formulaSubject==='All'||p.subject===formulaSubject)&&(!q||(p.title+' '+f.join(' ')).toLowerCase().includes(q)));if(!items.length)return empty('No matching formula in this edition.','Try a shorter term or a different subject. This searches only the formulas currently written, not the whole JEE syllabus.');if(window.__formulaLimit===undefined)window.__formulaLimit=40;const __shown=items.slice(0,window.__formulaLimit);const __more=items.length>__shown.length?'<button class="btn secondary" data-formula-more="1" style="margin-top:12px;min-height:44px">Show more ('+(items.length-__shown.length)+')</button>':'';return `<div class="formula-count small muted">${items.length} formula${items.length===1?'':'s'} · select a row for conditions, units and a quick use</div><div class="formula-list">${__shown.map(({p,f,i})=>`<details class="formula-entry"><summary><span class="formula-entry-id ${p.color}">${esc(packDisplayChapter(p))}</span><span class="formula-entry-main"><span class="formula-entry-title">${esc(f[0])}</span><span class="formula-entry-expression">${esc(f[1])}</span><span class="small muted">${esc(p.title)}</span></span><span class="formula-entry-toggle" aria-hidden="true">+</span></summary><div class="formula-entry-body"><div class="formula-explanation"><div><h3>When it works</h3><p>${esc(f[2])}</p></div><div><h3>Units</h3><p>${esc(f[3])}</p></div><div><h3>One quick use</h3><p>${esc(f[4])}</p></div></div><div class="row"><a class="btn secondary" href="#learn/${p.id}/formulas/${i}">Open in study pack ${I('arrow')}</a><button class="btn soft" data-act="ai-formula" data-pack="${p.id}" data-index="${i}">${I('spark')}Ask about this</button></div></div></details>`).join('')}</div>`+__more}
 
 function hubFlashcardsPage(){try{sessionStorage.setItem('coach.flash.from',String(window.__flashFrom||'ai-hub'));}catch(e){}
