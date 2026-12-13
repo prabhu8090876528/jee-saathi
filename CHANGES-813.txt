@@ -1,0 +1,53 @@
+BATCH 813 — smoke ko poore app par chalane ki koshish. Sirf test ka kaam.
+
+Base: s812, candidate.html sha256 831f29bb20556ca8a502cd0fec418a14396cc3d81a8d75ebd079e1dc44aa76b2
+After:  candidate.html sha256 831f29bb2055... (BADLA NAHI — sirf test file)
+sw.js untouched. No deploy, no publish. pack-content.json byte-identical, PACK_PIN untouched.
+Koi content, pin ya PACK_PIN nahi chhua.
+
+=====================================================================
+KYA PAKDA — 812 ki asli wajah connection nahi, MEMORY thi
+=====================================================================
+812 me har pack ke liye naya page khulta tha. Wo 7 packs ke baad "ConnectionClosedError" deta tha.
+Aaj pata chala wo OOM tha: sandbox ka limit 1607 MiB hai, aur 4 chromium pages × 11 MB app + JS heap
+us limit se zyada ho jata hai. Kernel sabse bada process maar deta hai — chromium — aur puppeteer use
+"Connection closed" ke roop me dikhata hai.
+
+Fix jo lagaye:
+  - POOL 4 -> 2 pages (SMOKE_TABS se override ho sakta hai)
+  - chromium ko --js-flags=--max-old-space-size=384
+  - har pack apne try/catch me; ek pack ka error poore run ko nahi rokta
+  - page/browser mare to naya page + ek retry, phir "error" list me
+  - page load ke baad sirf hash change (route change), poora reload nahi — 0.4s load vs 0.8s hash
+  - summary: ok / blocked / skipped / error, naam ke saath
+  - assert: blocked 0, error 0, aur har pack accounted
+
+=====================================================================
+NATIJA
+=====================================================================
+  8 packs (SMOKE_LIMIT=8): TOTAL 7 PASS 7 FAIL 0 — blocked 0, error 0, OOM nahi
+    ok: forces mole atom trig quadratic seq work
+    skipped: motion (private preview)
+  Poore 70 packs: browser phir bhi crash hua (newPage fail). 70 × 11 MB pages ek hi browser me is
+    sandbox ki 1607 MiB limit ke andar nahi aate.
+
+SAAF BAAT: is batch me 70 packs ka poora list nahi aaya. Suite ab 8 packs par GREEN hai aur OOM ka
+asli kaaran samajh aa gaya hai, par poora walk is sandbox me nahi chalta. Aage do raste hain — pack ko
+chhote chunks me chalana (SMOKE_LIMIT ke saath, alag alag runs), ya ek halka test page banana jo sirf
+practice route render kare. Ye maine chhupaya nahi.
+
+=====================================================================
+TESTS (sab ROOT '.' se)
+=====================================================================
+  practice-smoke-811  SMOKE_LIMIT=8 -> TOTAL 7 PASS 7 FAIL 0
+                      poore 70 par      -> browser crash (upar likha)
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  pins-810      TOTAL 8  PASS 8  FAIL 0
+  cards-802     TOTAL 8  PASS 8  FAIL 0
+  solutions-806 TOTAL 12 PASS 12 FAIL 0
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  baseline-caps-808 TOTAL 7  PASS 7  FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+
+Zip me tools/ aur tests/ dono hain.
