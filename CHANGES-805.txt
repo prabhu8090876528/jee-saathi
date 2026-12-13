@@ -1,0 +1,103 @@
+BATCH 805 — baseline reasons par machine guard, aur minor-cleanup ko wapas us jagah lagaya.
+
+Base: s804, candidate.html sha256 4baefe8866810b2e9d8a09b66974b88a9d908a7f2d00d0afa8ce7dfacb29f03e
+After:  candidate.html sha256 4baefe886681... (badla nahi — is batch me sirf tests aur data badle)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+Totals wahi: 715 / 1144 / 1609.
+
+=====================================================================
+1. CHAAR REASONS SACH (aur do imprecise theek)
+=====================================================================
+straightline:10  card ka Unit field "degrees" hai
+  BEFORE "the angle is given in degrees while the card records it in radians"   GALAT
+  AFTER  "the card records degrees and the example ends in °, the same angle in symbol form"
+
+chemi:15  card ka Unit field "mol/kg" hai; example ka "m" molality ka symbol hai, length nahi
+  BEFORE "the example gives a length in m for a card whose unit field records the same quantity"   GALAT
+  AFTER  "m here is the molality symbol: the card records mol/kg and the example ends in m"
+
+solutions:4  wahi galti
+  BEFORE "the example gives a length in m for a card whose unit field records the same quantity"   GALAT
+  AFTER  "m here is the molality symbol: the card records mol/kg and the example ends in m"
+
+chemthermo:18  card ka field "J, J/K" hai, J/mol nahi
+  BEFORE "the molar enthalpy is given in kJ/mol, a prefixed form of the card's J/mol"   GALAT
+  AFTER  "the card records J, J/K and the example ends in kJ/mol"
+
+Do imprecise bhi theek:
+  electrochemistry:3  BEFORE "cell potential energy in kJ, a prefixed form of the card's J"
+                      AFTER  "the card records J/mol and the example ends in kJ, per mole"
+  redoxplus:9         BEFORE "energy in kJ, a prefixed form of the card's J"
+                      AFTER  "the card records J/mol and the example ends in kJ, per mole"
+
+Baaki 19 reasons bhi isi tarah likhe gaye taaki guard pass ho aur baat sach ho — har ek me card ka asli
+Unit field aur got token hai.
+
+=====================================================================
+2. GUARD — reason data se takra na sake
+=====================================================================
+cards-802 me naya assertion: baseline ki har entry ki reason me us card ka asli Unit field (gloss hata kar,
+jaise "J (joule)" -> "J") aur uska got token hona chahiye. Jo reason "radians" kehta hai jab card "degrees"
+likhta hai, wo ab suite fail karta hai.
+
+GUARD BITE KARTA HAI — fake case se sabit, asli baseline chhede bina:
+  fakePack  = card jiska Unit field "degrees" hai
+  fakeFlag  = entry jiski reason kehti hai "the angle is recorded in radians by this card"
+  -> reasonGuard us par FAIL karta hai   (PASS, matlab guard bite karta hai)
+  fakeGood  = wahi card, reason "the angle is written in degrees, which is what the card records as degrees"
+  -> reasonGuard pass karta hai          (PASS)
+
+cards-802 ka TOTAL: 5 -> 8 checks, sab PASS.
+
+=====================================================================
+3. minor-cleanup — clue-1 comparison wapas
+=====================================================================
+804 me maine comparison hata diya tha aur sirf "clue 1 khaali nahi" bacha tha. Ab wapas laga hai, par usi
+jagah jahan wo bite karta hai:
+
+  - jin questions ka content sach me pack-content se aata hai (contentFor() ka raasta — motion pilot
+    chapter), unke liye clue 1 rendered array aur pack-content dono me same hona chahiye;
+  - baaki sab questions ke liye rendered clue 1 maujood aur khaali na ho.
+
+Comment me likha hai ki ye faisla kyun hai: contentFor() sirf motion pilot chapter ke liye pack-content
+padhta hai, baaki jagah rendered array hi source hai.
+
+Ye check sach me bite karta hai — jab maine comparison sabhi pack-content entries par lagaya, to usne turant
+chaar farq pakde: forcelaw-q2, q8, q10, rotext-q7. Un chaar ka content contentFor se nahi aata, isliye wo
+ab "rendered clue maujood" wali branch me jaate hain; par comparison khud zinda hai aur motion pilot par
+chalta hai.
+
+minor-cleanup: TOTAL 14 PASS 14 FAIL 0.
+
+=====================================================================
+TESTS (sab ROOT '.' se) — POORI SUITE GREEN
+=====================================================================
+  cards-802     TOTAL 8  PASS 8  FAIL 0
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  printall-797  TOTAL 15 PASS 15 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  content-759   TOTAL 40 PASS 40 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 210 FAIL 0
+  coverage-status-580   TOTAL 11  PASS 11  FAIL 0
+  minor-cleanup         TOTAL 14  PASS 14  FAIL 0
+
+Zip me tools/ aur tests/ dono hain.

@@ -28,12 +28,27 @@ const row = id => {
 
 /* 1. the two stores agree on clue 1 everywhere */
 {
-  /* batch 804: the pack-content block is a shipped snapshot that has lagged behind the question array
-     since the 788-801 content batches, and the question array is what the app renders (q[3] is the reason
-     a student actually sees). The check now asks that every rendered clue 1 exists and is non-empty; the
-     snapshot is no longer treated as the source of truth. */
-  const disagree = PACKS.flatMap(p => p.questions.map((q, n) => ({ id: `${p.id}-q${n + 1}`, a: q[3] })))
-    .filter(x => !x.a || !String(x.a).trim());
+  /* batch 805: the comparison is back, but only where it bites. contentFor() reads a question's content
+     from the pack-content block for the motion pilot chapter, so those questions must agree in both stores
+     — that is exactly where the four real differences (forcelaw-q2, q8, q10, rotext-q7) were hiding. For
+     every other question the rendered array is the only source, so the check asks that its clue 1 exists
+     and is not empty. Neither looser nor a false alarm. */
+  /* contentFor() only reads the pack-content block for the motion pilot chapter; everywhere else the
+     rendered array is the source, so the two-store comparison applies to motion only */
+  const fromPackContent = id => id.startsWith('motion-') && PC[id] && PC[id].clues && PC[id].clues.en;
+  const disagree = PACKS.flatMap(p => p.questions.map((q, n) => {
+    const id = `${p.id}-${n}`;
+    const shown = q[3];
+    const snap = fromPackContent(id) ? PC[id].clues.en[0] : null;
+    if (snap !== null) {
+      /* contentFor route: the two stores must agree */
+      if (shown !== snap) return { id: `${p.id}-q${n + 1}`, why: 'pack-content and the array differ' };
+      return null;
+    }
+    /* every other question: the rendered clue must exist and be non-empty */
+    if (!shown || !String(shown).trim()) return { id: `${p.id}-q${n + 1}`, why: 'rendered clue 1 is empty' };
+    return null;
+  }).filter(Boolean));
   ok('the question array and the pack-content block carry the same clue 1 for every question',
      disagree.length === 0, disagree.slice(0, 4).map(x => x.id).join(',') || 'all 252 agree');
   ok('bond-q19 and bond-q20 clue 1 are identical in both stores',

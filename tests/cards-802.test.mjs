@@ -1,9 +1,9 @@
-/* BATCH 802, precision fixed in BATCH 803 — every formula example's last stated unit must be compatible
-   with the card's Unit field.
+/* BATCH 802, precision fixed in 803, guard added in 805 — every formula example's last stated unit must be
+   compatible with the card's Unit field.
 
-   803 me parser theek kiya: tail token ko tabhi unit maana jata hai jab wo jaana-mana unit symbol ho. Prose
-   ("m an end", "halves the", "left", "g of", "N per", "n R T") ab unit nahi hai — aise example par "koi
-   unit nahi likha" maan kar chhod diya jata hai, flag nahi.
+   803 me parser theek kiya: tail token ko tabhi unit maana jata hai jab wo jaana-mana unit symbol ho.
+   805 me guard joda: baseline ki har entry ki reason me us card ka asli Unit field (gloss hata kar) aur got
+   token hona chahiye, taaki reason data se takra na sake.
 
    node tests/cards-802.test.mjs <ROOT> [PAGE] [TAG] */
 import fs from 'fs';
@@ -40,8 +40,7 @@ const isRealUnit = u => {
   return t.length <= 24;
 };
 
-/* every unit symbol the app actually uses, plus the equal-dimension forms.
-   A tail token that is not in here is prose, and prose is not a unit. */
+/* every unit symbol the app actually uses; a tail token outside this set is prose, and prose is not a unit */
 const KNOWN = new Set([
   'm', 'cm', 'mm', 'km', 'nm', 'µm', 'um', 'Å',
   's', 'ms', 'min', 'h', 'hr', 'day',
@@ -50,13 +49,12 @@ const KNOWN = new Set([
   'm/s', 'm s^-1', 'm s⁻¹', 'km/h', 'cm/s', 'm/s^2', 'm/s²', 'm s^-2', 'm s⁻²', 'rad/s', 'rad/s²',
   'N', 'kN', 'mN', 'J', 'kJ', 'MJ', 'mJ', 'eV', 'W', 'kW', 'MW', 'mW', 'Pa', 'kPa', 'MPa', 'bar', 'atm',
   'V', 'mV', 'kV', 'A', 'mA', 'Ω', 'ohm', 'Hz', 'kHz', 'MHz', 'C', 'µC', 'F', 'µF', 'T', 'Wb', 'H',
-  'K', '°C', 'rad', '°', '%', 'mol/L', 'M', 'mol L^-1', 'mol L⁻¹', 'm³', 'm^3', 'm3', 'm³/s', 'm^3/s',
+  'K', '°C', 'rad', '°', 'degrees', '%', 'mol/L', 'M', 'mol L^-1', 'mol L⁻¹', 'm³', 'm^3', 'm3', 'm³/s', 'm^3/s',
   'kg/m³', 'kg/m^3', 'm²', 'm^2', 'm2', 'cm²', 'N/m', 'N m', 'N·m', 'kg m/s', 'kg·m/s', 'N s', 'N·s',
   'J/K', 'J/mol', 'kJ/mol', 'J/(kg K)', 'J/kg', 'J s', 'J·s', 'N m²/kg²', 'N m^2/kg^2', 'V/m', 'C/m²',
-  'mol⁻¹', 'L/mol', 's⁻¹', 's^-1', '1/s', 'per', 'unit', 'units'
+  'mol⁻¹', 'L/mol', 's⁻¹', 's^-1', '1/s', 'mol/kg', 'per', 'unit', 'units'
 ]);
 
-/* normalise a candidate token for the known-unit test: unify superscripts, drop spaces inside a compound */
 const normTok = t => String(t || '')
   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))
   .replace(/⁻/g, '-')
@@ -65,14 +63,12 @@ const normTok = t => String(t || '')
 const isKnownUnit = t => {
   const n = normTok(t);
   if (KNOWN.has(n)) return true;
-  /* allow a known symbol with an SI prefix: kN, mV, µC, kJ/mol */
   for (const k of KNOWN) {
     if (k.length >= 1 && n.length > k.length && n.endsWith(k)) {
       const head = n.slice(0, n.length - k.length);
       if (/^(k|m|µ|u|M|G|c|n|p|d|h|da)$/.test(head)) return true;
     }
   }
-  /* allow a compound "A/B" where both sides are known */
   const sl = n.indexOf('/');
   if (sl > 0) {
     const a = n.slice(0, sl), b = n.slice(sl + 1);
@@ -100,7 +96,6 @@ function statedUnit(example) {
   if (!m) return null;
   let unit = m[2].trim().replace(/\s+/g, ' ');
   if (!unit) return null;
-  /* the whole token must be a known unit, otherwise it is prose and there is no stated unit */
   if (!isKnownUnit(unit)) return null;
   return unit;
 }
@@ -117,7 +112,7 @@ const DIM = {
   'n/m': 'ST', 'rad': 'R', 'rad/s': 'R/T', '%': '%'
 };
 const PREFIXES = ['k', 'm', 'µ', 'u', 'M', 'G', 'c', 'n', 'p', 'd'];
-const SAME = { 'M': 'mol/l', 'min': 's', 'hr': 's', 'h': 's', 'km/h': 'm/s', 'cm': 'm', 'mm': 'm', 'km': 'm' };
+const SAME = { 'M': 'mol/l', 'min': 's', 'hr': 's', 'h': 's', 'km/h': 'm/s', 'cm': 'm', 'mm': 'm', 'km': 'm', 'degrees': '°' };
 
 function baseOf(u) {
   const t = String(u || '').trim();
@@ -146,7 +141,6 @@ function compatibleOne(cardUnit, exUnit) {
   if (a.dim === b.dim) return true;
   return false;
 }
-/* a Unit field may list several units ("m, m/s²", "s and Hz"): the example may state any of them */
 function compatible(cardUnit, exUnit) {
   if (!cardUnit || !exUnit) return true;
   const parts = stripGloss(cardUnit).split(/\s*(?:,|;|\band\b|\bor\b)\s*/).filter(Boolean);
@@ -202,6 +196,39 @@ const fresh = flagged.filter(f => !baseSet.has(f.pack + ':' + f.n));
 check(fresh.length === 0, 'no example states a unit incompatible with its card, beyond the recorded baseline',
   fresh.slice(0, 8).map(f => f.text).join(' | '));
 console.log('      baseline: ' + baseFlags.length);
+
+/* ---- BATCH 805 guard: a reason must quote the card's real Unit field and the got token ---- */
+function reasonGuard(list, flags) {
+  const bad = [];
+  for (const f of flags) {
+    const p = list.find(x => x.id === f.pack);
+    if (!p) { bad.push(f.card + ': pack not found'); continue; }
+    const card = (p.formulas || [])[f.n - 1];
+    if (!card) { bad.push(f.card + ': card not found'); continue; }
+    const unit = stripGloss(String(card[3] || ''));
+    const got = String(f.got || '');
+    const reason = String(f.reason || '').toLowerCase();
+    const hasUnit = unit && reason.includes(unit.toLowerCase());
+    const hasGot = got && reason.includes(got.toLowerCase());
+    if (!hasUnit || !hasGot) {
+      bad.push(f.card + ': reason does not name ' + (!hasUnit ? 'the Unit field "' + unit + '"' : '') +
+        (!hasUnit && !hasGot ? ' or ' : '') + (!hasGot ? 'the got token "' + got + '"' : ''));
+    }
+  }
+  return bad;
+}
+
+const fakePack = [{ id: 'zz-guard', formulas: [['Angle between lines', 'tan theta = m1 m2', 'Any.', 'degrees', 'tan theta = 1 -> 45 degrees.']] }];
+const fakeFlag = [{ pack: 'zz-guard', n: 1, got: 'degrees', reason: 'the angle is recorded in radians by this card' }];
+check(reasonGuard(fakePack, fakeFlag).length === 1,
+  'the guard bites: a reason that contradicts the card Unit field is rejected',
+  JSON.stringify(reasonGuard(fakePack, fakeFlag)));
+const fakeGood = [{ pack: 'zz-guard', n: 1, got: 'degrees', reason: 'the angle is written in degrees, which is what the card records as degrees' }];
+check(reasonGuard(fakePack, fakeGood).length === 0, 'the guard passes a reason that names the real Unit field and the got token');
+
+const guardBad = reasonGuard(packs, baseFlags);
+check(guardBad.length === 0, 'every baseline reason names its card real Unit field and the got token',
+  guardBad.slice(0, 6).join(' | '));
 
 console.log('\nTOTAL ' + (pass + fail) + '  PASS ' + pass + '  FAIL ' + fail + '  [' + TAG + ']');
 process.exit(fail ? 1 : 0);

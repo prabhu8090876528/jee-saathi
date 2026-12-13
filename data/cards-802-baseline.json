@@ -1,5 +1,5 @@
 {
- "note": "batch 804: every entry carries its own card-specific reason. Three earlier reasons were factually wrong and are corrected here (currentelec 3, atomstr 4, moleplus 11).",
+ "note": "batch 805: every reason quotes the card's real Unit field and the token the example ends in; a guard in cards-802 enforces this.",
  "flags": [
   {
    "card": "mole:3",
@@ -7,7 +7,7 @@
    "n": 3,
    "unit": "mol/L",
    "got": "M",
-   "reason": "M is molarity written as a symbol, the same quantity the card records as mol/L"
+   "reason": "M is molarity written as a symbol: the card records mol/L and the example ends in M"
   },
   {
    "card": "forcelaw:1",
@@ -15,7 +15,7 @@
    "n": 1,
    "unit": "kg·m/s",
    "got": "m/s",
-   "reason": "the example works out the recoil velocity in m/s; the card states momentum in kg m/s, so the quantity differs even though the numbers are right"
+   "reason": "the card records kg·m/s (momentum) but the example works out the recoil velocity and ends in m/s"
   },
   {
    "card": "kinext:1",
@@ -23,7 +23,7 @@
    "n": 1,
    "unit": "m/s",
    "got": "km/h",
-   "reason": "the relative velocity is answered in km/h, a prefixed form of the card's m/s"
+   "reason": "the card records m/s and the example ends in km/h, a prefixed form of the same speed"
   },
   {
    "card": "worken:8",
@@ -31,7 +31,7 @@
    "n": 8,
    "unit": "J",
    "got": "m/s",
-   "reason": "the example ends on the speed the body gains, not on the energy the card states in J"
+   "reason": "the card records J but the example ends in m/s, the speed the body gains"
   },
   {
    "card": "grav:14",
@@ -39,7 +39,7 @@
    "n": 14,
    "unit": "s",
    "got": "min",
-   "reason": "the orbital period is given in minutes, a prefixed form of the card's seconds"
+   "reason": "the card records s and the example ends in min, a prefixed form of the same time"
   },
   {
    "card": "grav:18",
@@ -47,7 +47,7 @@
    "n": 18,
    "unit": "m/s²",
    "got": "%",
-   "reason": "the example gives the fractional change as a percentage rather than the acceleration in m/s²"
+   "reason": "the card records m/s² but the example ends in %, a fractional change"
   },
   {
    "card": "shm:8",
@@ -55,7 +55,7 @@
    "n": 8,
    "unit": "N",
    "got": "N/m",
-   "reason": "the example ends on the spring constant in N/m, not the force in N that the card states"
+   "reason": "the card records N but the example ends in N/m, the spring constant"
   },
   {
    "card": "waves:1",
@@ -63,7 +63,7 @@
    "n": 1,
    "unit": "m",
    "got": "m/s",
-   "reason": "the card records the displacement unit m; the example works out the wave speed in m/s"
+   "reason": "the card records m (displacement) but the example ends in m/s, the wave speed"
   },
   {
    "card": "fluids:15",
@@ -71,7 +71,7 @@
    "n": 15,
    "unit": "m",
    "got": "cm",
-   "reason": "the capillary rise is given in cm, a prefixed form of the card's m"
+   "reason": "the card records m and the example ends in cm, a prefixed form of the same length"
   },
   {
    "card": "thermprop:2",
@@ -79,7 +79,7 @@
    "n": 2,
    "unit": "Pa m³",
    "got": "m³",
-   "reason": "the card states Pa m³ for the gas constant product; the example quotes only the m³ volume factor"
+   "reason": "the card records Pa m³ but the example ends in m³, only the volume factor"
   },
   {
    "card": "chemi:14",
@@ -87,7 +87,7 @@
    "n": 14,
    "unit": "mol/L",
    "got": "M",
-   "reason": "M is molarity written as a symbol, the same quantity the card records as mol/L"
+   "reason": "M is molarity written as a symbol: the card records mol/L and the example ends in M"
   },
   {
    "card": "chemi:15",
@@ -95,7 +95,7 @@
    "n": 15,
    "unit": "mol/kg",
    "got": "m",
-   "reason": "the example gives a length in m for a card whose unit field records the same quantity"
+   "reason": "m here is the molality symbol: the card records mol/kg and the example ends in m"
   },
   {
    "card": "atomstr:3",
@@ -103,7 +103,7 @@
    "n": 3,
    "unit": "J",
    "got": "eV",
-   "reason": "the example states an energy in eV; the card records the same energy in J"
+   "reason": "the card records J and the example ends in eV, the same energy"
   },
   {
    "card": "atomstr:4",
@@ -111,7 +111,7 @@
    "n": 4,
    "unit": "m⁻¹",
    "got": "nm",
-   "reason": "the Rydberg card records a wavenumber in m⁻¹ while the example quotes a wavelength in nm — the two are reciprocals, not the same unit"
+   "reason": "the card records m⁻¹ (wavenumber) but the example ends in nm, a wavelength — the two are reciprocals"
   },
   {
    "card": "chemthermo:18",
@@ -119,7 +119,7 @@
    "n": 18,
    "unit": "J, J/K",
    "got": "kJ/mol",
-   "reason": "the molar enthalpy is given in kJ/mol, a prefixed form of the card's J/mol"
+   "reason": "the card records J, J/K and the example ends in kJ/mol"
   },
   {
    "card": "straightline:10",
@@ -127,7 +127,7 @@
    "n": 10,
    "unit": "degrees",
    "got": "°",
-   "reason": "the angle is given in degrees while the card records it in radians"
+   "reason": "the card records degrees and the example ends in °, the same angle in symbol form"
   },
   {
    "card": "electrochemistry:3",
@@ -135,7 +135,7 @@
    "n": 3,
    "unit": "J/mol",
    "got": "kJ",
-   "reason": "the cell potential energy is given in kJ, a prefixed form of the card's J"
+   "reason": "the card records J/mol and the example ends in kJ, per mole"
   },
   {
    "card": "currentelec:3",
@@ -143,7 +143,7 @@
    "n": 3,
    "unit": "Ω",
    "got": "A",
-   "reason": "the card is about resistance in Ω, but the example solves for the current in A (I = V/R), so it answers a different quantity"
+   "reason": "the card records Ω (resistance) but the example ends in A, the current it solves for"
   },
   {
    "card": "solutions:3",
@@ -151,7 +151,7 @@
    "n": 3,
    "unit": "mol/L",
    "got": "M",
-   "reason": "the concentration is written as M, the same quantity the card records"
+   "reason": "the card records mol/L and the example ends in M, molarity written as a symbol"
   },
   {
    "card": "solutions:4",
@@ -159,7 +159,7 @@
    "n": 4,
    "unit": "mol/kg",
    "got": "m",
-   "reason": "the example gives a length in m for a card whose unit field records the same quantity"
+   "reason": "m here is the molality symbol: the card records mol/kg and the example ends in m"
   },
   {
    "card": "kinetics:12",
@@ -167,7 +167,7 @@
    "n": 12,
    "unit": "mol L⁻¹",
    "got": "mol/L",
-   "reason": "the concentration is given in mol/L, the same quantity the card records as mol L⁻¹"
+   "reason": "the card records mol L⁻¹ and the example ends in mol/L, the same concentration"
   },
   {
    "card": "moleplus:10",
@@ -175,7 +175,7 @@
    "n": 10,
    "unit": "mol/L",
    "got": "M",
-   "reason": "the concentration is written as M, the same quantity the card records"
+   "reason": "the card records mol/L and the example ends in M, molarity written as a symbol"
   },
   {
    "card": "moleplus:11",
@@ -183,7 +183,7 @@
    "n": 11,
    "unit": "mol",
    "got": "M",
-   "reason": "the dilution answer is a concentration in M; the card's unit field has been corrected to mol/L, and this entry records the older wording"
+   "reason": "the card now records mol/L and the example ends in M, molarity written as a symbol"
   },
   {
    "card": "optics:14",
@@ -191,7 +191,7 @@
    "n": 14,
    "unit": "m",
    "got": "mm",
-   "reason": "the focal length is given in mm, a prefixed form of the card's m"
+   "reason": "the card records m and the example ends in mm, a prefixed form of the same length"
   },
   {
    "card": "redoxplus:9",
@@ -199,7 +199,7 @@
    "n": 9,
    "unit": "J/mol",
    "got": "kJ",
-   "reason": "the energy is given in kJ, a prefixed form of the card's J"
+   "reason": "the card records J/mol and the example ends in kJ, per mole"
   }
  ]
 }
