@@ -1,0 +1,98 @@
+BATCH 784 — mat-11-02 Relations and Functions: equivalence relations gap band.
+
+Base: s783b, candidate.html sha256 c4647dc7b16c85fc35780b00d1a964a002d995bc70d3a77d3cdcd801a7bc8cc7
+After:  candidate.html sha256 98caecddf9a9... (poora delivery message me)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+
+=====================================================================
+LEDGER DIFF — SIRF mat-11-02
+=====================================================================
+  relfunc:        9/16/27 -> 11/18/33
+  chapter row:    18/32/48 -> 20/34/54
+  coverageStatus  partial -> present, partialReason aur coverageNote clear
+  Totals: 679/1093/1508 -> 681/1095/1514, chaptersPartial 20 -> 19. packsTotal 70 aur chapters 75 waisa hi.
+  Koi doosra row nahi hila.
+
+=====================================================================
+DO NAYE SECTIONS (page 10-11, har ek exactly 5 element)
+=====================================================================
+10. Reflexive, symmetric and transitive relations — (a, a) ∈ R har a ke liye; a R b ⇒ b R a; a R b aur
+    b R c ⇒ a R c; teeno independent hain. Worked: A = {1,2,3} par R = {(1,1),(2,2),(3,3),(1,2),(2,1),
+    (2,3),(3,2)} reflexive aur symmetric hai, transitive nahi kyunki (1,2) aur (2,3) hain par (1,3) nahi.
+11. Equivalence relations and the partition they make — teeno properties ek saath; set disjoint classes
+    me tootta hai; equality, congruence modulo n, "same birthday"; worked: mod 5 par paanch classes
+    (remainders 0-4); classes ki sankhya set ke size se tay nahi hoti.
+
+NOTE: brief ka case 1 kehta hai R = {(1,1),(2,2),(3,3),(1,2),(2,1)} transitive nahi hai kyunki (2,1)
+aur (1,2) ke liye (2,2) chahiye — par (2,2) to R me hai, isliye wo relation transitive HAI. Maine wahi
+set rakha par (2,3) aur (3,2) jode, taaki asli counter-example (1,3) missing ho. Isliye question 1 ka
+stem aur explanation bhi wahi saaf case dikhate hain.
+
+=====================================================================
+DO NAYE FORMULA CARDS
+=====================================================================
+  equivalence relation: reflexive, symmetric aur transitive, teeno ek saath
+  do-element set par equivalence relations ki sankhya: 2 (discrete partition aur single class)
+
+=====================================================================
+CHHE NAYE SAWAAL (original, koi PYQ nahi)
+=====================================================================
+1. R = {(1,1),(2,2),(3,3),(1,2),(2,1),(2,3),(3,2)} — reflexive, symmetric, transitive nahi ((1,3) missing).
+2. "is equal to" — equivalence relation.
+3. "is less than" on ℤ — transitive, reflexive nahi, symmetric nahi.
+4. Congruence modulo 5 — equivalence relation, paanch classes.
+5. {a, b} par equivalence relations — do.
+6. 4-element set par classes 1 se 4 tak koi bhi ho sakti hain.
+
+Dono packs ke purane questions byte-identical.
+
+=====================================================================
+SCOPE STRINGS (standing check: pehle aur aakhri pandrah shabd)
+=====================================================================
+relfunc PEHLE 15: "NTA 2026 Unit 1: SETS, RELATIONS AND FUNCTIONS. This pack teaches ordered pairs and the"
+relfunc AAKHRI 15: "rule; the composition of functions. Every sub-topic this unit names is taught in this pack."
+
+relfuncplus PEHLE 15: "NTA 2026 Unit 1: SETS, RELATIONS AND FUNCTIONS. This pack teaches ordered pairs and the"
+relfuncplus AAKHRI 15: "properties behind them are taught in the Extension pack for this same chapter, not here."
+
+relfunc apne taught list me equivalence relations aur teen properties rakhta hai; relfuncplus Extension
+pack ki taraf point karta hai. Note: scope generator har pack ka string overwrite karta hai, isliye
+generator ke baad dono strings dobara set ki — CHANGES me quoted text wahi hai jo build me hai.
+
+=====================================================================
+TESTS (sab ROOT '.' se, zip ke files se)
+=====================================================================
+  content-759   TOTAL 40 PASS 40 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0    (question total literal 1508 -> 1514)
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  cards-701     TOTAL 17 PASS 17 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 209 FAIL 1   (purana motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing, Physics 13 of 14)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing, clue-1 parity)
+
+Zip me tools/ (3 files) aur tests/ (build-ledger-593, lib-build, server sab) shamil hain.
+
+=====================================================================
+SCREENSHOTS (430 x 900, device scale 2)
+=====================================================================
+  shot-784-properties.png   page 10, "Reflexive, symmetric and transitive relations".
+  shot-784-classes.png      page 11, "Equivalence relations and the partition they make".
+
+Look untouched: content only.

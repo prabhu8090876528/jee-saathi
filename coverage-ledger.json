@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 679,
-  "formulaEntries": 1093,
-  "questions": 1508,
+  "notesSections": 681,
+  "formulaEntries": 1095,
+  "questions": 1514,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -22,15 +22,15 @@
   "pyqAdvancedUncertainNotCounted": 15,
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
-  "chaptersPartial": 20,
+  "chaptersPartial": 19,
   "packsTotal": 70,
   "packsMappedByOverride": 6,
   "packsMappedByTitle": 41,
   "packsMappedByChapterId": 23,
   "packsUnmapped": 0,
-  "questionsInLedger": 1508,
+  "questionsInLedger": 1514,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1508
+  "questionsInPacks": 1514
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -2256,9 +2256,9 @@
      "id": "relfunc",
      "level": "Extension",
      "mappedBy": "title",
-     "notesSections": 9,
-     "formulaEntries": 16,
-     "questions": 27
+     "notesSections": 11,
+     "formulaEntries": 18,
+     "questions": 33
     },
     {
      "id": "relfuncplus",
@@ -2269,7 +2269,7 @@
      "questions": 21
     }
    ],
-   "notesSections": 18,
+   "notesSections": 20,
    "noteSectionTitles": [
     "Ordered pairs and the Cartesian product",
     "Relations: domain, codomain and range",
@@ -2280,6 +2280,8 @@
     "Domains with stated conditions",
     "The algebra of functions",
     "Reading values off a graph or a rule",
+    "Reflexive, symmetric and transitive relations",
+    "Equivalence relations and the partition they make",
     "Domain and range",
     "Composition of functions",
     "Inverse functions",
@@ -2290,11 +2292,11 @@
     "One to one and onto",
     "Equality of functions"
    ],
-   "formulaEntries": 32,
-   "questions": 48,
+   "formulaEntries": 34,
+   "questions": 54,
    "questionsByLevel": {
     "Foundation": 0,
-    "Extension": 27,
+    "Extension": 33,
     "JEE-level": 21
    },
    "pyqRecords": 18,
@@ -2306,9 +2308,8 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: equivalence relations."
+   "coverageStatus": "present",
+   "partialReason": null
   },
   {
    "chapterId": "mat-11-03",
