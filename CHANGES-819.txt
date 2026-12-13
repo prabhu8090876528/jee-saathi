@@ -1,0 +1,96 @@
+BATCH 819 — 818 ne teen cheezein todi, teeno wapas. Aur print-771 green.
+
+Base: s818 / 494b19f1. Content (PACKS, pins, pack-content.json, PACK_PIN) byte-identical.
+Sirf print surface + sw.js BUILD sha.
+
+=====================================================================
+JO THEEK THA (waisa hi)
+=====================================================================
+  - print-all ke last pages par app ke panels nahi aate
+  - ek page par ek hi page number (footer "Page N of M")
+
+=====================================================================
+FIX A — card labels wapas
+=====================================================================
+Wajah: .pa-num card ka label hai ("P01 · 1", "M07 · 14"), page number nahi. 818 ne use hide kar diya tha,
+isliye 145 pages par sirf 2 eyebrow tokens bache the.
+Fix: `.pa-num{display:none!important}` line hata di. Duplicate number ka asli ilaaj @bottom-center hatana tha
+(wo hata hua hi hai, wapas nahi laya).
+
+=====================================================================
+FIX B — residue rule sirf print-all par
+=====================================================================
+Wajah: 818 ka `#content > *:not(.pa-wrap){display:none!important}` poore app par lagta tha, isliye formula
+desk aur chapter page blank print hote the.
+Fix: router print-all render karte waqt `document.body.classList.toggle('pa-printing', r==='printall')` karta
+hai, aur print CSS me rule `body.pa-printing #content > *:not(.pa-wrap){...}` hai. Route chhodne par class
+hat jati hai.
+
+NAAPA (print-771, jo 818 par RED tha):
+  818: TOTAL 19  PASS 14  FAIL 5
+  819: TOTAL 19  PASS 19  FAIL 0
+
+=====================================================================
+FIX C — last page ka "Class" junk
+=====================================================================
+Wajah: wo first-time setup sheet hai — `BODY > DIV[data-onb-sheet=1][role=dialog]`, #content ke BAHAR,
+isliye #content wala rule us tak nahi pahunchta tha. Last page par akela "Class" aur khaali block.
+Fix: print CSS me `[data-onb-sheet],.modal,.modal-root,#modal-root{display:none!important}`.
+Ab last page card par khatam hota hai: "C13 · 13 Molecular formula from empirical formula".
+
+=====================================================================
+TEST — tests/printall-818.test.mjs theek kiya
+=====================================================================
+Purani assertion galat thi ("the print sheet hides the app's own page number" .pa-num hide karne par pass
+hoti thi — matlab test khud regression pakad raha tha). Ab 12 checks:
+  - .pa-num print me VISIBLE hai (hide nahi)
+  - @page margin box (doosra number) gaya hua hai
+  - residue rule body.pa-printing par scoped hai, aur koi unscoped rule nahi
+  - router class set/clear karta hai
+  - first-time setup sheet print me hidden
+  - screen-only controls, storage banner hidden
+  - print-all section me koi chrome string nahi
+  - print-all section PACKS walk karta hai, card markup aur pa-num deta hai
+
+  819 par:  TOTAL 12  PASS 12  FAIL 0
+  818 par:  TOTAL 12  PASS 8   FAIL 4
+    FAIL the print sheet does NOT hide .pa-num
+    FAIL the residue rule is scoped to body.pa-printing
+    FAIL the router marks the body for the print-all route
+    FAIL the first-time setup sheet under <body> is hidden in print
+
+=====================================================================
+PDF AUDIT (wahi recipe: A4, printBackground, margins 14/16/12/12, header/footer)
+=====================================================================
+  pages total                    144
+  total cards (PACKS se)         1144
+  card label tokens              1144   (818 par 2 the)
+  pages with residue strings     0      ("Add to Today", "Planned in this mode", "Research a question",
+                                         "Unit converter", "Gap finder", "Your target", "Exam year",
+                                         "First-time setup")
+  pages with two page numbers    0
+  pack headings                  70 / 70
+  blank pages                    0
+  pages with 0 cards             0
+
+NOTE: "Class" ko residue list se hataya — wo teen jagah asli card content hai ("Classification of elements",
+"Class marks x and frequencies f", "Classical probability"). Exact phrase se check kiya, substring se nahi.
+
+Attach: printall819.pdf, shot-819-midpage.png (page 73, labels dikhte hain), shot-819-lastpage.png (page 144,
+card C13 · 13 par khatam).
+
+=====================================================================
+TESTS (sab ROOT '.' se)
+=====================================================================
+  printall-818  TOTAL 12 PASS 12 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  eligibility-815  TOTAL 10 PASS 10 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  pins-810      TOTAL 8  PASS 8  FAIL 0
+  cards-802     TOTAL 8  PASS 8  FAIL 0
+  solutions-806 TOTAL 12 PASS 12 FAIL 0
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  baseline-caps-808 TOTAL 7  PASS 7  FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0

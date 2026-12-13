@@ -1,14 +1,15 @@
-/* BATCH 818 — the print-all surface stays clean.
+/* BATCH 818, corrected in BATCH 819 — the print-all surface stays clean, and nothing else stops printing.
 
    Two real defects were measured on the s817 PDF:
-     - the last pages carried the app's own chrome (Today catch-up, unit converter, gap finder, research
-       panel) because those tools were appended to #content after the print-all view rendered
+     - the last pages carried the app's own chrome, appended to #content after the print-all view
      - every page carried the page number twice: the sheet's own marker and the browser footer
 
-   This suite is static (no browser) and checks the three things that keep those fixed:
-     1. the print-all view replaces #content rather than appending to it
-     2. the print sheet hides the app's own number, the storage banner and the first-run modal
-     3. the residue strings never appear inside the print-all section
+   818 fixed both but broke three things, and this suite now guards the right ones:
+     - .pa-num is the CARD's own label ("P01 · 1", "M07 · 14"), not a page number. 818 hid it and every
+       card lost its label. It must stay visible in print.
+     - the residue rule must apply to the print-all route only. 818 applied it everywhere and the formula
+       desk and chapter pages printed blank.
+     - the first-time setup sheet sits under <body>, outside #content, and printed alone on the last page.
 
    node tests/printall-818.test.mjs <ROOT> [PAGE] [TAG] */
 import fs from 'fs';
@@ -26,44 +27,51 @@ const check = (ok, label, detail) => {
 
 const html = fs.readFileSync(path.join(ROOT, PAGE), 'utf8');
 
-/* ---- 1. the route renders by replacing #content ---- */
-check(/#content'\)\.innerHTML=html;/.test(html) || /\.innerHTML\s*=\s*html;/.test(html),
-  'the router replaces #content with the rendered html instead of appending to it');
+/* the print sheet, from the first @media print to the end of the file */
+const prStart = html.indexOf('@media print{');
+const pr = prStart < 0 ? '' : html.slice(prStart);
 
-/* the two tool panels that used to be appended after the print-all view must skip that route */
-const skipA = /function paint\(\) \{\s*\/\*[^*]*batch 818[^*]*\*\/\s*if \(\(location\.hash \|\| ''\)\.indexOf\('printall'\) !== -1\) return;/;
-const skipCount = (html.match(/indexOf\('printall'\) !== -1\) return;/g) || []).length;
-check(skipCount >= 2, 'both hub tool panels refuse to paint into the print-all view', 'found ' + skipCount);
+/* ---- 1. the card label stays on paper ---- */
+const hidesNum = /\.pa-num\s*\{[^}]*display\s*:\s*none/.test(pr);
+check(!hidesNum, 'the print sheet does NOT hide .pa-num — that is the card label, not a page number');
 
-/* ---- 2. the print sheet hides what must not print ---- */
-function printBlock() {
-  const i = html.indexOf('@media print{');
-  return i < 0 ? '' : html.slice(i);
-}
-const pr = printBlock();
-check(/\.pa-num\{display:none!important\}/.test(pr), 'the print sheet hides the app\'s own page number');
-check(/storage-banner[^{]*\{display:none!important\}/.test(pr), 'the print sheet hides the storage banner');
-check(/modal[^{]*\{display:none!important\}/.test(pr), 'the print sheet hides the first-run modal');
+/* ---- 2. no second page number: the @page margin box must be gone ---- */
+check(!/@bottom-center/.test(pr), 'the @page margin box that drew a second number is gone');
+
+/* ---- 3. the residue rule is scoped to the print-all route ---- */
+const scoped = /body\.pa-printing\s+#content\s*>\s*\*:not\(\.pa-wrap\)\s*\{[^}]*display\s*:\s*none/.test(pr);
+const unscoped = /(?:^|\})\s*#content\s*>\s*\*:not\(\.pa-wrap\)\s*\{[^}]*display\s*:\s*none/.test(pr);
+check(scoped, 'the residue rule is scoped to body.pa-printing');
+check(!unscoped, 'no unscoped #content > *:not(.pa-wrap) rule hides every other view\'s print');
+
+/* the router must set that class, and clear it when the route changes */
+check(/classList\.toggle\('pa-printing',\s*r==='printall'\)/.test(html),
+  'the router marks the body for the print-all route and clears it elsewhere');
+
+/* ---- 4. the first-time setup sheet cannot reach paper ---- */
+check(/\[data-onb-sheet\][^{]*\{[^}]*display\s*:\s*none/.test(pr),
+  'the first-time setup sheet under <body> is hidden in print');
 check(/\.pa-screen-only\{display:none!important\}/.test(pr), 'the print sheet hides the screen-only controls');
+check(/storage-banner[^{]*\{display:none!important\}/.test(pr), 'the print sheet hides the storage banner');
 
-/* ---- 3. no app chrome inside the print-all section ---- */
+/* ---- 5. no app chrome inside the print-all section ---- */
 function printAllSection() {
   const i = html.indexOf('function formulaPrintAll(');
   if (i < 0) return '';
-  /* the function ends at the next top-level "function " on a new line */
   const rest = html.slice(i + 10);
   const j = rest.search(/\nfunction /);
   return j < 0 ? rest : rest.slice(0, j);
 }
 const pa = printAllSection();
 const RESIDUE = ['Add to Today', 'Planned in this mode', 'Research a question', 'Unit converter', 'Gap finder',
-  'Nothing in this mode yet', 'Catch-up'];
+  'Nothing in this mode yet', 'Catch-up', 'Your target'];
 const found = RESIDUE.filter(s => pa.indexOf(s) !== -1);
 check(found.length === 0, 'no app chrome string appears inside the print-all section', found.join(', '));
 
-/* ---- the print-all section still renders every card ---- */
+/* ---- 6. the print-all section still renders every card, with its label ---- */
 check(/PACKS\.forEach/.test(pa), 'the print-all section walks PACKS');
 check(/pa-card/.test(pa), 'the print-all section emits the card markup');
+check(/pa-num/.test(pa), 'the print-all section emits the card label (pa-num)');
 
 console.log('\nTOTAL ' + (pass + fail) + '  PASS ' + pass + '  FAIL ' + fail + '  [' + TAG + ']');
 process.exit(fail ? 1 : 0);

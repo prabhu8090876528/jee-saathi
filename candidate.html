@@ -498,11 +498,16 @@ body.pdf-reading .topbar{position:relative}body.pdf-reading #content{max-width:n
   .pa-card-head{margin-bottom:1mm}
   /* batch 818: the page number came out twice — once from this sheet marker and once from the browser's
      own footer ("Page N of 146"). The browser footer carries the total, so this one is hidden in print. */
-  .pa-num{display:none!important}
-  /* batch 818: only the print-all section may reach paper. Anything the app appended after it (coverage
-     filters, hub tools, catch-up panels) is hidden here as well, so a stray panel cannot land on the last
-     page even if some later code adds one. */
-  #content > *:not(.pa-wrap){display:none!important}
+  /* batch 819: .pa-num is the card's own label ("P01 · 1", "M07 · 14"), not a page number — batch 818 hid
+     it and every card lost its label. It stays visible; the duplicate page number was the @page margin box,
+     which is gone for good. */
+  /* batch 819: the residue rule is scoped to the print-all route through a body class the router sets, so
+     every other view (chapter page, formula desk) prints exactly as it did before batch 818. */
+  body.pa-printing #content > *:not(.pa-wrap){display:none!important}
+  body.pa-printing .pa-residue{display:none!important}
+  /* batch 819: the first-time setup sheet sits directly under <body>, outside #content, so the rule above
+     could not reach it — it printed alone on the last page. It never belongs on paper. */
+  [data-onb-sheet],.modal,.modal-root,#modal-root{display:none!important}
   .pa-sheet,.pa-sheet-num,[data-pa-sheet]{display:none!important}
   .storage-banner,#storage-banner{display:none!important}
   .modal,.modal-root,#modal-root,[data-first-run],.onboarding{display:none!important}
@@ -3074,7 +3079,11 @@ function renderContent(){let [r,id,tab,sec]=getRoute();
        if(w&&w.ok===false&&typeof toast==='function')toast('Reading position not saved: '+w.reason);}
    }
  }
- let html;if(r==='planner')html=planPage();else if(r==='today')html=todayPage();else if(r==='library')html=libraryPage(id);else if(r==='learn')html=learnPage(id,tab,sec);else if(r==='cards')html=cardsPage();else if(r==='ai'&&id==='flashcards')html=hubFlashcardsPage();else if(r==='mistakes')html=mistakesPage();else if(r==='formulas')html=formulaDesk();else if(r==='printall')html=formulaPrintAll();else if(r==='mocktest')html=mockTestPage();else if(r==='practice')html=id==='blocked'?blockedNotice('Blocked: '+(fullPinsMissing()||'full content pins are missing')):(id==='session'?quizPage():practicePage());else if(r==='review')html=reviewPage();else if(r==='notebook')html=notebookPage(id);else if(r==='ai')html=aiPage();else if(r==='settings')html=settingsPage();else html=notFound();$('#content').innerHTML=html;if(r==='learn'&&pack(id)&&(!tab||tab==='notes')){updateLab(id);if(sec!==undefined)jumpTo('section-'+sec)}if(r==='learn'&&tab==='formulas'&&sec!==undefined)jumpTo('formula-'+sec);showStorage();}
+ let html;if(r==='planner')html=planPage();else if(r==='today')html=todayPage();else if(r==='library')html=libraryPage(id);else if(r==='learn')html=learnPage(id,tab,sec);else if(r==='cards')html=cardsPage();else if(r==='ai'&&id==='flashcards')html=hubFlashcardsPage();else if(r==='mistakes')html=mistakesPage();else if(r==='formulas')html=formulaDesk();else if(r==='printall')html=formulaPrintAll();else if(r==='mocktest')html=mockTestPage();else if(r==='practice')html=id==='blocked'?blockedNotice('Blocked: '+(fullPinsMissing()||'full content pins are missing')):(id==='session'?quizPage():practicePage());else if(r==='review')html=reviewPage();else if(r==='notebook')html=notebookPage(id);else if(r==='ai')html=aiPage();else if(r==='settings')html=settingsPage();else html=notFound();
+  /* batch 819: the print-all route marks the body so its print rules apply there and nowhere else; leaving
+     the route clears the mark, and every other view keeps printing as it always did. */
+  try{document.body.classList.toggle('pa-printing',r==='printall');}catch(e){}
+  $('#content').innerHTML=html;if(r==='learn'&&pack(id)&&(!tab||tab==='notes')){updateLab(id);if(sec!==undefined)jumpTo('section-'+sec)}if(r==='learn'&&tab==='formulas'&&sec!==undefined)jumpTo('formula-'+sec);showStorage();}
 /* batch 802: a shared link like #learn/<pack>/formulas/3 opened cold used to stay at the top, because the
    target element did not exist yet when the single 40 ms timer fired. This retries for a short while, and
    it scrolls on any later hash change as well. */

@@ -3,7 +3,7 @@
    manifest and the two icons. The cache name carries the build sha, so a new build can never reuse an
    old cache; activate deletes every cache that is not this one. */
 
-const BUILD = '1a3f49e5aabb3185c31b30d934747a26b1338ffc94021e90898f76adeadee76f';                 /* sha256 of the shipped candidate.html */
+const BUILD = 'fa00a3ea162f4b7bc93b9b734d8989adbb5ed5222924f6bc481edc7ed9a21c5a';                 /* sha256 of the shipped candidate.html */
 const CACHE = 'jee-saathi-' + BUILD;
 
 /* exactly what ships next to the worker */
