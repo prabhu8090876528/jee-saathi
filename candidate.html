@@ -8,7 +8,50 @@
 @media(max-width:850px){.grid.two{grid-template-columns:1fr}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr 1fr}.book-layout{display:block}.toc{position:static;display:flex;overflow:auto;gap:6px;padding:3px 0 16px}.toc .eyebrow{display:none}.toc a{white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis;border:1px solid var(--line);border-radius:7px;padding:9px;font-size:11px;background:#fff;min-height:40px}.sheet{padding:23px}.book-head h1{font-size:33px}.status-pill{display:none}}
 @media(max-width:680px){.sidebar:not(.open){visibility:hidden}.sidebar.open{visibility:visible}body{font-size:14px}.sidebar{transform:translateX(-100%);transition:transform .2s;width:254px;padding-top:25px}.sidebar.open{transform:translateX(0)}.mobile-shade.open{display:block;position:fixed;inset:0;background:#142b2680;z-index:29}.main{margin-left:0}.topbar{height:71px;padding:0 17px;gap:10px}.menu-btn{display:inline-grid;width:35px}.topspacer,.avatar{display:none}.searchbox{max-width:none}.searchbox input{height:43px;font-size:12px;padding-right:14px}.searchbox .icon{top:12px}.searchbox kbd{display:none}.content{padding:25px 18px 100px}.page-head{margin-bottom:21px;align-items:start;gap:12px}.page-head .btn{padding:10px 12px;font-size:11px}.page-head p{font-size:13px}.date-label{font-size:10px}h1{font-size:34px}.hero{display:block;padding:24px;min-height:0}.hero h2{font-size:33px;margin:12px 0}.hero p{font-size:13px}.route-illustration{margin-top:21px;padding:8px 15px;display:none}.grid.three{grid-template-columns:1fr}.grid.equal{grid-template-columns:1fr}.subject-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}.subject-card{padding:15px 11px;min-height:162px;border-radius:13px}.subject-card .icon{width:25px;height:25px;margin:12px 0}.subject-card h3{font-size:20px}.subject-card p{font-size:10px}.subject-card .arrow{top:7px;right:11px;font-size:17px}.section-title{margin-top:25px}.section-title h2{font-size:25px}.card{padding:21px}.book-head{padding:24px 21px}.book-head h1{font-size:33px}.book-head p{font-size:13px}.sheet{padding:22px 19px;border-radius:12px}.sheet h2{font-size:24px}.sheet-head{gap:10px}.sheet-num{font-size:19px;width:31px;height:31px}.sheet p{font-size:14px}.worked,.trap{padding:13px}.worked p,.trap p{font-size:12px}.lab{padding:18px 14px}.lab-grid{gap:6px}.readout{padding:9px}.readout b{font-size:15px}.readout span{font-size:9px}.lab h2{font-size:25px}.lab svg text{font-size:13px}.lab svg{max-height:280px}.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:25;background:#fffefa;border-top:1px solid #d7ddcf;display:flex;justify-content:space-around;padding:8px 6px max(8px,env(safe-area-inset-bottom))}.bottomnav a,.bottomnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:52px;min-height:43px;text-decoration:none;color:#6a7770;background:none;font-size:9px}.bottomnav .active{color:#264e37;font-weight:750}.bottomnav .icon{height:21px;width:21px}.toast{bottom:86px;left:50%;font-size:12px;width:max-content;max-width:calc(100vw - 30px)}.modal-backdrop{padding:12px;align-items:end}.modal{padding:22px 18px;max-height:92dvh;border-radius:19px 19px 10px 10px}.modal h2{font-size:26px}.quiz-q{font-size:25px}.option{font-size:13px}.book-meta{gap:7px}.tabs{gap:6px}.tab{font-size:12px;padding:8px 13px}.setting-row{align-items:start;flex-direction:column;gap:13px}.storage-banner{padding:10px 18px}.review-item{gap:10px;flex-wrap:wrap}.review-item .review-text{min-width:160px}.search-results{width:calc(100vw - 85px);max-height:65dvh}.pack-card .pack-visual{height:100px}.pack-card h3{font-size:26px}.sheet-actions button{font-size:11px}.formula{font-size:23px}.formula-card{padding:23px}.btn{font-size:12px}.scope{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{.sidebar,.topbar,.bottomnav,.sheet-actions,.tabs,.toc,.lab input,.btn,.toast,.storage-banner{display:none!important}.main{margin:0}.content{padding:0}.book-layout{display:block}.sheet{break-inside:avoid;border:1px solid #ccc}.book-head{background:#fff}.print-only{display:block}}
+@media print{
+  /* batch 771: the app is a fixed shell with an inner scroller, so the print engine used to lay out
+     an empty box. Everything here undoes the shell and prints the page as a document. */
+  @page{size:A4;margin:14mm 12mm}
+  /* `body{height:100%;overflow:hidden!important}` sits later in the sheet, so the print reset has to
+     out-specify it: html body beats body whatever the order. */
+  html body{height:auto!important;min-height:0!important;overflow:visible!important;position:static!important}
+  /* the shell hides its content until a route renders; a printed page must not inherit that */
+  html body,html body *{visibility:visible!important}
+  html,body{height:auto!important;min-height:0!important;overflow:visible!important;position:static!important;
+    background:#fff!important;color:#000!important;font-size:11.5pt!important;line-height:1.5!important}
+  .app,.main,.content,.book-layout,.book-col,.sheet,.card,.grid,.row,.wrap,.quiz-shell,.formula-card,
+  section,article,main,div{max-height:none!important;height:auto!important;overflow:visible!important;
+    position:static!important;box-shadow:none!important;background:#fff!important}
+  .main{margin:0!important;max-width:none!important}
+  .content{padding:0!important;max-width:none!important;margin:0!important}
+  .book-layout{display:block!important}
+  /* the chrome: nothing that is furniture, a control or a tool may reach the paper */
+  .sidebar,.topbar,.bottomnav,.searchbox,.storage-banner,.status-pill,[data-offline-slot],
+  .toast,.sheet-actions,.tabs,.toc,.mobile-toc,.formula-tools,.btn,.print-btn,.no-print,
+  [data-h583-tool],.lab,.teaching-figure .figure-actions,.reader-pagination,.footer-note,
+  [data-p563-practise],[data-p563-revise],.menu-btn,.avatar{display:none!important}
+  /* what must survive: headings, notes, formulas, tables, pack lists */
+  h1,h2,h3,h4{color:#000!important;break-after:avoid;page-break-after:avoid}
+  h1{font-size:20pt!important}h2{font-size:15pt!important}h3{font-size:12.5pt!important}
+  p,li,dd,td,th{color:#000!important;font-size:11pt!important}
+  .formula{font-size:14pt!important;color:#000!important;border:0!important;background:#fff!important}
+  .formula-card,.fcard,table,tr,td,th,.readout,.callout,.trap,.notice{break-inside:avoid;page-break-inside:avoid}
+  table{width:100%!important;border-collapse:collapse!important}
+  th,td{border:1px solid #999!important;padding:4pt 6pt!important}
+  th{background:#f2f2f2!important}
+  .sheet{border:0!important;border-bottom:1px solid #ddd!important;border-radius:0!important;padding:0 0 12pt!important;margin:0 0 12pt!important}
+  .sheet:last-child{border-bottom:0!important}
+  /* each chapter page starts on a fresh sheet; a chapter map starts each entry on its own page */
+  .chapter-print-start{break-before:page;page-break-before:always}
+  article.coverage-entry{break-before:page;page-break-before:always;border:0!important;padding:0!important}
+  a{color:#000!important;text-decoration:none}
+  /* a printed link carries its destination, so a paper copy is still usable */
+  .sheet a[href]:after,.card a[href]:after{content:" (" attr(href) ")";font-size:8.5pt;color:#444;word-break:break-all}
+  a[href^="#"]:after{content:""!important}
+  .tag,.eyebrow{color:#000!important;border:1px solid #999!important;background:#fff!important}
+  .print-only{display:block!important}
+  .muted,.small,.small.muted{color:#333!important}
+}
 
 .topbar .menu-btn{display:none}.teaching-figure{margin:20px 0}.teaching-figure svg{width:100%;height:auto;border:1px solid #e0e6d9;border-radius:10px;background:#fafcf7;max-height:240px}.teaching-figure svg text{font:13px Arial,sans-serif;fill:#405349}.teaching-figure figcaption{font-size:10px;line-height:1.6;color:#71806e;margin-top:6px}.mobile-toc{display:none}.reader-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 8px}.toc a[aria-current]{background:#e6eddd;color:#284c36;border-color:#729269;font-weight:650}.sheet{margin-bottom:0}
 @media(max-width:850px){.toc{display:none}.mobile-toc{display:block;margin-bottom:16px;border:1px solid #d4ddca;border-radius:10px;background:#f0f4e9;padding:0 15px}.mobile-toc summary{font-size:12px;font-weight:650;cursor:pointer;min-height:47px;padding:12px 0}.mobile-toc a{display:block;font-size:12px;padding:11px 0;border-top:1px solid #dce4d5;text-decoration:none;color:#4b6051;min-height:44px}.mobile-toc a[aria-current]{font-weight:750;color:#223f2d}}
@@ -3140,7 +3183,7 @@ function packLevel(p){
   return 'Foundation';
 }
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target:null;if(!t||!t.hasAttribute||!t.hasAttribute('data-formula-more'))return;window.__formulaLimit=(window.__formulaLimit||40)+40;var box=document.querySelector('#formula-results');if(box)box.innerHTML=formulaRows();},true);
-function formulaDesk(){return head('THE FORMULA DESK','Find it. Know when to use it.','')+`<div class="notice">${packCounts().formulaCards} formula cards. Not a full JEE formula set.</div><div class="formula-tools"><div><label class="form-label" for="formula-search">Find a formula or a use</label><input id="formula-search" type="text" value="${esc(formulaQuery)}" placeholder="Try displacement, dilution, roots…" autocomplete="off"></div><div><label class="form-label" for="formula-subject">Subject</label><select id="formula-subject">${['All','Physics','Chemistry','Maths'].map(x=>`<option value="${x}" ${formulaSubject===x?'selected':''}>${x==='All'?'All subjects':x}</option>`).join('')}</select></div></div><div id="formula-results" aria-live="polite">${formulaRows()}</div>`}
+function formulaDesk(){return head('THE FORMULA DESK','Find it. Know when to use it.','')+printButton('Print formula cards')+`<div class="notice">${packCounts().formulaCards} formula cards. Not a full JEE formula set.</div><div class="formula-tools"><div><label class="form-label" for="formula-search">Find a formula or a use</label><input id="formula-search" type="text" value="${esc(formulaQuery)}" placeholder="Try displacement, dilution, roots…" autocomplete="off"></div><div><label class="form-label" for="formula-subject">Subject</label><select id="formula-subject">${['All','Physics','Chemistry','Maths'].map(x=>`<option value="${x}" ${formulaSubject===x?'selected':''}>${x==='All'?'All subjects':x}</option>`).join('')}</select></div></div><div id="formula-results" aria-live="polite">${formulaRows()}</div>`}
 function formulaRows(){let q=formulaQuery.trim().toLowerCase(),items=PACKS.flatMap(p=>p.formulas.map((f,i)=>({p,f,i}))).filter(({p,f})=>(formulaSubject==='All'||p.subject===formulaSubject)&&(!q||(p.title+' '+f.join(' ')).toLowerCase().includes(q)));if(!items.length)return empty('No matching formula in this edition.','Try a shorter term or a different subject. This searches only the formulas currently written, not the whole JEE syllabus.');if(window.__formulaLimit===undefined)window.__formulaLimit=40;const __shown=items.slice(0,window.__formulaLimit);const __more=items.length>__shown.length?'<button class="btn secondary" data-formula-more="1" style="margin-top:12px;min-height:44px">Show more ('+(items.length-__shown.length)+')</button>':'';return `<div class="formula-count small muted">${items.length} formula${items.length===1?'':'s'} · select a row for conditions, units and a quick use</div><div class="formula-list">${__shown.map(({p,f,i})=>`<details class="formula-entry"><summary><span class="formula-entry-id ${p.color}">${esc(packDisplayChapter(p))}</span><span class="formula-entry-main"><span class="formula-entry-title">${esc(f[0])}</span><span class="formula-entry-expression">${esc(f[1])}</span><span class="small muted">${esc(p.title)}</span></span><span class="formula-entry-toggle" aria-hidden="true">+</span></summary><div class="formula-entry-body"><div class="formula-explanation"><div><h3>When it works</h3><p>${esc(f[2])}</p></div><div><h3>Units</h3><p>${esc(f[3])}</p></div><div><h3>One quick use</h3><p>${esc(f[4])}</p></div></div><div class="row"><a class="btn secondary" href="#learn/${p.id}/formulas/${i}">Open in study pack ${I('arrow')}</a><button class="btn soft" data-act="ai-formula" data-pack="${p.id}" data-index="${i}">${I('spark')}Ask about this</button></div></div></details>`).join('')}</div>`+__more}
 
 function hubFlashcardsPage(){try{sessionStorage.setItem('coach.flash.from',String(window.__flashFrom||'ai-hub'));}catch(e){}
@@ -4621,6 +4664,8 @@ function chapterDoors(c){
   return `<section class="card" data-chapter-doors="1" style="margin-bottom:18px"><span class="eyebrow">STUDY THIS CHAPTER</span>
 <div style="margin-top:10px">${ps.map(x=>chapterDoorRow(x.id,x.level,x)).join('')}</div></section>`;
 }
+/* batch 771: printing is a first-class action on the pages where paper helps */
+function printButton(label){return `<button class="btn secondary print-btn" data-print="1" style="margin:0 0 16px">${I('download')} ${esc(label)}</button>`;}
 function chapterCoveragePage(id){
   let c=COVERAGE.chapters.find(x=>x.id===id); if(!c) return notFound();
   let b=c.oldBookletData;
@@ -4634,6 +4679,7 @@ function chapterCoveragePage(id){
   const gapBlock=`${draftNotice}${empty('Teaching material is still missing.','This chapter stays in both alternatives with the same honest status. Use the foundation packs where their stated scope matches your current need.',`<a class="btn" href="#library/${esc(c.subject)}">Browse the ${esc(c.subject)} library</a>`)}`;
   return `<a class="crumb" href="#coverage">${I('back')} Full chapter map</a>`
     +head('CLASS '+esc(c.klass)+' / '+esc(c.subject),esc(c.title),sub)
+    +printButton('Print this chapter')
     +chapterDoors(c)
     +(hasPacks?(b?`<h2 style="margin:24px 0 10px">Old draft, kept for reference</h2>${draftNotice}`:''):gapBlock)
     +checkedExtensionBridge(c.id)
@@ -7314,6 +7360,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    return ids.map(id=>'<li>'+id+' · page '+((pv.positions[id].section)+1)+'</li>').join('');
  }
  document.addEventListener('click',function(ev){
+  const pb=ev.target&&ev.target.closest?ev.target.closest('[data-print]'):null;
+  if(pb){ev.preventDefault();try{window.print();}catch(e){}return;}
+
   const imp=ev.target&&ev.target.closest?ev.target.closest('label')||null:null;
   if(imp){const f=imp.querySelector('[data-pos-import]');if(f)f.value='';}
   const t=ev.target&&ev.target.closest?ev.target.closest('[data-pos-export],[data-pos-confirm],[data-pos-cancel],[data-pos-legacy],[data-pos-legacy-copy],[data-pos-legacy-raw]'):null;

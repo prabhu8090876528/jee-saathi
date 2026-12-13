@@ -1,8 +1,12 @@
-/* BATCH 770 — offline has to be true.
+/* BATCH 770 / 771 — offline has to be true.
    Serves exactly what ships (candidate.html, sw.js, manifest.webmanifest, both icons) and checks:
    the worker controls the page, exactly one cache exists and its name carries the build sha, the app
    still renders offline, the pill appears only once a worker controls the page, every precached URL
    exists, the manifest parses with its icons present, and a second build replaces the first cache.
+
+   Batch 771 fix: the cache assertions now WAIT for the new worker to finish activating. The moment a
+   new worker installs, the old cache is still serving and the new one is empty, so an instant
+   assertion marks a correct build as failed.
 
    The "no worker" case is served from a directory that has no sw.js, because Chromium does not route
    a service-worker script fetch through page-level request interception.
@@ -63,6 +67,18 @@ const browser = await puppeteer.launch({ executablePath: '/usr/local/bin/chromiu
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const url = `http://127.0.0.1:${port}/candidate.html`;
 
+/* poll until the page reports done, or give up after `ms`. The argument goes through evaluate. */
+async function until(page, fn, arg, ms = 15000, step = 250) {
+  const started = Date.now();
+  let last = null;
+  while (Date.now() - started < ms) {
+    try { last = await page.evaluate(fn, arg); } catch (e) { last = { done: false, error: String(e).slice(0, 80) }; }
+    if (last && last.done) return last;
+    await wait(step);
+  }
+  return last || { done: false };
+}
+
 /* ---------- the pill must not render without a controller ---------- */
 const browser2 = await puppeteer.launch({ executablePath: '/usr/local/bin/chromium', headless: true, args: ['--no-sandbox', '--disable-gpu'] });
 const noSw = await browser2.newPage();
@@ -90,8 +106,14 @@ await page.goto(url + '#today', { waitUntil: 'load' });
 await page.evaluate(() => navigator.serviceWorker.ready);
 await wait(1200);
 await page.reload({ waitUntil: 'load' });
-await wait(1500);
 
+/* wait for the worker to be in control with exactly the cache this build names */
+const settled = await until(page, async (sha) => {
+  const keys = await caches.keys();
+  const want = 'jee-saathi-' + sha;
+  const controlled = !!navigator.serviceWorker.controller;
+  return { done: controlled && keys.length === 1 && keys[0] === want, keys, controlled };
+}, buildSha, 15000);
 const live = await page.evaluate(async () => ({
   controller: !!navigator.serviceWorker.controller,
   regs: (await navigator.serviceWorker.getRegistrations()).length,
@@ -102,7 +124,7 @@ const live = await page.evaluate(async () => ({
 }));
 check(live.controller === true, 'a service worker controls the page', String(live.controller));
 check(live.regs === 1, 'exactly one registration', String(live.regs));
-check(live.caches.length === 1, 'exactly one cache exists', live.caches.join(', '));
+check(live.caches.length === 1, 'exactly one cache exists', `${live.caches.join(', ')} (waited: ${settled.done})`);
 check(live.caches[0] === 'jee-saathi-' + buildSha, 'the cache name carries the build sha', live.caches[0]);
 check(live.pill === true && /Offline-ready/.test(live.pillText), 'the pill renders once a worker controls the page', live.pillText.trim());
 check(live.doc === true, 'the app document is in the cache');
@@ -126,17 +148,32 @@ fs.writeFileSync(path.join(dir, 'candidate.html'), htmlB);
 const shaB = crypto.createHash('sha256').update(htmlB).digest('hex');
 fs.writeFileSync(path.join(dir, 'sw.js'), swText.replace(swSha, shaB));
 
+/* one reload lets the browser fetch sw.js and install the new worker; the assertion below waits for
+   its activate step to finish and the old cache to be gone — the real sequence is: old cache plus a
+   new empty one first, then only the new cache with its files. */
 await page.reload({ waitUntil: 'load' });
-await wait(2500);            /* the browser fetches sw.js, installs the new worker, activates it */
-await page.reload({ waitUntil: 'load' });
-await wait(1800);
+let swapped = await until(page, async (sha) => {
+  const keys = await caches.keys();
+  const want = 'jee-saathi-' + sha;
+  const marker = document.documentElement.outerHTML.includes('BUILD-B-MARKER');
+  return { done: keys.length === 1 && keys[0] === want && marker, keys, marker };
+}, shaB, 15000);
+if (!swapped.done) {
+  await page.reload({ waitUntil: 'load' });
+  swapped = await until(page, async (sha) => {
+    const keys = await caches.keys();
+    const want = 'jee-saathi-' + sha;
+    const marker = document.documentElement.outerHTML.includes('BUILD-B-MARKER');
+    return { done: keys.length === 1 && keys[0] === want && marker, keys, marker };
+  }, shaB, 15000);
+}
 
 const after = await page.evaluate(async () => ({
   caches: await caches.keys(),
   marker: document.documentElement.outerHTML.includes('BUILD-B-MARKER'),
   controller: !!navigator.serviceWorker.controller
 }));
-check(after.caches.length === 1, 'after the second build exactly one cache remains', after.caches.join(', '));
+check(after.caches.length === 1, 'after the second build exactly one cache remains', `${after.caches.join(', ')} (waited: ${swapped.done})`);
 check(after.caches[0] === 'jee-saathi-' + shaB, 'the old cache is gone and the new one is in its place',
   `${live.caches[0].slice(0, 20)}… -> ${(after.caches[0] || '').slice(0, 20)}…`);
 check(after.marker === true, 'the page now serves the second build, not the first', String(after.marker));

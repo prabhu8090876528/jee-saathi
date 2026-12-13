@@ -1,0 +1,148 @@
+BATCH 771 — printing works: notes and formula cards come out on paper
+
+Base: s770b, candidate.html sha256 86042ae9a273cd4d8792829629d6065c107b203a4c81c610730323d2eaf6b518
+After:  candidate.html sha256 d3e0b96b86af89920a935e0c30c8336fd8438d4a51ac99665f2508a3754cf92d
+sw.js re-stamped to the new sha, so the cache name carries the build that ships.
+No deploy, no publish. data/pack-content.json byte-identical, PACK_PIN unchanged.
+
+=====================================================================
+WHY IT PRINTED BLANK
+=====================================================================
+Three things, each enough on its own:
+1. `body{height:100%;overflow:hidden!important}` and `.main` / `#content` with a fixed height and
+   `overflow:auto` — the print engine laid out the fixed shell and printed an empty box.
+2. `visibility:hidden` on the content while a route renders, which survived into print media, so even
+   the pages that did lay out had no text to draw.
+3. The only @media print rule in the file hid a few chrome pieces and nothing else.
+
+=====================================================================
+THE PRINT STYLESHEET
+=====================================================================
+  @page: A4, 14mm x 12mm margins.
+  Reset: `html body` (chosen so it out-specifies the app's later `body{height:100%!important}`), plus
+  .app, .main, .content, .book-layout, .sheet, .card and every section/article/div get height auto,
+  overflow visible, position static, no shadows, white background.
+  `html body, html body *{visibility:visible!important}` so a printed page cannot inherit the shell's
+  hidden-until-rendered state.
+  Hidden: .sidebar, .topbar, .bottomnav, .searchbox, .storage-banner, .status-pill, the offline slot,
+  .toast, .sheet-actions, .tabs, .toc, .mobile-toc, .formula-tools, .btn, .print-btn, [data-h583-tool]
+  (calculator, unit converter, unit circle, periodic table), .lab (sims and tools), .reader-pagination,
+  .footer-note, .menu-btn, .avatar.
+  Kept: headings, paragraphs, lists, formula cards with their conditions and units, tables, pack lists.
+  Type: 11.5pt body, 11pt paragraphs and table cells, 20/15/12.5pt headings, 14pt formulas, black on
+  white, borders #999, table header #f2f2f2.
+  Breaks: .formula-card, table, tr, td, th, .readout, .notice and .trap get break-inside:avoid;
+  each coverage entry starts a new page; a printed chapter starts on a fresh sheet.
+  Links: a visible link prints its destination after it, except in-page #anchors, which would be noise.
+
+=====================================================================
+THE PRINT BUTTON
+=====================================================================
+  One helper, `printButton(label)`, on two pages:
+    chapter page  "Print this chapter"   (under the title, above the pack block)
+    formula desk  "Print formula cards"  (under the heading, above the search tools)
+  Both carry data-print="1" and are handled by one delegated click listener calling window.print().
+  `.print-btn` is in the hide list, so the button never prints itself.
+
+=====================================================================
+WHAT THE PAPER CARRIES NOW
+=====================================================================
+  chapter (phy-11-02, Motion in a Straight Line): 7 pages, 8,127 characters of text.
+  formula desk: 8 pages, 8,795 characters.
+  Every section reaches the paper: the test asserts the last section heading ("Position-time and
+  velocity-time graphs") is in the PDF, and the page is 13,073 px tall on screen. No section is lost.
+
+  First 20 non-empty lines of the chapter PDF:
+    Full chapter map
+    CLASS 11 / PHYSICS
+    Motion in a Straight Line
+    Study the checked packs first. The historical draft is kept at the bottom of this page for reference.
+    STUDY THIS CHAPTER
+    Motion in a straight line                                                     Foundation
+    12 note sections · 18 formulas · 46 questions
+    Old draft, kept for reference
+    Draft archive, not checked study material. Original useful substance is preserved below for review,
+    including old limitations.
+    Scientific accuracy, source claims, formula conditions and teaching completeness still need
+    independent checking. No historical Done labels are inherited. Historical exam mappings are not a
+    verified 2028 syllabus.
+    Jump to a recovered section (9)
+    01
+    Frame of reference
+    Motion is always measured from something.
+    A frame of reference is the body or set of axes you measure positions from. Change the frame and the
+    same motion can look different.
+    The syllabus lists the frame of reference first, before any formula, because every quantity after it
+    depends on that choice.
+
+  First 20 non-empty lines of the formula PDF:
+    THE FORMULA DESK
+    Find it. Know when to use it.
+    1043 formula cards. Not a full JEE formula set.
+    1043 formulas · select a row for conditions, units and a quick use
+    Average velocity
+    Motion in a Plane
+    v̄ = Δx / Δt
+    Motion in a straight line
+    Motion in a Plane
+    Average speed
+    speed̄ = distance / Δt
+    Motion in a straight line
+    Motion in a Plane
+    Velocity after time t
+    v = u + at
+    Motion in a straight line
+    Motion in a Plane
+    Displacement after t
+    s = ut + ½at²
+    Motion in a straight line
+
+=====================================================================
+THE TWO FIXES FROM THE BATCHES BEFORE
+=====================================================================
+1. offline-770 timing: the cache assertions now poll until the worker is in control AND exactly the
+   cache this build names exists, and the second-build check polls until the old cache is gone and the
+   page carries build B's marker. No instant assertion after an install. The suite is 33/33 on this
+   build, with the wait reported in the detail line.
+2. tests/server.mjs: the root is resolved with path.resolve() and the guard compares against
+   base + path.sep, so ROOT '.' serves files. Verified on this build: resume-769 16/16 and
+   positions-769 12/12 with '.', which is the default the file headers advertise.
+
+=====================================================================
+TESTS
+=====================================================================
+tests/print-771.test.mjs (new), 19 checks: prints both routes to A4 with page.pdf(), extracts the text
+with pdftotext, and asserts more than one page, the chapter title, at least three section headings,
+at least three formula strings taken from the page, no empty page, no "Calculator" / "Unit converter" /
+"Offline-ready", the print button absent from the paper, the chapter's length on screen, and the last
+section heading present. Result: TOTAL 19  PASS 19  FAIL 0.
+
+Existing suites, all on this build, all with ROOT '.':
+  content-759  TOTAL 40 PASS 40 FAIL 0     scope-765  TOTAL 24 PASS 24 FAIL 0
+  status-760   TOTAL 47 PASS 47 FAIL 0     practice-763 TOTAL 16 PASS 16 FAIL 0
+  ledger-593   TOTAL 24 PASS 24 FAIL 0     chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  links-769    TOTAL 9  PASS 9  FAIL 0     resume-769  TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0    claims-769  TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0    offline-770 TOTAL 33 PASS 33 FAIL 0
+  content-757  TOTAL 35 PASS 35 FAIL 0     fix-757     TOTAL 28 PASS 28 FAIL 0
+  spread-758   TOTAL 12 PASS 12 FAIL 0     map-627     TOTAL 21 PASS 21 FAIL 0
+  cards-701    TOTAL 17 PASS 17 FAIL 0     counts-derived TOTAL 27 PASS 27 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 207 PASS 206 FAIL 1   (pre-existing, motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing, Physics 13 of 14)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing, clue-1 parity)
+
+=====================================================================
+SCREENSHOTS (430 x 900, device scale 2)
+=====================================================================
+  shot-771-print-chapter.png    the chapter page with "Print this chapter" in place under the title.
+  shot-771-print-formulas.png   the formula desk with "Print formula cards" under the heading.
+
+=====================================================================
+NOTES
+=====================================================================
+- The formula desk prints the cards it shows: 40 by default, with "Show more" on screen. The paper
+  follows the screen rather than printing all 1,043; say if you want a print-all option.
+- Nothing about the screen layout changed: every rule in this batch lives inside @media print, and the
+  two buttons use the app's existing .btn secondary style.
