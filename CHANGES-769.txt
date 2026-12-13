@@ -1,0 +1,154 @@
+BATCH 769 — dead file references removed, the resume store built, three claims made true, chapter chips kept whole
+
+Base: s767b, candidate.html sha256 0c6d997b82e0ec51698d0eaf8131af8689ef29cf9f2a16f8a5dbbd10cc9bf5cb
+After:  candidate.html sha256 a3a71e3a758cd480b64938f76d37803a3bf9328dcca0f6f046e4f00132008f5e
+No deploy, no publish, no PACK_PIN change, no pack/note/formula/question content touched.
+
+=====================================================================
+PART A — the dead references
+=====================================================================
+The page carried 26 <script src> tags and one manifest link, none of which exists in the zip or on the
+branch. All 26 and the link are gone. Nothing else was removed from <head> or from any script block,
+and no file was inlined.
+
+  script src tags : 26 before -> 0 after
+  manifest links  :  1 before -> 0 after
+  inline scripts  : 67, unchanged in count
+
+THE BRIEF LISTED 24 AND THE FILE CARRIED 26. The two extra are slope-extension.mjs and
+coach-local-prep455.mjs. They are dead in exactly the same way — the branch carries neither — so
+leaving them would have left two 404s and made tests/links-769 fail by its own rule. They are removed
+with the other 24, and this line is the record of it.
+
+ONE DEAD REFERENCE IS LEFT, ON PURPOSE: <link rel="apple-touch-icon" href="./icon-192.png"> (twice).
+Part A said "Do not remove anything else from <head>", so it stays, and tests/links-769 reports it
+without failing. It 404s on Pages the same way the others did. Say the word and the next batch removes
+it or ships the icon.
+
+=====================================================================
+PART B — the resume store
+=====================================================================
+One store, one key (aaroh-chapter-resume-v1), one versioned payload, defined in a single inline script
+block at the top of <body> (data-resume769), exposing both objects the consumers already read:
+
+  window.AarohChapterResume  remember(rid, {page}|page, count) · resume(rid, count) · clear(rid)
+  window.AarohReadingResume  remember(packId, section) · resumeFor(packId, count) · collection()
+                             exportPayload() · preview(payload) · applyPreview(pv)
+                             planLegacyCopy() · applyLegacyCopy(plan) · legacyRaw() · KEY
+
+Behaviour, as asked:
+- remember() clamps: page is an integer in 1..count or the write is ignored; section is an integer >= 0.
+- resume()/resumeFor() return {ok:true, resume:{page|section}} only when the stored value is inside the
+  current range, and {ok:false, reason} otherwise. A stored page beyond the section count is not
+  restored (tested).
+- Nothing throws. Unreadable storage, corrupt JSON and a refused write all return {ok:false, reason};
+  exportPayload reports the same, so the Home card can print the reason instead of hiding.
+- Cheap: one write per section change, and no write at all when the position has not moved (tested by
+  counting setItem calls across two re-renders: 0).
+- The three Settings buttons now work: Export positions downloads jee-saathi-reading-positions.json and
+  says how many positions it exported; Inspect legacy positions fills #pos-legacy with either the plan
+  or "No legacy positions found."; Download legacy raw shows a status message. None throws.
+- The store also implements preview/applyPreview/applyLegacyCopy and KEY, because the import and the
+  legacy-copy handlers call them; without them those two paths would still throw.
+- An older build wrote the same key as a flat map of id -> {page|section}. That shape is read and
+  migrated in memory rather than reported as corrupt, so a user upgrading keeps their positions.
+- The Settings export card the old comment mentioned is NOT built (the brief made it optional). The
+  buttons it referred to already exist in Settings and now work.
+
+=====================================================================
+PART D — the three claims
+=====================================================================
+1. The header pill is no longer markup. The header carries an empty slot (data-offline-slot="1") and
+   the pill is painted only when navigator.serviceWorker.controller exists AND caches.match() finds the
+   app document. In this build there is no worker, so it never renders. Nothing static replaced it.
+2. Settings: "Add JEE Saathi to your home screen and it opens like an app, offline." became
+   "Add JEE Saathi to your home screen and it opens like an app. Offline use needs the service worker,
+   and this build does not ship one yet."
+3. "Works offline. Internet only for source links and YouTube." became
+   "Once this page is open, notes, models and practice need no internet. Opening it without a connection
+   needs the service worker, and this build does not ship one yet. Internet is used only for source
+   links and YouTube."
+
+TWO MORE OFFLINE-FLAVOURED LINES WERE LEFT ALONE, and are named here rather than changed quietly,
+because the brief named three claims and said not to change content:
+   Settings, "What is in this edition": "Offline: notes, models, practice, recall, notebook, plan,
+   timer. Online only: source links and YouTube."
+   Home footer: "Notes, models and practice work without internet."
+Both are true once the page is open and false for a cold start. Tell me if you want them reworded too.
+
+=====================================================================
+PART E — the chapter chips
+=====================================================================
+String(p.title).slice(0,26) is gone; the chip renders the whole title, wraps to a second line
+(white-space:normal, text-align:left, line-height 1.25, max-width 100%), and no word is cut.
+"Systems of particles and rotational motion: extension (31)" now reads in full on two lines at 430 px.
+No other place in the build cuts a chapter or pack name mid-word — checked every slice() that touches a
+title; the only other cut is the deliberate 70-character subtitle clamp with a proper ellipsis.
+
+=====================================================================
+PART C — tests
+=====================================================================
+New, in tests/:
+  links-769.test.mjs     7 checks — no <script src>, no manifest, none of the 26 removed names back,
+                         every script reference exists in the zip, inline scripts still present,
+                         the dead-name list is populated (so it cannot pass by checking nothing).
+                         On s767b: TOTAL 7 PASS 5 FAIL 2. Here: TOTAL 7 PASS 7 FAIL 0.
+  resume-769.test.mjs   16 checks — the store exists and carries the methods the consumers call, a
+                         chapter opened at section 3 stores page 4, Home shows CONTINUE READING with
+                         "Page 4", the bare chapter route reopens at section 3, a page beyond the count
+                         is not restored, corrupt storage neither throws nor stops rendering, and two
+                         re-renders write nothing.
+                         On s767b: TOTAL 16 PASS 12 FAIL 4. Here: TOTAL 16 PASS 16 FAIL 0.
+  claims-769.test.mjs   13 checks — no "opens like an app, offline", no "Works offline", the honest
+                         sentence is present, the pill does not render on three routes with no worker.
+                         It serves the page alone (no sw.js), because the workset carries a sw.js for a
+                         later batch and the shipped zip does not.
+                         On s767b: TOTAL 13 PASS 5 FAIL 8. Here: TOTAL 13 PASS 13 FAIL 0.
+  chip-titles-769.test.mjs  6 checks — 22 chips, each carries the pack's full title, none ends in a
+                         dangling colon or a bare letter, none clipped, the row does not scroll sideways.
+                         On s767b: TOTAL 6 PASS 4 FAIL 2. Here: TOTAL 6 PASS 6 FAIL 0.
+  positions-769.test.mjs 12 checks — a position is seeded, Export positions downloads a file and says
+                         how many, Inspect legacy and Download legacy raw each show a message, and no
+                         TypeError from exportPayload/planLegacyCopy/legacyRaw.
+                         On s767b: TOTAL 12 PASS 9 FAIL 3. Here: TOTAL 12 PASS 12 FAIL 0.
+
+Existing suites, all on this build:
+  content-759      TOTAL 40  PASS 40  FAIL 0
+  scope-765        TOTAL 24  PASS 24  FAIL 0
+  status-760       TOTAL 47  PASS 47  FAIL 0
+  practice-763     TOTAL 16  PASS 16  FAIL 0
+  ledger-593       TOTAL 24  PASS 24  FAIL 0
+  content-757      TOTAL 35  PASS 35  FAIL 0
+  fix-757          TOTAL 28  PASS 28  FAIL 0
+  spread-758       TOTAL 12  PASS 12  FAIL 0
+  map-627          TOTAL 21  PASS 21  FAIL 0
+  cards-701        TOTAL 17  PASS 17  FAIL 0
+  hinglish-audit   TOTAL 18  PASS 18  FAIL 0
+  counts-derived   TOTAL 27  PASS 27  FAIL 0
+  language-540 / script-541 / underscore-537 / restore-549   all PASS
+  pack-chapter-map-580  TOTAL 207 PASS 206 FAIL 1   (pre-existing, motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing, Physics 13 of 14)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing, clue-1 parity)
+  practicals-layout (batch 768)  TOTAL 9  PASS 9  FAIL 0
+
+=====================================================================
+WHAT DID NOT MOVE
+=====================================================================
+  data/pack-content.json  sha256 4855612ad5ad00224c052425... — byte-identical, file not written
+  PACK_PIN               '4855612ad5ad' — unchanged, still matches the shipped pack-content
+  coverage-ledger.json   rebuilt and compared: identical to the branch HEAD, no row changed
+                         (75 chapters, 52 with a pack, 633 notes, 1043 formulas, 1429 questions,
+                          26 partial, 1155 PYQ) — no ledger diff to report
+  questions/notes/formulas: untouched; content-759, scope-765 and counts-derived all pass unchanged
+
+=====================================================================
+SCREENSHOTS (430 x 900, device scale 2)
+=====================================================================
+  shot-769-home-continue.png      Home after visiting a chapter: the CONTINUE READING card shows
+                                  "Units and measurements: extension · Physics · Checking a formula ·
+                                  Page 4", and the header has no offline pill.
+  shot-769-chapter-resumed.png    the bare chapter route reopened, landed on section 04 "Checking a
+                                  formula" — the section that was left.
+  shot-769-chips.png              the mock test builder's chapter chips, whole names, wrapping to a
+                                  second line where needed.
+All three were taken against a directory holding candidate.html alone, which is what ships.
