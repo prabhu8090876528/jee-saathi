@@ -1,0 +1,82 @@
+BATCH 832 — teen partial chapters ka naya content DRAFT (PACKS me nahi daala).
+
+Base: s831 / ce5356b3. candidate.html fb30ddaf4c65... (BADLA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN byte-identical. Ek commit.
+
+=====================================================================
+KYA DRAFT HUA — DRAFT-class11-newcontent.md
+=====================================================================
+PLAN-class11-gaps.md ke hisaab se:
+  mat-11-10 Straight Lines          2 sections, 4 cards,  8 questions
+  mat-11-13 Limits and Derivatives  1 section,  3 cards,  6 questions
+  mat-11-15 Probability             2 sections, 5 cards, 10 questions
+  TOTAL                             5 sections, 12 cards, 24 questions   <- plan se match
+
+Sections:
+  1. The general form and the normal form          (mat-11-10)
+  2. A family of lines through an intersection point (mat-11-10)
+  3. Reading a limit off a graph                    (mat-11-13)
+  4. Variance of a random variable                  (mat-11-15)
+  5. Bernoulli trials and the binomial distribution (mat-11-15)
+
+Har section me paanch field: title, body (80+ shabd), worked example (numbers ke saath), trap, recall
+question. Cards me title, expression, condition, unit, example. Questions me stem, 4 options, key index,
+clue, solution — solution me poora working.
+
+=====================================================================
+ARITHMETIC — har numeric answer khud calculate kiya
+=====================================================================
+  3x+4y−12=0 se origin ki doori   12/5 = 2.4
+  2x−3y+6=0 ka slope              −A/B = 2/3
+  x+y=2 ka normal form            p = 2/√2 = √2
+  5x+2y=10 ka x-intercept         2
+  family (x+y−3)+λ(2x−y) at (1,1) −1+λ=0 -> λ=1
+  (1,2) se 3x+4y−5=0 ki doori     |6|/5 = 1.2
+  2x+3y=5 aur 4x+6y=7             parallel (A aur B ka ratio barabar, C ka nahi)
+  3x+4y=10 ka normal form p       10/5 = 2
+  E(X) 0,1,2 @ 0.2,0.5,0.3        1.1 ; E(X²)=1.7 ; Var=0.49 ; σ=0.7
+  1,2 @ 0.4,0.6                   E=1.6 ; E(X²)=2.8 ; Var=0.24
+  0,1 @ 0.3,0.7                   E=0.7 ; E(X²)=0.7 ; Var=0.21
+  Var=4 -> Var(2X)                4×4 = 16
+  n=5 p=0.4 r=2                   10 × 0.16 × 0.216 = 0.3456
+  n=4 p=0.5 r=2                   6 × 0.0625 = 0.375
+  n=10 p=0.3 mean/variance        np=3 ; npq=2.1
+
+DUPLICATE OPTION VALUE — check kiya, koi nahi: har question ke numeric options alag hain (2.4/2/3/4,
+2/3,−2/3,3/2,−3/2, √2/2/1/2√2, 2/5/10/2.5, 1/−1/2/0, 1.2/1/2/3, 2/10/5/2.5, 1.1/1/1.2/0.5,
+0.49/0.7/1.7/1.21, 0.24/0.48/2.8/1.6, 0.5/0.25/0.0625/5, 0.21/0.7/0.49/0.3, 16/8/4/2,
+0.3456/0.2304/0.16/0.6, 0.375/0.25/0.5/0.625, 3/0.3/7/2.1, 2.1/3/0.21/7).
+
+=====================================================================
+TEST — tests/draft-832.test.mjs (15/15)
+=====================================================================
+  1. teeno chapter ids, aur counts 5 / 12 / 24 (totals row bhi match)
+  2. har section me paanch field, body 80+ shabd
+  3. har question: 4 options, valid key, clue, solution, aur do options ki VALUE same nahi
+     (fraction, surd, decimal sab number me badal kar compare)
+  4. har numeric question ka solution apna keyed answer likhta hai
+  5. koi placeholder nahi
+  6. PACKS untouched — 715 sections / 1144 cards / 1609 questions, aur draft ke koi section title
+     PACKS me pehle se maujood nahi
+
+  TOTAL 15 PASS 15 FAIL 0
+
+=====================================================================
+JUDGEMENT CALLS (aapke dekhne ke liye)
+=====================================================================
+- "Graphs of simple functions" ke liye maine 3 cards liye (plan me 3 the), aur wo saare graph-reading par
+  hain — koi naya plotting technique nahi sikhaya, kyunki NTA 2026 me is subtopic ka matlab yahi hai.
+- Q7 (mat-11-10) me "parallel" ek shabd ka answer hai, number nahi — test use numeric check se chhod deta hai.
+- Limits ke saare 6 questions graph-reading par hain, algebra par nahi — kyunki pack me algebra pehle se hai.
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  draft-832        TOTAL 15 PASS 15 FAIL 0    <- naya
+  deeper-831       TOTAL 9  PASS 9  FAIL 0
+  render-830       TOTAL 11 PASS 11 FAIL 0
+  content-823      TOTAL 18 PASS 18 FAIL 0
+  answerkey-820    TOTAL 14 PASS 14 FAIL 0
+  print-771        TOTAL 19 PASS 19 FAIL 0
+  printall-818     TOTAL 12 PASS 12 FAIL 0
+  pins-810         TOTAL 8  PASS 8  FAIL 0
