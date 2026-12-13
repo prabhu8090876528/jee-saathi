@@ -100,7 +100,8 @@ for (const [cid, n] of Object.entries(qs)) {
 
 /* ---------- 4. nothing else moved ---------- */
 check(led.chapters.length === 75, 'the ledger still has 75 chapters', String(led.chapters.length));
-check(led.totals.questions === 1429, 'the question total is unchanged by this batch', String(led.totals.questions));
+/* batch 774 added 6 original questions to phy-11-12: 1429 + 6 */
+check(led.totals.questions === 1435, 'the question total is 1435: the 1429 of s771b plus the six this batch wrote', String(led.totals.questions));
 check(led.totals.pyqRecords === 1155, 'the PYQ total is unchanged by this batch', String(led.totals.pyqRecords));
 const other = led.chapters.filter(c => !['phy-11-04', 'che-11-04', 'mat-11-07', 'phy-11-05', 'phy-11-11', 'mat-11-09'].includes(c.chapterId));
 check(other.length === 69, 'the other 69 chapters are still in the ledger', String(other.length));

@@ -243,7 +243,11 @@ console.log('pack-content pin     : ' + (oldPin ? oldPin[1].slice(0, 12) : 'miss
 /* ---- splice back into the page and the data file --------------------------------------- */
 const block = JSON.stringify({ catalog: newCatalog, manifest: newManifest, baseline: newBaseline });
 const out = html.slice(0, m.index + m[0].indexOf('>') + 1) + block + '</script>' + html.slice(m.index + m[0].length);
-const out2 = out.slice(0, rpMatch.index + rpMatch[0].indexOf('>') + 1) + JSON.stringify(newReviewPins) + '</script>' + out.slice(rpMatch.index + rpMatch[0].length);
+/* the catalog splice above changes the length of the page, so find the pins block again in `out`
+   rather than reusing an index measured on the old string */
+const rp2 = /<script id="review-pins" type="application\/json">([\s\S]*?)<\/script>/.exec(out);
+if (!rp2) { console.error('review-pins block lost after the catalog splice'); process.exit(3); }
+const out2 = out.slice(0, rp2.index + rp2[0].indexOf('>') + 1) + JSON.stringify(newReviewPins) + '</script>' + out.slice(rp2.index + rp2[0].length);
 const out3 = oldPin ? out2.replace(/PACK_PIN='[0-9a-f]{64}'/, "PACK_PIN='" + packSha + "'") : out2;
 fs.writeFileSync(FILE, out3);
 const pinsPath = path.join(ROOT, 'data', 'review-pins.json');

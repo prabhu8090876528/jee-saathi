@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 633,
-  "formulaEntries": 1043,
-  "questions": 1429,
+  "notesSections": 637,
+  "formulaEntries": 1047,
+  "questions": 1435,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -22,15 +22,15 @@
   "pyqAdvancedUncertainNotCounted": 15,
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
-  "chaptersPartial": 26,
+  "chaptersPartial": 25,
   "packsTotal": 69,
   "packsMappedByOverride": 5,
   "packsMappedByTitle": 41,
   "packsMappedByChapterId": 23,
   "packsUnmapped": 0,
-  "questionsInLedger": 1429,
+  "questionsInLedger": 1435,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1429
+  "questionsInPacks": 1435
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -646,12 +646,12 @@
      "id": "ktg",
      "level": "Extension",
      "mappedBy": "title",
-     "notesSections": 9,
-     "formulaEntries": 16,
-     "questions": 21
+     "notesSections": 13,
+     "formulaEntries": 20,
+     "questions": 27
     }
    ],
-   "notesSections": 9,
+   "notesSections": 13,
    "noteSectionTitles": [
     "Introduction: the molecular picture",
     "Molecular nature of matter and Avogadro's number",
@@ -661,13 +661,17 @@
     "Specific heat capacities of gases",
     "Mean free path",
     "The universal gas constant and Boltzmann's constant",
-    "Connecting the microscopic and macroscopic pictures"
+    "Connecting the microscopic and macroscopic pictures",
+    "The three molecular speeds: rms, mean and most probable",
+    "Degrees of freedom, written out",
+    "Cp − Cv = R, and the gamma values that follow",
+    "Work done on compressing a gas"
    ],
-   "formulaEntries": 16,
-   "questions": 21,
+   "formulaEntries": 20,
+   "questions": 27,
    "questionsByLevel": {
     "Foundation": 0,
-    "Extension": 21,
+    "Extension": 27,
     "JEE-level": 0
    },
    "pyqRecords": 8,
@@ -679,9 +683,8 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: work done on compressing a gas."
+   "coverageStatus": "present",
+   "partialReason": null
   },
   {
    "chapterId": "phy-11-13",
