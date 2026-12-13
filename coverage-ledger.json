@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 676,
-  "formulaEntries": 1090,
-  "questions": 1502,
+  "notesSections": 679,
+  "formulaEntries": 1093,
+  "questions": 1508,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -22,15 +22,15 @@
   "pyqAdvancedUncertainNotCounted": 15,
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
-  "chaptersPartial": 21,
+  "chaptersPartial": 20,
   "packsTotal": 70,
   "packsMappedByOverride": 6,
   "packsMappedByTitle": 41,
   "packsMappedByChapterId": 23,
   "packsUnmapped": 0,
-  "questionsInLedger": 1502,
+  "questionsInLedger": 1508,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1502
+  "questionsInPacks": 1508
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -1593,9 +1593,9 @@
      "id": "equil",
      "level": "Extension",
      "mappedBy": "title",
-     "notesSections": 9,
-     "formulaEntries": 16,
-     "questions": 21
+     "notesSections": 12,
+     "formulaEntries": 19,
+     "questions": 27
     },
     {
      "id": "equilplus",
@@ -1606,7 +1606,7 @@
      "questions": 21
     }
    ],
-   "notesSections": 18,
+   "notesSections": 21,
    "noteSectionTitles": [
     "Physical equilibrium",
     "Chemical equilibrium and the law of mass action",
@@ -1617,6 +1617,9 @@
     "pH, Ka and Kb",
     "Common ion effect and buffers",
     "Solubility product",
+    "Henry's law",
+    "What changes the equilibrium concentration",
+    "The pH scale",
     "The equilibrium constant",
     "ICE tables",
     "Kp and Kc",
@@ -1627,11 +1630,11 @@
     "Buffers",
     "Solubility product"
    ],
-   "formulaEntries": 32,
-   "questions": 42,
+   "formulaEntries": 35,
+   "questions": 48,
    "questionsByLevel": {
     "Foundation": 0,
-    "Extension": 21,
+    "Extension": 27,
     "JEE-level": 21
    },
    "pyqRecords": 24,
@@ -1643,9 +1646,8 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Henry's law; factors affecting equilibrium concentration; pH scale."
+   "coverageStatus": "present",
+   "partialReason": null
   },
   {
    "chapterId": "che-11-07",
