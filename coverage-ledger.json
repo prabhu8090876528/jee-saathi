@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 713,
-  "formulaEntries": 1141,
-  "questions": 1603,
+  "notesSections": 715,
+  "formulaEntries": 1144,
+  "questions": 1609,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -28,9 +28,9 @@
   "packsMappedByTitle": 42,
   "packsMappedByChapterId": 22,
   "packsUnmapped": 0,
-  "questionsInLedger": 1603,
+  "questionsInLedger": 1609,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1603
+  "questionsInPacks": 1609
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -2875,12 +2875,12 @@
      "id": "limits",
      "level": "Extension",
      "mappedBy": "title",
-     "notesSections": 18,
-     "formulaEntries": 32,
-     "questions": 45
+     "notesSections": 20,
+     "formulaEntries": 35,
+     "questions": 51
     }
    ],
-   "notesSections": 18,
+   "notesSections": 20,
    "noteSectionTitles": [
     "The idea of a limit",
     "Algebra of limits",
@@ -2899,13 +2899,15 @@
     "The chain rule",
     "Derivatives of order two",
     "Rate of change of quantities",
-    "Derivative of an inverse function"
+    "Derivative of an inverse function",
+    "The derivative of an implicit function",
+    "Finding dy/dx at a point"
    ],
-   "formulaEntries": 32,
-   "questions": 45,
+   "formulaEntries": 35,
+   "questions": 51,
    "questionsByLevel": {
     "Foundation": 0,
-    "Extension": 45,
+    "Extension": 51,
     "JEE-level": 0
    },
    "pyqRecords": 6,
@@ -2919,7 +2921,7 @@
    "pyqStatus": "present",
    "coverageStatus": "partial",
    "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Graphs of simple functions and the derivative of implicit functions."
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Graphs of simple functions."
   },
   {
    "chapterId": "mat-11-14",
