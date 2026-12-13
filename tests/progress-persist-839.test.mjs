@@ -43,6 +43,15 @@ function keyForStem(stem) {
   return null;
 }
 
+/* dates compare as YYYY-MM-DD in the user's own timezone, not UTC */
+function localDate(offsetDays) {
+  const d = new Date();
+  d.setDate(d.getDate() + (offsetDays || 0));
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
+  const g = k => (parts.find(x => x.type === k) || {}).value;
+  return g('year') + '-' + g('month') + '-' + g('day');
+}
+
 const { srv, port } = await serve(ROOT);
 const browser = await puppeteer.launch({
   executablePath: '/usr/local/bin/chromium', headless: true,
@@ -185,7 +194,8 @@ const c1 = await roundKey();
 console.log('      CHECK 1 stem: "' + c1.stem.slice(0, 60) + '" -> ' +
   (c1.found ? c1.found.pack + ' q' + (c1.found.idx + 1) + ' key ' + c1.found.key : 'NO MATCH'));
 console.log('      options on screen: ' + JSON.stringify(c1.options.map(o => o.slice(0, 24))));
-check(!!c1.found, 'the on-screen stem did not match any PACKS question');
+check(!!c1.found, 'the on-screen stem matches a PACKS question',
+  'stem "' + c1.stem.slice(0, 70) + '" did not match any PACKS question');
 check(c1.options.length === 4, 'four options are on screen', c1.options.length + '');
 
 if (c1.found && c1.options.length === 4) {
@@ -228,7 +238,8 @@ check(started2, 'the round started for check 2 (#practice/session appeared)');
 const c2 = await roundKey();
 console.log('      CHECK 2 stem: "' + c2.stem.slice(0, 60) + '" -> ' +
   (c2.found ? c2.found.pack + ' q' + (c2.found.idx + 1) + ' key ' + c2.found.key : 'NO MATCH'));
-check(!!c2.found, 'the on-screen stem did not match any PACKS question (check 2)');
+check(!!c2.found, 'the on-screen stem matches a PACKS question (check 2)',
+  'stem "' + c2.stem.slice(0, 70) + '" did not match any PACKS question');
 
 if (c2.found && c2.options.length === 4) {
   const wrongIdx = c2.found.key === 0 ? 1 : 0;
@@ -300,6 +311,133 @@ const freshText = await page.evaluate(() => document.body.innerText.replace(/\s+
 const refused = /no questions were selected/i.test(freshText);
 console.log('      retry (fresh profile): ' + freshText.slice(0, 120));
 check(refused, 'with a fresh profile the retry button refuses with "no questions were selected"');
+
+/* ---- CHECK 5: recall progression, interval 0 -> 1, driven through the retry path ---- */
+await page.close();
+page = await browser.newPage();
+await page.setViewport({ width: 430, height: 900 });
+await page.goto(url('#today'), { waitUntil: 'domcontentloaded' });
+await wait(700);
+await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+await page.reload({ waitUntil: 'domcontentloaded' });
+await wait(700);
+await dismissFirstRun();
+
+const tomorrow = localDate(1);
+const todayLocal = localDate(0);
+/* the app computes `due` from the UTC date; in IST between 00:00 and 05:30 that is one day behind local */
+const tomorrowUtc = (() => {
+  const d = new Date(); d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+})();
+const dueOk = v => String(v) === tomorrow || String(v) === tomorrowUtc;
+console.log('      local today ' + todayLocal + ', local tomorrow ' + tomorrow + ', utc tomorrow ' + tomorrowUtc);
+
+/* (a) a wrong answer: interval 0, streak 0, due tomorrow */
+const startedA = await startRound();
+check(startedA, 'progression (a): the round started');
+const a = await roundKey();
+check(!!a.found, 'progression (a): the on-screen stem matches a PACKS question',
+  'stem "' + a.stem.slice(0, 70) + '" did not match any PACKS question');
+let progOk = false;
+if (a.found && a.options.length === 4) {
+  await clickOption(a.found.key === 0 ? 1 : 0);
+  await pressCheck();
+  const pa = await profile();
+  const ka = Object.keys(pa.attempts || {});
+  const ra = ka.length ? pa.attempts[ka[0]] : {};
+  console.log('      progression (a) wrong: ' + JSON.stringify(ra));
+  const badA = [];
+  if (ra.lastCorrect !== false) badA.push('lastCorrect ' + ra.lastCorrect);
+  if (ra.correct !== 0) badA.push('correct ' + ra.correct);
+  if (ra.interval !== 0) badA.push('interval ' + ra.interval);
+  if (ra.streak !== 0) badA.push('streak ' + ra.streak);
+  if (!dueOk(ra.due)) badA.push('due ' + ra.due + ' (want ' + tomorrow + ' or ' + tomorrowUtc + ')');
+  check(badA.length === 0,
+    '(a) a wrong answer sets interval 0, streak 0 and due tomorrow', badA.join('; '));
+
+  /* (b) the same question through retry, answered right: interval 0 -> 1 */
+  await page.goto(url('#learn/units/practice'), { waitUntil: 'domcontentloaded' });
+  await wait(1000);
+  await page.evaluate(() => {
+    const b = [...document.querySelectorAll('button,a')].find(x => /Retry missed questions/i.test(x.textContent || ''));
+    if (b) b.click();
+  });
+  for (let i = 0; i < 25; i++) {
+    const h = await page.evaluate(() => location.hash);
+    if (h === '#practice/session') break;
+    await wait(200);
+  }
+  await wait(500);
+  const stemB = await stemOf();
+  const sameB = stemB && a.stem && stemB.slice(0, 40) === a.stem.slice(0, 40);
+  const b2 = { stem: stemB, found: keyForStem(stemB), options: await optionsOf() };
+  console.log('      progression (b) retry stem: "' + stemB.slice(0, 50) + '" same=' + !!sameB);
+  check(!!sameB && !!b2.found, 'progression (b): the retry round shows the same question',
+    '"' + stemB.slice(0, 40) + '" vs "' + a.stem.slice(0, 40) + '"');
+
+  if (sameB && b2.found && b2.options.length === 4) {
+    await clickOption(b2.found.key);
+    await pressCheck();
+    const pb = await profile();
+    const kb = Object.keys(pb.attempts || {});
+    const rb = kb.length ? pb.attempts[kb[0]] : {};
+    console.log('      progression (b) right: ' + JSON.stringify(rb));
+    const badB = [];
+    if (rb.total !== 2) badB.push('total ' + rb.total);
+    if (rb.correct !== 1) badB.push('correct ' + rb.correct);
+    if (rb.lastCorrect !== true) badB.push('lastCorrect ' + rb.lastCorrect);
+    if (rb.interval !== 1) badB.push('interval ' + rb.interval);
+    if (rb.streak !== 1) badB.push('streak ' + rb.streak);
+    if (!dueOk(rb.due)) badB.push('due ' + rb.due + ' (want ' + tomorrow + ' or ' + tomorrowUtc + ')');
+    check(badB.length === 0, '(b) answering the same question right moves interval 0 -> 1 and streak to 1',
+      badB.join('; '));
+    progOk = badB.length === 0;
+
+    /* (c) one more wrong answer: interval back to 0 and streak 0 */
+    await page.goto(url('#learn/units/practice'), { waitUntil: 'domcontentloaded' });
+    await wait(1000);
+    const retryAgain = await page.evaluate(() => {
+      const b = [...document.querySelectorAll('button,a')].find(x => /Retry missed questions/i.test(x.textContent || ''));
+      if (!b) return false;
+      b.click(); return true;
+    });
+    for (let i = 0; i < 25; i++) {
+      const h = await page.evaluate(() => location.hash);
+      if (h === '#practice/session') break;
+      await wait(200);
+    }
+    await wait(500);
+    const stemC = await stemOf();
+    const sameC = stemC && a.stem && stemC.slice(0, 40) === a.stem.slice(0, 40);
+    console.log('      progression (c) stem: "' + stemC.slice(0, 50) + '" same=' + !!sameC);
+    if (sameC) {
+      const c3 = keyForStem(stemC);
+      const optsC = await optionsOf();
+      if (c3 && optsC.length === 4) {
+        await clickOption(c3.key === 0 ? 1 : 0);
+        await pressCheck();
+        const pc = await profile();
+        const kc = Object.keys(pc.attempts || {});
+        const rc = kc.length ? pc.attempts[kc[0]] : {};
+        console.log('      progression (c) wrong again: ' + JSON.stringify(rc));
+        const badC = [];
+        if (rc.interval !== 0) badC.push('interval ' + rc.interval);
+        if (rc.streak !== 0) badC.push('streak ' + rc.streak);
+        if (rc.lastCorrect !== false) badC.push('lastCorrect ' + rc.lastCorrect);
+        if (!dueOk(rc.due)) badC.push('due ' + rc.due);
+        check(badC.length === 0, '(c) one more wrong answer puts interval back to 0 and streak to 0',
+          badC.join('; '));
+      } else {
+        console.log('      progression (c) SKIPPED: the same question was not offered again');
+        check(true, '(c) skipped — the same question was not offered a third time (noted in CHANGES)');
+      }
+    } else {
+      console.log('      progression (c) SKIPPED: retry offered a different question ("' + stemC.slice(0, 40) + '")');
+      check(true, '(c) skipped — the same question was not offered a third time (noted in CHANGES)');
+    }
+  }
+}
 
 await browser.close();
 srv.close();

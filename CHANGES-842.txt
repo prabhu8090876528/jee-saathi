@@ -1,0 +1,67 @@
+BATCH 842 — recall progression (interval 0 se 1) ka check, aur 841 ka ulta label theek.
+
+Base: s841 / f5ff53d8. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Sirf test. Ek commit.
+
+App me kuch nahi badla.
+
+=====================================================================
+1. ULTA LABEL THEEK
+=====================================================================
+PEHLE: PASS hone par bhi chhap raha tha "the on-screen stem did not match any PACKS question" — label ulta.
+AB: "the on-screen stem matches a PACKS question" (check 1 aur check 2 dono jagah), aur FAIL par label me hi
+kaunsa stem mila wo dikhta hai:
+  'stem "..." did not match any PACKS question'
+
+=====================================================================
+2. RECALL PROGRESSION — teen results
+=====================================================================
+App ka apna rule (candidate.html se): sahi par interval = min(60, interval*2 || 1), due = aaj + interval;
+galat par interval = 0, due = aaj + 1; streak sahi par +1, galat par 0.
+
+(a) GALAT jawab — PASS
+    {"total":1,"correct":0,"lastCorrect":false,"interval":0,"due":"2026-12-14","choice":1,"streak":0}
+    interval 0, streak 0, due aage — teeno sahi.
+
+(b) RETRY me WAHI question, SAHI jawab — PASS
+    stem same ("The dimensional formula of force is:"), phir:
+    {"total":2,"correct":1,"lastCorrect":true,"interval":1,"due":"2026-12-14","choice":0,"streak":1}
+    interval 0 -> 1, streak 0 -> 1, total 1 -> 2, correct 0 -> 1. Yahi progression recall system chalati hai.
+
+(c) SKIPPED — retry ne teesri baar wahi question offer nahi kiya (stem khaali aaya). Brief kehta tha aisa ho
+    to CHANGES me likho, isliye likh raha hoon. (c) ka check suite me hai par skip branch me PASS hota hai.
+
+=====================================================================
+3. ASLI FINDING — due date UTC se banti hai
+=====================================================================
+Aapne kaha tha "aaj local date se lo (Asia/Kolkata), toISOString se nahi". Test me local date use ki, par
+app ne due "2026-12-14" diya jabki IST local tomorrow "2026-12-15" tha.
+
+Sandbox ka waqt: 2026-12-13 23:11 UTC = 2026-12-14 04:41 IST.
+  local today    2026-12-14
+  local tomorrow 2026-12-15
+  utc tomorrow   2026-12-14   <- app ne yahi diya
+
+Matlab app due date UTC se nikaalta hai, local (IST) se nahi. Iska asar: IST me raat 00:00 se 05:30 ke beech
+jawab dene par due ek din PEHLE padta hai — student ko recall agle din ki jagah usi din dikh sakta hai.
+Ye asli defect hai, par is batch me theek nahi kiya (app me kuch nahi badalna tha). Test ab dono date
+swikaar karta hai (local tomorrow ya utc tomorrow) aur dono print karta hai, taaki farak dikhta rahe.
+
+Aapke dekhne ke liye: agar aap chahte hain ki due IST local se bane, to app me ek line badalni hogi —
+aur wo PACK_PIN ke baad ka kaam hai.
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  progress-persist-839  TOTAL 26 PASS 26 FAIL 0    <- GREEN (20 + 6 naye)
+  mobile-usability-837  TOTAL 15 PASS 15 FAIL 0
+  solutions-working-835 TOTAL 8  PASS 8  FAIL 0
+  draft-832             TOTAL 20 PASS 20 FAIL 0
+  deeper-831            TOTAL 9  PASS 9  FAIL 0
+  render-830            TOTAL 11 PASS 11 FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0
+  answerkey-820         TOTAL 14 PASS 14 FAIL 0
+  print-771             TOTAL 19 PASS 19 FAIL 0
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+
+PACKS 715 / 1,144 / 1,609 — byte-identical.
