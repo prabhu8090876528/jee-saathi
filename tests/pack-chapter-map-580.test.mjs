@@ -18,7 +18,8 @@ const map = {}; Object.keys(pc.packs || {}).forEach(k => { map[k] = pc.packs[k].
 const ORIGINAL_ALIAS = {
   forces: 'phy-11-04', mole: 'che-11-01', atom: 'che-11-02', trig: 'mat-11-03',
   quadratic: 'mat-11-05', seq: 'mat-11-09', work: 'phy-11-05', bond: 'che-11-04', permcomb: 'mat-11-07',
-  purif: 'che-11-08'   /* batch 779: a new pack that is not in pack-content, mapped by chapter */
+  purif: 'che-11-08',  /* batch 779: a new pack that is not in pack-content, mapped by chapter */
+  limits: 'mat-11-13'  /* batch 788 renamed the pack "Limits and derivatives: extension", so the title no longer matches */
 };
 const norm = t => String(t).replace(/: extension|: JEE-level set/g, '').trim().toLowerCase();
 let pass = 0, fail = 0;
@@ -26,7 +27,7 @@ const check = (ok, label) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}`);
 const rows = [];
 for (const p of PACKS) {
   /* motion has no stored chapter id; it is resolved by the title fallback and the test says so */
-  let cid = map[p.id] || ORIGINAL_ALIAS[p.id] || '';   /* batch 779: a pack that is not in pack-content takes its declared chapter */
+  let cid = ORIGINAL_ALIAS[p.id] || map[p.id] || '';   /* batch 788: a declared chapter wins over a stale -ext id in pack-content */   /* batch 779: a pack that is not in pack-content takes its declared chapter */
   let byFallback = false;
   if (!cid) {
     const want = PACKS.length && Object.values(cov).filter(x => x.subject === p.subject && norm(x.title) === norm(p.title));

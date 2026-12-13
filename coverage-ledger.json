@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 685,
-  "formulaEntries": 1099,
-  "questions": 1523,
+  "notesSections": 691,
+  "formulaEntries": 1109,
+  "questions": 1537,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -25,12 +25,12 @@
   "chaptersPartial": 16,
   "packsTotal": 70,
   "packsMappedByOverride": 6,
-  "packsMappedByTitle": 41,
-  "packsMappedByChapterId": 23,
+  "packsMappedByTitle": 42,
+  "packsMappedByChapterId": 22,
   "packsUnmapped": 0,
-  "questionsInLedger": 1523,
+  "questionsInLedger": 1537,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1523
+  "questionsInPacks": 1537
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -437,7 +437,7 @@
    "pyqStatus": "present",
    "coverageStatus": "present",
    "partialReason": null,
-   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: Kepler's laws; the energy of a satellite."
+   "coverageNote": "Notes, formulas and questions cover the whole NTA 2026 chapter."
   },
   {
    "chapterId": "phy-11-08",
@@ -537,7 +537,7 @@
    "pyqStatus": "present",
    "coverageStatus": "present",
    "partialReason": null,
-   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: Bernoulli's principle."
+   "coverageNote": "Notes, formulas and questions cover the whole NTA 2026 chapter."
   },
   {
    "chapterId": "phy-11-10",
@@ -2600,7 +2600,7 @@
    "pyqStatus": "present",
    "coverageStatus": "present",
    "partialReason": null,
-   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: arrangements of identical objects; selection followed by arrangement."
+   "coverageNote": "Notes, formulas and questions cover the whole NTA 2026 chapter."
   },
   {
    "chapterId": "mat-11-08",
@@ -2863,13 +2863,13 @@
     {
      "id": "limits",
      "level": "Extension",
-     "mappedBy": "chapterId",
-     "notesSections": 9,
-     "formulaEntries": 16,
-     "questions": 21
+     "mappedBy": "title",
+     "notesSections": 15,
+     "formulaEntries": 26,
+     "questions": 35
     }
    ],
-   "notesSections": 9,
+   "notesSections": 15,
    "noteSectionTitles": [
     "The idea of a limit",
     "Algebra of limits",
@@ -2879,13 +2879,19 @@
     "The exponential limit",
     "One-sided limits",
     "Continuity through limits",
-    "Limits of rational functions with a root"
+    "Limits of rational functions with a root",
+    "The derivative as a limit",
+    "Standard derivatives",
+    "Sum, difference and constant multiple",
+    "The product rule",
+    "The quotient rule",
+    "The chain rule"
    ],
-   "formulaEntries": 16,
-   "questions": 21,
+   "formulaEntries": 26,
+   "questions": 35,
    "questionsByLevel": {
     "Foundation": 0,
-    "Extension": 21,
+    "Extension": 35,
     "JEE-level": 0
    },
    "pyqRecords": 6,
@@ -2899,7 +2905,7 @@
    "pyqStatus": "present",
    "coverageStatus": "partial",
    "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: inverse functions; Graphs of simple functions; derivatives of order upto two; Applications of derivatives: Rate of change of quantities."
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: inverse functions; Graphs of simple functions; derivatives of order upto two; Applications of derivatives: Rate of change of quantities; and the derivative of implicit functions."
   },
   {
    "chapterId": "mat-11-14",

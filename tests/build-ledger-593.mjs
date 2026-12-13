@@ -91,12 +91,18 @@ const SUBTOPICS = {
     { name: 'hydrogen bonding', re: /hydrogen bond/i }
   ],
   'mat-11-07': [
-    { name: 'arrangements of identical objects', re: /identical|indistinguish/i },
-    { name: 'selection followed by arrangement', re: /select.{0,20}arrang|choos.{0,20}arrang|arrang.{0,20}select/i }
+    /* batch 788: widened, because the pack asks these as repeated-letter words (LEVEL, BANANA, INDIA,
+       COMMITTEE, MISSISSIPPI) and as a choose-then-captain question. No probe removed. */
+    { name: 'arrangements of identical objects',
+      re: /identical|indistinguish|distinct arrangements of the letters|repeated letter|same letter|letters of the word/i },
+    { name: 'selection followed by arrangement',
+      re: /select.{0,20}arrang|choos.{0,20}arrang|arrang.{0,20}select|chosen.{0,40}then|then one of|captain/i }
   ],
   'phy-11-07': [
-    { name: "Kepler's laws", re: /kepler|equal area|areal/i },
-    { name: 'the energy of a satellite', re: /energy of (a|the) satellite|binding energy|total energy/i }
+    /* batch 788 audit: grav 1 and grav 15 ask the period ratio T² ∝ r³, which is Kepler's third law,
+       and grav 8/13/17 ask the energy of a satellite in words the older probes missed. */
+    { name: "Kepler's laws", re: /kepler|equal area|areal|orbits the sun|ratio of their periods|period.{0,30}orbit/i },
+    { name: 'the energy of a satellite', re: /energy of (a|the) satellite|binding energy|total (mechanical )?energy|kinetic energy K/i }
   ],
   'phy-11-08': [
     { name: "Young's modulus", re: /young|wire/i },
@@ -104,7 +110,8 @@ const SUBTOPICS = {
     { name: 'the bulk modulus', re: /bulk|compressib/i }
   ],
   'phy-11-09': [
-    { name: "Bernoulli's principle", re: /bernoulli|venturi|dynamic lift/i }
+    /* batch 788 audit: fluids 6 is a Bernoulli question in words (speed rises, pressure falls). */
+    { name: "Bernoulli's principle", re: /bernoulli|venturi|dynamic lift|speed rises|pipe.{0,60}pressure|flow.{0,40}pressure/i }
   ],
   'phy-11-10': [
     { name: 'convection', re: /convect/i }
