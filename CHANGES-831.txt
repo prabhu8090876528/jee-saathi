@@ -1,0 +1,62 @@
+BATCH 831 — GOING DEEPER ka screen CSS theek jagah, label fix, aur 17 sections ka browser check.
+
+Base: s830 / 8797b1ed. PACKS, pins, pack-content.json, PACK_PIN byte-identical — koi content edit nahi.
+Ek commit.
+
+=====================================================================
+1. SCREEN CSS GALAT JAGAH THI
+=====================================================================
+Wajah: 830 me maine .deeper ke screen rules galti se @media print block ke ANDAR daal diye the. Isliye
+screen par block bina left border ke dikhta tha (computed borderLeftWidth 0px) — border sirf print me aata
+tha. Aapne live page par yahi dekha.
+
+AB: screen rules normal stylesheet me hain, @media print se PEHLE:
+  .deeper{border-left:3px solid #9db8a8;padding:6px 0 6px 10px;margin:10px 0 0}
+  .deeper .eyebrow{display:block;font-size:11px;letter-spacing:.06em;color:#6b7a76;text-transform:uppercase;margin-bottom:4px}
+  .deeper p{margin:0 0 6px}
+  .deeper p:last-child{margin-bottom:0}
+@media print ke andar ab sirf print tweaks hain:
+  .deeper{border-left:.5pt solid #666;break-inside:avoid;page-break-inside:avoid}
+  .deeper p{margin:0 0 1.5mm}
+
+Test se confirm: ".deeper screen rules sit outside @media print" PASS (screen 268 chars before the print tag).
+
+=====================================================================
+2. LABEL FIX
+=====================================================================
+content-823 me known-list check ka label "… (N sections with unrendered paragraphs)" se badal kar
+"… (N known entries: duplicate card)" kar diya — known list me ab sirf straightline #22 duplicate card hai.
+
+=====================================================================
+3. BROWSER CHECK — tests/deeper-831.test.mjs
+=====================================================================
+Chromium headless, 430 px, ROOT absolute. Kya check karta hai:
+  - 17 sections kholta hai (content se derive, hard-coded nahi): .deeper block maujood, paragraphs ki count
+    s[5:] ke barabar, har paragraph ka text content se match
+  - 3 sections bina extra fields (units, forcelaw, motion): koi .deeper block nahi
+  - 430 px par horizontal scroll nahi (scrollWidth <= clientWidth) un pages par jahan block hai
+  - screen rule @media print ke bahar hai; print me .5pt border aur break-inside:avoid hai
+
+NATIJA:
+  all 17 sections were opened                                    PASS
+  each section shows a block with the right paragraph count      PASS
+  each paragraph text matches the content                        PASS
+  the block has its left border on screen                        PASS
+  no page with the block scrolls sideways at 430 px              PASS
+  a section with no extra paragraphs shows no block              PASS
+  opened 17 sections with the block and 3 without
+
+  TOTAL 9 PASS 9 FAIL 0
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  deeper-831       TOTAL 9  PASS 9  FAIL 0    <- naya
+  render-830       TOTAL 11 PASS 11 FAIL 0
+  content-823      TOTAL 18 PASS 18 FAIL 0
+  answerkey-820    TOTAL 14 PASS 14 FAIL 0
+  print-771        TOTAL 19 PASS 19 FAIL 0
+  printall-818     TOTAL 12 PASS 12 FAIL 0
+  pins-810         TOTAL 8  PASS 8  FAIL 0
+  cards-802        TOTAL 8  PASS 8  FAIL 0
+  plan-826         TOTAL 14 PASS 14 FAIL 0

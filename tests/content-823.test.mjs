@@ -203,7 +203,7 @@ const KNOWN = [
 const got = failures.map(f => f.pack + ':' + f.idx + ':' + f.kind).sort();
 const want = KNOWN.map(k => k.pack + ':' + k.idx + ':' + k.kind).sort();
 check(JSON.stringify(got) === JSON.stringify(want),
-  'the failure set equals the known list exactly (' + KNOWN.length + ' sections with unrendered paragraphs)',
+  'the failure set equals the known list exactly (' + KNOWN.length + ' known entries: duplicate card)',
   'got [' + got.slice(0, 8).join(', ') + '] want [' + want.slice(0, 8).join(', ') + ']');
 
 console.log('\nTOTAL ' + (pass + fail) + '  PASS ' + pass + '  FAIL ' + fail + '  [' + TAG + ']');
