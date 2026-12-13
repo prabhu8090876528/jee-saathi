@@ -19,7 +19,8 @@ const ORIGINAL_ALIAS = {
   forces: 'phy-11-04', mole: 'che-11-01', atom: 'che-11-02', trig: 'mat-11-03',
   quadratic: 'mat-11-05', seq: 'mat-11-09', work: 'phy-11-05', bond: 'che-11-04', permcomb: 'mat-11-07',
   purif: 'che-11-08',  /* batch 779: a new pack that is not in pack-content, mapped by chapter */
-  limits: 'mat-11-13'  /* batch 788 renamed the pack "Limits and derivatives: extension", so the title no longer matches */
+  limits: 'mat-11-13', /* batch 788 renamed the pack "Limits and derivatives: extension", so the title no longer matches */
+  motion: 'phy-11-02'  /* batch 804: pack-content still maps motion to phy-11-03 (Motion in a Plane), but the pack teaches Motion in a Straight Line, so it declares its own chapter */
 };
 const norm = t => String(t).replace(/: extension|: JEE-level set/g, '').trim().toLowerCase();
 let pass = 0, fail = 0;

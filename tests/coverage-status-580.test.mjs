@@ -17,8 +17,15 @@ const base = p => { const c = map[p.id] || ''; const b = String(c).replace(/-?b?
 const byTitle = p => { const t = String(p.title || '').replace(/: extension|: JEE-level set/g, '').trim().toLowerCase();
   const hit = C.chapters.filter(x => x.subject === p.subject && String(x.title).replace(/: extension|: JEE-level set/g, '').trim().toLowerCase() === t);
   return hit.length === 1 ? hit[0].id : ''; };
+/* batch 804: a pack's own chapterId now wins over the older pack-content mapping. The motion pack carries
+   chapterId phy-11-02 (Motion in a Straight Line) while pack-content still maps it to phy-11-03 (Motion in a
+   Plane), so the count read 13 of 14; the pack knows which chapter it teaches. */
 const covered = new Set(PACKS.filter(p => p.questions && p.questions.length)
-  .map(p => { const b = base(p); return covIds.has(b) ? b : byTitle(p); }).filter(id => covIds.has(id)));
+  .map(p => {
+    if (p.chapterId && covIds.has(p.chapterId)) return p.chapterId;
+    const b = base(p);
+    return covIds.has(b) ? b : byTitle(p);
+  }).filter(id => covIds.has(id)));
 let pass = 0, fail = 0;
 const check = (ok, label) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}`); ok ? pass++ : fail++; };
 const EXPECT = {
