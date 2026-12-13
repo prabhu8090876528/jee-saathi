@@ -1,0 +1,91 @@
+BATCH 787 — mat-11-07 Permutations and Combinations: paperwork theek, content bilkul nahi chhua.
+
+Base: s786b, candidate.html sha256 48b411e499d669ca80051238df6f8f3c671ccd3d0775cd03dfd8cfdbcb6ad041
+After:  candidate.html sha256 40971b4a5b3a... (poora delivery message me)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+
+=====================================================================
+KYA GALAT THA
+=====================================================================
+Chapter partial tha aur kehta tha "Meaning of P(n, r) and C(n, r)" nahi padhaya. Ye galat hai: counting
+pack ke formulas me P(n, r) = n!/(n−r)! aur C(n, r) = n!/(r!(n−r)!) hain, section 2 aur 3 me shabdon me
+bhi, aur permcomb ke section 2 aur 4 me wahi do meanings. Gap paperwork me tha, app me nahi.
+
+=====================================================================
+DONO SCOPE STRINGS (standing check: pehle aur aakhri pandrah shabd)
+=====================================================================
+counting PEHLE 15: "NTA 2026 Unit 7: PERMUTATIONS AND COMBINATIONS. This pack teaches the fundamental principle of counting;"
+counting AAKHRI 15: "the standard applications of both. Every sub-topic this unit names is taught in this pack."
+
+permcomb PEHLE 15: "NTA 2026 Unit 7: PERMUTATIONS AND COMBINATIONS. This pack teaches permutations where order matters, P(n,"
+permcomb AAKHRI 15: "restrictions. The same sub-topics are taught in the counting pack for this chapter as well."
+
+Dono me ab "the meaning of P(n, r) and C(n, r)" explicitly taught list me hai; purani NOT-covered line gayi.
+
+=====================================================================
+LEDGER DIFF — SIRF mat-11-07 (sirf coverage fields)
+=====================================================================
+  coverageStatus  partial -> present
+  partialReason   "The pack's own scope note says it is not a complete chapter." -> clear
+  coverageNote    "Not covered by this chapter, from its own NTA 2026 unit: Meaning of P(n, r) and C(n, r)." -> hata
+  Counts nahi hile: counting 9/16/21, permcomb 5/6/20, chapter row 14/22/41, totals 685/1099/1523.
+  chaptersPartial 17 -> 16.
+
+EK BAAT JO SAAF KARNI HAI: purana galat coverageNote gaya, par builder ne usi row par ek NAYA note daala
+jo sach hai — "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers:
+arrangements of identical objects; selection followed by arrangement." Ye uske apne SUBTOPICS table se
+aata hai aur brief ke us rule ke saath match karta hai ("if you find a genuinely missing sub-topic, say so
+in CHANGES and leave it for a later batch"). Maine use hand-edit nahi kiya; wo gap agle batch ke liye
+khula hai.
+
+=====================================================================
+EK CHHOTA TOOL CHANGE
+=====================================================================
+scope-765 ka word matcher "meaning" jaisa shabd pack text me dhoondhta hai, jo sirf formulas me nahi
+milta. Isliye data/nta-2026-scopes.json me ek `forcedCovered` entry add ki (mat-11-07, phrase
+"Meaning of P(n, r) and C(n, r)", reason ke saath), aur tools/scope-765-lib.mjs use padhta hai — theek
+waise hi jaise pehle forcedMissing padhta tha. Content nahi badla, sirf matcher ko sach bataya gaya.
+
+=====================================================================
+CONTENT: KUCH NAHI BADLA
+=====================================================================
+Koi section, formula ya question add, hataya ya badla nahi — dono packs byte-identical hain. Naya section
+nahi joda kyunki chapter poora hai aur P(n, r) ko dohrata section nuksan hota.
+
+=====================================================================
+TESTS (sab ROOT '.' se, zip ke files se)
+=====================================================================
+  content-759   TOTAL 40 PASS 40 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0    (mat-11-07 ka status literal partial -> present)
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  cards-701     TOTAL 17 PASS 17 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 209 FAIL 1   (purana motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing, Physics 13 of 14)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing, clue-1 parity)
+
+Zip me tools/ (3 files) aur tests/ (build-ledger-593, lib-build, server sab) shamil hain.
+
+=====================================================================
+SCREENSHOT (430 x 900, device scale 2)
+=====================================================================
+  shot-787-scope.png   permcomb pack page, "Scope:" line ke saath, jisme corrected sentence dikhti hai.
+
+Pages note: 786 ke baad Pages ne ~40 second liye the; is build ke liye push ke baad commit sha se
+compare karke bataunga.

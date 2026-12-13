@@ -85,6 +85,14 @@ export function analyse(packOrPacks, chapterId, data) {
     (taught(p, text) ? covered : missing).push(p);
   }
   /* batch 767: a topic the word overlap cannot judge. The data names it, with the reason. */
+  /* batch 787: a definition phrase the word matcher cannot see, because the pack teaches it as a
+     formula rather than in prose. The data names it with its reason, and the suite reads the same list. */
+  const coveredForce = ((data.forcedCovered || {})[chapterId] || []);
+  for (const f of coveredForce) {
+    const at = missing.indexOf(f.phrase);
+    if (at >= 0) missing.splice(at, 1);
+    if (!covered.includes(f.phrase)) covered.push(f.phrase);
+  }
   const forced = ((data.forcedMissing || {})[chapterId] || []);
   for (const f of forced) {
     const at = covered.indexOf(f.phrase);

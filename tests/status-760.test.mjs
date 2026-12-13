@@ -72,7 +72,8 @@ check(wrongReason.length === 0, 'every partial chapter carries a reason and no p
 /* the six chapters this batch is about */
 /* batch 761 finished the last three, so all six of the chapters this pair of batches was about read present */
 /* batch 765: status now follows the generated note, so these six read whatever their unit text says */
-const six = { 'phy-11-04': 'present', 'che-11-04': 'partial', 'mat-11-07': 'partial', 'phy-11-05': 'present', 'phy-11-11': 'present', 'mat-11-09': 'present' };
+/* batch 787 corrected mat-11-07's paperwork: it reads present now */
+const six = { 'phy-11-04': 'present', 'che-11-04': 'partial', 'mat-11-07': 'present', 'phy-11-05': 'present', 'phy-11-11': 'present', 'mat-11-09': 'present' };
 for (const [cid, want] of Object.entries(six)) {
   const r = row(cid);
   check(!!r && r.coverageStatus === want, `${cid} is ${want}`, r ? r.coverageStatus : 'row missing');

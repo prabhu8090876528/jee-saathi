@@ -1220,5 +1220,13 @@
    "chapterTitle": "Vectors"
   }
  },
- "forcedMissing": {}
+ "forcedMissing": {},
+ "forcedCovered": {
+  "mat-11-07": [
+   {
+    "phrase": "Meaning of P(n, r) and C(n, r)",
+    "reason": "both packs teach the two meanings as formulas and in words: P(n, r) = n!/(n−r)! in counting formula 1 and permcomb section 2, C(n, r) = n!/(r!(n−r)!) in counting formula 2 and permcomb section 4, with P(n, r) = C(n, r) × r! as the link"
+   }
+  ]
+ }
 }
