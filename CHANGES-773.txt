@@ -1,0 +1,89 @@
+BATCH 773 — the coverage search filters again, and two small things from 769
+
+Base: s772b, candidate.html sha256 8d411b45281636bf0385148d443b55e1282d0e2bdd330d4249c10f3cceac5c37
+After:  candidate.html sha256 (printed in the delivery message)
+No deploy, no publish. data/pack-content.json byte-identical, PACK_PIN unchanged.
+
+=====================================================================
+THE DEFECT
+=====================================================================
+coveragePage() filtered with [c.title, ...c.oldBookletSectionTitles]. At runtime the map holds 94
+chapters and 18 of them carry no oldBookletSectionTitles array at all, so the spread threw
+
+    TypeError: c.oldBookletSectionTitles is not iterable
+
+The throw killed the whole filter, the render fell back to the unfiltered map, and the page said
+nothing. Typing "thermo" left all 94 entries on screen with a red console and no message.
+
+=====================================================================
+THE FIX
+=====================================================================
+1. The search reads the field only when it is an array:
+     const secs = (c && Array.isArray(c.oldBookletSectionTitles)) ? c.oldBookletSectionTitles : [];
+   The predicate now lives in three small helpers — coverageText(), coverageMatches(), coverageList() —
+   and nothing else in the build spreads, maps or indexes that field (checked: it appears only in the
+   data and in this one place).
+2. Search matches the chapter title, its old-booklet section titles when they exist, and its scope
+   labels. A chapter with none of them is still searchable by title and scope, and never throws.
+3. The failure is not swallowed. coverageList() catches per chapter, and if anything fails the page
+   prints, in place of the count: "The search could not run for N chapters, so this list is
+   incomplete: <first ids>." — so an unfiltered list can never pass for a successful search again.
+4. A query that matches nothing now says so: "Nothing matched "zzzqqq". Try a shorter word, or clear
+   the box to see the whole map." and shows no rows, instead of the whole map.
+5. Class, Subject and Drafts are untouched — same predicates, same order, same counts.
+
+BEFORE AND AFTER, MEASURED ON THE REAL CONTROLS (430 x 932, default state is Class 11)
+
+  filter                       before            after
+  no filter (Class 11)         94 rows           94 rows
+  Class 12                     37                37
+  Class 11 + Chemistry         26                26
+  Drafts only                  23                23
+  search "thermo"              94 + TypeError    3
+  search "thermodynamics"      94 + TypeError    3
+  search "zzzqqq"              94 + TypeError    0, with "Nothing matched"
+  drafts + "equilibrium"       23 + TypeError    5
+
+=====================================================================
+THE TWO 769 ITEMS
+=====================================================================
+1. tests/server.mjs is in this zip. Four of the 769 suites import it (resume, chip-titles, claims,
+   positions), so none of them could run from the 769 zip as shipped. It is unchanged
+   (sha256 1bce07fe61ad378dcee7add7…) and identical to the copy on the branch.
+2. icon-192.png: the reference is dropped, not the icon shipped. candidate.html carried two <link>
+   tags pointing at it (apple-touch-icon and icon) plus an icon: field in the notification call, and
+   the file was never in the zip. All three references are gone, so nothing 404s and the manifest
+   batch can add the icon together with the manifest, as one decision about the app's artwork rather
+   than two. links-769 now reports "other local references that do not exist: none".
+
+=====================================================================
+TESTS
+=====================================================================
+tests/coverage-search-773.test.mjs (new), 16 checks, driving the real controls:
+  - the map renders rows at all (94), so the suite cannot pass by checking nothing
+  - "thermodynamics" shrinks the list to 3 and the matching chapter is still there
+  - "thermo" shrinks it to 3
+  - no page error during either search
+  - "zzzqqq" shows zero rows, does not fall back to 94, and the page says nothing matched
+  - Class 12 = 37, Class 11 + Chemistry = 26, drafts = 23 — the three filters that already worked
+  - drafts + "equilibrium" narrows to 5 instead of throwing
+  - no page error across every combination
+
+  on the s772b build: TOTAL 16 PASS 7 FAIL 9 (nine failures, all from the TypeError)
+  on this build:      TOTAL 16 PASS 16 FAIL 0
+
+Existing suites, all on this build:
+  content-759  TOTAL 40 PASS 40 FAIL 0     scope-765  TOTAL 24 PASS 24 FAIL 0
+  status-760   TOTAL 47 PASS 47 FAIL 0     practice-763 TOTAL 16 PASS 16 FAIL 0
+  ledger-593   TOTAL 24 PASS 24 FAIL 0     chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  links-769    TOTAL 7  PASS 7  FAIL 0     resume-769  TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0    claims-769  TOTAL 13 PASS 13 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0    counts-derived TOTAL 27 PASS 27 FAIL 0
+  content-757  TOTAL 35 PASS 35 FAIL 0     fix-757     TOTAL 28 PASS 28 FAIL 0
+  spread-758   TOTAL 12 PASS 12 FAIL 0     map-627     TOTAL 21 PASS 21 FAIL 0
+  cards-701    TOTAL 17 PASS 17 FAIL 0     hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 207 PASS 206 FAIL 1   (pre-existing, motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing, Physics 13 of 14)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing, clue-1 parity)
+
+Nothing in this batch touches a pack, note, formula, question or the coverage ledger.
