@@ -1,5 +1,5 @@
 {
- "note": "batch 835: read-only audit of solutions. Each entry is a numeric answer whose solution does not show that number in any of the four allowed forms. Two of them (magnetic q21, redoxplus q16) are genuinely thin; the rest are rule limitations (ratios, superscripts, matrices, multi-value options) and are recorded rather than hidden.",
+ "note": "batch 836: the audit now reads the solution only (not the clue) and matches numbers on a token boundary. Ten entries; magnetic q21 and redoxplus q16 are genuinely thin and wait for PACK_PIN, the rest are rule limitations.",
  "entries": [
   {
    "pack": "fluids",
@@ -54,6 +54,12 @@
    "n": 16,
    "token": "14",
    "reason": "thin — the solution names the answer but never shows 14 in the working"
+  },
+  {
+   "pack": "quadratic",
+   "n": 5,
+   "token": "3",
+   "reason": "keyed \"2 < x < 3\"; the roots 2 and 3 appear only in the clue, the solution says \"between its two roots\" without naming them"
   }
  ]
 }

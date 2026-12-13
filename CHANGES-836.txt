@@ -1,0 +1,80 @@
+BATCH 836 — solution audit sakht kiya: clue hata, token boundary, naya guard, known list dobara.
+
+Base: s835 / 097cda70. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Read-only audit. Ek commit.
+
+=====================================================================
+1. HAYSTACK — sirf solution, clue nahi
+=====================================================================
+PEHLE: code `q[4] + ' ' + q[3]` par search karta tha, yani clue bhi. Isse ek asli thin solution chhup gaya:
+  quadratic q5 — keyed "2 < x < 3", solution "The expression is negative strictly between its two roots.
+  Strict < excludes the endpoints." Roots 2 aur 3 sirf CLUE me the, solution me nahi.
+
+AB: sirf q[4] par check hota hai. Clue haystack se hata diya.
+
+=====================================================================
+2. TOKEN BOUNDARY — substring nahi
+=====================================================================
+PEHLE: `sol.indexOf(token.raw)` substring dekhta tha, to answer "1" solution ke "10" me match ho jata tha.
+
+AB: token numeric boundary par match hota hai — (?<![\d.]) token (?![\d.]). Aur "no " ko \bno\b kiya, taaki
+"not" match na ho; coordination q10 ("No unpaired electrons remain.") phir bhi pass hai — wo sahi hai.
+
+=====================================================================
+3. NAYA GUARD
+=====================================================================
+Check: kisi bhi question ka solution khaali na ho. Aaj 1,609 me se ek bhi khaali nahi — green.
+(556 solutions chhote hain, lekin wo poore expression hain jaise "S = 50 x 51 / 2 = 1275." — unhe chhua nahi.)
+
+=====================================================================
+4. KNOWN LIST DOBARA — 10 entries
+=====================================================================
+Purani 9 + quadratic q5 = 10. Aapka anumaan sahi tha.
+
+  fluids q10       "1 : 4"                 token 1     ratio answer, solution pair likhta hai
+  complexno q14    "2i and −2i"            token -2    superscript/minus imaginary part ka
+  straightline q6  "90°"                   token 90    angle degree sign ke saath
+  magnetic q21     "0.2 N"                 token 0.2   THIN — solution 0.2 tak pahunchta hi nahi
+  kinetics q17     "0.02 mol L⁻¹ s⁻¹"      token -1    superscript exponent
+  continuity q6    "continuous, since the limit equals f(3) = 9"  token 3  keyed text me f(3) embedded
+  probability q32  "P = 0.5, 0.6, −0.1"    token 0.5   keyed option teen values
+  determinants q13 "[[5, 0], [0, 5]]"      token 0     matrix ke entries
+  redoxplus q16    "14"                    token 14    THIN — solution answer naam leta hai par 14 nahi
+  quadratic q5     "2 < x < 3"             token 3     roots sirf clue me, solution unhe naam nahi karta  <- NAYA
+
+Thin entries abhi bhi do hi hain: magnetic q21 aur redoxplus q16 — dono PACK_PIN ke baad theek honge.
+quadratic q5 bhi sudhaarne wala hai (solution me roots likhne chahiye), par wo clue-vs-solution ka case hai.
+
+=====================================================================
+5. COUNTS
+=====================================================================
+  numeric questions 1194, pass 1184
+  allowed by rounding 2, by scaling 8, by words 25
+  known list 10 entries
+
+Mera count 10 hai — aapke 10 se match karta hai. Rule ko chhota karne ke liye kuch nahi badla.
+
+=====================================================================
+6. BITE-TESTS (suite me, ab 8 checks)
+=====================================================================
+  keyed "0.2 N", solution "Multiply q, v, B and sin 30 deg."                  -> FAIL   PASS
+  keyed "11.2 km/s", solution "v = ... = 1.12 x 10^4 m/s"                     -> PASS   PASS (scaling)
+  keyed "2.46", solution "the value works out to 2.463 m"                     -> PASS   PASS (rounding)
+  keyed "7", solution "between its two roots" (numbers sirf clue me)          -> FAIL   PASS
+  keyed "3", solution "The force is 34 N here."                               -> FAIL   PASS (boundary)
+  solution khaali hone ka guard                                                -> PASS
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  solutions-working-835  TOTAL 8  PASS 8  FAIL 0    <- GREEN
+  draft-832              TOTAL 20 PASS 20 FAIL 0
+  deeper-831             TOTAL 9  PASS 9  FAIL 0
+  render-830             TOTAL 11 PASS 11 FAIL 0
+  content-823            TOTAL 18 PASS 18 FAIL 0
+  answerkey-820          TOTAL 14 PASS 14 FAIL 0
+  print-771              TOTAL 19 PASS 19 FAIL 0
+  pins-810               TOTAL 8  PASS 8  FAIL 0
+
+PACKS 715 / 1,144 / 1,609 — byte-identical.
+PACKS me kuch nahi badla.
