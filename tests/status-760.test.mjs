@@ -108,7 +108,8 @@ check(led.chapters.length === 75, 'the ledger still has 75 chapters', String(led
 /* batch 779 added a new pack with 27 questions: 1459 + 27 */
 /* batch 780 added 6 more original questions to che-11-09: 1486 + 6 */
 /* batch 781 added 4 more original questions to phy-11-02: 1492 + 4 */
-check(led.totals.questions === 1496, 'the question total is 1496: 1429 from s771b plus sixty-seven written across 774-781', String(led.totals.questions));
+/* batch 782 added 6 more original questions to che-11-02: 1496 + 6 */
+check(led.totals.questions === 1502, 'the question total is 1502: 1429 from s771b plus seventy-three written across 774-782', String(led.totals.questions));
 check(led.totals.pyqRecords === 1155, 'the PYQ total is unchanged by this batch', String(led.totals.pyqRecords));
 const other = led.chapters.filter(c => !['phy-11-04', 'che-11-04', 'mat-11-07', 'phy-11-05', 'phy-11-11', 'mat-11-09'].includes(c.chapterId));
 check(other.length === 69, 'the other 69 chapters are still in the ledger', String(other.length));

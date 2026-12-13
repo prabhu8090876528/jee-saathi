@@ -120,7 +120,8 @@ check(!/shapes of s;/.test(atomScope) && !/shapes of s,/.test(atomScope.replace(
 check(atomScope.includes('variation of the wave function and its square with r for 1s and 2s orbitals'),
   'che-11-02 names the radial-variation topic again, in clean text',
   (atomScope.match(/variation of[^;]*/) || [''])[0]);
-check(rOf('che-11-02').coverageStatus === 'partial', 'che-11-02 stays partial', String(rOf('che-11-02').coverageStatus));
+/* batch 782 taught the three sub-topics 767 forced missing, so che-11-02 is present now */
+check(rOf('che-11-02').coverageStatus === 'present', 'che-11-02 reads present after 782 closed its gap', String(rOf('che-11-02').coverageStatus));
 check(bondScope.includes('the concept of hybridization involving s, p and d orbitals'), 'che-11-04 names the hybridization phrase whole',
   (bondScope.match(/hybridization[^;]*/) || [''])[0]);
 check(limScope.includes('inverse trigonometric functions') || !/inverse trigonometric/.test(limScope), 'mat-11-13 names "inverse trigonometric functions", never the fragment',

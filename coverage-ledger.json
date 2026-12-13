@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 673,
-  "formulaEntries": 1087,
-  "questions": 1496,
+  "notesSections": 676,
+  "formulaEntries": 1090,
+  "questions": 1502,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -22,15 +22,15 @@
   "pyqAdvancedUncertainNotCounted": 15,
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
-  "chaptersPartial": 22,
+  "chaptersPartial": 21,
   "packsTotal": 70,
   "packsMappedByOverride": 6,
   "packsMappedByTitle": 41,
   "packsMappedByChapterId": 23,
   "packsUnmapped": 0,
-  "questionsInLedger": 1496,
+  "questionsInLedger": 1502,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1496
+  "questionsInPacks": 1502
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -1366,12 +1366,12 @@
      "id": "atomplus",
      "level": "JEE-level",
      "mappedBy": "title",
-     "notesSections": 9,
-     "formulaEntries": 16,
-     "questions": 21
+     "notesSections": 12,
+     "formulaEntries": 19,
+     "questions": 27
     }
    ],
-   "notesSections": 23,
+   "notesSections": 26,
    "noteSectionTitles": [
     "Atomic number fixes the element",
     "Mass number counts nucleons",
@@ -1395,14 +1395,17 @@
     "Orbital capacity",
     "Ionisation energy and periodic trends",
     "Atomic and ionic radii",
-    "Electron gain enthalpy and electronegativity"
+    "Electron gain enthalpy and electronegativity",
+    "The dual nature of matter",
+    "Shapes of s, p and d orbitals",
+    "How the wave function and its square vary with r, for 1s and 2s"
    ],
-   "formulaEntries": 36,
-   "questions": 48,
+   "formulaEntries": 39,
+   "questions": 54,
    "questionsByLevel": {
     "Foundation": 6,
     "Extension": 21,
-    "JEE-level": 21
+    "JEE-level": 27
    },
    "pyqRecords": 14,
    "pyqApproximate": 2,
@@ -1413,9 +1416,8 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: dual nature of matter; shapes of s, p and d orbitals; variation of the wave function and its square with r for 1s and 2s orbitals."
+   "coverageStatus": "present",
+   "partialReason": null
   },
   {
    "chapterId": "che-11-03",

@@ -1220,12 +1220,5 @@
    "chapterTitle": "Vectors"
   }
  },
- "forcedMissing": {
-  "che-11-02": [
-   {
-    "phrase": "variation of the wave function and its square with r for 1s and 2s orbitals",
-    "reason": "the packs teach the Bohr model, spectra and electronic configuration, not the radial variation of the wave function"
-   }
-  ]
- }
+ "forcedMissing": {}
 }
