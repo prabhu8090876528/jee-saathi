@@ -1,7 +1,7 @@
-/* BATCH 769, PART A — the build must not ask for files it does not ship.
-   Parses candidate.html, collects every <script src> and every manifest link, and fails if any of
-   them names a file that is not in the zip. Also fails if the 26 references this batch removed come
-   back, and fails if it cannot parse the document at all — so it can never pass by checking nothing.
+/* BATCH 769 / 770 — the build must not ask for files it does not ship.
+   Parses candidate.html, collects every <script src>, every <link href> and the manifest link, and
+   fails if any of them names a file that is not in the zip. Also fails if the 26 dead script
+   references this batch removed come back, and if it cannot parse the document at all.
 
    node tests/links-769.test.mjs <ROOT> [PAGE] [TAG] */
 import fs from 'fs'; import path from 'path';
@@ -16,7 +16,7 @@ const file = path.join(ROOT, PAGE);
 check(fs.existsSync(file), 'the page is on disk', PAGE);
 const html = fs.readFileSync(file, 'utf8');
 
-/* the 24 tags and the manifest link this batch removed, plus the two equally dead ones it found */
+/* the 24 tags and the manifest link batch 769 removed, plus the two equally dead ones it found */
 const REMOVED = ['coach-module.js', 'media-explanations.js', 'notes-sample.js', 'hub-tools-sample.js',
   'notes-forces.js', 'sync-core.js', 'sync-mock-remote.js', 'sync-queue.js', 'sync-mock-screen.js',
   'vertical-circle-exercise.js', 'html2canvas.min.js', 'screen-crop.js', 'reader-entry.js',
@@ -27,29 +27,29 @@ const REMOVED = ['coach-module.js', 'media-explanations.js', 'notes-sample.js', 
 
 const scripts = [...html.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi)].map(m => m[1]);
 const manifests = [...html.matchAll(/<link\b[^>]*\brel\s*=\s*["']manifest["'][^>]*>/gi)].map(m => m[0]);
+const manifestHref = (manifests[0] || '').match(/href\s*=\s*["']([^"']+)["']/);
 const links = [...html.matchAll(/<link\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>/gi)].map(m => m[1]);
 
 console.log(`      script src references: ${scripts.length}`);
-console.log(`      manifest links: ${manifests.length}`);
+console.log(`      manifest links: ${manifests.length}${manifestHref ? ' -> ' + manifestHref[1] : ''}`);
 for (const s of scripts) console.log(`        ${s}`);
 
-check(scripts.length + manifests.length === 0,
-  'the page asks for no external script and no manifest',
-  scripts.concat(manifests.map(() => 'manifest link')).join(', '));
+check(scripts.length === 0, 'the page asks for no external script', scripts.join(', '));
+check(manifests.length <= 1, 'the page carries at most one manifest link', String(manifests.length));
 
 /* nothing that was removed may come back */
 const back = REMOVED.filter(n => html.includes(n));
 check(back.length === 0, 'none of the 26 removed references is back in the page', back.join(', '));
 
-/* every script reference must exist next to the page — the rule this batch is about */
-const missing = scripts.filter(ref => !fs.existsSync(path.join(ROOT, ref.replace(/^\.\//, '').split('?')[0])));
-check(missing.length === 0, 'every script the page references exists in the zip', missing.join(', '));
-
-/* other local references are reported, not failed: this batch was told to leave the rest of <head>
-   alone, and icon-192.png is the same kind of dead link. It is listed in CHANGES-769 for a decision. */
-const others = [...new Set(links.filter(h => !/^(https?:|data:|mailto:|#)/.test(h)))]
-  .filter(ref => !fs.existsSync(path.join(ROOT, ref.replace(/^\.\//, '').split('?')[0])));
-console.log(`      other local references that do not exist: ${others.length ? others.join(', ') : 'none'}`);
+/* every reference the page makes must exist next to it — script, manifest and icons alike */
+const localRefs = [...new Set(scripts.concat(links).concat(manifestHref ? [manifestHref[1]] : [])
+  .filter(h => !/^(https?:|data:|mailto:|#)/.test(h))
+  .map(h => h.replace(/^\.\//, '').split('?')[0]))];
+const missing = localRefs.filter(f => !fs.existsSync(path.join(ROOT, f)));
+console.log(`      local references checked: ${localRefs.length} (${localRefs.join(', ')})`);
+check(missing.length === 0, 'every file the page references exists in the zip', missing.join(', '));
+check(localRefs.length > 0, 'the page references at least the manifest and its icons, so the check is not empty',
+  String(localRefs.length));
 
 /* the page still carries its own inline code: a document with no script at all is not this build */
 const inline = [...html.matchAll(/<script\b(?![^>]*\bsrc)[^>]*>/gi)].length;

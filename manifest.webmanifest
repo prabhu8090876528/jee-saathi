@@ -1,0 +1,26 @@
+{
+  "name": "JEE SAATHI - study desk",
+  "short_name": "JEE Saathi",
+  "description": "A focused JEE foundation study desk: checked packs, notes, formulas and practice.",
+  "start_url": "./candidate.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f5ef",
+  "theme_color": "#21473b",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

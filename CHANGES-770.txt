@@ -1,0 +1,124 @@
+BATCH 770 — offline is true now: the worker and the manifest ship, and the pill tells the truth
+
+Base: s773b, candidate.html sha256 b3583fbf4a7284c11cb2116c7ac67db06017d0252e6c2a4381d559ac42d33787
+After:  candidate.html sha256 86042ae9a273cd4d8792829629d6065c107b203a4c81c610730323d2eaf6b518
+No deploy, no publish. data/pack-content.json byte-identical, PACK_PIN unchanged.
+
+=====================================================================
+NEW FILES
+=====================================================================
+  sw.js                 3,596 bytes   the service worker, no library
+  manifest.webmanifest    624 bytes   name, short_name, start_url, scope, display, colours, two icons
+  icon-192.png          4,092 bytes   192 x 192
+  icon-512.png         11,810 bytes   512 x 512
+
+THE ICONS, AND HOW THEY WERE MADE. Both are generated from the app's own palette: the header's forest
+green #21473b as a rounded square, with "JS" in the paper colour #f7f5ef, set in DejaVu Serif Bold —
+the serif treatment the wordmark and the avatar already use. Nothing was drawn by hand and no external
+asset was used; the two PNGs are in the zip and the manifest points only at them.
+
+THE CACHE NAME. 'jee-saathi-' + the sha256 of the shipped candidate.html, so:
+  jee-saathi-86042ae9a273cd4d8792829629d6065c107b203a4c81c610730323d2eaf6b518
+A new build changes that sha, so it can never reuse an old cache. The suite asserts the name equals
+'jee-saathi-' + the sha of the file in the zip, so a stale stamp fails the build.
+
+=====================================================================
+THE WORKER
+=====================================================================
+- install: cache.addAll of the shell (candidate.html, manifest.webmanifest, icon-192.png,
+  icon-512.png) with cache:'reload', then self.skipWaiting().
+- activate: delete every cache whose name is not the current one, then self.clients.claim().
+- fetch: GET only. Anything not on this origin is left to the network, and so is anything on
+  api.groq.com, generativelanguage.googleapis.com, openrouter.ai or *.workers.dev — the worker never
+  caches an AI request, a POST or an opaque response.
+- the app document and the manifest: cache-first, so a cold device opens the app; the network copy is
+  fetched in the background and put into the cache, so the next load after a deploy is the new build.
+- everything else: network-first with the cache as the fallback.
+
+THE ONE TRADE-OFF, STATED PLAINLY. Cache-first on the document means the very first reload after a
+deploy can still be served the old shell while the new worker installs and claims the page; the load
+after that is the new build. That is the price of the app opening instantly offline. The suite drives
+exactly this: with cache A live it writes a second build, reloads twice, and asserts one cache remains,
+named for the second build, and the page carries the second build's marker.
+
+=====================================================================
+THE PAGE
+=====================================================================
+- <link rel="manifest" href="./manifest.webmanifest"> is back, with the two icon links.
+- The CSP allowed neither: default-src 'none' blocked the manifest and would have blocked the worker,
+  so it now also carries manifest-src 'self' and worker-src 'self'. That was the reason the manifest
+  could never load before.
+- The pill: painted only when navigator.serviceWorker.controller exists AND caches.match() on the app
+  document returns a hit. The text is now "Offline-ready"; there is no standing pill in the markup.
+- Settings install sentence: "Add JEE Saathi to your home screen and it opens like an app. After the
+  first visit it opens without a network."
+- Footer sentence: "After the first visit this app opens without a network, and notes, models and
+  practice work offline. Internet is used only for source links and YouTube, and for AI if you switch
+  it on."
+
+=====================================================================
+THE HARNESS BUG (not the app)
+=====================================================================
+tests/server.mjs now resolves the root with path.resolve() before the guard, and compares against
+base + path.sep. With ROOT '.' it serves files instead of 403ing everything. Measured on this build:
+resume-769 16/16 and positions-769 12/12 with '.', which is what the file headers advertise — the same
+4/16 and 4/12 the owner saw came from that guard, not from the app.
+
+=====================================================================
+TESTS
+=====================================================================
+tests/offline-770.test.mjs (new), 33 checks:
+  - sw.js, the manifest and both icons exist in the zip
+  - the worker's BUILD equals the sha256 of the shipped candidate.html
+  - every URL the worker precaches exists in the zip
+  - the manifest parses and carries name, short_name, start_url, scope, display, background_color,
+    theme_color, icons; display is standalone; it names a 192 and a 512; both files exist
+  - with no sw.js served, there is no controller, no registration and no pill
+  - with the worker served: one registration, one cache, the cache name carries the build sha,
+    the pill renders "Offline-ready", the document is cached
+  - offline + reload: the Home screen still renders and the pill still shows
+  - a second build: one cache remains, named for build B, and the page serves build B
+  - no page errors across the run
+  Result: TOTAL 33  PASS 33  FAIL 0.
+
+  The two cache names, from the run:
+    build A  jee-saathi-86042ae9a273cd4d8792829629d6065c107b203a4c81c610730323d2eaf6b518
+    build B  jee-saathi-0daaa56c96a40178fd0246c3078cc452bdd87df959401e33fb1e3ec263eca1d8
+  After build B installed and activated, caches.keys() returned only the B name.
+
+Existing suites, all on this build, all with ROOT '.':
+  content-759  TOTAL 40 PASS 40 FAIL 0     scope-765  TOTAL 24 PASS 24 FAIL 0
+  status-760   TOTAL 47 PASS 47 FAIL 0     practice-763 TOTAL 16 PASS 16 FAIL 0
+  ledger-593   TOTAL 24 PASS 24 FAIL 0     chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  links-769    TOTAL 9  PASS 9  FAIL 0     resume-769  TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0    claims-769  TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0    counts-derived TOTAL 27 PASS 27 FAIL 0
+  content-757  TOTAL 35 PASS 35 FAIL 0     fix-757     TOTAL 28 PASS 28 FAIL 0
+  spread-758   TOTAL 12 PASS 12 FAIL 0     map-627     TOTAL 21 PASS 21 FAIL 0
+  cards-701    TOTAL 17 PASS 17 FAIL 0     hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 207 PASS 206 FAIL 1   (pre-existing, motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing, Physics 13 of 14)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing, clue-1 parity)
+
+links-769 and claims-769 were updated for this batch, because what they assert has changed: a manifest
+link is now legitimate as long as the file ships, and the install sentence may now say the app opens
+without a network. Both keep their teeth: every local reference must exist, and the pill must not
+render without a controller.
+
+=====================================================================
+SCREENSHOTS
+=====================================================================
+  shot-770-online-pill.png  430 x 900: Home, online, worker in control.
+  shot-770-offline.png      430 x 900: the same page after going offline and reloading. The app
+                            renders, with the app's own "Offline. Your notes and progress still work."
+                            banner.
+  shot-770-pill-900.png     900 x 700: the same page, where the pill is visible in the header.
+
+ONE LINE THAT COULD NOT BE DONE AS WRITTEN: the brief asks for a 430 px screenshot with the pill
+visible. At 430 px the header pill is hidden by an existing rule in the app —
+@media(max-width:850px){… .status-pill{display:none}} — which predates this batch and which I did not
+change, because the look is not mine to alter in an offline batch. The pill is in the DOM and rendered
+(shot-770-pill-900.png shows it), and the offline test asserts it exists and reads "Offline-ready" at
+430 px even though CSS hides it. If you want it visible on a phone, that is a one-line CSS decision for
+you: say the word and I will make it visible below 850 px in the next batch.
