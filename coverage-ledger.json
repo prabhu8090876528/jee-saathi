@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 691,
-  "formulaEntries": 1109,
-  "questions": 1537,
+  "notesSections": 694,
+  "formulaEntries": 1115,
+  "questions": 1547,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -28,9 +28,9 @@
   "packsMappedByTitle": 42,
   "packsMappedByChapterId": 22,
   "packsUnmapped": 0,
-  "questionsInLedger": 1537,
+  "questionsInLedger": 1547,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1537
+  "questionsInPacks": 1547
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -2864,12 +2864,12 @@
      "id": "limits",
      "level": "Extension",
      "mappedBy": "title",
-     "notesSections": 15,
-     "formulaEntries": 26,
-     "questions": 35
+     "notesSections": 18,
+     "formulaEntries": 32,
+     "questions": 45
     }
    ],
-   "notesSections": 15,
+   "notesSections": 18,
    "noteSectionTitles": [
     "The idea of a limit",
     "Algebra of limits",
@@ -2885,13 +2885,16 @@
     "Sum, difference and constant multiple",
     "The product rule",
     "The quotient rule",
-    "The chain rule"
+    "The chain rule",
+    "Derivatives of order two",
+    "Rate of change of quantities",
+    "Derivative of an inverse function"
    ],
-   "formulaEntries": 26,
-   "questions": 35,
+   "formulaEntries": 32,
+   "questions": 45,
    "questionsByLevel": {
     "Foundation": 0,
-    "Extension": 35,
+    "Extension": 45,
     "JEE-level": 0
    },
    "pyqRecords": 6,
@@ -2905,7 +2908,7 @@
    "pyqStatus": "present",
    "coverageStatus": "partial",
    "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: inverse functions; Graphs of simple functions; derivatives of order upto two; Applications of derivatives: Rate of change of quantities; and the derivative of implicit functions."
+   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: Graphs of simple functions and the derivative of implicit functions."
   },
   {
    "chapterId": "mat-11-14",

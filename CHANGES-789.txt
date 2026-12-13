@@ -1,0 +1,112 @@
+BATCH 789 — 788 ki char cheezein theek, aur mat-11-13 part two.
+
+Base: s788b, candidate.html sha256 e10ab54388751be5ae4c483b9c6fcf71aaeabca5be0cd2302c87b1209ecd5dc4
+After:  candidate.html sha256 6c7dab5438e0... (poora delivery message me)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+
+=====================================================================
+KAAM 1 — CHAAR FIXES
+=====================================================================
+1. Sahi jawab ab char positions par faila hua hai (pehle saare 14 index 0 par the). Option ka text aur
+   correctness nahi badla, sirf order. Poori list (question, correct index):
+     Q22 3x²                        -> 0
+     Q23 d/dx(5) = 0                -> 1
+     Q24 d/dx(sin x)                -> 2
+     Q25 d/dx(x² + 3x)              -> 3
+     Q26 d/dx(cos x)                -> 1
+     Q27 d/dx(eˣ)                   -> 2
+     Q28 d/dx(x² sin x)             -> 3
+     Q29 d/dx(sin x / x)            -> 0
+     Q30 d/dx(3x+1)⁵                -> 2
+     Q31 d/dx(ln x)                 -> 3
+     Q32 d/dx(tan x)                -> 0
+     Q33 first principle x²         -> 1
+     Q34 d/dx(x² eˣ)                -> 3
+     Q35 d/dx sin(x²)               -> 0
+   Koi lagatar teen ek jaise nahi.
+
+2. Chhah naye sections ka paanchwa element ab recall question + jawab hai, statement nahi:
+     p10 "What is the derivative of x² at x = 3, from the definition? — 6, because ... 2 × 3 = 6."
+     p11 "What is d/dx(x⁵), and what is d/dx(7)? — 5x⁴ and 0."
+     p12 "What is d/dx(3x⁴ − 2x + 5)? — 12x³ − 2, term by term ..."
+     p13 "What is d/dx(x eˣ)? — eˣ + x eˣ, that is eˣ(1 + x), by the product rule."
+     p14 "What is d/dx(1/x)? — −1/x², from the quotient rule with u = 1 and v = x."
+     p15 "What is d/dx sin(x²)? — 2x cos(x²), the chain rule with the inner derivative 2x."
+
+3. Purane nau sections me paanchwa element hi nahi tha, isliye page 1-9 par "Pause & check" nahi dikhta
+   tha. Ab har ek ke aakhir me recall question + jawab hai; pehle char element bilkul waise hi hain:
+     p1 (x²−1)/(x−1) at x→1 — 2
+     p2 sin x / x at x→0 — 1
+     p3 (3x²+2)/(x²−1) at x→∞ — 3
+     p4 (1 + 1/n)ⁿ at n→∞ — e
+     p5 what 0/0 means — an indeterminate form
+     p6 tan x / x at x→0 — 1
+     p7 (eˣ−1)/x at x→0 — 1
+     p8 ln(1+x)/x at x→0 — 1
+     p9 limit 4 but undefined at x=2 — not continuous
+
+4. Pack page ka eyebrow ab pack ka asli level dikhata hai. Pehle hardcoded "FOUNDATION PACK" tha; ab
+   level shipped ledger se aata hai (id pattern fallback): limits par "Maths / M11L / Extension",
+   -plus packs par JEE-level, baaki par Foundation. Screenshot me "Extension" dikh raha hai.
+
+=====================================================================
+KAAM 2 — MAT-11-13 PART TWO (isi pack me, id limits)
+=====================================================================
+Teen naye sections (5 element): "Derivatives of order two", "Rate of change of quantities",
+"Derivative of an inverse function".
+Chhah naye formula cards: second derivative; d²y/dx² notation; dy/dt rate of change; related rates chain;
+inverse function derivative; d/dx(sin⁻¹x) = 1/√(1−x²).
+Das naye questions, options 4, indices 1-0-0-2-1-3-3-2-1-0 (koi lagatar run nahi), har jawab verify:
+  d²y/dx² of x³ = 6x; x⁴ at 2 = 48; balloon 200π cm³/s; circle 24π cm²/s; inverse 1/4;
+  d/dx sin⁻¹x = 1/√(1−x²); x²+3x second derivative 2; t³ at 2 = 12 units/s; f'(3)=0 → inverse
+  derivative undefined; sin x second derivative at 0 = 0.
+
+Pack counts: sections 15 -> 18, formulas 26 -> 32, questions 35 -> 45.
+mat-11-13 chapter row: 15/26/35 -> 18/32/45, status partial hi (Graphs of simple functions aur implicit
+functions abhi missing hain).
+Totals: 691/1109/1537 -> 694/1115/1547. chaptersPartial 16 (waisa hi).
+
+SCOPE (pehle 15 / aakhri 15 shabd):
+  "NTA 2026 Unit 7: LIMIT, CONTINUITY AND DIFFERENTIABILITY. This pack teaches the idea of a"
+  "listed as missing, and the chapter is marked partial until a content batch fills them."
+Taught list me teen naye topics (derivatives of order two, rate of change and related rates, inverse
+function derivative) jud gaye; missing list me sirf "Graphs of simple functions" aur "derivative of
+implicit functions" bache.
+
+=====================================================================
+TESTS (sab ROOT '.' se, zip ke files se)
+=====================================================================
+  content-759   TOTAL 40 PASS 40 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0    (question total literal 1537 -> 1547)
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  cards-701     TOTAL 17 PASS 17 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 209 FAIL 1   (purana motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing, Physics 13 of 14)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing, clue-1 parity)
+
+Zip me tools/ (3 files) aur tests/ (build-ledger-593, lib-build, server sab) shamil hain.
+
+=====================================================================
+SCREENSHOT (430 x 900, device scale 2)
+=====================================================================
+  shot-789-part2.png   page 17, "Rate of change of quantities", eyebrow "Maths / M11L / Extension",
+                       Pause & check panel khula hua.
+
+Look untouched: content only.
