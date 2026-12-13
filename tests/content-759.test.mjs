@@ -102,7 +102,8 @@ if (led) {
   const nineAndSixteen = led.chapters.filter(c => c.notesSections === 9 && c.formulaEntries === 16);
   /* batch 774 moved phy-11-12 off this list, so the count of chapters still at 9/16 is 27 of the original 32 */
 /* batch 775 moved phy-11-13 off this list too: 26 of the original 32 remain at 9/16 */
-check(nineAndSixteen.length === 26, 'the chapters still at 9 notes and 16 formulas: 26 left of the original 32', String(nineAndSixteen.length));
+/* batch 776 moved che-11-03 off this list: 25 of the original 32 remain at 9/16 */
+check(nineAndSixteen.length === 25, 'the chapters still at 9 notes and 16 formulas: 25 left of the original 32', String(nineAndSixteen.length));
   check(!nineAndSixteen.some(c => c.chapterId === 'mat-11-12'), 'the new chapter is not one of them');
   check(['phy-11-07', 'phy-11-08', 'phy-11-09', 'phy-11-10'].every(id => !nineAndSixteen.some(c => c.chapterId === id)),
     'the four chapters raised in batch 762 have left that group');

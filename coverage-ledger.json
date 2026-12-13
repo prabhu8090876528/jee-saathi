@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 642,
-  "formulaEntries": 1051,
-  "questions": 1441,
+  "notesSections": 646,
+  "formulaEntries": 1055,
+  "questions": 1447,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -28,9 +28,9 @@
   "packsMappedByTitle": 41,
   "packsMappedByChapterId": 23,
   "packsUnmapped": 0,
-  "questionsInLedger": 1441,
+  "questionsInLedger": 1447,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1441
+  "questionsInPacks": 1447
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -1424,12 +1424,12 @@
      "id": "periodic",
      "level": "Extension",
      "mappedBy": "chapterId",
-     "notesSections": 9,
-     "formulaEntries": 16,
-     "questions": 21
+     "notesSections": 13,
+     "formulaEntries": 20,
+     "questions": 27
     }
    ],
-   "notesSections": 9,
+   "notesSections": 13,
    "noteSectionTitles": [
     "Why classify the elements",
     "Genesis of the periodic classification",
@@ -1439,13 +1439,17 @@
     "Ionisation enthalpy",
     "Electron gain enthalpy and electronegativity",
     "Valence and the periodic trends together",
-    "Exceptions worth naming"
+    "Exceptions worth naming",
+    "The present form of the periodic table",
+    "Oxidation states across the table",
+    "Chemical reactivity as a trend",
+    "The d and f blocks: configuration and placement"
    ],
-   "formulaEntries": 16,
-   "questions": 21,
+   "formulaEntries": 20,
+   "questions": 27,
    "questionsByLevel": {
     "Foundation": 0,
-    "Extension": 21,
+    "Extension": 27,
     "JEE-level": 0
    },
    "pyqRecords": 20,

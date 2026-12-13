@@ -1,0 +1,88 @@
+BATCH 776 — che-11-03 Periodicity 9/16 -> 13/20, and the 775 phase error fixed
+
+Base: s775b, candidate.html sha256 d13926ad467e20e9050becf0df4fba255a06f4433f6b5fe7ab6c08bc4911c4fe
+After:  candidate.html sha256 d2a11a07cca9... (printed in the delivery message)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+
+COUNTS (ledger row che-11-03, recomputed by the builder)
+  notesSections 9 -> 13, formulaEntries 16 -> 20, questions 21 -> 27, coverageStatus present -> present
+  (this chapter has no admitted gap, so no gap was invented; the scope note still says every sub-topic
+  is covered, and that stays true after the additions)
+  Totals 642/1051/1441 -> 646/1055/1447, chaptersPartial 24 (unchanged). No other row moved.
+
+THE FOUR NEW SECTIONS
+1. The present form of the periodic table — 7 periods, 18 columns, block from the last subshell, the f
+   block placed below, metals/non-metals/metalloids, why the order is atomic number not mass.
+2. Oxidation states across the table — the +1 to +7 rise across period 3, the group-15 and fluorine
+   exceptions, the d-block spread, and oxidation state as a bookkeeping convention.
+3. Chemical reactivity as a trend — group 1 rising down the group, group 17 falling, the link back to
+   ionisation enthalpy and electron gain enthalpy, and the kinetic caveat.
+4. The d and f blocks: configuration and placement — (n−1)d¹⁻¹⁰ ns¹⁻², 4f/5f configurations, why they
+   sit in the middle and at the bottom, and why zinc is d block but not a transition element.
+
+THE FOUR NEW FORMULA CARDS
+  Maximum oxidation state of a main-group element = number of valence electrons
+  Successive ionisation enthalpies  IE₁ < IE₂ < IE₃ < …
+  Effective nuclear charge  Z(eff) = Z − σ
+  Sign of the electron gain enthalpy  Δ(eg)H is negative when the atom gains an electron readily
+Each is a relation or a definition stated as such, with its condition; none is dressed up as a formula.
+
+THE SIX NEW QUESTIONS (original, none a PYQ)
+  1. [Ne] 3s² 3p³ -> p block, period 3, group 15.
+  2. Na₂O / Al₂O₃ / Cl₂O₇ -> +1, +3, +7.
+  3. Group 17 reactivity falls down the group, following Δ(eg)H.
+  4. Zinc is d block but not a transition element.
+  5. Sodium's valence electron: Z(eff) = 11 − 10.1 = 0.9.
+  6. Successive ionisation enthalpies rise because each electron leaves a more positive ion.
+The 21 existing questions are byte-identical; the reviewed catalog, manifest, baseline and pins were
+regenerated, so practice-763 still passes.
+
+THE 775 ERROR, FIXED
+The worked example in "The SHM equation: amplitude, angular frequency and phase" said φ = 0 because the
+body "started at the extreme", which is false at x₀ = 0.10 m with A = 0.412 m. The numbers are kept and
+the phase is now derived:
+
+  A = √(x₀² + (v₀/ω)²) = √(0.0100 + 0.1600) = √0.1700 = 0.412 m
+  cos φ = x₀/A = 0.10/0.412 = 0.243
+  sin φ = −v₀/(A ω) = 2.0/(0.412 × 5) = 2.0/2.06 = 0.971
+  φ = atan2(0.971, 0.243) = 1.33 rad ≈ 76°
+
+The sentence now ends "not zero: the body starts near the mean position moving negative, not at the
+extreme." Nothing else in 775 changed.
+
+PACKAGING (owed since 774)
+- tools/ now ships in the zip: scope-765-lib.mjs, build-scopes-765.mjs, build-review-763.mjs.
+- tests/build-ledger-593.mjs ships too, so ledger-593 runs from the zip.
+- tests/lib-build.mjs ships, so content-759 and status-760 run from the zip.
+- tests/server.mjs resolves its root with path.resolve(); every suite below was run with ROOT '.'.
+
+TESTS (all with ROOT '.')
+  content-759   TOTAL 40 PASS 40 FAIL 0    (its "chapters still at 9/16" literal moved 26 -> 25)
+  status-760    TOTAL 47 PASS 47 FAIL 0    (question total literal moved 1441 -> 1447)
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  cards-701     TOTAL 17 PASS 17 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 207 PASS 206 FAIL 1   (pre-existing, motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing, Physics 13 of 14)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing, clue-1 parity)
+
+SCREENSHOTS (430 x 900, device scale 2)
+  shot-776-oxidation.png    section 11, "Oxidation states across the table".
+  shot-776-reactivity.png   section 12, "Chemical reactivity as a trend".
+Look untouched: no CSS, no layout, content only.
