@@ -1,0 +1,66 @@
+BATCH 829 — plan ki ek galat row theek, aur evidence rule sakht.
+
+Base: s828 / 5469e8f1. candidate.html d883a125747d... (BADLA NAHI, aur yahi LIVE hai).
+PACKS, pins, pack-content.json, PACK_PIN untouched. Ek hi commit.
+
+=====================================================================
+1. GALAT ROW — mat-11-15 row 3
+=====================================================================
+PEHLE: "Total probability rule" | COVERED | index 9 | "Conditional probability" | evidence "conditional"
+GALAT kyun tha: section 9 "Conditional probability" me total probability ka zikr hi nahi hai — wo sirf
+conditional probability aur multiplication rule padhata hai. "conditional" ek generic word hai, isliye purana
+test use pakad nahi paya.
+
+AB: "Total probability rule" | COVERED | index 10 | "Baye's theorem" | evidence "total probability"
+
+Maine khud verify kiya:
+  section 9  "Conditional probability"  -> "total probability" in title+body: False
+  section 10 "Baye's theorem"           -> "total probability" in title+body: True
+    (body: "The denominator P(B) is usually found by the total probability rule, summing P(B|Aᵢ) P(Aᵢ) over
+     the mutually exclusive cases.")
+
+=====================================================================
+2. EVIDENCE RULE SAKHT
+=====================================================================
+Ab test plan ke evidence column ko padhta hai aur ye chaar cheezein check karta hai:
+  1. evidence phrase khaali na ho
+  2. generic single words allowed nahi — ek GENERIC set hai (conditional, probability, limit(s), mean,
+     slope, distance, section, form(s), line(s), derivative(s), graph, rule, random)
+  3. phrase me kam se kam do words hon, ya wo DISTINCTIVE set me ho (implicit, indeterminate, bernoulli,
+     binomial, variance, locus, centroid, intersection, infinity)
+  4. phrase us cited section ke title ya body me LITERALLY maujood ho
+
+Iske chalte plan ki kai rows ke evidence bhi precise karne pade (generic single words se multi-word phrases):
+  "distance"  -> "distance between two points"   (section 9 ka body yahi kehta hai)
+  "slope"     -> "point-slope form"              (section 11 ka body: "point-slope form y − y₁ = m(x − x₁)")
+  "limit"     -> "idea of a limit"               (section 0 ka title)
+  "mean"      -> "mean of a random variable"     (section 12 ka title)
+  "baye"      -> "baye's theorem"                (section 10 ka title)
+
+NAYA BITE-TEST: ek row jisme evidence generic word ho ("line") — wo FAIL hota hai. Saath me purane
+bite-tests: galat index par COVERED -> FAIL, aisa MISSING jo pack sach me padhata hai -> FAIL, sahi index ->
+pass.
+
+=====================================================================
+3. TOTALS
+=====================================================================
+Index badalne se missing count nahi badla — totals waise hi:
+  48 sections today, 34 subtopics, 29 covered, 5 missing -> 5 nayi sections, 12 cards, 24 questions.
+Plan ki totals row add-up test bhi pass hoti hai (covered + missing = subtopics).
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  plan-826         TOTAL 14 PASS 14 FAIL 0    <- GREEN
+  content-823      TOTAL 16 PASS 16 FAIL 0
+  answerkey-820    TOTAL 14 PASS 14 FAIL 0
+  print-771        TOTAL 19 PASS 19 FAIL 0
+  printall-818     TOTAL 12 PASS 12 FAIL 0
+  pins-810         TOTAL 8  PASS 8  FAIL 0
+
+=====================================================================
+DEPLOY
+=====================================================================
+s828 ka deploy green hua aur live ab d883a125747d... hai (aapne verify kiya). Is batch ka ek hi commit
+neeche push hua hai; uska deploy status agle message me ya aap khud Actions me dekh lijiye — mera sandbox
+github.io tak nahi pahunchta.

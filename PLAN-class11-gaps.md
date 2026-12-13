@@ -22,9 +22,9 @@ Scope note: NTA 2026 Unit 9.
 | # | NTA 2026 subtopic | Status | index | section | evidence |
 |---|---|---|---|---|---|
 | 1 | Cartesian system of rectangular coordinates in a plane | COVERED | 9 | The Cartesian plane and distance | "Cartesian plane" |
-| 2 | Distance formula | COVERED | 9 | The Cartesian plane and distance | "distance" |
+| 2 | Distance formula | COVERED | 9 | The Cartesian plane and distance | "distance between two points" |
 | 3 | Section formula and the midpoint | COVERED | 10 | Section formula | "section formula" |
-| 4 | Slope and the point-slope, two-point and intercept forms | COVERED | 11 | Slope and forms of a line | "slope" |
+| 4 | Slope and the point-slope, two-point and intercept forms | COVERED | 11 | Slope and forms of a line | "point-slope form" |
 | 5 | Intersection of two lines and the condition for concurrence | COVERED | 12 | Intersection of two lines | "intersection" |
 | 6 | Locus and its equation | COVERED | 13 | Locus and its equation | "locus" |
 | 7 | Centroid, orthocentre and circumcentre of a triangle | COVERED | 14 | Centroid, orthocentre and circumcentre | "centroid" |
@@ -53,7 +53,7 @@ Scope note: NTA 2026 Unit 7.
 
 | # | NTA 2026 subtopic | Status | index | section | evidence |
 |---|---|---|---|---|---|
-| 1 | Idea of a limit and its standard forms | COVERED | 0 | The idea of a limit | "limit" |
+| 1 | Idea of a limit and its standard forms | COVERED | 0 | The idea of a limit | "idea of a limit" |
 | 2 | Indeterminate forms and how to resolve them | COVERED | 2 | Indeterminate forms | "indeterminate" |
 | 3 | Limits at infinity and the exponential | COVERED | 4 | Limits at infinity | "infinity" |
 | 4 | Derivative as a limit | COVERED | 9 | The derivative as a limit | "derivative as a limit" |
@@ -82,12 +82,12 @@ Scope note: NTA 2026 Unit 15.
 | # | NTA 2026 subtopic | Status | index | section | evidence |
 |---|---|---|---|---|---|
 | 1 | Idea of probability and the classical definition | COVERED | 1 | Equally likely outcomes | "equally likely" |
-| 2 | Conditional probability and the multiplication rule | COVERED | 9 | Conditional probability | "conditional" |
-| 3 | Total probability rule | COVERED | 9 | Conditional probability | "conditional" |
-| 4 | Baye's theorem with prior, likelihood and posterior | COVERED | 10 | Baye's theorem | "baye" |
+| 2 | Conditional probability and the multiplication rule | COVERED | 9 | Conditional probability | "P(A|B)" |
+| 3 | Total probability rule | COVERED | 10 | Baye's theorem | "total probability" |
+| 4 | Baye's theorem with prior, likelihood and posterior | COVERED | 10 | Baye's theorem | "baye's theorem" |
 | 5 | Random variable and its discrete probability distribution | COVERED | 11 | Random variable and its probability distribution | "random variable" |
 | 6 | Probabilities sum to 1 | COVERED | 11 | Random variable and its probability distribution | "probability distribution" |
-| 7 | Mean E(X) = Σ x P(x) | COVERED | 12 | Mean of a random variable | "mean" |
+| 7 | Mean E(X) = Σ x P(x) | COVERED | 12 | Mean of a random variable | "mean of a random variable" |
 | 8 | Variance of a random variable | MISSING | searched: variance, E(X squared), standard deviation | kisi section ke title ya body me "variance" nahi mila |
 | 9 | Bernoulli trials with the binomial distribution | MISSING | searched: bernoulli, binomial | kisi section ke title ya body me "bernoulli" ya "binomial" nahi mila |
 

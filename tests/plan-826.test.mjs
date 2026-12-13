@@ -88,6 +88,13 @@ const KEYWORDS = {
   'Bernoulli trials with the binomial distribution': ['bernoulli', 'binomial']
 };
 
+/* words too generic to prove a mapping on their own */
+const GENERIC = new Set(['conditional', 'probability', 'limit', 'limits', 'mean', 'slope', 'distance',
+  'section', 'form', 'forms', 'line', 'lines', 'derivative', 'derivatives', 'graph', 'rule', 'random']);
+/* single words that are distinctive enough on their own */
+const DISTINCTIVE = new Set(['implicit', 'indeterminate', 'bernoulli', 'binomial', 'variance', 'locus',
+  'centroid', 'intersection', 'infinity']);
+
 const COVERED = /^\|\s*\d+\s*\|\s*([^|]+?)\s*\|\s*COVERED\s*\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|$/;
 const MISSING = /^\|\s*\d+\s*\|\s*([^|]+?)\s*\|\s*MISSING\s*\|\s*searched:\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|$/;
 
@@ -123,6 +130,23 @@ function auditPlan(text, packList) {
           continue;
         }
         const blob = (String(secs[idx][0] || '') + ' ' + String(secs[idx][1] || '')).toLowerCase();
+        /* batch 829: the evidence phrase written in the plan is what gets checked, and it must be literally
+           present in the cited section. A generic single word ("conditional", "probability", "limit") can no
+           longer carry a row: the phrase needs two or more words, or one distinctive term. */
+        const evidence = String(m[4] || '').replace(/^["']|["']$/g, '').trim().toLowerCase();
+        if (!evidence) { bad.push(c.id + ' "' + sub + '": no evidence phrase'); continue; }
+        if (GENERIC.has(evidence)) {
+          bad.push(c.id + ' "' + sub + '": evidence "' + evidence + '" is a generic word, not a distinctive phrase');
+          continue;
+        }
+        if (evidence.split(/\s+/).filter(Boolean).length < 2 && !DISTINCTIVE.has(evidence)) {
+          bad.push(c.id + ' "' + sub + '": evidence "' + evidence + '" is a single generic word');
+          continue;
+        }
+        if (blob.indexOf(evidence) === -1) {
+          bad.push(c.id + ' "' + sub + '": section ' + idx + ' never contains the evidence "' + evidence + '"');
+          continue;
+        }
         const kw = KEYWORDS[sub] || [];
         if (!kw.length) { bad.push(c.id + ' "' + sub + '": no keywords defined for this subtopic'); continue; }
         if (!kw.some(k => blob.indexOf(k) !== -1)) {
@@ -176,12 +200,12 @@ check(/Koi content edit nahi kiya/.test(plan), 'the plan states that no content 
 /* ---- the suite must bite: a fake plan with a wrong index fails ---- */
 const fakePlan = [
   '## mat-11-10',
-  '| 1 | Angle between two lines | COVERED | 7 | Lines through the origin and the axes | "x" |',
+  '| 1 | Angle between two lines | COVERED | 7 | Lines through the origin and the axes | "angle between" |',
   '## mat-11-13',
   '## mat-11-15'
 ].join('\n');
 const fakeBad = auditPlan(fakePlan, packs);
-check(fakeBad.length >= 1 && /section 7 never mentions|index 7 is/.test(fakeBad[0]),
+check(fakeBad.length >= 1 && /section 7 never|index 7 is/.test(fakeBad[0]),
   'the check bites: a COVERED row on the wrong section fails', JSON.stringify(fakeBad.slice(0, 2)));
 
 const fakeMissing = [
@@ -192,6 +216,15 @@ const fakeMissing = [
 ].join('\n');
 check(auditPlan(fakeMissing, packs).length >= 1,
   'the check bites: a subtopic marked MISSING that the pack really teaches fails');
+
+const fakeGeneric = [
+  '## mat-11-10',
+  '| 1 | Angle between two lines | COVERED | 4 | Angle between two lines | "line" |',
+  '## mat-11-13',
+  '## mat-11-15'
+].join('\n');
+check(auditPlan(fakeGeneric, packs).length >= 1 && /generic word/.test(auditPlan(fakeGeneric, packs)[0]),
+  'the check bites: a row whose evidence is a generic word fails', JSON.stringify(auditPlan(fakeGeneric, packs).slice(0, 2)));
 
 const fakeGood = [
   '## mat-11-10',
