@@ -1,0 +1,75 @@
+BATCH 835 — naya permanent check: solution apne keyed answer ka working dikhata hai ya nahi.
+
+Base: s834 / e9ca5514. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN ko haath nahi lagaya. Read-only audit. Ek commit.
+
+=====================================================================
+RULE — ek line me
+=====================================================================
+Keyed option (q[1][q[2]]) ke numeric tokens lo; har token solution me in chaar me se kisi ek roop me mile —
+wahi token, 1% ke andar rounded form, 10 ki power se scaled form, ya word form.
+
+Char allow-categories (test me hi):
+  (a) same token       — solution me wahi number (ya wahi value, jaise 2.40 vs 2.4)
+  (b) rounding         — 1% ke andar (2.46 vs 2.463)
+  (c) scaling          — 10^k ka factor (11.2 km/s vs 1.12 x 10^4 m/s; 2.8 cm vs 0.028 m)
+  (d) words            — zero/one/two/three…/ten, plus "halves"/"half" 2 ke liye, "unchanged"/"same" 1 ke liye
+
+Agar keyed option me koi number hi nahi -> question skip (rule sirf numeric answers ka hai).
+
+=====================================================================
+COUNTS
+=====================================================================
+  numeric questions 1194, pass 1185
+  allowed by rounding 0, by scaling 6, by words 24
+  known list 9 entries
+
+Aapki scan me 41 nikle the, meri me 9. Farak normalization ke detail par hai — maine NFKC lagaya,
+minus/×/superscripts unify kiye, aur 1% tolerance di. Rule ko chhota karne ke liye maine kuch nahi badla;
+count aur poori list neeche hai, aap khud compare kar lijiye.
+
+=====================================================================
+KNOWN LIST — tests/known-solutions-thin.json (9 entries)
+=====================================================================
+  fluids q10       "1 : 4"                          token 1     ratio answer; solution pair likhta hai, akela number nahi
+  complexno q14    "2i and −2i"                     token -2    superscript/minus imaginary part ka hai, standalone number nahi
+  straightline q6  "90°"                            token 90    angle degree sign ke saath, solution doosre roop me
+  magnetic q21     "0.2 N"                          token 0.2   THIN — solution 0.2 tak pahunchta hi nahi
+  kinetics q17     "0.02 mol L⁻¹ s⁻¹"               token -1    superscript exponent, number nahi
+  continuity q6    "continuous, since the limit equals f(3) = 9"  token 3  keyed text me f(3) embedded, solution shabdon me
+  probability q32  "P = 0.5, 0.6, −0.1"             token 0.5   keyed option teen values, solution pehli ko doosre roop me
+  determinants q13 "[[5, 0], [0, 5]]"               token 0     matrix ke entries, answer nahi
+  redoxplus q16    "14"                             token 14    THIN — solution answer naam leta hai par 14 dikhata nahi
+
+=====================================================================
+THIN ENTRIES — asli sudhaarne wali (PACK_PIN ke baad)
+=====================================================================
+Sirf do entries sach me "thin" hain, baaki saat rule ki limitation hain (ratio, superscript, matrix,
+multi-value option) aur unhe chhupaya nahi, list me rakha hai:
+
+  1. magnetic q21  — keyed "0.2 N", solution final substitution se pehle ruk jata hai
+  2. redoxplus q16 — keyed "14", solution answer ka naam leta hai par working me 14 nahi aata
+
+Ye dono PACK_PIN ke jawab ke baad hi theek honge — pinned content hai.
+
+=====================================================================
+BITE-TESTS (suite me hi)
+=====================================================================
+  keyed "0.2 N", solution "Multiply q, v, B and sin 30 deg."          -> FAIL   PASS
+  keyed "11.2 km/s", solution "v = ... = 1.12 x 10^4 m/s"             -> PASS   PASS (scaling)
+  keyed "2.46", solution "the value works out to 2.463 m"             -> PASS   PASS (rounding)
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  solutions-working-835  TOTAL 5  PASS 5  FAIL 0    <- naya
+  draft-832              TOTAL 20 PASS 20 FAIL 0
+  deeper-831             TOTAL 9  PASS 9  FAIL 0
+  render-830             TOTAL 11 PASS 11 FAIL 0
+  content-823            TOTAL 18 PASS 18 FAIL 0
+  answerkey-820          TOTAL 14 PASS 14 FAIL 0
+  print-771              TOTAL 19 PASS 19 FAIL 0
+  pins-810               TOTAL 8  PASS 8  FAIL 0
+
+PACKS abhi bhi 715 sections / 1,144 cards / 1,609 questions — byte-identical.
+PACKS me kuch nahi badla, ye read-only audit hai.

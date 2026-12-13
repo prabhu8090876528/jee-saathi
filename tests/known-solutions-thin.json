@@ -1,0 +1,59 @@
+{
+ "note": "batch 835: read-only audit of solutions. Each entry is a numeric answer whose solution does not show that number in any of the four allowed forms. Two of them (magnetic q21, redoxplus q16) are genuinely thin; the rest are rule limitations (ratios, superscripts, matrices, multi-value options) and are recorded rather than hidden.",
+ "entries": [
+  {
+   "pack": "fluids",
+   "n": 10,
+   "token": "1",
+   "reason": "ratio answer \"1 : 4\"; the solution works the ratio out but writes the pair, not the bare number"
+  },
+  {
+   "pack": "complexno",
+   "n": 14,
+   "token": "-2",
+   "reason": "superscript in \"−2i\"; the minus belongs to the imaginary part, not a standalone number"
+  },
+  {
+   "pack": "straightline",
+   "n": 6,
+   "token": "90",
+   "reason": "angle given as \"90°\"; the degree sign carries the unit, the solution states the angle differently"
+  },
+  {
+   "pack": "magnetic",
+   "n": 21,
+   "token": "0.2",
+   "reason": "thin — the solution never reaches 0.2 N, it stops before the final substitution"
+  },
+  {
+   "pack": "kinetics",
+   "n": 17,
+   "token": "-1",
+   "reason": "superscript in \"mol L⁻¹ s⁻¹\"; the -1 is an exponent, not a number"
+  },
+  {
+   "pack": "continuity",
+   "n": 6,
+   "token": "3",
+   "reason": "the keyed text embeds \"f(3) = 9\"; the solution argues continuity in words"
+  },
+  {
+   "pack": "probability",
+   "n": 32,
+   "token": "0.5",
+   "reason": "keyed option lists three values; the solution works the first one out in a different form"
+  },
+  {
+   "pack": "determinants",
+   "n": 13,
+   "token": "0",
+   "reason": "keyed option is a matrix; its zeros are entries, not an answer"
+  },
+  {
+   "pack": "redoxplus",
+   "n": 16,
+   "token": "14",
+   "reason": "thin — the solution names the answer but never shows 14 in the working"
+  }
+ ]
+}
