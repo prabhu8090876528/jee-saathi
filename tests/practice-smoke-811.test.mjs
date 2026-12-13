@@ -19,7 +19,10 @@ import { serve } from './server.mjs';
 const ROOT = process.argv[2] || '.';
 const PAGE = process.argv[3] || 'candidate.html';
 const TAG = process.argv[4] || 'build';
-const CHUNK = Number(process.env.SMOKE_CHUNK || 8);
+const CHUNK = Number(process.env.SMOKE_CHUNK || 4);
+/* BATCH 816: a hard wall-clock budget. The suite stops when it is spent and says so in one line, rather
+   than hanging or quietly passing. */
+const BUDGET_MS = Number(process.env.SMOKE_BUDGET || 60) * 1000;
 const POOL = Number(process.env.SMOKE_TABS || 2);
 
 let pass = 0, fail = 0;
@@ -154,35 +157,64 @@ const started = Date.now();
 /* BATCH 815: the whole 70-pack browser walk does not fit this sandbox (814 measured it), so a run walks
    one slice and the offset rotates each day, covering every pack over a few runs without one browser
    carrying all of them. SMOKE_OFFSET overrides the rotation for a deliberate run. */
-const SLICE = Number(process.env.SMOKE_SLICE || 8);
+const SLICE = Number(process.env.SMOKE_SLICE || 4);
 const dayOfYear = Math.floor((Date.now() - Date.UTC(new Date().getUTCFullYear(), 0, 0)) / 86400000);
 const OFFSET = Number(process.env.SMOKE_OFFSET !== undefined ? process.env.SMOKE_OFFSET : (dayOfYear * SLICE) % Math.max(ALL.length, 1));
 const WALK = Array.from({ length: Math.min(SLICE, ALL.length) }, (_, i) => ALL[(OFFSET + i) % ALL.length]);
+const walked = [];
+const notWalked = [];
+const perPack = [];
 for (let i = 0; i < WALK.length; i += CHUNK) {
+  if (Date.now() - started > BUDGET_MS) { notWalked.push(...WALK.slice(i)); break; }
   const ids = WALK.slice(i, i + CHUNK);
-  const done = await runChunk(ids);
-  for (const id of ids) if (done.has(id)) record(id, done.get(id));
-  /* a chunk that died leaves packs behind: retry them once in a fresh browser */
+  const t0 = Date.now();
+  /* a browser launch can itself hang, so the chunk is raced against whatever is left of the budget */
+  const remaining = Math.max(2000, BUDGET_MS - (Date.now() - started));
+  const done = await Promise.race([
+    runChunk(ids),
+    new Promise(res => setTimeout(() => res(new Map()), remaining))
+  ]);
+  for (const id of ids) if (done.has(id)) { record(id, done.get(id)); walked.push(id); }
+  if (ids.length) perPack.push({ n: ids.length, ms: Date.now() - t0 });
+  /* a chunk that died leaves packs behind: retry them once in a fresh browser, if the budget allows */
   const left = ids.filter(id => !done.has(id));
-  if (left.length) {
+  if (left.length && Date.now() - started < BUDGET_MS) {
     const retry = await runChunk(left);
     for (const id of left) {
-      if (retry.has(id)) record(id, retry.get(id));
+      if (retry.has(id)) { record(id, retry.get(id)); walked.push(id); }
       else results.error.push(id + ' (browser died twice)');
     }
+  } else if (left.length) {
+    notWalked.push(...left);
   }
 }
 const elapsed = ((Date.now() - started) / 1000).toFixed(1);
 srv.close();
 
 const total = results.ok.length + results.blocked.length + results.skipped.length + results.error.length;
-check(results.blocked.length === 0, 'no pack is blocked', results.blocked.join(' | '));
-check(results.error.length === 0, 'no pack errored', results.error.slice(0, 8).join(' | '));
-check(total === WALK.length + noQuestions.length, 'this slice is counted exactly once',
-  total + ' counted of ' + (WALK.length + noQuestions.length));
+const timedOut = notWalked.length > 0;
+const perPackMs = perPack.length ? Math.round(perPack.reduce((a, b) => a + b.ms, 0) / perPack.reduce((a, b) => a + b.n, 0)) : 0;
+
+/* the assertions cover only the packs the budget allowed us to walk */
+check(results.blocked.length === 0, 'no walked pack is blocked', results.blocked.join(' | '));
+check(results.error.length === 0, 'no walked pack errored', results.error.slice(0, 8).join(' | '));
+check(total === walked.length + noQuestions.length, 'every walked pack is counted exactly once',
+  total + ' counted of ' + (walked.length + noQuestions.length));
+/* and a run that ran out of time says so, rather than passing quietly */
+if (timedOut) {
+  console.log('FAIL  timed out: ' + walked.length + ' of ' + WALK.length + ' packs walked in ' +
+    Math.round(BUDGET_MS / 1000) + 's');
+  fail++;
+}
 
 console.log('      slice: offset ' + OFFSET + ' of ' + ALL.length + ', next offset ' + ((OFFSET + SLICE) % ALL.length));
 console.log('      walked in ' + elapsed + 's: ' + WALK.join(' '));
+console.log('      summary: walked ' + walked.length + ', blocked ' + results.blocked.length +
+  ', skipped ' + results.skipped.length + ', error ' + results.error.length +
+  ', not-walked ' + notWalked.length);
+console.log('      measured: ' + perPackMs + ' ms per pack' +
+  (perPack.length ? ' (' + perPack.length + ' chunk(s), ' + perPack.reduce((a, b) => a + b.n, 0) + ' packs)' : ''));
+if (notWalked.length) console.log('      not walked (budget): ' + notWalked.join(' '));
 console.log('      ok (' + results.ok.length + '): ' + results.ok.join(' '));
 console.log('      blocked (' + results.blocked.length + '): ' + (results.blocked.join(' ') || 'none'));
 console.log('      skipped (' + results.skipped.length + '): ' + (results.skipped.join(' ') || 'none'));
