@@ -69,8 +69,11 @@ function sectionFailures(packId, i, sec) {
       else if (hasPlaceholder(f[k])) add('placeholder in section', 'field ' + k + ' is "' + String(f[k]).slice(0, 24) + '"');
     }
   }
-  /* anything past index 5 is written but never rendered */
-  if (f.length > 5) add('unrendered extra fields', (f.length - 5) + ' paragraph(s) at index 5 and beyond are never rendered');
+  /* batch 830: paragraphs past index 4 now render in the GOING DEEPER block, so they are no longer a
+     defect. What is checked instead: every field a section carries is rendered somewhere. */
+  for (let k = 0; k < f.length; k++) {
+    if (f[k] !== undefined && isBlank(f[k]) && k >= 5) add('empty extra field', 'field ' + k + ' is present but empty');
+  }
   const title = String(f[0] || '').trim();
   const body = String(f[1] || '').trim();
   if (title && (title.length < 3 || title.length > 120)) add('section title length', title.length + ' characters');
@@ -157,8 +160,10 @@ check(hasKind(secOne(['A good title', 'x'.repeat(60), 'TODO', 't', 'q']), 'place
   'the check bites: placeholder text in a section');
 check(hasKind(secOne(['A good title', 'x'.repeat(60), 'e', '']), 'empty optional field'),
   'the check bites: a present-but-empty trap field');
-check(hasKind(secOne(['A good title', 'x'.repeat(60), 'e', 't', 'q', 'extra paragraph']), 'unrendered extra fields'),
-  'the check bites: a paragraph past index 5 that would never render');
+check(secOne(['A good title', 'x'.repeat(60), 'e', 't', 'q', 'extra paragraph']).length === 0,
+  'an extra paragraph past index 4 is legal now that it renders (batch 830)');
+check(hasKind(secOne(['A good title', 'x'.repeat(60), 'e', 't', 'q', '', 'second']), 'empty extra field'),
+  'the check bites: an empty extra paragraph');
 check(secOne(GOOD_SEC).length === 0, 'the section checks pass a five-field section');
 check(secOne(['A good title', 'x'.repeat(60), 'worked example']).length === 0,
   'a four-field section (no recall question) is legal — batch 823 wrongly flagged these');
@@ -184,30 +189,15 @@ check(notes > 0 && cards > 0, 'the suite found notes and cards to check');
 /* ---- the render guard: a section without a recall question must not print one ---- */
 check(/String\(s\[4\]\|\|''\)\.trim\(\)\?/.test(html),
   'the page renders the recall block only when s[4] has text');
+check(/s\.slice\(5\)/.test(html),
+  'the page renders every field past index 4 in the GOING DEEPER block');
 check(/String\(s\[3\]\|\|''\)\.trim\(\)\?/.test(html),
   'the page renders WATCH THE TRAP only when s[3] has text');
 
 /* ---- the failure set must equal the known list exactly ---- */
 const KNOWN = [
-  /* 17 sections carry paragraphs at index 5 and beyond that the renderer never reads: written into the
-     content but shown on no page. Pinned, so listed and not fixed until PACK_PIN is answered for. */
-  { pack: 'shm', idx: 9, kind: 'unrendered extra fields' },
-  { pack: 'shm', idx: 10, kind: 'unrendered extra fields' },
-  { pack: 'shm', idx: 11, kind: 'unrendered extra fields' },
-  { pack: 'shm', idx: 12, kind: 'unrendered extra fields' },
-  { pack: 'shm', idx: 13, kind: 'unrendered extra fields' },
-  { pack: 'ktg', idx: 9, kind: 'unrendered extra fields' },
-  { pack: 'ktg', idx: 10, kind: 'unrendered extra fields' },
-  { pack: 'ktg', idx: 11, kind: 'unrendered extra fields' },
-  { pack: 'ktg', idx: 12, kind: 'unrendered extra fields' },
-  { pack: 'periodic', idx: 9, kind: 'unrendered extra fields' },
-  { pack: 'periodic', idx: 10, kind: 'unrendered extra fields' },
-  { pack: 'periodic', idx: 11, kind: 'unrendered extra fields' },
-  { pack: 'periodic', idx: 12, kind: 'unrendered extra fields' },
-  { pack: 'chemthermo', idx: 9, kind: 'unrendered extra fields' },
-  { pack: 'chemthermo', idx: 10, kind: 'unrendered extra fields' },
-  { pack: 'chemthermo', idx: 11, kind: 'unrendered extra fields' },
-  { pack: 'chemthermo', idx: 12, kind: 'unrendered extra fields' },
+  /* batch 830: the 17 sections whose paragraphs never rendered are fixed — they now render in the GOING
+     DEEPER block. One real finding remains: the same formula card twice in one pack. */
   { pack: 'straightline', idx: 22, kind: 'duplicate card' }
 ];
 const got = failures.map(f => f.pack + ':' + f.idx + ':' + f.kind).sort();
