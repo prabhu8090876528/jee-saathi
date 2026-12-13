@@ -1,0 +1,108 @@
+BATCH 801 — baseline ke nau cards ko asli worked example, baseline 9 -> 0.
+
+Base: s800b, candidate.html sha256 b584efa36ebcf935177c4927d007959f21ee2eb891e90babf3146362d94c300d
+After:  candidate.html sha256 82e1a302f294... (poora delivery message me)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN unchanged.
+Koi section, formula ki value ya question nahi badla — sirf nau examples.
+
+=====================================================================
+NAU EXAMPLES — BEFORE -> AFTER, aur check
+=====================================================================
+1. units card 6 (Gravitational constant)
+   BEFORE "dimension [M⁻¹ L³ T⁻²]"
+   AFTER  "With F = 6.67 × 10⁻¹¹ N between two 1 kg masses 1 m apart: G = F r²/(m₁m₂) =
+           6.67 × 10⁻¹¹ × 1/(1 × 1) = 6.67 × 10⁻¹¹ N m²/kg²."
+   CHECK: dimension bhi match karta hai — N m²/kg² = [M⁻¹ L³ T⁻²].
+
+2. rotext card 3 (Motion of the centre of mass)
+   BEFORE "spring between two blocks: a(centre) unchanged"
+   AFTER  "A 4 kg system under an external force Σ F = 12 N: a(centre) = Σ F/M = 12/4 = 3 m/s²."
+
+3. rotext card 6 (Conservation of angular momentum)
+   BEFORE "skater: I halves → ω doubles"
+   AFTER  "A skater with I₁ = 4 kg m² spinning at ω₁ = 6 rad/s pulls in to I₂ = 2 kg m², so
+           ω₂ = I₁ω₁/I₂ = 24/2 = 12 rad/s."
+
+4. fluids card 10 (Terminal velocity)
+   BEFORE "grows as r²"
+   AFTER  "A steel ball of r = 1 × 10⁻³ m falling in water: v(t) = 2 × 10⁻⁶ × (8000 − 1000) × 10/(9 × 0.8)
+           ≈ 1.9 × 10⁻² m/s."
+   CHECK: 2r²(ρ−σ)g/(9η) = 2 × 10⁻⁶ × 7000 × 10/7.2 = 0.14/7.2 ≈ 0.0194 m/s.
+
+5. atomstr card 10 (Heisenberg uncertainty)
+   BEFORE "a tighter position gives a wider momentum"
+   AFTER  "With Δx = 1.0 × 10⁻¹⁰ m: Δp ≥ h/(4π Δx) = 6.626 × 10⁻³⁴/(4π × 1.0 × 10⁻¹⁰) ≈
+           5.3 × 10⁻²⁵ kg m/s."
+   CHECK: 4π × 10⁻¹⁰ = 1.2566 × 10⁻⁹, aur 6.626 × 10⁻³⁴/1.2566 × 10⁻⁹ = 5.27 × 10⁻²⁵.
+
+6. magnetic card 11 (Force between parallel wires)
+   BEFORE "same direction attracts"
+   AFTER  "Two parallel wires 0.10 m apart carrying I₁ = I₂ = 2.0 A: F/L = μ₀I₁I₂/(2πd) =
+           (4π × 10⁻⁷ × 4.0)/(2π × 0.10) = 8.0 × 10⁻⁶ N/m, attractive."
+   CHECK: 4π × 10⁻⁷ × 4 = 5.03 × 10⁻⁶; 2π × 0.10 = 0.628; quotient = 8.0 × 10⁻⁶ N/m.
+
+7. emi card 10 (Transformer current)
+   BEFORE "voltage doubled, current halved"
+   AFTER  "A transformer with N₁ = 100 and N₂ = 500 steps 10 A up to I₂ = I₁N₁/N₂ = 10 × 100/500 = 2 A."
+   CHECK: N₂ > N₁ matlab step-up, to current girta hai — 10 A se 2 A, sahi direction.
+
+8. statistics card 14 (Combined mean)
+   BEFORE "weighted by size"
+   AFTER  "Two groups with n₁ = 10, m₁ = 20 and n₂ = 30, m₂ = 40: combined mean =
+           (10 × 20 + 30 × 40)/(10 + 30) = 1400/40 = 35."
+   CHECK: 35 dono means (20 aur 40) ke beech hai, aur 30/40 weight bade group ki taraf khinchta hai.
+
+9. determinants card 14 (Cramer's rule)
+   BEFORE "replace a column by the constants"
+   AFTER  "For 2x + 3y = 8 and x − y = −1: D = −5, D₁ = −5 and D₂ = −10, so x = D₁/D = 1 and y = D₂/D = 2,
+           which satisfies both equations."
+   CHECK: 2(1) + 3(2) = 8 ✓ aur 1 − 2 = −1 ✓.
+
+=====================================================================
+BASELINE — 9 -> 0
+=====================================================================
+data/cards-798-baseline.json ab khali hai. Suite kehta hai "baseline: 0 (copies 0, no-variable 0)" aur
+"live flags: 0" — matlab koi card kisi bhi check se fail nahi ho raha, aur koi recorded exception bhi
+nahi bacha.
+
+Brief ka point 2: koi bhi card ab jhoothi flag nahi karta, isliye baseline me kuch daalne ki zarurat nahi
+padi — live flags khud 0 hain.
+
+=====================================================================
+TESTS (sab ROOT '.' se)
+=====================================================================
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  printall-797  TOTAL 15 PASS 15 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  content-759   TOTAL 40 PASS 40 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 209 FAIL 1   (purana motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing)
+
+Zip me tools/ aur tests/ dono hain.
+
+=====================================================================
+SCREENSHOT (430 px)
+=====================================================================
+  shot-801-card.png   print view, fluids ke cards: P09·10 "Terminal velocity" ab asli numbers ke saath —
+                      "A steel ball of r = 1 × 10⁻³ m falling in water: v(t) = 2 × 10⁻⁶ × (8000 − 1000) ×
+                      10/(9 × 0.8) ≈ 1.9 × 10⁻² m/s."
