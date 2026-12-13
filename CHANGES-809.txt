@@ -1,0 +1,126 @@
+BATCH 809 (URGENT) — practice band se chalu kiya. motion Q46 revert.
+
+Base: s808, candidate.html sha256 1e2f4c62a724758b1ca5af4c8a41b1e2487520995b2edafb35497a0bab849a07
+After:  candidate.html sha256 4baefe8866810b2e9d8a09b66974b88a9d908a7f2d00d0afa8ce7dfacb29f03e
+        (yahi 807 ka base sha hai — matlab content poori tarah 807 par wapas)
+sw.js re-stamped. No deploy, no publish. pack-content.json byte-identical, PACK_PIN untouched.
+Totals wahi: 715 / 1144 / 1609.
+
+=====================================================================
+KYA TOOTA THA
+=====================================================================
+808 me motion Q46 (index 45) ki reason badli thi. App ke paas do fingerprint guard hain aur dono trip ho gaye:
+  - pack-content ke full-pins: "live content drift: JEE SAATHI:motion:question:45"
+  - review boundary: "reviewed boundary refused: live content drift: JEE SAATHI:motion:question:45"
+Live par #learn/units/practice -> "Start this pack" -> "Practice unavailable · Source fingerprint differs
+for motion-45". Yaani koi student practice shuru nahi kar sakta tha.
+
+=====================================================================
+1. REVERT — motion Q46 ki reason
+=====================================================================
+BEFORE: "a(t) = 2t, so a(0) = 0. The statement that holds is a = 0 at that instant, but speed decreases
+        just before and increases just after it: ..."
+AFTER:  "Near zero, 3 + t² is positive, so speed equals the stated velocity."
+
+Baaki koi field nahi chhua. Verify kiya: candidate.html ka PACKS block 807 ke PACKS block se
+byte-identical hai (dono 973,811 bytes, string compare True). pack-content block bhi byte-identical
+(1,410,960 bytes).
+
+Saath me data/review-pins.json 807 ke zip se restore kiya — usme motion-45 aur
+"JEE SAATHI:motion:question:45" ke do pins 808 me badal gaye the, wahi drift ki jad the.
+
+=====================================================================
+2. answer-key-790 baseline wapas 1 entry, cap 1
+=====================================================================
+data/answer-key-baseline.json: 0 -> 1 (motion Q46, key-not-in-reason).
+tests/baseline-caps-808.test.mjs: answer-key ka cap 0 -> 1.
+answer-key-790: TOTAL 9 PASS 9 FAIL 0.
+
+=====================================================================
+3. SUITES — POORI GREEN
+=====================================================================
+practice-763 16/16 (pehle 11/16) — practice route par question khulta hai, "1 / 25" dikhta hai.
+hinglish-audit 18/18 (pehle 17/18).
+Baaki sab green — neeche poora list.
+
+=====================================================================
+4. FINGERPRINT GUARD KAISE KAAM KARTA HAI
+=====================================================================
+Do layer hain:
+
+(a) full-pins (candidate.html ke andar <script id="full-pins">)
+    - content ke har item ka sourceSHA256 pinned hai: pack pages, formulas, questions — sab.
+    - JEE SAATHI:motion:question:0 se :45 tak — motion chapter ke 46 questions pin hain, aur poore app me
+      aise 5,558 pins hain (review-pins.json).
+    - Koi bhi pinned item ka text badla, to us item ka hash badal jata hai aur digest match nahi karta.
+      Us haal me fullPinsMissing() ek "Blocked:" message deta hai aur question wale route (practice, review,
+      mistakes) render hi nahi hote.
+
+(b) reviewed boundary (review-pins.json, 5,558 pins)
+    - yahi pins ka doosra set hai jo reviewed-state track karta hai. Yahan bhi motion-45 ka hash pin hai.
+    - mismatch par "reviewed boundary refused: live content drift: JEE SAATHI:motion:question:45".
+
+Dono ek hi baat pin karte hain: pinned question ka SOURCE TEXT. Reason q[3] bhi source text ka hissa hai.
+
+=====================================================================
+AGAR AAGE KISI PINNED QUESTION KA WORDING THEEK KARNA HO — kya karna padega
+=====================================================================
+(is batch me ye update NAHI kiya — sirf samjhaya, owner ke faisle ka intezaar)
+
+1. Question ka naya text likho (PACKS array me).
+2. data/pack-content.json me us question ka entry bhi update karo — wahi naya text, kyunki contentFor()
+   wahan se padhta hai. Ye file abhi byte-identical hai, isliye ye ek conscious change hoga.
+3. Us question ke clues ka naya hash banao aur pack-content ke andar wale full-pins block me daalo
+   (tools/build-all.mjs isi kaam ke liye hai).
+4. review-pins.json me bhi us question ke dono pins (short id aur "JEE SAATHI:<pack>:question:<n>")
+   regenerate karo — tools/build-review-763.mjs.
+5. PACK_PIN ko naye pack-content ke saath re-stamp karo. Abhi PACK_PIN 4855612ad5ad… hai; naya content
+   toote bina wo purana rahega, isliye ye step zaroori hai.
+6. Dono guards ko dobara chalao: practice-763 aur hinglish-audit — dono green hone chahiye.
+
+Yani ek pinned question ka wording badalna = PACKS + pack-content.json + full-pins + review-pins +
+PACK_PIN, paanch jagah ek saath. Sirf PACKS badalna practice band kar deta hai — yahi 808 me hua.
+
+=====================================================================
+TESTS (sab ROOT '.' se)
+=====================================================================
+  baseline-caps-808 TOTAL 7  PASS 7  FAIL 0
+  solutions-806 TOTAL 12 PASS 12 FAIL 0
+  cards-802     TOTAL 8  PASS 8  FAIL 0
+  cards-798     TOTAL 10 PASS 10 FAIL 0
+  printall-797  TOTAL 15 PASS 15 FAIL 0
+  answer-key-790 TOTAL 9  PASS 9  FAIL 0
+  content-759   TOTAL 40 PASS 40 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0
+  scope-765     TOTAL 24 PASS 24 FAIL 0
+  practice-763  TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0
+  counts-derived TOTAL 27 PASS 27 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0
+  chapter-doors-772 TOTAL 14 PASS 14 FAIL 0
+  coverage-search-773 TOTAL 16 PASS 16 FAIL 0
+  print-771     TOTAL 19 PASS 19 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0
+  fix-757       TOTAL 28 PASS 28 FAIL 0
+  map-627       TOTAL 21 PASS 21 FAIL 0
+  links-769     TOTAL 9  PASS 9  FAIL 0
+  resume-769    TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0
+  claims-769    TOTAL 15 PASS 15 FAIL 0
+  chip-titles-769 TOTAL 6 PASS 6 FAIL 0
+  offline-770   TOTAL 33 PASS 33 FAIL 0
+  hinglish-audit TOTAL 18 PASS 18 FAIL 0
+  pack-chapter-map-580  TOTAL 210 PASS 210 FAIL 0
+  coverage-status-580   TOTAL 11  PASS 11  FAIL 0
+  minor-cleanup         TOTAL 14  PASS 14  FAIL 0
+
+KOI SUITE RED NAHI HAI.
+
+808 ka baseline cap guard aur inventory bane hue hain (wo theek tha).
+
+=====================================================================
+SCREENSHOT (430 px)
+=====================================================================
+  shot-809-practice.png   #learn/units/practice -> "Start this pack" -> practice session khulta hai,
+                          "UNITS AND MEASUREMENTS: EXTENSION · 1 / 25" question uske options ke saath.
+                          Koi "Blocked" ya "unavailable" message nahi.
