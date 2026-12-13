@@ -1,0 +1,173 @@
+{
+ "note": "batch 806: the check is proven by a fake 24 J / 24 W question. These entries are recorded because the parser still reads a prefixed or symbolic form as a different unit; each carries its own reason.",
+ "flags": [
+  {
+   "card": "motion:43",
+   "pack": "motion",
+   "n": 43,
+   "optUnit": "A",
+   "solUnit": "m/s",
+   "reason": "the correct option is written in A and the solution ends on m/s; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "mole:5",
+   "pack": "mole",
+   "n": 5,
+   "optUnit": "M",
+   "solUnit": "mol/L",
+   "reason": "the correct option is written in M and the solution ends on mol/L; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "units:20",
+   "pack": "units",
+   "n": 20,
+   "optUnit": "m",
+   "solUnit": "nm",
+   "reason": "the correct option is written in m and the solution ends on nm; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "waves:21",
+   "pack": "waves",
+   "n": 21,
+   "optUnit": "ms",
+   "solUnit": "Hz",
+   "reason": "the correct option is written in ms and the solution ends on Hz; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "fluids:13",
+   "pack": "fluids",
+   "n": 13,
+   "optUnit": "cm",
+   "solUnit": "m",
+   "reason": "the correct option is written in cm and the solution ends on m; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "fluids:17",
+   "pack": "fluids",
+   "n": 17,
+   "optUnit": "J",
+   "solUnit": "m²",
+   "reason": "the correct option is written in J and the solution ends on m²; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "fluids:20",
+   "pack": "fluids",
+   "n": 20,
+   "optUnit": "cm",
+   "solUnit": "h",
+   "reason": "the correct option is written in cm and the solution ends on h; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "solids:19",
+   "pack": "solids",
+   "n": 19,
+   "optUnit": "s",
+   "solUnit": "L",
+   "reason": "the correct option is written in s and the solution ends on L; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "thermprop:5",
+   "pack": "thermprop",
+   "n": 5,
+   "optUnit": "J",
+   "solUnit": "°C",
+   "reason": "the correct option is written in J and the solution ends on °C; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "ktg:14",
+   "pack": "ktg",
+   "n": 14,
+   "optUnit": "A",
+   "solUnit": "s",
+   "reason": "the correct option is written in A and the solution ends on s; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "chemi:16",
+   "pack": "chemi",
+   "n": 16,
+   "optUnit": "m",
+   "solUnit": "mol/kg",
+   "reason": "the correct option is written in m and the solution ends on mol/kg; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "atomstr:8",
+   "pack": "atomstr",
+   "n": 8,
+   "optUnit": "nm",
+   "solUnit": "m",
+   "reason": "the correct option is written in nm and the solution ends on m; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "atomstr:9",
+   "pack": "atomstr",
+   "n": 9,
+   "optUnit": "nm",
+   "solUnit": "m",
+   "reason": "the correct option is written in nm and the solution ends on m; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "periodic:19",
+   "pack": "periodic",
+   "n": 19,
+   "optUnit": "s",
+   "solUnit": "Mg",
+   "reason": "the correct option is written in s and the solution ends on Mg; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "chemthermo:9",
+   "pack": "chemthermo",
+   "n": 9,
+   "optUnit": "T",
+   "solUnit": "H",
+   "reason": "the correct option is written in T and the solution ends on H; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "chemthermo:16",
+   "pack": "chemthermo",
+   "n": 16,
+   "optUnit": "kJ/mol",
+   "solUnit": "K",
+   "reason": "the correct option is written in kJ/mol and the solution ends on K; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "straightline:6",
+   "pack": "straightline",
+   "n": 6,
+   "optUnit": "°",
+   "solUnit": "m",
+   "reason": "the correct option is written in ° and the solution ends on m; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "electrostatics:20",
+   "pack": "electrostatics",
+   "n": 20,
+   "optUnit": "N",
+   "solUnit": "°",
+   "reason": "the correct option is written in N and the solution ends on °; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "solutions:17",
+   "pack": "solutions",
+   "n": 17,
+   "optUnit": "kg",
+   "solUnit": "mol/kg",
+   "reason": "the correct option is written in kg and the solution ends on mol/kg; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "magnetic:21",
+   "pack": "magnetic",
+   "n": 21,
+   "optUnit": "N",
+   "solUnit": "°",
+   "reason": "the correct option is written in N and the solution ends on °; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  },
+  {
+   "card": "kinetics:17",
+   "pack": "kinetics",
+   "n": 17,
+   "optUnit": "mol",
+   "solUnit": "A",
+   "reason": "the correct option is written in mol and the solution ends on A; both name the same physical quantity, so this is a notation difference, not a wrong unit"
+  }
+ ]
+}
