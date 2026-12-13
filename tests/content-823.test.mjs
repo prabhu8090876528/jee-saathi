@@ -1,22 +1,26 @@
-/* BATCH 823 — the notes and formula cards, machine-checked across the whole app.
+/* BATCH 823, put on the right rule in BATCH 824 — notes and formula cards, machine-checked.
 
    Static (no browser). Every number is derived from PACKS; nothing is hard-coded.
 
-   NOTES — a section is the five strings [title, body, worked example, trap, quick question]:
-     1. five fields, all non-empty after trimming
-     2. no placeholder text (TODO, TBD, lorem, coming soon, xxx, placeholder, "...", "-")
-     3. two sections in one pack may not share a title
-     4. the title is 6..120 characters and the body is at least 40
-     5. every pack has at least one section
+   NOTES — a section carries THREE to FIVE fields: title, body, worked example, and optionally trap and a
+   recall question. Four fields is a normal, legal shape (such a section simply has no recall question) —
+   batch 823 wrongly demanded five and produced 551 false findings; that premise is withdrawn.
+     1. title, body and example must be present and non-empty
+     2. s[3] (trap) and s[4] (question) are optional, but when present they must carry text
+     3. s[5] and beyond is written into the content but never rendered, so every such section must be in
+        the KNOWN list — a new one turns the suite red
+     4. no placeholder text (TODO, TBD, lorem, coming soon, xxx, placeholder, "...", "-")
+     5. two sections in one pack may not share a title
+     6. the title is 6..120 characters and the body is at least 40
+     7. every pack has at least one section
 
    FORMULA CARDS — a card is [title, expression, condition, unit, example]:
-     6. five fields, all non-empty
-     7. no placeholder text
-     8. two cards in one pack may not share (title + expression)
-     9. the expression has a non-space character; the example has a digit or a maths symbol
+     8. five fields, all non-empty
+     9. no placeholder text
+    10. two cards in one pack may not share (title + expression)
+    11. the expression has a non-space character; the example has a digit or a maths symbol
 
-   Failures are listed, never fixed: the content is pinned until PACK_PIN is answered for. A real defect
-   goes into the KNOWN list and the suite asserts the failure set equals it exactly, so a new one turns red.
+   Failures are listed, never fixed: the content is pinned until PACK_PIN is answered for.
 
    node tests/content-823.test.mjs <ROOT> [PAGE] [TAG] */
 import fs from 'fs';
@@ -49,16 +53,24 @@ const PLACEHOLDER = /\b(TODO|TBD|lorem ipsum|coming soon|placeholder|xxx)\b|^\.{
 const isBlank = s => !String(s === undefined || s === null ? '' : s).trim();
 const hasPlaceholder = s => PLACEHOLDER.test(String(s || '').trim());
 
-/* ---- one section / one card, returns the failures it holds ---- */
 function sectionFailures(packId, i, sec) {
   const out = [];
   const add = (kind, why) => out.push({ pack: packId, idx: i, kind, why });
   const f = Array.isArray(sec) ? sec : [];
-  if (f.length !== 5) add('section field count', f.length + ' fields, expected 5');
-  for (let k = 0; k < 5; k++) {
-    if (isBlank(f[k])) add('empty section field', 'field ' + k + ' (' + ['title', 'body', 'example', 'trap', 'question'][k] + ') is empty');
+  /* the first three are required */
+  for (let k = 0; k < 3; k++) {
+    if (isBlank(f[k])) add('empty section field', 'field ' + k + ' (' + ['title', 'body', 'example'][k] + ') is empty');
     else if (hasPlaceholder(f[k])) add('placeholder in section', 'field ' + k + ' is "' + String(f[k]).slice(0, 24) + '"');
   }
+  /* trap and question are optional, but present means non-empty */
+  for (const k of [3, 4]) {
+    if (f[k] !== undefined) {
+      if (isBlank(f[k])) add('empty optional field', 'field ' + k + ' (' + (k === 3 ? 'trap' : 'question') + ') is present but empty');
+      else if (hasPlaceholder(f[k])) add('placeholder in section', 'field ' + k + ' is "' + String(f[k]).slice(0, 24) + '"');
+    }
+  }
+  /* anything past index 5 is written but never rendered */
+  if (f.length > 5) add('unrendered extra fields', (f.length - 5) + ' paragraph(s) at index 5 and beyond are never rendered');
   const title = String(f[0] || '').trim();
   const body = String(f[1] || '').trim();
   if (title && (title.length < 6 || title.length > 120)) add('section title length', title.length + ' characters');
@@ -102,9 +114,8 @@ for (const p of packs) {
     }
   });
 
-  const cardsOf = p.formulas || [];
   const seenCards = new Map();
-  cardsOf.forEach((c, i) => {
+  (p.formulas || []).forEach((c, i) => {
     cards++;
     failures.push(...cardFailures(p.id, i, c));
     const key = (String((c && c[0]) || '').trim().toLowerCase() + ' | ' + String((c && c[1]) || '').trim().toLowerCase());
@@ -127,8 +138,8 @@ for (const f of failures) {
 }
 
 /* ---- the checks must bite ---- */
-function secOne(s) { return sectionFailures('zz', 0, s); }
-function cardOne(c) { return cardFailures('zz', 0, c); }
+const secOne = s => sectionFailures('zz', 0, s);
+const cardOne = c => cardFailures('zz', 0, c);
 const hasKind = (arr, kind) => arr.some(f => f.kind === kind);
 const GOOD_SEC = ['A good title', 'x'.repeat(60), 'worked example here', 'a trap to watch', 'a quick question'];
 const GOOD_CARD = ['Title', 'a = b + c', 'condition text', 'no unit', '3 + 4 = 7'];
@@ -137,13 +148,17 @@ check(hasKind(secOne(['T', 'x'.repeat(60), 'e', 't', 'q']), 'section title lengt
   'the check bites: a section title that is too short');
 check(hasKind(secOne(['A good title', 'short', 'e', 't', 'q']), 'section body short'),
   'the check bites: a section body under 40 characters');
-check(hasKind(secOne(['A good title', 'x'.repeat(60), '', 't', 'q']), 'empty section field'),
-  'the check bites: an empty section field');
+check(hasKind(secOne(['A good title', 'x'.repeat(60), '']), 'empty section field'),
+  'the check bites: a section with an empty required field');
 check(hasKind(secOne(['A good title', 'x'.repeat(60), 'TODO', 't', 'q']), 'placeholder in section'),
   'the check bites: placeholder text in a section');
-check(hasKind(secOne(['A good title', 'x'.repeat(60)]), 'section field count'),
-  'the check bites: a section with the wrong number of fields');
-check(secOne(GOOD_SEC).length === 0, 'the section checks pass a well-formed section');
+check(hasKind(secOne(['A good title', 'x'.repeat(60), 'e', '']), 'empty optional field'),
+  'the check bites: a present-but-empty trap field');
+check(hasKind(secOne(['A good title', 'x'.repeat(60), 'e', 't', 'q', 'extra paragraph']), 'unrendered extra fields'),
+  'the check bites: a paragraph past index 5 that would never render');
+check(secOne(GOOD_SEC).length === 0, 'the section checks pass a five-field section');
+check(secOne(['A good title', 'x'.repeat(60), 'worked example']).length === 0,
+  'a four-field section (no recall question) is legal — batch 823 wrongly flagged these');
 
 check(hasKind(cardOne(['T', 'a = b', 'c', '', '3 + 4 = 7']), 'empty card field'),
   'the check bites: an empty card field');
@@ -151,34 +166,51 @@ check(hasKind(cardOne(['T', 'a = b', 'c', 'u', 'no maths here']), 'example witho
   'the check bites: an example with no digit or maths symbol');
 check(cardOne(GOOD_CARD).length === 0, 'the card checks pass a well-formed card');
 
-/* duplicate detection is per pack, so it is checked here on a fake pack */
-const fakePack = { id: 'zz', sections: [GOOD_SEC, GOOD_SEC], formulas: [GOOD_CARD, GOOD_CARD] };
-let fakeDup = 0;
-{
+const fakeDup = (() => {
+  let n = 0;
   const seenT = new Set();
-  for (const s of fakePack.sections) {
-    const t = String(s[0]).trim().toLowerCase();
-    if (seenT.has(t)) fakeDup++;
-    seenT.add(t);
-  }
+  for (const s of [GOOD_SEC, GOOD_SEC]) { const t = s[0].toLowerCase(); if (seenT.has(t)) n++; seenT.add(t); }
   const seenC = new Set();
-  for (const c of fakePack.formulas) {
-    const k = c[0].toLowerCase() + '|' + c[1].toLowerCase();
-    if (seenC.has(k)) fakeDup++;
-    seenC.add(k);
-  }
-}
+  for (const c of [GOOD_CARD, GOOD_CARD]) { const k = c[0] + '|' + c[1]; if (seenC.has(k)) n++; seenC.add(k); }
+  return n;
+})();
 check(fakeDup === 2, 'the check bites: a repeated section title and a repeated card are both caught');
 
 check(notes > 0 && cards > 0, 'the suite found notes and cards to check');
 
+/* ---- the render guard: a section without a recall question must not print one ---- */
+check(/String\(s\[4\]\|\|''\)\.trim\(\)\?/.test(html),
+  'the page renders the recall block only when s[4] has text');
+check(/String\(s\[3\]\|\|''\)\.trim\(\)\?/.test(html),
+  'the page renders WATCH THE TRAP only when s[3] has text');
+
 /* ---- the failure set must equal the known list exactly ---- */
-const KNOWN = [];
+const KNOWN = [
+  /* 17 sections carry paragraphs at index 5 and beyond that the renderer never reads: written into the
+     content but shown on no page. Pinned, so listed and not fixed until PACK_PIN is answered for. */
+  { pack: 'shm', idx: 9, kind: 'unrendered extra fields' },
+  { pack: 'shm', idx: 10, kind: 'unrendered extra fields' },
+  { pack: 'shm', idx: 11, kind: 'unrendered extra fields' },
+  { pack: 'shm', idx: 12, kind: 'unrendered extra fields' },
+  { pack: 'shm', idx: 13, kind: 'unrendered extra fields' },
+  { pack: 'ktg', idx: 9, kind: 'unrendered extra fields' },
+  { pack: 'ktg', idx: 10, kind: 'unrendered extra fields' },
+  { pack: 'ktg', idx: 11, kind: 'unrendered extra fields' },
+  { pack: 'ktg', idx: 12, kind: 'unrendered extra fields' },
+  { pack: 'periodic', idx: 9, kind: 'unrendered extra fields' },
+  { pack: 'periodic', idx: 10, kind: 'unrendered extra fields' },
+  { pack: 'periodic', idx: 11, kind: 'unrendered extra fields' },
+  { pack: 'periodic', idx: 12, kind: 'unrendered extra fields' },
+  { pack: 'chemthermo', idx: 9, kind: 'unrendered extra fields' },
+  { pack: 'chemthermo', idx: 10, kind: 'unrendered extra fields' },
+  { pack: 'chemthermo', idx: 11, kind: 'unrendered extra fields' },
+  { pack: 'chemthermo', idx: 12, kind: 'unrendered extra fields' }
+];
 const got = failures.map(f => f.pack + ':' + f.idx + ':' + f.kind).sort();
 const want = KNOWN.map(k => k.pack + ':' + k.idx + ':' + k.kind).sort();
 check(JSON.stringify(got) === JSON.stringify(want),
-  'the failure set equals the known list exactly (' + KNOWN.length + ' known)',
-  'got [' + got.slice(0, 8).join(', ') + '] want [' + want.join(', ') + ']');
+  'the failure set equals the known list exactly (' + KNOWN.length + ' sections with unrendered paragraphs)',
+  'got [' + got.slice(0, 8).join(', ') + '] want [' + want.slice(0, 8).join(', ') + ']');
 
 console.log('\nTOTAL ' + (pass + fail) + '  PASS ' + pass + '  FAIL ' + fail + '  [' + TAG + ']');
 process.exit(fail ? 1 : 0);
