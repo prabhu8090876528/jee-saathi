@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 671,
-  "formulaEntries": 1085,
-  "questions": 1492,
+  "notesSections": 673,
+  "formulaEntries": 1087,
+  "questions": 1496,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -22,15 +22,15 @@
   "pyqAdvancedUncertainNotCounted": 15,
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
-  "chaptersPartial": 23,
+  "chaptersPartial": 22,
   "packsTotal": 70,
   "packsMappedByOverride": 6,
   "packsMappedByTitle": 41,
   "packsMappedByChapterId": 23,
   "packsUnmapped": 0,
-  "questionsInLedger": 1492,
+  "questionsInLedger": 1496,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1492
+  "questionsInPacks": 1496
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -102,12 +102,12 @@
      "id": "motion",
      "level": "Foundation",
      "mappedBy": "override",
-     "notesSections": 12,
-     "formulaEntries": 18,
-     "questions": 46
+     "notesSections": 14,
+     "formulaEntries": 20,
+     "questions": 50
     }
    ],
-   "notesSections": 12,
+   "notesSections": 14,
    "noteSectionTitles": [
     "Position is an address, not a journey",
     "A slope tells you how fast position changes",
@@ -120,12 +120,14 @@
     "Free fall: one value of g, one sign convention",
     "Relative velocity in one dimension",
     "Stopping distance is thinking distance plus braking distance",
-    "Variable acceleration: slope and area do the work"
+    "Variable acceleration: slope and area do the work",
+    "The frame of reference",
+    "Relative velocity and the choice of frame"
    ],
-   "formulaEntries": 18,
-   "questions": 46,
+   "formulaEntries": 20,
+   "questions": 50,
    "questionsByLevel": {
-    "Foundation": 46,
+    "Foundation": 50,
     "Extension": 0,
     "JEE-level": 0
    },
@@ -138,9 +140,9 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: The frame of reference."
+   "coverageStatus": "present",
+   "partialReason": null,
+   "coverageNote": "Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: stopping distance and reaction time; displacement in the nth second."
   },
   {
    "chapterId": "phy-11-03",

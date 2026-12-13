@@ -78,7 +78,8 @@ check(row('phy-11-13').questions === 27, `Oscillations holds its own pack (${row
 check(row('phy-11-14').packs.some(p => p.id === 'waves'), 'Waves now holds the waves pack');
 check(row('mat-11-14').packs.some(p => p.id === 'statistics'), 'Statistics now holds the statistics pack');
 check(row('mat-11-15').packs.some(p => p.id === 'probability'), 'Probability now holds the probability pack');
-check(row('phy-11-02').questions === 46, `Motion in a Straight Line now holds the motion pack (${row('phy-11-02').questions} questions)`);
+/* batch 781 raised Motion to 50 questions and 14 note sections */
+check(row('phy-11-02').questions === 50, `Motion in a Straight Line holds the motion pack (${row('phy-11-02').questions} questions)`);
 /* batch 758 completed Motion; batch 760 made the status rule catch every admission, which leaves
    exactly the three chapters whose scope still says so. */
 check(['present','partial'].includes(row('phy-11-02').coverageStatus), 'Motion carries a derived status', row('phy-11-02').coverageStatus);
