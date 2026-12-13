@@ -72,7 +72,8 @@ const OV = fresh.overrides || {};
 check(OV.shm === 'phy-11-13' && OV.statistics === 'mat-11-14' && OV.waves === 'phy-11-14' && OV.probability === 'mat-11-15' && OV.motion === 'phy-11-02',
   'the five overrides are visible in the ledger');
 const row = id => fresh.chapters.find(c => c.chapterId === id) || {};
-check(row('phy-11-13').questions === 21, `Oscillations now holds its own pack (${row('phy-11-13').questions} questions)`);
+/* batch 775 raised Oscillations to 27 questions and 14 note sections */
+check(row('phy-11-13').questions === 27, `Oscillations holds its own pack (${row('phy-11-13').questions} questions)`);
 check(row('phy-11-14').packs.some(p => p.id === 'waves'), 'Waves now holds the waves pack');
 check(row('mat-11-14').packs.some(p => p.id === 'statistics'), 'Statistics now holds the statistics pack');
 check(row('mat-11-15').packs.some(p => p.id === 'probability'), 'Probability now holds the probability pack');

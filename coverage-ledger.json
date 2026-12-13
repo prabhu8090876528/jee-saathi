@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 637,
-  "formulaEntries": 1047,
-  "questions": 1435,
+  "notesSections": 642,
+  "formulaEntries": 1051,
+  "questions": 1441,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -22,15 +22,15 @@
   "pyqAdvancedUncertainNotCounted": 15,
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
-  "chaptersPartial": 25,
+  "chaptersPartial": 24,
   "packsTotal": 69,
   "packsMappedByOverride": 5,
   "packsMappedByTitle": 41,
   "packsMappedByChapterId": 23,
   "packsUnmapped": 0,
-  "questionsInLedger": 1435,
+  "questionsInLedger": 1441,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1435
+  "questionsInPacks": 1441
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -696,12 +696,12 @@
      "id": "shm",
      "level": "Extension",
      "mappedBy": "override",
-     "notesSections": 9,
-     "formulaEntries": 16,
-     "questions": 21
+     "notesSections": 14,
+     "formulaEntries": 20,
+     "questions": 27
     }
    ],
-   "notesSections": 9,
+   "notesSections": 14,
    "noteSectionTitles": [
     "Periodic and oscillatory motion",
     "Simple harmonic motion",
@@ -711,13 +711,18 @@
     "Energy in SHM",
     "The spring oscillator",
     "The simple pendulum",
-    "Damped, forced oscillations and resonance"
+    "Damped, forced oscillations and resonance",
+    "Periodic functions",
+    "The SHM equation: amplitude, angular frequency and phase",
+    "Velocity and acceleration as functions of x",
+    "The period of a spring-mass system",
+    "The simple pendulum: deriving the period"
    ],
-   "formulaEntries": 16,
-   "questions": 21,
+   "formulaEntries": 20,
+   "questions": 27,
    "questionsByLevel": {
     "Foundation": 0,
-    "Extension": 21,
+    "Extension": 27,
     "JEE-level": 0
    },
    "pyqRecords": 11,
@@ -729,9 +734,8 @@
    "formulasStatus": "present",
    "questionsStatus": "present",
    "pyqStatus": "present",
-   "coverageStatus": "partial",
-   "partialReason": "The pack’s own scope note says it is not a complete chapter.",
-   "coverageNote": "Not covered by this chapter, from its own NTA 2026 unit: periodic functions."
+   "coverageStatus": "present",
+   "partialReason": null
   },
   {
    "chapterId": "phy-11-14",
