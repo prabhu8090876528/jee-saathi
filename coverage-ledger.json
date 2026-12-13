@@ -51,7 +51,10 @@
     {
      "id": "units",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 12,
+     "formulaEntries": 18,
+     "questions": 25
     }
    ],
    "notesSections": 12,
@@ -97,7 +100,10 @@
     {
      "id": "motion",
      "level": "Foundation",
-     "mappedBy": "override"
+     "mappedBy": "override",
+     "notesSections": 12,
+     "formulaEntries": 18,
+     "questions": 46
     }
    ],
    "notesSections": 12,
@@ -144,12 +150,18 @@
     {
      "id": "kinext",
      "level": "Extension",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 12,
+     "formulaEntries": 18,
+     "questions": 25
     },
     {
      "id": "kinematicsplus",
      "level": "JEE-level",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 21,
@@ -204,12 +216,18 @@
     {
      "id": "forces",
      "level": "Foundation",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 7,
+     "formulaEntries": 5,
+     "questions": 6
     },
     {
      "id": "forcelaw",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 13,
+     "formulaEntries": 19,
+     "questions": 23
     }
    ],
    "notesSections": 20,
@@ -264,12 +282,18 @@
     {
      "id": "work",
      "level": "Foundation",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 5,
+     "formulaEntries": 6,
+     "questions": 20
     },
     {
      "id": "worken",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 8,
+     "formulaEntries": 15,
+     "questions": 15
     }
    ],
    "notesSections": 13,
@@ -317,7 +341,10 @@
     {
      "id": "rotext",
      "level": "Extension",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 17,
+     "formulaEntries": 27,
+     "questions": 31
     }
    ],
    "notesSections": 17,
@@ -368,7 +395,10 @@
     {
      "id": "grav",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 12,
+     "formulaEntries": 18,
+     "questions": 21
     }
    ],
    "notesSections": 12,
@@ -415,7 +445,10 @@
     {
      "id": "solids",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 12,
+     "formulaEntries": 18,
+     "questions": 21
     }
    ],
    "notesSections": 12,
@@ -462,7 +495,10 @@
     {
      "id": "fluids",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 12,
+     "formulaEntries": 19,
+     "questions": 21
     }
    ],
    "notesSections": 12,
@@ -509,7 +545,10 @@
     {
      "id": "thermprop",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 12,
+     "formulaEntries": 18,
+     "questions": 21
     }
    ],
    "notesSections": 12,
@@ -556,7 +595,10 @@
     {
      "id": "thermo",
      "level": "Foundation",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 12,
+     "formulaEntries": 18,
+     "questions": 21
     }
    ],
    "notesSections": 12,
@@ -603,7 +645,10 @@
     {
      "id": "ktg",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -647,7 +692,10 @@
     {
      "id": "shm",
      "level": "Extension",
-     "mappedBy": "override"
+     "mappedBy": "override",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -691,7 +739,10 @@
     {
      "id": "waves",
      "level": "Extension",
-     "mappedBy": "override"
+     "mappedBy": "override",
+     "notesSections": 11,
+     "formulaEntries": 20,
+     "questions": 29
     }
    ],
    "notesSections": 11,
@@ -736,7 +787,10 @@
     {
      "id": "electrostatics",
      "level": "Extension",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -807,7 +861,10 @@
     {
      "id": "currentelec",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -851,7 +908,10 @@
     {
      "id": "magnetic",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -922,7 +982,10 @@
     {
      "id": "emi",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -1019,7 +1082,10 @@
     {
      "id": "optics",
      "level": "Extension",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -1197,17 +1263,26 @@
     {
      "id": "mole",
      "level": "Foundation",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 5,
+     "formulaEntries": 5,
+     "questions": 6
     },
     {
      "id": "chemi",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     },
     {
      "id": "moleplus",
      "level": "JEE-level",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 23,
@@ -1264,17 +1339,26 @@
     {
      "id": "atom",
      "level": "Foundation",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 5,
+     "formulaEntries": 4,
+     "questions": 6
     },
     {
      "id": "atomstr",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     },
     {
      "id": "atomplus",
      "level": "JEE-level",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 23,
@@ -1332,7 +1416,10 @@
     {
      "id": "periodic",
      "level": "Extension",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -1375,12 +1462,18 @@
     {
      "id": "bond",
      "level": "Foundation",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 7,
+     "formulaEntries": 5,
+     "questions": 20
     },
     {
      "id": "bondplus",
      "level": "JEE-level",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 11,
+     "formulaEntries": 17,
+     "questions": 21
     }
    ],
    "notesSections": 18,
@@ -1433,7 +1526,10 @@
     {
      "id": "chemthermo",
      "level": "Extension",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -1477,12 +1573,18 @@
     {
      "id": "equil",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     },
     {
      "id": "equilplus",
      "level": "JEE-level",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 18,
@@ -1535,12 +1637,18 @@
     {
      "id": "redox",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     },
     {
      "id": "redoxplus",
      "level": "JEE-level",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 18,
@@ -1592,7 +1700,10 @@
     {
      "id": "orgbasic",
      "level": "Extension",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -1635,7 +1746,10 @@
     {
      "id": "hydrocarb",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -1678,7 +1792,10 @@
     {
      "id": "solutions",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -1722,7 +1839,10 @@
     {
      "id": "electrochemistry",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -1766,7 +1886,10 @@
     {
      "id": "kinetics",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -1837,7 +1960,10 @@
     {
      "id": "coordination",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -2016,12 +2142,18 @@
     {
      "id": "mathsets",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     },
     {
      "id": "mathsetsplus",
      "level": "JEE-level",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 18,
@@ -2073,12 +2205,18 @@
     {
      "id": "relfunc",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 27
     },
     {
      "id": "relfuncplus",
      "level": "JEE-level",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 18,
@@ -2131,12 +2269,18 @@
     {
      "id": "trig",
      "level": "Foundation",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 5,
+     "formulaEntries": 6,
+     "questions": 6
     },
     {
      "id": "trigfunc",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 14,
@@ -2185,7 +2329,10 @@
     {
      "id": "induction",
      "level": "Foundation",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -2228,17 +2375,26 @@
     {
      "id": "quadratic",
      "level": "Foundation",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 5,
+     "formulaEntries": 5,
+     "questions": 6
     },
     {
      "id": "complexno",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 27
     },
     {
      "id": "complexnoplus",
      "level": "JEE-level",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 23,
@@ -2296,7 +2452,10 @@
     {
      "id": "linineq",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -2339,12 +2498,18 @@
     {
      "id": "permcomb",
      "level": "Foundation",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 5,
+     "formulaEntries": 6,
+     "questions": 20
     },
     {
      "id": "counting",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 14,
@@ -2393,7 +2558,10 @@
     {
      "id": "binomial",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -2436,12 +2604,18 @@
     {
      "id": "seq",
      "level": "Foundation",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 5,
+     "formulaEntries": 5,
+     "questions": 20
     },
     {
      "id": "seqseries",
      "level": "Extension",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 14,
@@ -2490,7 +2664,10 @@
     {
      "id": "straightline",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -2534,7 +2711,10 @@
     {
      "id": "conics",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -2578,7 +2758,10 @@
     {
      "id": "intro3d",
      "level": "Foundation",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 14,
+     "formulaEntries": 17,
+     "questions": 21
     }
    ],
    "notesSections": 14,
@@ -2627,7 +2810,10 @@
     {
      "id": "limits",
      "level": "Extension",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -2671,7 +2857,10 @@
     {
      "id": "statistics",
      "level": "Extension",
-     "mappedBy": "override"
+     "mappedBy": "override",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -2715,7 +2904,10 @@
     {
      "id": "probability",
      "level": "Extension",
-     "mappedBy": "override"
+     "mappedBy": "override",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -2813,7 +3005,10 @@
     {
      "id": "matrices",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -2857,7 +3052,10 @@
     {
      "id": "determinants",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -2900,7 +3098,10 @@
     {
      "id": "continuity",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -2971,7 +3172,10 @@
     {
      "id": "integrals",
      "level": "Extension",
-     "mappedBy": "title"
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,
@@ -3069,7 +3273,10 @@
     {
      "id": "vectors",
      "level": "Extension",
-     "mappedBy": "chapterId"
+     "mappedBy": "chapterId",
+     "notesSections": 9,
+     "formulaEntries": 16,
+     "questions": 21
     }
    ],
    "notesSections": 9,

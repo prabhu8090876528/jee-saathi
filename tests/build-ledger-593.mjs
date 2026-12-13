@@ -155,7 +155,14 @@ const rows = real.map(c => {
   const advApprox = ADV.filter(q => q.chap === c.id && conf25(q) === 'uncertain');
   return {
     chapterId: c.id, title: c.title, subject: c.subject, klass: c.klass,
-    packs: packs.map(p => ({ id: p.id, level: level(p), mappedBy: PACK_MAP[p.id].how })),
+    /* batch 772: each pack carries its own counts, so a chapter page can show the pack's numbers
+       without recomputing them from runtime state (five packs are topped up at load). */
+    packs: packs.map(p => ({
+      id: p.id, level: level(p), mappedBy: PACK_MAP[p.id].how,
+      notesSections: (p.sections || []).length,
+      formulaEntries: (p.formulas || []).length,
+      questions: (p.questions || []).length
+    })),
     notesSections: notes,
     noteSectionTitles: packs.flatMap(p => (p.sections || []).map(s => String(s[0]))),
     formulaEntries: formulas,

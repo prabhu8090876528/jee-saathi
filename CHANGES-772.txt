@@ -1,0 +1,96 @@
+BATCH 772 — the chapter doors: every chapter page now leads to its own checked packs
+
+Base: s769b, candidate.html sha256 a3a71e3a758cd480b64938f76d37803a3bf9328dcca0f6f046e4f00132008f5e
+After:  candidate.html sha256 8d411b45281636bf0385148d443b55e1282d0e2bdd330d4249c10f3cceac5c37
+No deploy, no publish. data/pack-content.json byte-identical, PACK_PIN unchanged.
+
+=====================================================================
+WHAT THE CHAPTER PAGE DOES NOW
+=====================================================================
+1. "STUDY THIS CHAPTER" block, first thing under the chapter title, above any notice. One row per pack
+   the ledger maps to that chapter, and each row is a link to #learn/<packId>:
+      pack title  ·  level from the ledger (Foundation / Extension / JEE-level)
+      "N note sections · F formulas · Q questions"
+   No new copy beyond the heading the brief names, and no number that is not in the data.
+2. A chapter with no mapped pack shows one line — "No pack is mapped to this chapter yet." — and a
+   button to the subject-filtered library (#library/Physics, /Chemistry, /Maths). No empty block.
+3. The old archive is relabelled: the draft now sits under the heading "Old draft, kept for reference",
+   below the pack block. The notice text is kept word for word, and it is now under a heading that says
+   what it is.
+4. The maths gap notice ("No chapter teaching has been authored here yet") appears only when the chapter
+   genuinely has no mapped pack. On all 38 Class 11 chapters it is gone, because the pack is the
+   teaching. Its "Open the packs" button, when it does appear, now goes to the filtered library instead
+   of the whole 69-pack list.
+5. The chapter's own section links, the "Jump to a recovered section" list and the #coverage link are
+   all still there; the test checks them.
+
+=====================================================================
+WHERE THE NUMBERS COME FROM
+=====================================================================
+The mapping and the level come from coverage-ledger.json, chapter.packs[].
+The counts come from the same ledger: each pack entry now carries its own notesSections,
+formulaEntries and questions, written by tests/build-ledger-593.mjs from the shipped pack arrays.
+
+This matters because five packs (forces, mole, atom, trig, quadratic) are topped up from pack-content
+at load, so the runtime array holds more questions than the shipped file. Reading the counts off the
+runtime arrays made the chapter page print 44 questions where the ledger says 29. The page now reads
+the ledger's own per-pack numbers, and their sum equals the chapter row exactly for all 38 chapters.
+
+  ledger totals unchanged: 633 note sections, 1043 formulas, 1429 questions, 1155 PYQ, 26 partial.
+  The only change to coverage-ledger.json is the three counts added to each of the 69 pack entries.
+
+=====================================================================
+REPORT
+=====================================================================
+  zip sha256        : printed below, in the delivery message
+  candidate sha256  : 8d411b45281636bf0385148d443b55e1282d0e2bdd330d4249c10f3cceac5c37
+  chapters that now link to at least one pack : 38 of 38 Class 11 chapters in the ledger
+                     (55 pack links across them; every Class 11 chapter has a mapped pack)
+  chapters with no mapped pack : none among the ledger's Class 11 chapters. The 56 COVERAGE-only
+                     "-ext" entries (phy-11-01-ext and so on) are not in the ledger and have no pack;
+                     they now show the one-line notice and the filtered-library button, and the test
+                     opens phy-11-01-ext to prove it.
+  new suite         : tests/chapter-doors-772.test.mjs — TOTAL 14 PASS 14 FAIL 0
+                     on the s769b build: TOTAL 14 PASS 7 FAIL 7
+
+THE OLD DRAFT IS NOW HISTORY, NOT STUDY MATERIAL. On every chapter that has a checked pack, the page
+opens with the packs and puts the draft under "Old draft, kept for reference" with its own warning that
+it is not checked study material, so a student reading the page cannot mistake the draft for the
+teaching.
+
+=====================================================================
+TESTS
+=====================================================================
+tests/chapter-doors-772.test.mjs (new), for every Class 11 chapter in coverage-ledger.json:
+  - a #learn/<packId> link exists for every mapped pack (55 links)
+  - the page does not say "No chapter teaching has been authored" while it has a pack
+  - the link text carries the pack's counts, and the pack counts add up to the ledger's chapter row
+  - every pack shows the level the ledger gives it
+  - a chapter with no mapped pack shows the one-line notice and the filtered-library link
+  - the "Old draft, kept for reference" heading sits below the doors and the notice text is kept
+  - the section links and the #coverage link survive
+  - no page errors across the run
+
+Existing suites, all on this build:
+  content-759   TOTAL 40 PASS 40 FAIL 0      scope-765    TOTAL 24 PASS 24 FAIL 0
+  status-760    TOTAL 47 PASS 47 FAIL 0      practice-763 TOTAL 16 PASS 16 FAIL 0
+  ledger-593    TOTAL 24 PASS 24 FAIL 0      counts-derived TOTAL 27 PASS 27 FAIL 0
+  links-769     TOTAL 7  PASS 7  FAIL 0      resume-769   TOTAL 16 PASS 16 FAIL 0
+  positions-769 TOTAL 12 PASS 12 FAIL 0      claims-769   TOTAL 13 PASS 13 FAIL 0
+  content-757   TOTAL 35 PASS 35 FAIL 0      fix-757      TOTAL 28 PASS 28 FAIL 0
+  spread-758    TOTAL 12 PASS 12 FAIL 0      map-627      TOTAL 21 PASS 21 FAIL 0
+  cards-701     TOTAL 17 PASS 17 FAIL 0
+  pack-chapter-map-580  TOTAL 207 PASS 206 FAIL 1   (pre-existing, motion title)
+  coverage-status-580   TOTAL 11  PASS 10  FAIL 1   (pre-existing, Physics 13 of 14)
+  minor-cleanup         TOTAL 14  PASS 13  FAIL 1   (pre-existing, clue-1 parity)
+
+=====================================================================
+SCREENSHOTS (430 x 900, device scale 2)
+=====================================================================
+  shot-772-sets.png     Sets (mat-11-01): "Study the checked packs below." with both packs —
+                        "Sets: extension · Extension · 9 note sections · 16 formulas · 21 questions" and
+                        "Sets: JEE-level set · JEE-level · 9 · 16 · 21". No gap notice anywhere.
+  shot-772-motion.png   Motion in a Straight Line (phy-11-02): the pack block first
+                        ("Motion in a straight line · Foundation · 12 note sections · 18 formulas ·
+                        46 questions"), then "Old draft, kept for reference" and the kept notice.
+Both were taken against a directory holding candidate.html alone, which is what ships.
