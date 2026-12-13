@@ -148,10 +148,30 @@ function coverageNote(c, packs) {
   const topics = SUBTOPICS[c.id];
   if (!topics) return null;
   const stems = packs.flatMap(p => (p.questions || []).map(q => String(q[0])));
-  const missing = topics.filter(t => !stems.some(s => t.re.test(s))).map(t => t.name);
-  return missing.length
-    ? 'Notes and formulas cover the whole NTA 2026 chapter, but this pack does not teach: ' + missing.join('; ') + '.'
-    : 'Notes, formulas and questions cover the whole NTA 2026 chapter.';
+  /* batch 795: two different facts, two different sentences. A topic can be taught by the notes and
+     formulas while no question asks about it, and that is not the same as the pack not teaching it. */
+  const prose = packs.map(p => [
+    ...(p.sections || []).map(s => String(s[1] || '') + ' ' + String(s[2] || '')),
+    ...(p.formulas || []).map(f => String(f[0] || '') + ' ' + String(f[1] || ''))
+  ].join(' ')).join(' ');
+  const unasked = [], untaught = [];
+  for (const t of topics) {
+    const asked = stems.some(s => t.re.test(s));
+    if (asked) continue;
+    if (t.re.test(prose)) unasked.push(t.name);
+    else untaught.push(t.name);
+  }
+  if (unasked.length && untaught.length) {
+    return 'Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: '
+      + unasked.join('; ') + '. No note, formula or question in the pack teaches: ' + untaught.join('; ') + '.';
+  }
+  if (unasked.length) {
+    return 'Notes and formulas cover the whole NTA 2026 chapter. No question in the pack covers: ' + unasked.join('; ') + '.';
+  }
+  if (untaught.length) {
+    return 'No note, formula or question in the pack teaches: ' + untaught.join('; ') + '.';
+  }
+  return 'Notes, formulas and questions cover the whole NTA 2026 chapter.';
 }
 const rows = real.map(c => {
   const packs = PACKS.filter(p => base(p) === c.id);

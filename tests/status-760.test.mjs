@@ -73,14 +73,14 @@ check(wrongReason.length === 0, 'every partial chapter carries a reason and no p
 /* batch 761 finished the last three, so all six of the chapters this pair of batches was about read present */
 /* batch 765: status now follows the generated note, so these six read whatever their unit text says */
 /* batch 787 corrected mat-11-07's paperwork: it reads present now */
-const six = { 'phy-11-04': 'present', 'che-11-04': 'partial', 'mat-11-07': 'present', 'phy-11-05': 'present', 'phy-11-11': 'present', 'mat-11-09': 'present' };
+const six = { 'phy-11-04': 'present', 'che-11-04': 'present', 'mat-11-07': 'present', 'phy-11-05': 'present', 'phy-11-11': 'present', 'mat-11-09': 'present' };
 for (const [cid, want] of Object.entries(six)) {
   const r = row(cid);
   check(!!r && r.coverageStatus === want, `${cid} is ${want}`, r ? r.coverageStatus : 'row missing');
 }
 const partialNow = led.chapters.filter(c => c.coverageStatus === 'partial').map(c => c.chapterId);
 check(partialNow.length === led.totals.chaptersPartial, 'every partial chapter is counted in the totals', partialNow.length + ' vs ' + led.totals.chaptersPartial);
-check(led.chapters.filter(c => c.coverageStatus === 'partial').every(c => /not a (complete|full) (?:\w+ )?(chapter|syllabus|course)|does not teach|not covered by this chapter/i.test(String(c.coverageNote || '') + ' x')), 'each partial chapter carries a note that says what is missing');
+check(led.chapters.filter(c => c.coverageStatus === 'partial').every(c => /not a (complete|full) (?:\w+ )?(chapter|syllabus|course)|does not teach|no note, formula or question in the pack teaches|not covered by this chapter/i.test(String(c.coverageNote || '') + ' x')), 'each partial chapter carries a note that says what is missing');
 check(led.chapters.every(c => !/not a (complete|full) (?:\w+ )?(chapter|syllabus|course)/i.test(String(c.coverageNote || ''))), 'no ledger note repeats an admission');
 
 /* ---------- 3. the three completed chapters, to the phy-11-02 shape ---------- */
@@ -120,7 +120,8 @@ check(led.chapters.length === 75, 'the ledger still has 75 chapters', String(led
 /* batch 792 added 12 more questions to mat-11-15: 1561 + 12 */
 /* batch 793 added 10 more questions to mat-11-14: 1573 + 10 */
 /* batch 794 added 10 more questions to mat-11-11: 1583 + 10 */
-check(led.totals.questions === 1593, 'the question total is 1593: 1429 from s771b plus one hundred and sixty-four written across 774-794', String(led.totals.questions));
+/* batch 795 added 10 more questions to che-11-04: 1593 + 10 */
+check(led.totals.questions === 1603, 'the question total is 1603: 1429 from s771b plus one hundred and seventy-four written across 774-795', String(led.totals.questions));
 check(led.totals.pyqRecords === 1155, 'the PYQ total is unchanged by this batch', String(led.totals.pyqRecords));
 const other = led.chapters.filter(c => !['phy-11-04', 'che-11-04', 'mat-11-07', 'phy-11-05', 'phy-11-11', 'mat-11-09'].includes(c.chapterId));
 check(other.length === 69, 'the other 69 chapters are still in the ledger', String(other.length));
