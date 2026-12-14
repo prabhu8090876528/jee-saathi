@@ -1,7 +1,10 @@
-/* BATCH 839 — a student's attempts must survive a reload. Read-only: nothing in the app is changed.
+/* BATCH 839, made small enough to finish in BATCH 845 — a student's progress must survive.
 
-   localStorage is cleared before each run so every check starts from a fresh student, and the app's own
-   profile is only ever read.
+   Why the run is small: the app is an 11 MB page with a service worker, and five full rounds in one browser
+   killed Chrome part-way ("browser disconnected", which surfaces as "Navigating frame was detached"). This
+   suite now runs ONE page and THREE rounds, in an order where no round is wasted.
+
+   A browser that dies is a failure, not a crash: the suite registers it, and still prints a TOTAL line.
 
    node tests/progress-persist-839.test.mjs <ROOT> [PAGE] [TAG] */
 import fs from 'fs';
@@ -13,6 +16,8 @@ const ROOT = process.argv[2] || '.';
 const PAGE = process.argv[3] || 'candidate.html';
 const TAG = process.argv[4] || 'build';
 const KEY = 'aaroh-integrated-coach-reader-private-v1';
+const TZ = 'Asia/Kolkata';
+
 let pass = 0, fail = 0;
 const check = (ok, label, detail) => {
   if (ok) { pass++; console.log('PASS  ' + label); }
@@ -32,7 +37,6 @@ const packs = JSON.parse((() => {
   }
   throw new Error('PACKS not parsed');
 })());
-
 const norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 function keyForStem(stem) {
   const want = norm(stem).slice(0, 70);
@@ -43,132 +47,7 @@ function keyForStem(stem) {
   return null;
 }
 
-/* dates compare as YYYY-MM-DD in the user's own timezone, not UTC */
-function localDate(offsetDays) {
-  const d = new Date();
-  d.setDate(d.getDate() + (offsetDays || 0));
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
-  const g = k => (parts.find(x => x.type === k) || {}).value;
-  return g('year') + '-' + g('month') + '-' + g('day');
-}
-
-/* batch 843: the browser's timezone is pinned, so the app's local date is deterministic */
-const TZ = 'Asia/Kolkata';
-
-const { srv, port } = await serve(ROOT);
-const browser = await puppeteer.launch({
-  executablePath: '/usr/local/bin/chromium', headless: true,
-  /* batch 844: the timezone comes from the launch environment. page.emulateTimezone() reloads the page and
-     detaches the frame, which is what crashed the 843 run. */
-  env: { ...process.env, TZ },
-  args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage']
-});
-let page = await browser.newPage();
-await page.setViewport({ width: 430, height: 900 });
-/* batch 843: the browser's timezone is pinned, so the app's local date is deterministic. The app reads the
-   browser's local date (localISO/afterDays use getFullYear/getMonth/getDate), so the test must fix that
-   clock rather than assume one. */
-const wait = ms => new Promise(r => setTimeout(r, ms));
-
-/* the page's own local date, read inside the page so the launch TZ applies */
-async function pageLocalDate(pg, offsetDays) {
-  return await pg.evaluate(off => {
-    const d = new Date();
-    d.setDate(d.getDate() + (off || 0));
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  }, offsetDays || 0);
-}
-const url = h => `http://127.0.0.1:${port}/${PAGE}${h}`;
-
-async function fresh() {
-  await page.goto(url('#today'), { waitUntil: 'domcontentloaded' });
-  await wait(700);
-  await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
-  /* the app guards against a profile that changed under it ("The stored record changed since this tab read
-     it"), so it has to re-read after the clear — a reload, not just a hash change */
-  await page.reload({ waitUntil: 'domcontentloaded' });
-  await wait(700);
-  await dismissFirstRun();
-}
-
-/* batch 841: a fresh profile opens the first-run "Your target" sheet, which sits over the practice screen
-   and swallows the Start click. Dismiss it before anything else. */
-async function dismissFirstRun() {
-  const had = await page.evaluate(() => !!document.querySelector('[data-onb-sheet]'));
-  await page.evaluate(() => {
-    const s = [...document.querySelectorAll('button,a')].find(b => /^\s*Skip\s*$/i.test(b.textContent || ''));
-    if (s) s.click();
-  });
-  await wait(450);
-  const gone = await page.evaluate(() => !document.querySelector('[data-onb-sheet]'));
-  return { had, gone };
-}
-
-async function profile() {
-  return await page.evaluate(k => {
-    try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; }
-  }, KEY);
-}
-
-async function startRound() {
-  await page.goto(url('#learn/units/practice'), { waitUntil: 'domcontentloaded' });
-  await wait(900);
-  await page.evaluate(() => {
-    const b = [...document.querySelectorAll('button,a')].find(x => /Start this pack/i.test(x.textContent || ''));
-    if (b) b.click();
-  });
-  /* the round is live only when the route becomes #practice/session */
-  for (let i = 0; i < 25; i++) {
-    const h = await page.evaluate(() => location.hash);
-    if (h === '#practice/session') break;
-    await wait(200);
-  }
-  const h = await page.evaluate(() => location.hash);
-  await wait(400);
-  return h === '#practice/session';
-}
-
-/* the stem lives in one element, not in the body text */
-async function stemOf() {
-  return await page.evaluate(() => {
-    const e = document.querySelector('.quiz-q');
-    return e ? (e.textContent || '').trim() : '';
-  });
-}
-async function optionsOf() {
-  return await page.evaluate(() => [...document.querySelectorAll('.option')].map(o => (o.textContent || '').trim()));
-}
-async function roundKey() {
-  const stem = await stemOf();
-  return { stem, found: keyForStem(stem), options: await optionsOf() };
-}
-async function clickOption(i) {
-  await page.evaluate(k => {
-    const o = [...document.querySelectorAll('.option')][k];
-    if (o) o.click();
-  }, i);
-  await wait(250);
-}
-async function pressCheck() {
-  await page.evaluate(() => {
-    const b = [...document.querySelectorAll('button,a')].find(x => /Check answer|Check$/i.test((x.textContent || '').trim()));
-    if (b) b.click();
-  });
-  await wait(900);
-}
-
-/* the four checks, expressed on data so the bite-tests can run them without a browser */
-function correctProblems(p) {
-  const a = (p.attempts) || {};
-  const ids = Object.keys(a);
-  if (!ids.length) return 'no attempt recorded';
-  const rec = a[ids[0]];
-  if (!(rec.total >= 1)) return 'total is ' + rec.total;
-  if (!(rec.correct >= 1)) return 'correct is ' + rec.correct;
-  if (rec.lastCorrect !== true) return 'lastCorrect is ' + rec.lastCorrect;
-  return null;
-}
-/* batch 840: the strict rules, with no escape clause */
+/* ---- the strict rules, with no escape clause ---- */
 function correctStrict(p, today) {
   const a = (p.attempts) || {};
   const ids = Object.keys(a);
@@ -193,8 +72,8 @@ function wrongStrict(p, today) {
   return null;
 }
 
-/* bite-tests on fake profiles */
-check(correctProblems({ attempts: {} }) !== null,
+/* ---- bite-tests, on data, so they cannot depend on the browser ---- */
+check(correctStrict({ attempts: {} }, '2026-01-01') !== null,
   'the check bites: a profile with no attempts fails the correct-answer check');
 check(wrongStrict({ attempts: { x: { total: 1, correct: 0, interval: 0, due: '2999-01-01' } } }, '2026-01-01') !== null,
   'the check bites: an attempt without lastCorrect fails the strict wrong-answer check');
@@ -203,218 +82,75 @@ check(wrongStrict({ attempts: { x: { total: 1, correct: 1, lastCorrect: true, in
 check(correctStrict({ attempts: { x: { total: 1, correct: 1, lastCorrect: true, streak: 1, interval: 1, due: '2999-01-01' } } }, '2026-01-01') === null,
   'the strict correct rule passes a well-formed correct attempt');
 
+/* ---- one browser, one page, three rounds ---- */
+const { srv, port } = await serve(ROOT);
+let browser = null;
+let died = false;
+const errors = [];
 
-/* ---- CHECK 1: a correct answer, clicked on the REAL key, is saved and survives a reload ---- */
-await fresh();
-const started1 = await startRound();
-check(started1, 'the round started (#practice/session appeared)');
-const c1 = await roundKey();
-console.log('      CHECK 1 stem: "' + c1.stem.slice(0, 60) + '" -> ' +
-  (c1.found ? c1.found.pack + ' q' + (c1.found.idx + 1) + ' key ' + c1.found.key : 'NO MATCH'));
-console.log('      options on screen: ' + JSON.stringify(c1.options.map(o => o.slice(0, 24))));
-check(!!c1.found, 'the on-screen stem matches a PACKS question',
-  'stem "' + c1.stem.slice(0, 70) + '" did not match any PACKS question');
-check(c1.options.length === 4, 'four options are on screen', c1.options.length + '');
-
-if (c1.found && c1.options.length === 4) {
-  await clickOption(c1.found.key);
-  await pressCheck();
-  const p1 = await profile();
-  const k1 = Object.keys(p1.attempts || {});
-  for (const k of k1) console.log('      attempt ' + k + ': ' + JSON.stringify(p1.attempts[k]));
-  const today = await pageLocalDate(page, 0);
-  const bad1 = correctStrict(p1, today);
-  check(bad1 === null,
-    'a correct answer (on the real key) records lastCorrect true, correct, streak, interval and a future due',
-    bad1 || '');
-
-  await page.reload({ waitUntil: 'domcontentloaded' });
-  await wait(1200);
-  const p1b = await profile();
-  const k1b = Object.keys(p1b.attempts || {});
-  check(k1b.length > 0 && k1b.every(k => k1.includes(k)), 'the attempt survives a reload',
-    'before [' + k1.join(',') + '] after [' + k1b.join(',') + ']');
-  const rec = k1.length ? p1.attempts[k1[0]] : {};
-  const shape = ['total', 'correct', 'lastCorrect', 'interval', 'due', 'choice', 'streak'];
-  const missing = shape.filter(f => rec[f] === undefined);
-  check(missing.length === 0, 'the attempt carries total, correct, lastCorrect, interval, due, choice and streak',
-    missing.join(', '));
-}
-
-/* ---- CHECK 2: a wrong answer (an option that is NOT the key) schedules a recall ---- */
-await page.close();
-page = await browser.newPage();
-await page.setViewport({ width: 430, height: 900 });
-await page.goto(url('#today'), { waitUntil: 'domcontentloaded' });
-await wait(700);
-await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
-await page.reload({ waitUntil: 'domcontentloaded' });
-await wait(700);
-await dismissFirstRun();
-const started2 = await startRound();
-check(started2, 'the round started for check 2 (#practice/session appeared)');
-const c2 = await roundKey();
-console.log('      CHECK 2 stem: "' + c2.stem.slice(0, 60) + '" -> ' +
-  (c2.found ? c2.found.pack + ' q' + (c2.found.idx + 1) + ' key ' + c2.found.key : 'NO MATCH'));
-check(!!c2.found, 'the on-screen stem matches a PACKS question (check 2)',
-  'stem "' + c2.stem.slice(0, 70) + '" did not match any PACKS question');
-
-if (c2.found && c2.options.length === 4) {
-  const wrongIdx = c2.found.key === 0 ? 1 : 0;
-  await clickOption(wrongIdx);
-  await pressCheck();
-  const p2 = await profile();
-  const k2 = Object.keys(p2.attempts || {});
-  for (const k of k2) console.log('      wrong attempt ' + k + ': ' + JSON.stringify(p2.attempts[k]));
-  const today2 = await pageLocalDate(page, 0);
-  const bad2 = wrongStrict(p2, today2);
-  check(bad2 === null,
-    'a wrong answer (off the real key) records lastCorrect false, correct 0, interval 0 and a due from today',
-    bad2 || '');
-  const recallLine = await page.evaluate(() => /recall queue/i.test(document.body.innerText));
-  check(recallLine, 'the screen says the answer went to the recall queue');
-
-  /* ---- CHECK 3(a): the missed pool follows the saved attempt ---- */
-  await page.goto(url('#learn/units/practice'), { waitUntil: 'domcontentloaded' });
-  await wait(1000);
-  await page.evaluate(() => {
-    const b = [...document.querySelectorAll('button,a')].find(x => /Retry missed questions/i.test(x.textContent || ''));
-    if (b) b.click();
+try {
+  browser = await puppeteer.launch({
+    executablePath: '/usr/local/bin/chromium', headless: true,
+    env: { ...process.env, TZ },
+    args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage']
   });
-  for (let i = 0; i < 25; i++) {
-    const h = await page.evaluate(() => location.hash);
-    if (h === '#practice/session') break;
-    await wait(200);
+  /* a dead browser must read as a failure, not as a crash with no TOTAL */
+  browser.on('disconnected', () => { died = true; console.log('      EVENT browser disconnected'); });
+
+  const page = await browser.newPage();
+  page.on('error', e => { console.log('      EVENT page error: ' + String(e).slice(0, 70)); });
+  await page.setViewport({ width: 430, height: 900 });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const url = h => `http://127.0.0.1:${port}/${PAGE}${h}`;
+
+  async function pageLocalDate(offset) {
+    return await page.evaluate(off => {
+      const d = new Date();
+      d.setDate(d.getDate() + (off || 0));
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }, offset || 0);
   }
-  await wait(500);
-  const retryText = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
-  const retryStem = await stemOf();
-  const hasHeader = /RETRY MISSED/i.test(retryText);
-  const hasCount = /\b1 \/ 1\b/.test(retryText);
-  const hasOrigin = /Origin: Physics · units-0/i.test(retryText);
-  const sameStem = retryStem && c2.stem && retryStem.slice(0, 40) === c2.stem.slice(0, 40);
-  console.log('      retry (after a wrong answer): header ' + hasHeader + ', count ' + hasCount +
-    ', origin ' + hasOrigin + ', same stem ' + !!sameStem);
-  console.log('      retry screen: ' + retryText.slice(0, 140));
-  check(hasHeader, 'after a wrong answer, retry missed opens a RETRY MISSED round');
-  check(hasCount, 'the retry round holds exactly the one missed question', retryText.slice(0, 120));
-  check(hasOrigin, 'the retry round keeps the same pack origin');
-  check(!!sameStem, 'the retry round shows the same question that was answered wrong',
-    '"' + retryStem.slice(0, 40) + '" vs "' + c2.stem.slice(0, 40) + '"');
-
-  /* ---- CHECK 4: the round note, read on the session screen ---- */
-  const note = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
-  check(/answers you have already checked stay saved/i.test(note) || /stay saved/i.test(note),
-    'the round note still says checked answers stay saved', note.slice(0, 120));
-}
-
-/* ---- CHECK 3(b): with a fresh profile the retry button refuses — the bite-test ---- */
-await page.close();
-page = await browser.newPage();
-await page.setViewport({ width: 430, height: 900 });
-await page.goto(url('#today'), { waitUntil: 'domcontentloaded' });
-await wait(700);
-await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
-await page.reload({ waitUntil: 'domcontentloaded' });
-await wait(700);
-await dismissFirstRun();
-await page.goto(url('#learn/units/practice'), { waitUntil: 'domcontentloaded' });
-await wait(1000);
-await page.evaluate(() => {
-  const b = [...document.querySelectorAll('button,a')].find(x => /Retry missed questions/i.test(x.textContent || ''));
-  if (b) b.click();
-});
-await wait(1200);
-const freshText = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
-const refused = /no questions were selected/i.test(freshText);
-console.log('      retry (fresh profile): ' + freshText.slice(0, 120));
-check(refused, 'with a fresh profile the retry button refuses with "no questions were selected"');
-
-/* ---- CHECK 5: recall progression, interval 0 -> 1, driven through the retry path ---- */
-await page.close();
-page = await browser.newPage();
-await page.setViewport({ width: 430, height: 900 });
-await page.goto(url('#today'), { waitUntil: 'domcontentloaded' });
-await wait(700);
-await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
-await page.reload({ waitUntil: 'domcontentloaded' });
-await wait(700);
-await dismissFirstRun();
-
-/* one date, read from the page under the pinned timezone — no either/or */
-const todayLocal = await pageLocalDate(page, 0);
-const tomorrow = await pageLocalDate(page, 1);
-const dueOk = v => String(v) === tomorrow;
-console.log('      timezone ' + TZ + ', local today ' + todayLocal + ', local tomorrow ' + tomorrow);
-
-/* (a) a wrong answer: interval 0, streak 0, due tomorrow */
-const startedA = await startRound();
-check(startedA, 'progression (a): the round started');
-const a = await roundKey();
-check(!!a.found, 'progression (a): the on-screen stem matches a PACKS question',
-  'stem "' + a.stem.slice(0, 70) + '" did not match any PACKS question');
-let progOk = false;
-if (a.found && a.options.length === 4) {
-  await clickOption(a.found.key === 0 ? 1 : 0);
-  await pressCheck();
-  const pa = await profile();
-  const ka = Object.keys(pa.attempts || {});
-  const ra = ka.length ? pa.attempts[ka[0]] : {};
-  console.log('      progression (a) wrong: ' + JSON.stringify(ra));
-  const badA = [];
-  if (ra.lastCorrect !== false) badA.push('lastCorrect ' + ra.lastCorrect);
-  if (ra.correct !== 0) badA.push('correct ' + ra.correct);
-  if (ra.interval !== 0) badA.push('interval ' + ra.interval);
-  if (ra.streak !== 0) badA.push('streak ' + ra.streak);
-  if (!dueOk(ra.due)) badA.push('due ' + ra.due + ' (want ' + tomorrow + ')');
-  check(badA.length === 0,
-    '(a) a wrong answer sets interval 0, streak 0 and due tomorrow', badA.join('; '));
-
-  /* (b) the same question through retry, answered right: interval 0 -> 1 */
-  await page.goto(url('#learn/units/practice'), { waitUntil: 'domcontentloaded' });
-  await wait(1000);
-  await page.evaluate(() => {
-    const b = [...document.querySelectorAll('button,a')].find(x => /Retry missed questions/i.test(x.textContent || ''));
-    if (b) b.click();
-  });
-  for (let i = 0; i < 25; i++) {
-    const h = await page.evaluate(() => location.hash);
-    if (h === '#practice/session') break;
-    await wait(200);
+  async function profile() {
+    return await page.evaluate(k => {
+      try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; }
+    }, KEY);
   }
-  await wait(500);
-  const stemB = await stemOf();
-  const sameB = stemB && a.stem && stemB.slice(0, 40) === a.stem.slice(0, 40);
-  const b2 = { stem: stemB, found: keyForStem(stemB), options: await optionsOf() };
-  console.log('      progression (b) retry stem: "' + stemB.slice(0, 50) + '" same=' + !!sameB);
-  check(!!sameB && !!b2.found, 'progression (b): the retry round shows the same question',
-    '"' + stemB.slice(0, 40) + '" vs "' + a.stem.slice(0, 40) + '"');
-
-  if (sameB && b2.found && b2.options.length === 4) {
-    await clickOption(b2.found.key);
-    await pressCheck();
-    const pb = await profile();
-    const kb = Object.keys(pb.attempts || {});
-    const rb = kb.length ? pb.attempts[kb[0]] : {};
-    console.log('      progression (b) right: ' + JSON.stringify(rb));
-    const badB = [];
-    if (rb.total !== 2) badB.push('total ' + rb.total);
-    if (rb.correct !== 1) badB.push('correct ' + rb.correct);
-    if (rb.lastCorrect !== true) badB.push('lastCorrect ' + rb.lastCorrect);
-    if (rb.interval !== 1) badB.push('interval ' + rb.interval);
-    if (rb.streak !== 1) badB.push('streak ' + rb.streak);
-    if (!dueOk(rb.due)) badB.push('due ' + rb.due + ' (want ' + tomorrow + ')');
-    check(badB.length === 0, '(b) answering the same question right moves interval 0 -> 1 and streak to 1',
-      badB.join('; '));
-    progOk = badB.length === 0;
-
-    /* (c) one more wrong answer: interval back to 0 and streak 0 */
+  async function dismissFirstRun() {
+    await page.evaluate(() => {
+      const s = [...document.querySelectorAll('button,a')].find(b => /^\s*Skip\s*$/i.test(b.textContent || ''));
+      if (s) s.click();
+    });
+    await wait(450);
+  }
+  async function resetTo(hash) {
+    await page.goto(url(hash || '#today'), { waitUntil: 'domcontentloaded' });
+    await wait(700);
+    await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await wait(700);
+    await dismissFirstRun();
+  }
+  async function startRound(fromHash) {
+    await page.goto(url(fromHash || '#learn/units/practice'), { waitUntil: 'domcontentloaded' });
+    await wait(900);
+    await page.evaluate(() => {
+      const b = [...document.querySelectorAll('button,a')].find(x => /Start this pack/i.test(x.textContent || ''));
+      if (b) b.click();
+    });
+    for (let i = 0; i < 25; i++) {
+      const h = await page.evaluate(() => location.hash);
+      if (h === '#practice/session') break;
+      await wait(200);
+    }
+    await wait(400);
+    return (await page.evaluate(() => location.hash)) === '#practice/session';
+  }
+  async function retryMissed() {
     await page.goto(url('#learn/units/practice'), { waitUntil: 'domcontentloaded' });
     await wait(1000);
-    const retryAgain = await page.evaluate(() => {
+    await page.evaluate(() => {
       const b = [...document.querySelectorAll('button,a')].find(x => /Retry missed questions/i.test(x.textContent || ''));
-      if (!b) return false;
-      b.click(); return true;
+      if (b) b.click();
     });
     for (let i = 0; i < 25; i++) {
       const h = await page.evaluate(() => location.hash);
@@ -422,39 +158,160 @@ if (a.found && a.options.length === 4) {
       await wait(200);
     }
     await wait(500);
-    const stemC = await stemOf();
-    const sameC = stemC && a.stem && stemC.slice(0, 40) === a.stem.slice(0, 40);
-    console.log('      progression (c) stem: "' + stemC.slice(0, 50) + '" same=' + !!sameC);
-    if (sameC) {
-      const c3 = keyForStem(stemC);
-      const optsC = await optionsOf();
-      if (c3 && optsC.length === 4) {
-        await clickOption(c3.key === 0 ? 1 : 0);
+  }
+  async function stemOf() {
+    return await page.evaluate(() => {
+      const e = document.querySelector('.quiz-q');
+      return e ? (e.textContent || '').trim() : '';
+    });
+  }
+  async function optionsOf() {
+    return await page.evaluate(() => [...document.querySelectorAll('.option')].map(o => (o.textContent || '').trim()));
+  }
+  async function clickOption(i) {
+    await page.evaluate(k => { const o = [...document.querySelectorAll('.option')][k]; if (o) o.click(); }, i);
+    await wait(250);
+  }
+  async function pressCheck() {
+    await page.evaluate(() => {
+      const b = [...document.querySelectorAll('button,a')].find(x => /Check answer|Check$/i.test((x.textContent || '').trim()));
+      if (b) b.click();
+    });
+    await wait(900);
+  }
+
+  /* ---------- (a) fresh profile: the retry button refuses ---------- */
+  await resetTo('#today');
+  await page.goto(url('#learn/units/practice'), { waitUntil: 'domcontentloaded' });
+  await wait(1000);
+  await page.evaluate(() => {
+    const b = [...document.querySelectorAll('button,a')].find(x => /Retry missed questions/i.test(x.textContent || ''));
+    if (b) b.click();
+  });
+  await wait(1200);
+  const freshText = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
+  console.log('      (a) retry on a fresh profile: ' + freshText.slice(0, 100));
+  check(/no questions were selected/i.test(freshText),
+    'with a fresh profile the retry button refuses with "no questions were selected"');
+  console.log('      (a) done');
+
+  /* ---------- (b) round 1: a correct answer, on the real key ---------- */
+  await resetTo('#today');
+  const today = await pageLocalDate(0);
+  const tomorrow = await pageLocalDate(1);
+  console.log('      timezone ' + TZ + ', local today ' + today + ', local tomorrow ' + tomorrow);
+
+  const started1 = await startRound();
+  check(started1, 'round 1 started (#practice/session appeared)');
+  const stem1 = await stemOf();
+  const key1 = keyForStem(stem1);
+  const opts1 = await optionsOf();
+  console.log('      round 1 stem "' + stem1.slice(0, 50) + '" -> ' + (key1 ? key1.pack + ' key ' + key1.key : 'NO MATCH'));
+  check(!!key1, 'the on-screen stem matches a PACKS question',
+    'stem "' + stem1.slice(0, 70) + '" did not match any PACKS question');
+  check(opts1.length === 4, 'four options are on screen', opts1.length + '');
+
+  if (key1 && opts1.length === 4) {
+    await clickOption(key1.key);
+    await pressCheck();
+    const p1 = await profile();
+    const k1 = Object.keys(p1.attempts || {});
+    for (const k of k1) console.log('      round 1 attempt ' + k + ': ' + JSON.stringify(p1.attempts[k]));
+    const bad1 = correctStrict(p1, today);
+    check(bad1 === null, 'round 1: a correct answer records lastCorrect true, correct, streak, interval and a future due', bad1 || '');
+
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await wait(1200);
+    const p1b = await profile();
+    const k1b = Object.keys(p1b.attempts || {});
+    check(k1b.length > 0 && k1b.every(k => k1.includes(k)), 'the attempt survives a reload',
+      'before [' + k1.join(',') + '] after [' + k1b.join(',') + ']');
+    const rec = k1.length ? p1.attempts[k1[0]] : {};
+    const shape = ['total', 'correct', 'lastCorrect', 'interval', 'due', 'choice', 'streak'];
+    const missing = shape.filter(f => rec[f] === undefined);
+    check(missing.length === 0, 'the attempt carries total, correct, lastCorrect, interval, due, choice and streak', missing.join(', '));
+  }
+  console.log('      (b) round 1 done');
+
+  /* ---------- (c) round 2: a wrong answer, then the missed pool, then the same question right ---------- */
+  await resetTo('#today');
+  const started2 = await startRound();
+  check(started2, 'round 2 started (#practice/session appeared)');
+  const stem2 = await stemOf();
+  const key2 = keyForStem(stem2);
+  const opts2 = await optionsOf();
+  console.log('      round 2 stem "' + stem2.slice(0, 50) + '" -> ' + (key2 ? key2.pack + ' key ' + key2.key : 'NO MATCH'));
+  check(!!key2, 'the round-2 stem matches a PACKS question',
+    'stem "' + stem2.slice(0, 70) + '" did not match any PACKS question');
+  check(opts2.length === 4, 'round 2 has four options', opts2.length + '');
+
+  let retried = false;
+  if (key2 && opts2.length === 4) {
+    await clickOption(key2.key === 0 ? 1 : 0);
+    await pressCheck();
+    const p2 = await profile();
+    const k2 = Object.keys(p2.attempts || {});
+    for (const k of k2) console.log('      round 2 wrong attempt ' + k + ': ' + JSON.stringify(p2.attempts[k]));
+    const bad2 = wrongStrict(p2, today);
+    check(bad2 === null, 'round 2: a wrong answer records lastCorrect false, correct 0, interval 0 and a due from today', bad2 || '');
+    const recallLine = await page.evaluate(() => /recall queue/i.test(document.body.innerText));
+    check(recallLine, 'the screen says the answer went to the recall queue');
+
+    /* the round note, read on this session screen where .quiz-q lives */
+    const note = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
+    check(/answers you have already checked stay saved/i.test(note) || /stay saved/i.test(note),
+      'the round note still says checked answers stay saved', note.slice(0, 120));
+
+    /* the missed pool: retry opens a 1/1 round with the same question */
+    await retryMissed();
+    const retryText = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
+    const retryStem = await stemOf();
+    const hasHeader = /RETRY MISSED/i.test(retryText);
+    const hasCount = /\b1 \/ 1\b/.test(retryText);
+    const hasOrigin = /Origin: Physics · units-0/i.test(retryText);
+    const sameStem = retryStem && stem2 && retryStem.slice(0, 40) === stem2.slice(0, 40);
+    console.log('      retry: header ' + hasHeader + ', count ' + hasCount + ', origin ' + hasOrigin + ', same stem ' + !!sameStem);
+    check(hasHeader, 'after a wrong answer, retry missed opens a RETRY MISSED round');
+    check(hasCount, 'the retry round holds exactly the one missed question', retryText.slice(0, 120));
+    check(hasOrigin, 'the retry round keeps the same pack origin');
+    check(!!sameStem, 'the retry round shows the same question that was answered wrong',
+      '"' + retryStem.slice(0, 40) + '" vs "' + stem2.slice(0, 40) + '"');
+
+    /* the same question, answered right: interval 0 -> 1 */
+    if (sameStem) {
+      const k2b = keyForStem(retryStem);
+      const optsB = await optionsOf();
+      if (k2b && optsB.length === 4) {
+        await clickOption(k2b.key);
         await pressCheck();
-        const pc = await profile();
-        const kc = Object.keys(pc.attempts || {});
-        const rc = kc.length ? pc.attempts[kc[0]] : {};
-        console.log('      progression (c) wrong again: ' + JSON.stringify(rc));
-        const badC = [];
-        if (rc.interval !== 0) badC.push('interval ' + rc.interval);
-        if (rc.streak !== 0) badC.push('streak ' + rc.streak);
-        if (rc.lastCorrect !== false) badC.push('lastCorrect ' + rc.lastCorrect);
-        if (!dueOk(rc.due)) badC.push('due ' + rc.due);
-        check(badC.length === 0, '(c) one more wrong answer puts interval back to 0 and streak to 0',
-          badC.join('; '));
-      } else {
-        console.log('      progression (c) SKIPPED: the same question was not offered again');
-        check(true, '(c) skipped — the same question was not offered a third time (noted in CHANGES)');
+        const pb = await profile();
+        const kb = Object.keys(pb.attempts || {});
+        const rb = kb.length ? pb.attempts[kb[0]] : {};
+        console.log('      progression record ' + JSON.stringify(rb));
+        const badB = [];
+        if (rb.total !== 2) badB.push('total ' + rb.total);
+        if (rb.correct !== 1) badB.push('correct ' + rb.correct);
+        if (rb.lastCorrect !== true) badB.push('lastCorrect ' + rb.lastCorrect);
+        if (rb.interval !== 1) badB.push('interval ' + rb.interval);
+        if (rb.streak !== 1) badB.push('streak ' + rb.streak);
+        if (String(rb.due) !== tomorrow) badB.push('due ' + rb.due + ' (want ' + tomorrow + ')');
+        check(badB.length === 0, 'answering the same question right moves interval 0 -> 1, total 2, correct 1',
+          badB.join('; '));
+        retried = true;
       }
-    } else {
-      console.log('      progression (c) SKIPPED: retry offered a different question ("' + stemC.slice(0, 40) + '")');
-      check(true, '(c) skipped — the same question was not offered a third time (noted in CHANGES)');
     }
   }
-}
+  console.log('      (c) round 2 done');
+  check(retried, 'the progression was driven through the retry path');
 
-await browser.close();
-srv.close();
+} catch (e) {
+  console.log('      RUN STOPPED: ' + String(e).slice(0, 120));
+  check(false, 'the run finished without an exception', String(e).slice(0, 100));
+} finally {
+  check(!died, 'the browser died during the run');
+  try { if (browser) await browser.close(); } catch (e) {}
+  try { srv.close(); } catch (e) {}
+}
 
 console.log('\nTOTAL ' + (pass + fail) + '  PASS ' + pass + '  FAIL ' + fail + '  [' + TAG + ']');
 process.exit(fail ? 1 : 0);

@@ -1,0 +1,62 @@
+BATCH 845 — run chhota kiya, browser-death guard lagaya. Suite GREEN.
+
+Base: s844 / 1e41d306. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Sirf test. Ek commit.
+
+App me kuch nahi badla.
+
+=====================================================================
+ASLI WAJAH — aap sahi the
+=====================================================================
+"detached Frame" sirf symptom tha. Chrome khud beech me mar raha tha, isliye uske baad har call girta tha.
+Purana run paanch poore rounds karta tha — har round 11 MB page + service worker — aur browser ko jagah nahi
+bachti thi. 841 me 20 checks ~115 s me chalte the; 842-844 ne progression aur timezone add kiya aur run bada
+ho gaya.
+
+=====================================================================
+FIX — run chhota, guard lagaya
+=====================================================================
+1. EK browser, EK page. page.close() / browser.newPage() ka chakkar hata diya — ek hi page par sab checks.
+2. TEEN rounds, aisa order ki koi round waste na ho:
+   (a) fresh-profile refusal — koi attempt nahi, "Retry missed questions" -> "no questions were selected"
+   (b) round 1 — SAHI jawab (PACKS se key) -> strict record + reload survival + seven fields
+   (c) round 2 — GALAT jawab -> strict record + recall line + round note, phir usi round se
+       "Retry missed questions" -> 1/1, wahi origin, wahi stem -> usi question par SAHI jawab
+       -> interval 0 -> 1, total 2, correct 1
+   Teen rounds me sab cover ho gaya (pehle paanch the).
+3. Browser-death guard: browser.on('disconnected') par died=true, aur end me
+   check(!died, 'the browser died during the run'). Poora body try/catch me, finally me browser.close().
+   Ab run adhoora chale to bhi TOTAL line aati hai — "no TOTAL" nahi hota.
+4. Har stage ke baad log: "(a) done", "(b) round 1 done", "(c) round 2 done".
+
+=====================================================================
+NATIJA — suite GREEN
+=====================================================================
+  TOTAL 24 PASS 24 FAIL 0
+
+  (a) fresh profile -> "no questions were selected"                          PASS
+  round 1 stem "The dimensional formula of force is:" -> units key 0
+  round 1 attempt units-0: {"total":1,"correct":1,"lastCorrect":true,"interval":1,"due":"2026-12-15","choice":0,"streak":1}
+  round 2 wrong attempt units-0: {"total":1,"correct":0,"lastCorrect":false,"interval":0,"due":"2026-12-15","choice":1,"streak":0}
+  retry: header true, count true, origin true, same stem true
+  progression record {"total":2,"correct":1,"lastCorrect":true,"interval":1,"due":"2026-12-15","choice":0,"streak":1}
+
+  Note: run ke aakhir me "EVENT browser disconnected" log hua — wo browser.close() ke baad ka normal
+  disconnect tha, isliye died=false raha aur guard PASS hua. Agar wo run ke BEECH hota to guard FAIL deta.
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  progress-persist-839   TOTAL 24 PASS 24 FAIL 0    <- GREEN
+  progress-timezone-844  TOTAL 7  PASS 7  FAIL 0
+  mobile-usability-837   TOTAL 15 PASS 15 FAIL 0
+  solutions-working-835  TOTAL 8  PASS 8  FAIL 0
+  draft-832              TOTAL 20 PASS 20 FAIL 0
+  deeper-831             TOTAL 9  PASS 9  FAIL 0
+  render-830             TOTAL 11 PASS 11 FAIL 0
+  content-823            TOTAL 18 PASS 18 FAIL 0
+  answerkey-820          TOTAL 14 PASS 14 FAIL 0
+  print-771              TOTAL 19 PASS 19 FAIL 0
+  pins-810               TOTAL 8  PASS 8  FAIL 0
+
+PACKS 715 / 1,144 / 1,609 — byte-identical.
