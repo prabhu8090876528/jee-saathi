@@ -1,0 +1,31 @@
+SCOPE CATALOG CORRECTION — 10 packs. Content only, no design change.
+
+WHAT CHANGED
+  index.html <script id="review-source">, catalog.packs[].scope — 10 strings replaced with the NEW text
+  data/review-source.json — same block, written from the same source
+  manifest.packs[].scope — synced to the catalog for the same packs, so compareIdentity stays green
+  sw.js BUILD — bumped to the new index.html sha256
+
+THE 10 PACKS
+  probability, straightline, trigfunc, waves, fluids, hydrocarb, bond, atomplus, conics, redoxplus
+
+ONE DEVIATION, STATED PLAINLY
+  For bond and conics the brief's OLD text did not match the catalog character for character: the brief
+  renders plain ASCII (sp3d, sp3d2, N2, B2, C2, c2 = a2 - b2) while the catalog carries proper symbols
+  (sp³d, sp³d², N₂, B₂, C₂, c² = a² − b²). The replacement is the brief's NEW wording with the catalog's
+  own symbols kept, which is the house rule for body text. Every word of the NEW text is the brief's.
+
+VERIFICATION
+  compareIdentity(catalog, manifest) -> {"ok":true,"problems":[],"total":0}
+  No "pack scope changed" problem.
+
+UNTOUCHED
+  PACKS[].scope — the scope line the student actually sees on the pack page and in "Official grounding
+  sources" — not changed. Section and question content, counts (720 / 1,151 / 1,633), PACK_PIN, pins,
+  pack-content, layout and design all unchanged.
+
+SUITES
+  pins-810              8/8
+  content-823          18/18
+  url-consolidation-851 19/19
+  mobile-usability-837 15/15
