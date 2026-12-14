@@ -1,0 +1,119 @@
+BATCH 852 — pinned copy sach me update, sheet ek baar, aur do MOCK/UNADOPTED cards gayab.
+
+Base: s851 / 7c3d24b. Naya index.html sha256: 394ea92ad0ddd48bab2006e09c8ef54d7043ac613035bfc375450db2dd7f2ee1
+NAYA PACK_PIN: 48e0a63d284e351e5e59b0e593a137fe9ab5ccf003d5277857c0f092628b387f
+PACKS content NAHI chhua: sections 720, cards 1,151, questions 1,633 — wahi.
+
+=====================================================================
+1. PINNED COPY — 850 ka aadha fix poora kiya
+=====================================================================
+850 me duplicate options aur thin solutions sirf PACKS me theek hue the. Pinned copy (data/pack-content.json
+aur app ke andar ka <script id="pack-content">) purani thi — aur workspace quiz Hinglish me pinned copy padhta
+hai, isliye Hinglish me wahi duplicate options dikhte the.
+
+Ab pinned records me:
+  chemi-1        optionsHi[2] "20.110" -> "20.01"    (key index 3 wahi)
+  probability-7  optionsHi[0] "1/4"    -> "3/4"      (key index 2 wahi)
+  relfuncplus-18 optionsHi[3] "25"     -> "2¹⁰"      (key index 1 wahi)
+  magnetic-20    solution.en aur .hi  = "F = qvB sin θ = (2 × 10⁻⁶ C)(10⁵ m/s)(2 T)(0.5) = 0.2 N."
+  redoxplus-15   solution.en = "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O. The seven oxygens take seven water
+                 molecules on the right, and those fourteen hydrogens have to come from the left, so 14
+                 hydrogen ions are needed."
+                 solution.hi = "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O. Saat oxygen ke liye saat paani right
+                 side par, aur unke chaudah hydrogen left se aate hain — isliye 14 H⁺ chahiye."
+  quadratic-4    solution.en = "x² − 5x + 6 = (x − 2)(x − 3), so the roots are 2 and 3. The parabola opens
+                 upward, so the expression is negative only between the roots: 2 < x < 3. The inequality is
+                 strict, so 2 and 3 themselves are not included."
+                 solution.hi wahi rakha (pehle se poora explanation hai).
+  Clues ko chhua nahi.
+
+PAANCHON JAGAH EK SAATH:
+  1. data/pack-content.json — upar wale records
+  2. index.html ka <script id="pack-content"> block — usi file se regenerate (1410910 -> 1411591 bytes)
+  3. data/full-pins.json — 5 fields recompute:
+       chemi:question:1 optionsHi         a6a6b9b8:30 -> a2c5ce50:29
+       probability:question:7 optionsHi   88bd5218:28 -> 46a174ed:28
+       relfuncplus:question:18 optionsHi  63530208:22 -> 213018d8:23
+       magnetic:question:20 solutionHi    889074b6:8  -> 61318ce8:58
+       redoxplus:question:15 solutionHi   bf870120:13 -> ed83b674:153
+     (solutionEn pins already match kar rahe the — 850 me update ho gaye the.)
+  4. data/review-pins.json + review-source.json — regenerate (5,618 pins)
+  5. PACK_PIN -> 48e0a63d284e351e5e59b0e593a137fe9ab5ccf003d5277857c0f092628b387f
+
+=====================================================================
+2. "SHOWING THE LATEST 100." HATA DI
+=====================================================================
+index.html me line thi:
+  if (st.history.length >= 100) h += '<p ... data-ai-hist-capped="1">Showing the latest 100.</p>';
+Ab wo line code se hata di (comment ke saath). List ka 100 par cap karna waisa hi hai — sirf notice gaya.
+"This week: N of M" aur "N shown · M checked · score" ko chhua nahi.
+
+=====================================================================
+3. "YOUR TARGET" SHEET — AB EK BAAR (owner ki shikayat)
+=====================================================================
+Wajah: sheet ki yaad sirf ek key 'jee-saathi-onboarding-v1' me thi. Wo backup me nahi jaati thi, aur agar
+kisi wajah se gayab ho (webview, storage clear, private tab) to sheet HAR BAAR aata tha — app ke paas koi
+doosra signal nahi tha ki ye aadmi pehle se app use kar raha hai.
+
+Fix (look bilkul wahi):
+  (a) save(): ab do jagah likhta hai — 'jee-saathi-onboarding-v1' aur 'jee-saathi-tools-v1' ke record me
+      setup:{year, cls, done:true, skipped, at} merge karke (ye record backup me jata hai aur restore me
+      wapas aata hai). Dono try/catch me; storage bilkul fail ho to sessionStorage me marker.
+  (b) read(): pehle onboarding key, phir tools ka setup; mil jaye to onboarding key dobara likh deta hai.
+  (c) boot(): sheet sirf tab khulta hai jab kisi bhi jagah setup na ho AUR koi kaam na hua ho. Kaam =
+      asli attempts ya notes. (plan/days ko kaam nahi maana, kyunki app unhe pehli paint par khud bana deta
+      hai — warna fresh profile par bhi sheet kabhi na khulta.)
+  (d) setupLine(): dono jagah padhta hai, to restore ke baad "Not set yet." nahi rehta.
+  (e) "Edit setup" / "Set up again" buttons waise hi.
+
+NAYA SUITE — tests/onboarding-852.test.mjs — TOTAL 17 PASS 17 FAIL 0
+  (1) fresh profile par sheet aata hai; Skip dono keys likhta hai; reload par nahi aata; tab dobara kholne
+      par nahi aata                                                        PASS (5 checks)
+  (2) progress maujood aur onboarding key gayab -> sheet NAHI aata (owner ka case)   PASS
+  (3) restore ke baad sheet nahi aata; Settings setup line padhta hai                 PASS (2 checks)
+  (4) storage writes fail -> sheet ek baar aata hai, app chalta hai, usi session me dobara nahi  PASS (3)
+  Bite-tests (data par): 4 rule checks + "sheet aa gaya to FAIL" wala check                  PASS
+
+=====================================================================
+4. DO CARDS JO SHIPPED BUILD ME NAHI HONI CHAHIYE
+=====================================================================
+(a) "Photo question (MOCK)" — poora script data-photo624entry (1,862 bytes) hata diya: button, handler aur
+    data-practice-photo box, sab. App me iska koi nishan nahi.
+(b) "SEPARATE UNADOPTED PREVIEW" — poora script (30,030 bytes) hata diya. Uske saath: practice ka card,
+    notes page ka "PRACTISE THIS TOPIC" section, #bank-practice route ka label, notes page ka
+    "Motion banks" link, aur "All practice options" details block (499 bytes) jo sirf bank-practice links
+    rakhta tha. Do jagah se #bank-practice navigation bhi hataya.
+    #bank-practice ka ek reference bacha hai — wo isi CHANGES-type comment me hai, code me nahi.
+
+=====================================================================
+5. SUITES (ROOT absolute, TOTAL lines)
+=====================================================================
+  onboarding-852        TOTAL 17 PASS 17 FAIL 0    <- naya
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0
+  answerkey-820         TOTAL 14 PASS 14 FAIL 0
+  solutions-working-835 TOTAL 8  PASS 8  FAIL 0
+  url-consolidation-851 TOTAL 19 PASS 19 FAIL 0
+  print-771             TOTAL 19 PASS 19 FAIL 0
+  mobile-usability-837  TOTAL 15 PASS 15 FAIL 0
+  backup-nudge-849      RED — "a practice round started" / "attempts=0" / "(a) card is shown"
+
+backup-nudge-849 ki wajah wahi pre-existing hai jo 850 aur 851 me thi: practice route par "Start this pack"
+button nahi milta, round shuru nahi hota. Mere is batch ke changes se nahi — baaki aath suites green hain.
+
+=====================================================================
+6. JO NAHI HUA — saaf likh raha hoon
+=====================================================================
+(brief ka hissa 7) HOME REBUILD — nahi hua. Home abhi bhi purane layout par hai; tools Home par hi hain.
+(brief ka hissa 8) TOOLS KO UNKI JAGAH PAR RAKHNA — nahi hua. Unit converter, Periodic table, Molecules,
+Physics sims, Calculator, Graph, Geometry, Unit circle, Flashcards, Mindmaps, Mock test, NotebookLM,
+Research, Planner, Tracker, Gap finder — sab abhi bhi jahan the wahan hain. Ek line per tool ka mapping
+report bhi isliye nahi de sakta.
+
+Wajah: budget khatam ho gaya. Ye dono hisse sabse bade the (Home ka poora layout + 17 tools ka relocation
+chapter pages par). Inhe agle batch me pehla kaam rakhna chahiye.
+
+=====================================================================
+7. SCREENSHOTS
+=====================================================================
+Nahi le paya — budget. Home rebuild bhi nahi hua, to naya Home dikhane ko hai hi nahi.
