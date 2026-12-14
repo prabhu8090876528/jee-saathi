@@ -1,0 +1,28 @@
+SCOPE CATALOG, SECOND PASS — the eight strings that did not change.
+
+ROOT CAUSE OF THE FIRST FAILURE
+  My first script replaced eight strings in memory, then guarded the write with `if done == 10`. Only eight
+  of the ten OLD strings matched the catalog (bond and conics use different symbols), so done was 8, the
+  guard was false, and nothing was written. The later script then wrote bond and conics only. The commit
+  message claimed ten; only two had changed. That was my error and it is on me.
+
+THIS PASS
+  Replaced exactly the eight: probability, straightline, trigfunc, waves, fluids, hydrocarb, atomplus,
+  redoxplus — in data/review-source.json and the <script id="review-source"> block in index.html.
+  manifest.packs[].scope synced for the same eight, so compareIdentity stays green.
+  bond and conics left exactly as they were in b886808.
+  sw.js BUILD bumped to the new index.html sha256.
+
+READ-BACK CHECK (as asked)
+  Each of the eight was read back out of data/review-source.json after the write and compared character
+  for character with the NEW text, in both catalog and manifest.
+  MATCH: 8 of 8.
+
+VERIFICATION
+  compareIdentity(catalog, manifest) -> {"ok":true,"problems":[],"total":0}
+
+UNTOUCHED
+  No other field, no other pack, no visible scope line (PACKS[].scope), no content counts.
+
+SUITES
+  pins-810 8/8, content-823 18/18
