@@ -22143,7 +22143,13 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
     var cur = T.advShift || advPapers()[0];
     var list = ADV.filter(function (q) { return q.shift === cur; });
     if (T.subj !== 'all') list = list.filter(function (q) { return q.subj === T.subj; });
-    var papers = advPapers().map(function (s) {
+    /* one row for a year whose papers all say the same thing */
+    var seen2022 = false;
+    var papers = advPapers().filter(function (s) {
+      if (!/^2022/.test(String(s))) return true;
+      if (seen2022) return false;
+      seen2022 = true; return true;
+    }).map(function (s) {
       /* a paper whose images are not in the app says so on its own row */
       if (/^2022/.test(String(s))) {
         return '<button class="fd-check" data-pyq-adv="' + esc(s) + '" style="width:100%;text-align:left;font:inherit;min-height:44px">2022 - not readable yet</button>';
