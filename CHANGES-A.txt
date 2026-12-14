@@ -1,0 +1,29 @@
+COMMIT A of the split redesign pass — Previous papers, live.
+
+DATA
+  data/jee-papers-2026-s2.json — 9 NTA April-2026 papers, 672 questions, NTA's own keys.
+  figures/ — the 99 figure crops, named fig-<question id>.jpg. All 99 references resolve.
+  The pyq2026 block in index.html is rebuilt from that JSON (672 rows), so the browser reads
+  real text stems and real options instead of image paths.
+
+BROWSER
+  The PYQ tab is back in the practice mode bar — all three tabs, Original / PYQ / Full mock.
+  A question's figure renders from figures/<fig> when the row carries one.
+  chapterTitle() falls back to the paper's own chapter name instead of "Other", so the NTA
+  chapter names show as printed.
+  The old image-based 2025 set is no longer appended to RAW: its img/*.webp never shipped and
+  404ed. That was the reason the tab was hidden.
+
+LEARN
+  A "Previous papers — 9 NTA papers · 672 questions · every figure" card, next to Formula desk.
+  It opens the browser by pressing the PYQ mode button, so there is one code path.
+
+VERIFIED LOCALLY, 430 px, fresh profile
+  Learn card present and opens the browser.
+  All three mode tabs render.
+  672 rows, 9 shifts, 99 figure rows, no stale img/*.webp left in the DOM.
+  A real question renders its text stem (quadratic, "Let α, α+2, α ∈ ℤ, …").
+  99/99 figure files present on disk at figures/.
+
+NOT DONE HERE
+  Home, Practice, the seven tool cards and Learn grouping — that is commit B.
