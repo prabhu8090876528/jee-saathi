@@ -1,0 +1,62 @@
+BATCH 847 — refusal suite ka fail timing ka tha. Toast ko poll karta hoon. Suite GREEN.
+
+Base: s846 / b468e9a2. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Sirf refusal test. Ek commit.
+
+App me kuch nahi badla.
+
+=====================================================================
+ASLI KAARAN — aap sahi the
+=====================================================================
+App theek hai; test ek baar padh raha tha. Maine debug me naapa:
+  click ke 250 ms ke andar toast "Blocked: no questions were selected" aata hai,
+  aur 250 / 500 / 900 / 1500 / 2500 ms — in sab par body text me maujood tha.
+
+Aur ek doosri wajah mili jo aapke brief me nahi thi: purana helper retryMissed() click ke baad
+#practice/session ka 5 second tak intezaar karta tha. Refusal me wo route KABHI nahi aata, to wo 5 s +
+1.2 s = 6.2 s kha gaya — toast tab tak ja chuka tha. Isi wajah se poll bhi kuch nahi pakad pa raha tha.
+
+=====================================================================
+FIX
+=====================================================================
+1. clickRetry() naya helper: practice route kholo, button click karo, turant wapas — koi route-wait nahi.
+   (retryMissed() waisa hi hai, kyunki round shuru hone wale case me wahi chahiye.)
+2. POLL: har 250 ms, max 3 second — body text AUR toast elements (.toast, [role=alert], [role=status])
+   dono padh kar /no questions were selected/i dhoondhta hai. Milne par log: "refusal toast seen at <ms> ms".
+3. Round shuru nahi hua — alag assert: location.hash '#practice/session' na ho.
+4. 3 second tak na mile to FAIL, aur message me screen ka pehla 120 chars.
+5. DISCRIMINATING BITE-TEST: ek profile jisme ek asli GALAT attempt pehle se hai — usi click par round
+   SHURU hona chahiye (hash #practice/session), matlab refusal check ko FAIL hona chahiye. Isse pata chalta
+   hai ki check sirf toast dekh kar pass nahi hota, asli farak pakadta hai.
+
+=====================================================================
+NATIJA — suite GREEN
+=====================================================================
+  TOTAL 11 PASS 11 FAIL 0
+
+  refusal toast seen at 2 ms
+  hash after the refused click: #learn/units/practice
+  with a missed attempt: hash #practice/session, refusal toast at -1 ms   <- bite-test sahi fail hua
+  the check bites: with a real missed attempt the same click starts a round, so it is not a refusal   PASS
+
+Teen text-level bite-tests bhi green: refusal line ke bina FAIL, round shuru ho gaya to refusal nahi maana
+jata, aur line na mile to FAIL.
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  progress-refusal-846  TOTAL 11 PASS 11 FAIL 0    <- GREEN
+  progress-record-846   TOTAL 11 PASS 11 FAIL 0
+  progress-retry-846    TOTAL 15 PASS 15 FAIL 0
+  progress-timezone-844 TOTAL 7  PASS 7  FAIL 0
+  mobile-usability-837  TOTAL 15 PASS 15 FAIL 0
+  solutions-working-835 TOTAL 8  PASS 8  FAIL 0
+  draft-832             TOTAL 20 PASS 20 FAIL 0
+  deeper-831            TOTAL 9  PASS 9  FAIL 0
+  render-830            TOTAL 11 PASS 11 FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0
+  answerkey-820         TOTAL 14 PASS 14 FAIL 0
+  print-771             TOTAL 19 PASS 19 FAIL 0
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+
+PACKS 715 / 1,144 / 1,609 — byte-identical.
