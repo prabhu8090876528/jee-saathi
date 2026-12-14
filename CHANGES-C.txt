@@ -1,0 +1,27 @@
+Year filter correction and the ten corrected crops.
+
+1. YEAR CONTROL — 2025 KEPT, NOT DELETED
+   Options are now: All years, 2026, and "2025 - not added yet" as a disabled option.
+   Nothing leads to a blank screen.
+
+2. JEE ADVANCED — KEPT, HONEST
+   I did not use the copy "JEE Advanced papers - not added yet", because it would be false: the app
+   does hold Advanced papers. ADV.length is 268 rows across three blocks (pyqadv2022 69, pyqadv2023 76,
+   pyqadv2024 69, plus the rest). What is missing is their images: every stem and every option is an
+   img/*.webp path that never shipped, exactly the 2025 problem.
+   So the Advanced section now shows, instead of a row of broken images:
+     "JEE Advanced papers - not readable yet"
+     "The 268 Advanced questions are in the app, but their question images never shipped, so they
+      cannot be shown. Only the 9 NTA 2026 Session 2 papers are readable. Switch back to Main."
+   Say the word and I will change the heading to your wording, but the reason line should stay.
+
+3. TEN CORRECTED CROPS
+   jee-figs-cropfix.zip overwritten in place over figures/. All ten filenames matched existing files,
+   none had to be added, none left over.
+   No JSON change, no count change: 672 questions, 99 figure rows, 99 files present.
+
+VERIFIED LOCALLY, 430 px
+   year options  ["All years", "2026", "2025 - not added yet"(disabled)]
+   rows          672
+   advanced      notice shown, no blank list
+   figures       99 files, 99 figure rows, all present

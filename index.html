@@ -25002,6 +25002,19 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
   }
   function advCount(s) { return ADV.filter(function (q) { return q.shift === s; }).length; }
   function advBrowserHTML() {
+    /* The Advanced rows are here (214 questions) but every stem and option is an img/*.webp that never
+       shipped, so the screen would be a row of broken images. Say that plainly instead. */
+    var readable = ADV.some(function (q) { return !/^img\//.test(String(q.stem || '')); });
+    if (!readable) {
+      return '<div class="fd-page" data-pyq-browser="1" data-pyq-adv-empty="1">' +
+        '<h2 class="fd-sec">PYQ browser</h2>' +
+        '<div class="card" data-adv-notice="1" style="margin-top:10px">' +
+          '<b style="font:700 16px Arial;color:#21473b">JEE Advanced papers - not readable yet</b>' +
+          '<p class="small" style="color:#5b6b66;margin:6px 0 0">The ' + ADV.length + ' Advanced questions are in the app, ' +
+          'but their question images never shipped, so they cannot be shown. Only the 9 NTA 2026 Session 2 papers are readable. ' +
+          'Switch back to Main to read them.</p>' +
+        '</div></div>';
+    }
     var papers = advPapers();
     var cur = T.advShift || papers[0] || '';
     var total = ADV.length;
@@ -25054,7 +25067,8 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
       '<button class="' + (T.section === 'main' ? 'fd-cta' : 'fd-check') + '" data-pyq-section="main" style="min-height:44px" aria-pressed="' + (T.section === 'main') + '">Main</button>' +
       '<button class="' + (T.section === 'adv' ? 'fd-cta' : 'fd-check') + '" data-pyq-section="adv" style="min-height:44px" aria-pressed="' + (T.section === 'adv') + '">Advanced</button></div>' +
       '<h3 class="fd-sec" style="margin-top:14px">Filters</h3>' +
-      '<label class="small" style="color:#5b6b82;display:block">Year<select id="pyq-year" style="display:block;width:100%;min-height:44px;font:inherit;border:1px solid #dfe5ee;border-radius:10px;background:#fff;margin-top:4px">' + ['all','2026'].map(function (y) { return '<option value="' + y + '"' + (T.year === y ? ' selected' : '') + '>' + (y === 'all' ? 'All years' : y) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="small" style="color:#5b6b82;display:block">Year<select id="pyq-year" style="display:block;width:100%;min-height:44px;font:inherit;border:1px solid #dfe5ee;border-radius:10px;background:#fff;margin-top:4px">' + ['all','2026'].map(function (y) { return '<option value="' + y + '"' + (T.year === y ? ' selected' : '') + '>' + (y === 'all' ? 'All years' : y) + '</option>'; }).join('') +
+      '<option value="2025" disabled>2025 - not added yet</option>' + '</select></label>' +
       '<label class="small" style="color:#5b6b82;display:block;margin-top:8px">Question type<select id="pyq-type" style="display:block;width:100%;min-height:44px;font:inherit;border:1px solid #dfe5ee;border-radius:10px;background:#fff;margin-top:4px">' + [['all','All types'],['MCQ','MCQ'],['SA','Numerical answer']].map(function (x) { return '<option value="' + x[0] + '"' + (T.type === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="small" style="color:#5b6b82;display:block;margin-top:8px">Shift<select id="pyq-shift" style="display:block;width:100%;min-height:44px;font:inherit;border:1px solid #dfe5ee;border-radius:10px;background:#fff;margin-top:4px"><option value="all">All shifts</option>' +
         sh.map(function (s) { return '<option value="' + esc(s) + '"' + (T.shift === s ? ' selected' : '') + '>' + esc(s) + ' · ' + shiftCount(s) + ' questions</option>'; }).join('') + '</select></label>' +
