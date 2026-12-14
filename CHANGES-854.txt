@@ -1,0 +1,68 @@
+BATCH 854 — REPAIR: chapter practice ka "full content drift" block gaya.
+
+Base: 852 / be0bfff (aapke kehne par 852 ke saath). Naya index.html sha256: 367fd22cc1fb9138c5b3b1b158309f026257710bd89d39dcb3671978b070665a
+NAYA PACK_PIN: 5fbeb996362bfc099405acd4b2e1b1e7951092f0026454dc7cdbc423229f95d1
+
+=====================================================================
+KYA TOOT RAHA THA — teen alag block the, ek ke baad ek
+=====================================================================
+Brief sirf ek (block digest) kehta tha, par asli me TEEN drift the. Pehla fix karte hi doosra khula:
+
+1. full-pins ka block digest
+     stored  edf9f4f0:567166
+     computed 38911934:567172
+2. ek field pin — JEE SAATHI:motion:question:45 cluesEn
+     stored  1615e818:171
+     computed 9a0794b3:352
+3. pack-content ka sourceSHA256 (gate: "Source fingerprint differs for quadratic-4")
+     6 records stale the: quadratic-4, chemi-1, magnetic-20, probability-7, relfuncplus-18, redoxplus-15
+     — yahi wahi chhe records hain jo 850 aur 852 me badle the.
+
+Sab ki jad ek hi: 850/852 me pinned copy ke records badle, par un par se bane fingerprint purane reh gaye.
+
+=====================================================================
+FIX — kya kya badla
+=====================================================================
+  index.html <script id="full-pins"> : digest 59701120:567172 (field pin bhi recompute)
+  data/full-pins.json               : wahi digest, wahi pins
+  index.html <script id="pack-content"> : 6 records ka sourceSHA256 recompute
+  data/pack-content.json            : wahi
+  index.html PACK_PIN               : 5fbeb996362bfc099405acd4b2e1b1e7951092f0026454dc7cdbc423229f95d1
+  sw.js BUILD                       : 367fd22cc1fb9138c5b3b1b158309f026257710bd89d39dcb3671978b070665a (naye index.html ke sha256 par)
+
+Digest app ke hi tarike se nikala — FNV-1a over JSON.stringify, ':' + length, 8 hex zero-padded.
+Pehle maine Python se nikala tha aur wo app se match nahi hua (length same, hash alag) — Node se kiya,
+wahi app ka tarika hai. Ye farak pakadna zaroori tha warna galat digest likh deta.
+
+Kya NAHI badla: PACKS content, sections 720 / cards 1,151 / questions 1,633, koi question/card/section,
+koi design, koi naya card. Sirf fingerprints aur unke saath aane wale pin values.
+
+=====================================================================
+PROOF — asli round (LOCAL, live URL nahi)
+=====================================================================
+Sandbox se LIVE URL reachable nahi hai — prabhu8090876528.github.io allowlist me nahi hai
+("not_allowlisted"). Isliye proof LOCAL build par, wahi 430 px / Asia/Kolkata / fresh profile:
+
+  #learn/units/practice -> "Start this pack" -> hash #practice/session, koi "Blocked" toast nahi
+  stem: "The dimensional formula of force is:"
+  options: 4  (A [M L T⁻²], B [M L² T⁻²], C [M L⁻¹ T⁻²], D [M L T⁻¹])
+  option click + "Check answer" -> profile record:
+    units-0 {"total":1,"correct":1,"lastCorrect":true,"interval":1,"due":"2026-12-15","choice":0,"streak":1}
+  screen par "Correct. Scheduled for later recall."
+  screenshot: round-854.png (430 px)
+
+Ek line: chapter round started, attempt recorded — local build par.
+
+=====================================================================
+SUITES (ROOT absolute, TOTAL lines)
+=====================================================================
+  progress-record-846   TOTAL 11 PASS 11 FAIL 0
+  progress-retry-846    TOTAL 15 PASS 15 FAIL 0
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0
+  backup-nudge-849      TOTAL 19 PASS 19 FAIL 0    <- 850/851/852 me RED tha, ab GREEN
+  url-consolidation-851 TOTAL 19 PASS 19 FAIL 0
+  mobile-usability-837  TOTAL 15 PASS 15 FAIL 0
+
+backup-nudge-849 pehle "a practice round started" par fail hota tha — wahi wajah. Ab practice route
+chal rahi hai, to wo bhi green ho gaya. Yaani ek hi repair ne teen batch ka red theek kar diya.
