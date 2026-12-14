@@ -198,7 +198,7 @@ check(/String\(s\[3\]\|\|''\)\.trim\(\)\?/.test(html),
 const KNOWN = [
   /* batch 830: the 17 sections whose paragraphs never rendered are fixed — they now render in the GOING
      DEEPER block. One real finding remains: the same formula card twice in one pack. */
-  { pack: 'straightline', idx: 22, kind: 'duplicate card' }
+  /* batch 850: the five duplicate cards were deleted, so this list is empty. */
 ];
 const got = failures.map(f => f.pack + ':' + f.idx + ':' + f.kind).sort();
 const want = KNOWN.map(k => k.pack + ':' + k.idx + ':' + k.kind).sort();

@@ -1,5 +1,5 @@
 {
- "note": "batch 836: the audit now reads the solution only (not the clue) and matches numbers on a token boundary. Ten entries; magnetic q21 and redoxplus q16 are genuinely thin and wait for PACK_PIN, the rest are rule limitations.",
+ "note": "batch 850: the three thin solutions (magnetic q21, redoxplus q16, quadratic q5) now carry their working, so they are off this list. The seven that remain are rule limitations (ratios, superscripts, matrices, multi-value options).",
  "entries": [
   {
    "pack": "fluids",
@@ -18,12 +18,6 @@
    "n": 6,
    "token": "90",
    "reason": "angle given as \"90°\"; the degree sign carries the unit, the solution states the angle differently"
-  },
-  {
-   "pack": "magnetic",
-   "n": 21,
-   "token": "0.2",
-   "reason": "thin — the solution never reaches 0.2 N, it stops before the final substitution"
   },
   {
    "pack": "kinetics",
@@ -48,18 +42,6 @@
    "n": 13,
    "token": "0",
    "reason": "keyed option is a matrix; its zeros are entries, not an answer"
-  },
-  {
-   "pack": "redoxplus",
-   "n": 16,
-   "token": "14",
-   "reason": "thin — the solution names the answer but never shows 14 in the working"
-  },
-  {
-   "pack": "quadratic",
-   "n": 5,
-   "token": "3",
-   "reason": "keyed \"2 < x < 3\"; the roots 2 and 3 appear only in the clue, the solution says \"between its two roots\" without naming them"
   }
  ]
 }

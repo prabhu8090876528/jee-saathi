@@ -277,11 +277,7 @@ check(!has(['s', ['3', '4'], 0, 'r', 'a = 3 and b = 4'], 'value mismatch'),
 
 /* ---- the failure set must equal the known list exactly ---- */
 const KNOWN = [
-  /* three real duplicate options: two WRONG options carry the same value, the key is correct in each.
-     Pinned content, so they are recorded here and not fixed until PACK_PIN is answered for. */
-  { pack: 'relfuncplus', idx: 18, kind: 'duplicate option' },   /* 5² and 25 are both 25; key 2²⁵ is right */
-  { pack: 'chemi', idx: 1, kind: 'duplicate option' },          /* 20.11 and 20.110 are both 20.11; key 20.1 is right */
-  { pack: 'probability', idx: 7, kind: 'duplicate option' }     /* 1/4 and 13/52 are both 1/4; key 1/2 is right */
+  /* batch 850: the three duplicate options were fixed, so no answer-key failure remains. */
 ];
 const got = failures.map(f => f.pack + ':' + f.idx + ':' + f.kind).sort();
 const want = KNOWN.map(k => k.pack + ':' + k.idx + ':' + k.kind).sort();

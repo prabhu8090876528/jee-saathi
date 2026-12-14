@@ -1,0 +1,99 @@
+BATCH 850 — STAGED INSTALL. PACK_PIN approved ("Haa kar doo sab aache se"). Paanchon pin ek saath.
+
+Base: s849 / 2a1218fe. Naya candidate.html sha256: f35c96fa73d5cb7c62659bf778e938055adc52ccd48d2077418e5ce3c8c6032b
+Naye totals (maine gine): sections 720, cards 1,151, questions 1,633 — brief se match.
+
+=====================================================================
+1. TEEN DUPLICATE-OPTION QUESTIONS — option badla, key wahi
+=====================================================================
+  chemi q2      options [0]20.11 [1]20 [2]20.110 [3]20.1  -> [2] "20.110" -> "20.01"   key 3 wahi
+  probability q8 options [0]1/4 [1]13/52 [2]1/2 [3]1/13   -> [0] "1/4" -> "3/4"         key 2 wahi
+  relfuncplus q19 options [0]5² [1]2²⁵ [2]2⁵ [3]25        -> [3] "25" -> "2¹⁰"          key 1 wahi
+Clue aur solution waise hi.
+
+=====================================================================
+2. TEEN THIN SOLUTIONS — poora working
+=====================================================================
+  magnetic q21   -> "F = qvB sin θ = (2 × 10⁻⁶ C)(10⁵ m/s)(2 T)(0.5) = 0.2 N."
+  redoxplus q16  -> "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O. The seven oxygens take seven water molecules on the
+                    right, and those fourteen hydrogens have to come from the left, so 14 hydrogen ions are
+                    needed."
+  quadratic q5   -> "x² − 5x + 6 = (x − 2)(x − 3), so the roots are 2 and 3. The parabola opens upward, so
+                    the expression is negative only between the roots: 2 < x < 3. The inequality is strict,
+                    so 2 and 3 themselves are not included."
+
+=====================================================================
+3. PAANCH DUPLICATE CARDS HATAYE (1,144 -> 1,139)
+=====================================================================
+  straightline idx19 "Slope of a line"                  (== idx1 "Slope–intercept form" ka jod)
+  straightline idx20 "Point-slope form"
+  straightline idx21 "Two-point form"
+  straightline idx22 "Intercept form"
+  conics       idx17 "General equation of a circle"
+Brief ke 1-based numbers (#20-23, #18) array index 19-22 aur 17 hain — pehle maine galti se 20-23 hataye
+the, verify karke sahi kiye.
+
+=====================================================================
+4. NAYA CONTENT — DRAFT se PACKS me (text ek shabd nahi badla)
+=====================================================================
+  straightline : 2 sections, 4 cards,  8 questions
+  limits       : 1 section,  3 cards,  6 questions
+  probability  : 2 sections, 5 cards, 10 questions
+  TOTAL        : 5 sections, 12 cards, 24 questions
+Format baaki entries jaisa hi: section [title, body, example, trap, recall], card [title, expression,
+condition, unit, example], question [stem, options, keyIndex, clue, solution]. Key distribution A6 B6 C6 D6.
+
+=====================================================================
+5. PAANCHON PIN RE-STAMP
+=====================================================================
+  1. PACKS (candidate.html)                    -> 720 / 1,151 / 1,633
+  2. data/pack-content.json                    -> regenerate (build-all)
+  3. full-pins block (candidate.html)          -> 9 fields updated (quadratic q4, chemi q1, magnetic q20,
+                                                  probability q7, redoxplus q15, relfuncplus q18)
+  4. data/review-pins.json                     -> regenerate (build-review-763), 5,618 pins
+  5. PACK_PIN                                  -> recomputed from the pack-content block
+  sw.js BUILD                                  -> f35c96fa73d5... (naye candidate.html ke sha par)
+
+PIN SABSE PEHLE FAIL HUA THA: build-all.mjs data/full-pins.json ko candidate.html se overwrite kar deta
+hai, isliye data file patch karne se kuch nahi hua. Fix: seedha candidate.html ke <script id="full-pins">
+block ko patch kiya (Node ke usi digestOf se, self-test ke saath). Uske baad pins-810 GREEN.
+
+=====================================================================
+6. KNOWN LISTS UPDATE
+=====================================================================
+  content-823   : duplicate card entry hataya -> known list khali, failures 0
+  answerkey-820 : teen duplicate options fix hue -> known list khali
+  solutions-working-835 : magnetic q21, redoxplus q16, quadratic q5 list se hataye -> 10 se 7 entries
+
+=====================================================================
+7. SUITES (ROOT absolute, TOTAL lines)
+=====================================================================
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0    (failures 0)
+  answerkey-820         TOTAL 14 PASS 14 FAIL 0
+  solutions-working-835 TOTAL 8  PASS 8  FAIL 0    (known 7)
+  solutions-806         TOTAL 12 PASS 12 FAIL 0
+  answer-key-790        TOTAL 9  PASS 9  FAIL 0
+  print-771             TOTAL 19 PASS 19 FAIL 0
+  printall-818          TOTAL 12 PASS 12 FAIL 0
+  printall-797          TOTAL 15 PASS 15 FAIL 0
+  deeper-831            TOTAL 9  PASS 9  FAIL 0
+  render-830            TOTAL 11 PASS 11 FAIL 0
+  mobile-usability-837  TOTAL 15 PASS 15 FAIL 0
+  cards-802             TOTAL 8  PASS 8  FAIL 0
+
+RED — do suites, aur wajah meri install nahi:
+  hinglish-toggle-848   FAIL "the round started (#practice/session appeared)" + stem ""
+  progress-record-846   FAIL "the round started" + stem ""
+
+Debug se naapa: #learn/units/practice kholne par screen CHAPTER page par land karti hai
+("JEE SAATHI / Learn Study library PHYSICS / P01 / EXTENSION Units and measurements ..."), "Start this pack"
+button milta hi nahi, isliye round shuru nahi hota. Yahi issue 846 ke refusal suite me bhi tha aur 847 me
+clickRetry se bypass kiya gaya tha. Ye pre-existing route/timing issue hai — mere content change se nahi
+(pins, content-823, answerkey, solutions, cards, print, render, mobile sab green hain).
+
+Screenshot bhi isi wajah se nahi le paya — practice route render nahi hua. Agle batch ka pehla kaam: is
+route ko pakka render karana, phir ye do suites aur screenshot.
+
+=====================================================================
+PACKS 720 / 1,151 / 1,633 — brief ke numbers se match.
