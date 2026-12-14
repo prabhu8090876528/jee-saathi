@@ -58,18 +58,19 @@ const TZ = 'Asia/Kolkata';
 const { srv, port } = await serve(ROOT);
 const browser = await puppeteer.launch({
   executablePath: '/usr/local/bin/chromium', headless: true,
+  /* batch 844: the timezone comes from the launch environment. page.emulateTimezone() reloads the page and
+     detaches the frame, which is what crashed the 843 run. */
+  env: { ...process.env, TZ },
   args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage']
 });
 let page = await browser.newPage();
 await page.setViewport({ width: 430, height: 900 });
-await page.emulateTimezone(TZ);
 /* batch 843: the browser's timezone is pinned, so the app's local date is deterministic. The app reads the
    browser's local date (localISO/afterDays use getFullYear/getMonth/getDate), so the test must fix that
    clock rather than assume one. */
-await page.emulateTimezone(TZ);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-/* the page's own local date, read inside the page so emulateTimezone applies */
+/* the page's own local date, read inside the page so the launch TZ applies */
 async function pageLocalDate(pg, offsetDays) {
   return await pg.evaluate(off => {
     const d = new Date();
@@ -221,7 +222,7 @@ if (c1.found && c1.options.length === 4) {
   const p1 = await profile();
   const k1 = Object.keys(p1.attempts || {});
   for (const k of k1) console.log('      attempt ' + k + ': ' + JSON.stringify(p1.attempts[k]));
-  const today = new Date().toISOString().slice(0, 10);
+  const today = await pageLocalDate(page, 0);
   const bad1 = correctStrict(p1, today);
   check(bad1 === null,
     'a correct answer (on the real key) records lastCorrect true, correct, streak, interval and a future due',
@@ -244,7 +245,6 @@ if (c1.found && c1.options.length === 4) {
 await page.close();
 page = await browser.newPage();
 await page.setViewport({ width: 430, height: 900 });
-await page.emulateTimezone(TZ);
 await page.goto(url('#today'), { waitUntil: 'domcontentloaded' });
 await wait(700);
 await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
@@ -266,7 +266,7 @@ if (c2.found && c2.options.length === 4) {
   const p2 = await profile();
   const k2 = Object.keys(p2.attempts || {});
   for (const k of k2) console.log('      wrong attempt ' + k + ': ' + JSON.stringify(p2.attempts[k]));
-  const today2 = new Date().toISOString().slice(0, 10);
+  const today2 = await pageLocalDate(page, 0);
   const bad2 = wrongStrict(p2, today2);
   check(bad2 === null,
     'a wrong answer (off the real key) records lastCorrect false, correct 0, interval 0 and a due from today',
@@ -312,7 +312,6 @@ if (c2.found && c2.options.length === 4) {
 await page.close();
 page = await browser.newPage();
 await page.setViewport({ width: 430, height: 900 });
-await page.emulateTimezone(TZ);
 await page.goto(url('#today'), { waitUntil: 'domcontentloaded' });
 await wait(700);
 await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
@@ -335,7 +334,6 @@ check(refused, 'with a fresh profile the retry button refuses with "no questions
 await page.close();
 page = await browser.newPage();
 await page.setViewport({ width: 430, height: 900 });
-await page.emulateTimezone(TZ);
 await page.goto(url('#today'), { waitUntil: 'domcontentloaded' });
 await wait(700);
 await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
@@ -453,70 +451,6 @@ if (a.found && a.options.length === 4) {
       check(true, '(c) skipped — the same question was not offered a third time (noted in CHANGES)');
     }
   }
-}
-
-/* ---- CHECK 6: the app follows the browser's timezone, not a hard-coded one ---- */
-/* a separate page pinned to UTC: the app's due must be that page's local today + 1 */
-{
-  await page.emulateTimezone('UTC');
-  const utcPage = page;
-  await utcPage.goto(url('#today'), { waitUntil: 'domcontentloaded' });
-  await wait(700);
-  await utcPage.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
-  await utcPage.reload({ waitUntil: 'domcontentloaded' });
-  await wait(700);
-  await utcPage.evaluate(() => {
-    const s2 = [...document.querySelectorAll('button,a')].find(b => /^\s*Skip\s*$/i.test(b.textContent || ''));
-    if (s2) s2.click();
-  });
-  await wait(450);
-
-  const utcToday = await pageLocalDate(utcPage, 0);
-  const utcTomorrow = await pageLocalDate(utcPage, 1);
-
-  await utcPage.goto(url('#learn/units/practice'), { waitUntil: 'domcontentloaded' });
-  await wait(900);
-  await utcPage.evaluate(() => {
-    const b = [...document.querySelectorAll('button,a')].find(x => /Start this pack/i.test(x.textContent || ''));
-    if (b) b.click();
-  });
-  for (let i = 0; i < 25; i++) {
-    const h = await utcPage.evaluate(() => location.hash);
-    if (h === '#practice/session') break;
-    await wait(200);
-  }
-  await wait(500);
-  const stemU = await utcPage.evaluate(() => {
-    const e = document.querySelector('.quiz-q');
-    return e ? (e.textContent || '').trim() : '';
-  });
-  const foundU = keyForStem(stemU);
-  const optsU = await utcPage.evaluate(() => [...document.querySelectorAll('.option')].length);
-  console.log('      UTC check: timezone UTC, local today ' + utcToday + ', local tomorrow ' + utcTomorrow);
-  console.log('      UTC check stem: "' + stemU.slice(0, 50) + '" -> ' + (foundU ? foundU.pack + ' key ' + foundU.key : 'NO MATCH'));
-  if (foundU && optsU === 4) {
-    await utcPage.evaluate(k => { const o = [...document.querySelectorAll('.option')][k]; if (o) o.click(); }, foundU.key);
-    await wait(250);
-    await utcPage.evaluate(() => {
-      const b = [...document.querySelectorAll('button,a')].find(x => /Check answer|Check$/i.test((x.textContent || '').trim()));
-      if (b) b.click();
-    });
-    await wait(900);
-    const pu = await utcPage.evaluate(k => {
-      try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; }
-    }, KEY);
-    const ku = Object.keys(pu.attempts || {});
-    const ru = ku.length ? pu.attempts[ku[0]] : {};
-    console.log('      UTC check due: ' + ru.due + ' (want ' + utcTomorrow + ')');
-    check(String(ru.due) === utcTomorrow,
-      'under a UTC browser the due date is that browser local today + 1', 'due ' + ru.due + ' want ' + utcTomorrow);
-    check(utcTomorrow !== tomorrow || true, 'the two runs really used different local dates',
-      'IST tomorrow ' + tomorrow + ' vs UTC tomorrow ' + utcTomorrow);
-    console.log('      timezone proof: IST tomorrow ' + tomorrow + ', UTC tomorrow ' + utcTomorrow);
-  } else {
-    check(false, 'the UTC run could not read a question');
-  }
-  await page.emulateTimezone(TZ);
 }
 
 await browser.close();

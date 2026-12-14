@@ -1,0 +1,55 @@
+BATCH 844 — 843 ka crash gaya. Browser ab env TZ ke saath launch hota hai, aur UTC check alag file me hai.
+
+Base: s843 / d7eee8eb. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Sirf tests. Ek commit.
+
+App me kuch nahi badla.
+
+=====================================================================
+CRASH KI WAJAH — aap sahi the
+=====================================================================
+page.emulateTimezone() page ko reload karta hai aur frame detach ho jata hai. Main baar baar naye page par
+aur chalte page par emulateTimezone bula raha tha, isliye agla goto/evaluate "detached Frame" par girta tha.
+
+FIX: emulateTimezone ke saare calls delete. Browser hi timezone ke saath launch hota hai:
+  puppeteer.launch({ ..., env: { ...process.env, TZ: 'Asia/Kolkata' }, args: [...] })
+
+DOOSRI WAJAH: "aaj" do jagah abhi bhi new Date().toISOString().slice(0,10) se aa rahi thi — wo UTC date
+hai, IST me 05:30 se pehle ek din peeche. Dono jagah ab pageLocalDate(page, 0) se aati hai. Node me koi date
+nahi banti.
+
+=====================================================================
+NAYA FILE — tests/progress-timezone-844.test.mjs
+=====================================================================
+Alag file, taaki ek crash poore suite ko na le doobraye. Apna browser, env TZ='UTC'.
+  - profile clear, skip sheet, ek round, ek SAHI jawab (PACKS se key match karke)
+  - us page ki local today lo, assert due === local today + 1 (ek hi value, koi either/or nahi)
+  - bite-test: due === local today (bina +1) FAIL hona chahiye
+  - TOTAL line
+
+NATIJA:
+  timezone UTC, local today 2026-12-14, local tomorrow 2026-12-15
+  stem "The dimensional formula of force is:" -> units key 0
+  record {"total":1,"correct":1,"lastCorrect":true,"interval":1,"due":"2026-12-15","choice":0,"streak":1}
+  due 2026-12-15 (want 2026-12-15)
+  TOTAL 7 PASS 7 FAIL 0
+
+progress-persist-839 se UTC block hata diya (wo ab is naye file me hai). Baaki sab waisa hi: label fix,
+strict rules, progression, missed pool ke dono case, seven fields, reload, note, bite-tests.
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  progress-persist-839   TOTAL 26 PASS 26 FAIL 0    <- GREEN
+  progress-timezone-844  TOTAL 7  PASS 7  FAIL 0    <- naya, GREEN
+  mobile-usability-837   TOTAL 15 PASS 15 FAIL 0
+  solutions-working-835  TOTAL 8  PASS 8  FAIL 0
+  draft-832              TOTAL 20 PASS 20 FAIL 0
+  deeper-831             TOTAL 9  PASS 9  FAIL 0
+  render-830             TOTAL 11 PASS 11 FAIL 0
+  content-823            TOTAL 18 PASS 18 FAIL 0
+  answerkey-820          TOTAL 14 PASS 14 FAIL 0
+  print-771              TOTAL 19 PASS 19 FAIL 0
+  pins-810               TOTAL 8  PASS 8  FAIL 0
+
+PACKS 715 / 1,144 / 1,609 — byte-identical.
