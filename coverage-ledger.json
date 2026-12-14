@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 733,
-  "formulaEntries": 1165,
-  "questions": 1646,
+  "notesSections": 742,
+  "formulaEntries": 1177,
+  "questions": 1664,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -23,14 +23,14 @@
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
   "chaptersPartial": 13,
-  "packsTotal": 72,
+  "packsTotal": 73,
   "packsMappedByOverride": 6,
-  "packsMappedByTitle": 44,
+  "packsMappedByTitle": 45,
   "packsMappedByChapterId": 22,
   "packsUnmapped": 0,
-  "questionsInLedger": 1646,
+  "questionsInLedger": 1664,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1646
+  "questionsInPacks": 1664
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -2223,9 +2223,17 @@
      "notesSections": 9,
      "formulaEntries": 16,
      "questions": 21
+    },
+    {
+     "id": "setsnotes",
+     "level": "Foundation",
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 12,
+     "questions": 18
     }
    ],
-   "notesSections": 18,
+   "notesSections": 27,
    "noteSectionTitles": [
     "Sets and their representations",
     "Empty, finite and infinite sets",
@@ -2246,10 +2254,10 @@
     "Counting with a third region",
     "Difference and symmetric difference"
    ],
-   "formulaEntries": 32,
-   "questions": 42,
+   "formulaEntries": 44,
+   "questions": 60,
    "questionsByLevel": {
-    "Foundation": 0,
+    "Foundation": 18,
     "Extension": 21,
     "JEE-level": 21
    },
