@@ -1,0 +1,63 @@
+BATCH 849 — backup nudge ka one-line fix. Jo kabhi backup nahi kiya, use ab card dikhta hai.
+
+Base: s848 / 2a72daec. Naya candidate.html sha256: 1c56ea1c9981766befa1df3e89e9dfadcbb7db1cc8c84f7951cbe3bc4fb3ba92
+PACKS, pins, pack-content.json, PACK_PIN — sab untouched. index.html / sw.js BUILD / root URL — chhua nahi.
+
+=====================================================================
+KYA BADLA — sirf backupCard() ki condition (candidate.html)
+=====================================================================
+PURANI do lines:
+    if (!hasData || age === null || age <= 7) return '';
+    return '<div class="card" data-backup-card="1" ...><b>Back up now</b><span ...>' + age + ' days</span></div>'
+      + '<p ...>Your last backup was ' + age + ' days ago. Export a copy ...</p>'
+
+NAYI lines (brief me di gayi, bilkul wahi):
+    /* BATCH 849 — a person who has NEVER backed up is the one this card is for, and age is null
+       exactly then; the old condition returned '' for them, so the nudge never showed. */
+    if (!hasData) return '';
+    if (age !== null && age <= 7) return '';
+    return '<div class="card" data-backup-card="1" ...><b>Back up now</b>' + (age === null ? '' : '<span ...>' + age + ' days</span>') + '</div>'
+      + '<p ...>' + (age === null ? 'No backup yet.' : 'Your last backup was ' + age + ' days ago.') + ' Export a copy ...</p>'
+
+Defect: age === null ka matlab tha "kabhi backup nahi kiya", par purani condition use "kuch karne ki zarurat
+nahi" maan leti thi. Yaani jiske liye ye card banaya gaya — usi ko nudge nahi milta tha.
+
+"No backup yet." naya text nahi hai — app me pehle se maujood hai (dataRow me). Koi naya wording nahi,
+koi naya screen nahi, auto-save nahi.
+
+=====================================================================
+NAYA SUITE — tests/backup-nudge-849.test.mjs — TOTAL 19 PASS 19 FAIL 0
+=====================================================================
+Paanch data-level bite-tests (browser ke bina):
+  old rule ne never-backed-up case chhupaya tha          PASS (defect pinned)
+  naya rule null par card dikhata hai                    PASS
+  naya rule 9 din par bhi dikhata hai                    PASS
+  naya rule theek 7 din par chup rehta hai               PASS
+  naya rule data na hone par chup rehta hai              PASS
+
+Browser ke andar:
+  (a) kabhi backup nahi -> card "Back up now No backup yet. Export a copy so a cleared browser cannot
+      take your progress. Open Settings" — heading wahi, "No backup yet." app ka apna wording,
+      koi day count nahi, button href="#settings"                             PASS (paanch checks)
+  (b) 2026-12-05 (9 din) -> "Back up now 9 days Your last backup was 9 days ago. Export a copy ..."
+      wording byte-identical, jaisi pehle thi                                     PASS (teen checks)
+  (c) 2026-12-14 (aaj) -> koi card nahi                                          PASS
+  (d) card ka button -> hash "#settings", aur Settings ka data slot "Browser may clear data.
+      Export a backup. No backup yet."                                           PASS (do checks)
+  browser did not die during the run                                             PASS
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  backup-nudge-849      TOTAL 19 PASS 19 FAIL 0    <- naya, GREEN
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+  print-771             TOTAL 19 PASS 19 FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0
+  mobile-usability-837  TOTAL 15 PASS 15 FAIL 0
+  progress-record-846   TOTAL 11 PASS 11 FAIL 0
+  progress-retry-846    TOTAL 15 PASS 15 FAIL 0
+  progress-refusal-846  TOTAL 11 PASS 11 FAIL 0
+  hinglish-toggle-848   TOTAL 17 PASS 17 FAIL 0
+  offline-770           TOTAL 33 PASS 33 FAIL 0
+
+PACKS 715 / 1,144 / 1,609 — byte-identical.

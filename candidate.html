@@ -38366,9 +38366,12 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
     var age = backupAgeDays();
     var hasData = false;
     try{ hasData = typeof state !== 'undefined' && state.attempts && Object.keys(state.attempts).length > 0; }catch(e){}
-    if (!hasData || age === null || age <= 7) return '';
-    return '<div class="card" data-backup-card="1" style="margin:6px 0 14px"><div class="row between"><b>Back up now</b><span class="small" style="color:#5b6b82">' + age + ' days</span></div>'
-      + '<p class="small" style="margin:6px 0 10px">Your last backup was ' + age + ' days ago. Export a copy so a cleared browser cannot take your progress.</p>'
+    /* BATCH 849 — a person who has NEVER backed up is the one this card is for, and age is null
+       exactly then; the old condition returned '' for them, so the nudge never showed. */
+    if (!hasData) return '';
+    if (age !== null && age <= 7) return '';
+    return '<div class="card" data-backup-card="1" style="margin:6px 0 14px"><div class="row between"><b>Back up now</b>' + (age === null ? '' : '<span class="small" style="color:#5b6b82">' + age + ' days</span>') + '</div>'
+      + '<p class="small" style="margin:6px 0 10px">' + (age === null ? 'No backup yet.' : 'Your last backup was ' + age + ' days ago.') + ' Export a copy so a cleared browser cannot take your progress.</p>'
       + '<a class="btn" href="#settings" style="min-height:44px;display:flex;align-items:center;justify-content:center">Open Settings</a></div>';
   }
 
