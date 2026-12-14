@@ -9321,11 +9321,18 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
     /* batch 818: the formula print-all view must carry nothing but the cards — these hub tools used to be
        appended after it, so the app's own panels printed on the last pages of the PDF. */
     if ((location.hash || '').indexOf('printall') !== -1) return;
-    var host = document.querySelector('[data-fd-screen="today"], #content');
+    /* the tools left Home: they render on a chapter page, under one heading, and nowhere else */
+    var route0 = ''; try { route0 = getRoute()[0]; } catch (e) { return; }
+    if (route0 !== 'learn') {
+      var oldw = document.querySelector('[data-h583-wrap]');
+      if (oldw && oldw.parentNode) oldw.parentNode.removeChild(oldw);
+      return;
+    }
+    var host = document.querySelector('[data-fd-screen="learn"], #content');
     if (!host) return;
     if (!document.querySelector('[data-h583-tool]')) {
       var anchor = host.querySelector('[data-fd-screen]') || host;
-      anchor.insertAdjacentHTML('beforeend', '<div data-h583-wrap="1">' + allHTML() + '</div>');
+      anchor.insertAdjacentHTML('beforeend', '<h2 class="fd-sec" style="margin-top:22px">Tools for this chapter</h2><div data-h583-wrap="1">' + allHTML() + '</div>');
     }
   }
   document.addEventListener('change', function (e) {
