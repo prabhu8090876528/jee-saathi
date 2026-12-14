@@ -7854,8 +7854,7 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
       '</section>' +
       (window.__weekly635 ? window.__weekly635.html() : '') +
       '<section class="card hm-card" data-today-timer="1">' + timerHTML() + '</section>' +
-      '<section class="card hm-card" data-today-tasks="1"><h3>Today</h3>' +
-        '<div class="fd-rows" style="margin-top:8px">' + planRows + '</div></section>' +
+      
       (window.__shell643 ? window.__shell643.backupCard() : '') +
       (window.__shell643 ? window.__shell643.fallbackCard() : '') +
       '<h2 class="fd-sec">Study next</h2>' +
@@ -7867,10 +7866,7 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
       '<div class="card">' + count +
         '<label class="small" style="color:#5b6b82">Exam date<input type="date" id="p563-exam" value="' + esc(T.examDate) + '" style="display:block;width:100%;min-height:44px;font:inherit;border:0;background:transparent;font-weight:700"></label>' +
         '<p class="small" style="color:#5b6b82;margin:6px 0 0">Works without AI. Stored on this device only.</p></div>' +
-      '<div class="card" data-mock-today="1" style="margin:12px 0 18px"><div class="row between"><b>Mock test</b><span class="small" style="color:#5b6b82">timed · +4 / -1</span></div>' +
-        '<p class="small" style="color:#5b6b82;margin:6px 0 10px">Build a timed test from the banks on this device.</p>' +
-        '<a class="btn" href="#mocktest" style="min-height:44px;display:flex;align-items:center;justify-content:center">Open the mock test builder</a></div>' +
-      '<div class="fd-note"><b style="display:block;margin-bottom:4px">Not connected</b>The coach is not connected to any model. Nothing here is generated text.</div>' +
+'<div class="fd-note"><b style="display:block;margin-bottom:4px">Not connected</b>The coach is not connected to any model. Nothing here is generated text.</div>' +
       '</div>';
   }
 
@@ -8073,8 +8069,8 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
     if (r0 !== 'today') return;
     var c = document.querySelector('#content'); if (!c) return;
     if (c.querySelector('[data-p563-today]')) return;
-    try { c.innerHTML = '<span data-p563-today="1"></span>' + todayHTML() + p704Card() +
-      '<p class="small" data-today-planner-link="1" style="margin:10px 0 0"><a href="#planner">Plan your day</a></p>'; }
+    /* the planner link left Home with the tools; #planner still opens from its own route */
+    try { c.innerHTML = '<span data-p563-today="1"></span>' + todayHTML() + p704Card(); }
     catch (err) { window.__p563err = String(err && err.message || err); }
   }
   try { todayPage = function () { return todayHTML(); }; } catch (e) {}
@@ -9510,6 +9506,9 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
   function paint() {
     /* batch 818: same rule as the tools above — nothing of the app's own chrome belongs in the print-all view */
     if ((location.hash || '').indexOf('printall') !== -1) return;
+    /* these left Home with the rest of the tools: they render on a chapter page only */
+    var r584 = ''; try { r584 = getRoute()[0]; } catch (e) { return; }
+    if (r584 !== 'learn') { var ow = document.querySelector('[data-h584-wrap]'); if (ow && ow.parentNode) ow.parentNode.removeChild(ow); return; }
     var host = document.querySelector('#content');
     if (!host) return;
     if (document.querySelector('[data-h584-wrap]')) return;
