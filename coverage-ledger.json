@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 724,
-  "formulaEntries": 1157,
-  "questions": 1628,
+  "notesSections": 733,
+  "formulaEntries": 1165,
+  "questions": 1646,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -23,14 +23,14 @@
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
   "chaptersPartial": 13,
-  "packsTotal": 71,
+  "packsTotal": 72,
   "packsMappedByOverride": 6,
-  "packsMappedByTitle": 43,
+  "packsMappedByTitle": 44,
   "packsMappedByChapterId": 22,
   "packsUnmapped": 0,
-  "questionsInLedger": 1628,
+  "questionsInLedger": 1646,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1628
+  "questionsInPacks": 1646
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -1301,9 +1301,17 @@
      "notesSections": 9,
      "formulaEntries": 16,
      "questions": 21
+    },
+    {
+     "id": "chemnotes",
+     "level": "Foundation",
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 8,
+     "questions": 18
     }
    ],
-   "notesSections": 23,
+   "notesSections": 32,
    "noteSectionTitles": [
     "A mole is a counting unit",
     "Balanced coefficients count mole ratios",
@@ -1329,10 +1337,10 @@
     "Gas volumes at STP",
     "Percentage composition"
    ],
-   "formulaEntries": 37,
-   "questions": 48,
+   "formulaEntries": 45,
+   "questions": 66,
    "questionsByLevel": {
-    "Foundation": 6,
+    "Foundation": 24,
     "Extension": 21,
     "JEE-level": 21
    },
