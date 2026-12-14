@@ -1,0 +1,32 @@
+Three fixes. Nothing else in this commit.
+
+1. THE PYQ HEADER WAS FALSE AND 632 QUESTIONS WERE UNREACHABLE
+   It printed list.length while the body rendered list.slice(0, 40).
+   Now: a window of 40 that grows.
+     header  "Showing <min(shown, list.length)> of <list.length> questions · <checked> checked · score <score>"
+             and just "<n> questions" when list.length <= 40
+     after the 40th card a "Show next 40" button raises shown by 40 and re-renders; it disappears
+     once shown >= list.length
+     any filter change resets shown to 40
+     per-card rendering is unchanged, so the phone never lays out 672 cards at once
+   Verified: header "Showing 40 of 672 questions", three taps -> "Showing 160 of 672 questions".
+   The grow button did not fire at first because its attribute was missing from the click handler's
+   selector list; that is fixed, and it is why the check matters.
+
+2. JEE ADVANCED
+   Deleted the sentence "JEE Advanced official papers 2022–2025, shipped inside this app. 268 included
+   questions across 8 papers." Nothing is shipped for Advanced.
+   The section now shows, in the owner's wording:
+     "JEE Advanced papers - not readable yet"
+     "JEE Advanced 2022-2025: 268 questions are listed in the source packs, but their question images
+      are not in the app yet, so they cannot be shown. Nothing is generated to fill the gap."
+   No blank question cards, no Check answer buttons, nothing counted in the accuracy or score line.
+   Verified: notice present, "shipped inside this app" gone, zero Check answer buttons on the screen.
+
+3. STEM REPEATED AN OPTION LIST THE FIGURE ALREADY DRAWS
+   New displayStem(): when a question has a figure and its stem contains "A." … through
+   "Choose the correct answer from the options given below:", the rendered stem drops that list.
+   Data untouched — only what is shown.
+   Verified against the data: 99 figure questions, exactly 8 stems changed, and they are exactly
+   695278365, 695278366, 695278368, 691121476, 691121485, 691121576, 691121579, 691121583.
+   Of the 573 questions with no figure, zero stems changed.

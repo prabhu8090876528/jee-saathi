@@ -24794,6 +24794,17 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
   var T = load();
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function isImg(v) { return /^img\//.test(String(v || '')); }
+  /* BATCH: in a few questions the figure draws the option list and the stem carries the same list as text.
+     When a figure is present, the displayed stem drops that list. The data is untouched — only what is shown. */
+  function displayStem(q) {
+    var s = String((q && q.stem) || '');
+    if (!q || !q.fig) return s;                    /* no figure: the stem list is the only copy */
+    var end = s.indexOf('Choose the correct answer from the options given below:');
+    if (end < 0) return s;
+    var start = s.search(/(^|\n)\s*A\.\s/);
+    if (start < 0 || start > end) return s;
+    return (s.slice(0, start) + s.slice(end + 'Choose the correct answer from the options given below:'.length)).trim();
+  }
   function media(v, cls) {
     if (isImg(v)) return '<img class="' + (cls || 'pyq-img') + '" src="pyq/' + esc(v) + '" alt="Question image" loading="lazy">';
     return '<span class="' + (cls || '') + '">' + esc(v) + '</span>';
@@ -24832,7 +24843,7 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
     var head = '<p class="small" style="color:#5b6b82;margin:0 0 8px"><b>' + esc(q.shift) + '</b> · Q' + q.n + ' · ' + esc(q.subj) +
       ' · ' + (q.type === 'MCQ' ? 'Single correct' : 'Numerical') + (q.adv ? ' · ' + markingLine(q) : '') + '</p>' +
       chapterChip(q);
-    var body = '<div class="pyq-stem">' + media(q.stem, 'pyq-img') +
+    var body = '<div class="pyq-stem">' + media(displayStem(q), 'pyq-img') +
       (q.fig ? '<img class="pyq-img" src="figures/' + esc(q.fig) + '" alt="Question figure" loading="lazy">' : '') + '</div>';
     if (q.type === 'MCQ') {
       body += '<div class="fd-rows" style="margin-top:10px">' + (q.opts || []).map(function (o, i) {
@@ -25010,9 +25021,8 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
         '<h2 class="fd-sec">PYQ browser</h2>' +
         '<div class="card" data-adv-notice="1" style="margin-top:10px">' +
           '<b style="font:700 16px Arial;color:#21473b">JEE Advanced papers - not readable yet</b>' +
-          '<p class="small" style="color:#5b6b66;margin:6px 0 0">The ' + ADV.length + ' Advanced questions are in the app, ' +
-          'but their question images never shipped, so they cannot be shown. Only the 9 NTA 2026 Session 2 papers are readable. ' +
-          'Switch back to Main to read them.</p>' +
+          '<p class="small" style="color:#5b6b66;margin:6px 0 0">JEE Advanced 2022-2025: ' + ADV.length + ' questions are listed in the source packs, ' +
+          'but their question images are not in the app yet, so they cannot be shown. Nothing is generated to fill the gap.</p>' +
         '</div></div>';
     }
     var papers = advPapers();
@@ -25021,7 +25031,7 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
     return '<div class="fd-page" data-pyq-browser="1" data-pyq-adv-browser="1">' +
       '<h2 class="fd-sec">PYQ browser</h2>' + advChapterReportHTML() + freqHTML() +
       '<p class="small" data-pyq-score="1" style="color:#5b6b82;margin:0 0 8px">Checked <b>' + answeredCount() + '</b> · Score <b>' + (score() >= 0 ? '+' + score() : String(score())) + '</b></p>' +
-      '<p class="small" style="color:#5b6b82">JEE Advanced official papers 2022–2025, shipped inside this app. ' + total + ' included questions across ' + papers.length + ' papers. Single correct: +3 / −1 / 0. Numerical: +3 / 0 in 2022, +4 / 0 from 2023. No solutions are shown because the source pack carries none.</p>' +
+      /* nothing is shipped for Advanced: the rows exist but their images never did */
       '<h3 class="fd-sec" style="margin-top:14px">Section</h3>' +
       '<div class="fd-row" style="gap:8px">' +
       '<button class="' + (T.section === 'main' ? 'fd-cta' : 'fd-check') + '" data-pyq-section="main" style="min-height:44px">Main</button>' +
@@ -25057,6 +25067,14 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
       return '<option value="' + esc(c) + '"' + (T.chap === c ? ' selected' : '') + '>' + esc(chapterTitle(c) || ('Other · ' + c)) + ' (' + chs[c] + ')</option>';
     }).join('');
     if (T.section === 'adv') return advBrowserHTML();
+    /* the number on screen must match what a student can actually reach: a window that grows */
+    if (!T.shown || T.shown < 40) T.shown = 40;
+    var shown = Math.min(T.shown, list.length || 40);
+    function countLine(l, sh) {
+      var head = (l.length <= 40) ? (l.length + ' question' + (l.length === 1 ? '' : 's'))
+        : ('Showing ' + Math.min(sh, l.length) + ' of ' + l.length + ' questions');
+      return head + ' · ' + answeredCount() + ' checked · score <b>' + score() + '</b>';
+    }
     return '<div class="fd-page" data-pyq-browser="1">' +
       '<h2 class="fd-sec">PYQ browser</h2>' + chapterReportHTML() + freqHTML() +
       '<p class="small" data-pyq-score="1" style="color:#5b6b82;margin:0 0 8px">Checked <b>' + answeredCount() + '</b> · Score <b>' + (score() >= 0 ? '+' + score() : String(score())) + '</b></p>' +
@@ -25076,9 +25094,9 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
         ['all', 'Physics', 'Chemistry', 'Maths'].map(function (s) { return '<option value="' + s + '"' + (T.subj === s ? ' selected' : '') + '>' + (s === 'all' ? 'All subjects' : s) + '</option>'; }).join('') + '</select></label>' +
       '<label class="small" style="color:#5b6b82;display:block;margin-top:8px">Chapter<select id="pyq-chap" style="display:block;width:100%;min-height:44px;font:inherit;border:1px solid #dfe5ee;border-radius:10px;background:#fff;margin-top:4px"><option value="all">All chapters</option>' +
         '<option value="__other"' + (T.chap === '__other' ? ' selected' : '') + '>Other (no app chapter)</option>' + chapOpts + '</select></label>' +
-      '<p class="small" style="color:#5b6b82;margin-top:10px"><b>' + list.length + '</b> question' + (list.length === 1 ? '' : 's') +
-        ' shown · ' + answeredCount() + ' checked · score <b>' + score() + '</b></p>' +
-      (list.length ? list.slice(0, 40).map(card).join('') + ''
+      '<p class="small" style="color:#5b6b82;margin-top:10px">' + countLine(list, shown) + '</p>' +
+      (list.length ? list.slice(0, shown).map(card).join('') +
+        (shown < list.length ? '<button class="btn secondary" data-pyq-more="1" style="width:100%;min-height:48px;margin-top:10px">Show next ' + Math.min(40, list.length - shown) + '</button>' : '')
         : '<p class="small" style="color:#5b6b82">No question matches these filters.</p>') +
       '</div>';
   }
@@ -25120,6 +25138,7 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
     if (t.id === 'pyq-subj') T.subj = t.value;
     if (t.id === 'pyq-chap') T.chap = t.value;
     if (t.id === 'pyq-year') T.year = t.value;
+    T.shown = 40;
     if (t.id === 'pyq-type') T.type = t.value;
     save(); render();
   });
@@ -25130,8 +25149,9 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
     if (sec) { T.section = sec.getAttribute('data-pyq-section'); save(); render(); return; }
     var pap = e.target.closest('[data-pyq-adv]');
     if (pap) { T.advShift = pap.getAttribute('data-pyq-adv'); save(); render(); return; }
-    var t = e.target.closest('[data-pyq-mode],[data-pyq-pick],[data-pyq-check]');
+    var t = e.target.closest('[data-pyq-mode],[data-pyq-pick],[data-pyq-check],[data-pyq-more]');
     if (!t) return;
+    if (t.hasAttribute('data-pyq-more')) { T.shown = (T.shown || 40) + 40; reload(); return; }
     if (t.hasAttribute('data-pyq-mode')) { T.mode = t.getAttribute('data-pyq-mode'); save(); reload(); return; }
     if (t.hasAttribute('data-pyq-pick')) {
       var k = t.getAttribute('data-pyq-key'), v = Number(t.getAttribute('data-pyq-pick'));
