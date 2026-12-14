@@ -3,7 +3,7 @@ import puppeteer from 'puppeteer-core';
 import { serve } from './server.mjs';
 import fs from 'fs'; import os from 'os'; import path from 'path';
 const ROOT = process.argv[2];
-const PAGE = process.argv[3] || 'candidate.html';
+const PAGE = process.argv[3] || 'index.html';
 const TAG = process.argv[4] || 'build';
 const { srv, port } = await serve(ROOT);
 const base = `http://127.0.0.1:${port}`;

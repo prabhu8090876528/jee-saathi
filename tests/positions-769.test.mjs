@@ -8,7 +8,7 @@ import puppeteer from 'puppeteer-core';
 import { serve } from './server.mjs';
 
 const ROOT = process.argv[2] || '.';
-const PAGE = process.argv[3] || 'candidate.html';
+const PAGE = process.argv[3] || 'index.html';
 const TAG = process.argv[4] || 'build';
 let pass = 0, fail = 0;
 const check = (ok, label, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}${detail ? ' :: ' + detail : ''}`); ok ? pass++ : fail++; };

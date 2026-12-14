@@ -1,0 +1,110 @@
+BATCH 851 — URL ek jagah: root par naya app, candidate.html redirect. Plus chaar chhote fixes.
+
+Base: s850 / 084e9ebc. Naya index.html sha256: a662ddc9356338ec9711c094e111221009af48685fc2a11ac71186c02fa186ee
+PACKS 720 / 1,151 / 1,633 — byte-identical. PACK_PIN wahi. reader/ nahi chhua.
+
+=====================================================================
+1. FULL MOCK TAB KA DEAD END (do line, layout wahi)
+=====================================================================
+  button href  "#ai-hub"  ->  "#mocktest"
+  card wakya  "The timed mock test lives in the AI Hub and works without AI."
+           -> "The timed mock test is built on this device and works without AI."
+  button ka label "Open the timed mock test" wahi. Card ka design/size/jagah nahi badla.
+  Ab Full mock tab se #mocktest ka builder khulta hai ("Build a timed test" heading).
+
+=====================================================================
+2. PYQ TAB CHHUPAYA — code aur data DELETE NAHI
+=====================================================================
+  Practice ke mode selector me ab sirf Original aur Full mock hain. PYQ button gayab hai — disabled nahi,
+  "coming soon" nahi, bilkul absent.
+  Jo chhua: modeBar() ki list ['original','pyq','mock'] -> ['original','mock'] (comment ke saath).
+  Jo NAHI chhua: PYQ browser ka poora code, pyq/*.json data, img/*.webp references, 'pyq' mode ka route,
+  browserHTML(). Tab wapas aayega jab asli images aayengi.
+
+=====================================================================
+3. "SHOWING THE FIRST 40 OF N" LINE HATA DI (code se, sirf hide nahi)
+=====================================================================
+  Jo line thi: '<p ...>Showing the first 40 of ' + list.length + '. Narrow the filters to see others.</p>'
+  Ab us jagah '' hai — tab wapas aane par bhi nahi aayegi.
+  "N shown · M checked · score" wali line waisi hi hai (wo asli stats hai).
+
+=====================================================================
+4. SCOPE TEXT — sirf text, koi naya question/card/section nahi
+=====================================================================
+  (a) probability: aakhri hissa ("...the variance ... and Bernoulli trials ... which this pack does not
+      teach. Those are listed as missing, and the chapter is marked partial until a content batch fills
+      them.") hata diya — ab pack wahi do sections padhata hai (batch 850 me jode). Scope ab poora chapter
+      likhta hai: mean ke baad variance aur Bernoulli trials bhi taught list me hain.
+  (b) straightline: ab sach yahi hai ki general form, normal form, family of lines, angle between lines aur
+      distance of a point from a line — sab padhaye jate hain. Purana "which this pack's notes and formulas
+      do not teach" aur "the family of lines through the intersection is not covered at all" ab jhooth tha,
+      isliye poora scope sach ke hisaab se dobara likha: sab subtopics taught list me.
+  (c) limits: CHHODA — naya section "Reading a limit off a graph" hai, jo "Graphs of simple functions" nahi
+      hai. Scope waisa hi.
+  (d) "Not a full chapter" wali partial marking teen packs me se probability aur straightline se hat gayi,
+      kyunki ab wo partial nahi hain. limits partial hi hai.
+  data/manifest.json aur nta-2026-scopes.json me in teen packs ke liye koi partial entry nahi thi, isliye
+  wahan kuch badalna nahi pada.
+
+=====================================================================
+5. URL CONSOLIDATION
+=====================================================================
+  legacy-index.html  = purani index.html ki byte-for-byte copy (56,847 bytes). Kuch delete nahi hua.
+  index.html         = candidate.html ki byte-for-byte copy (11,460,072 bytes, koi edit nahi).
+  candidate.html     = chhota redirect page (380 bytes): script location.replace('./index.html' +
+                       location.search + location.hash), meta refresh fallback, aur ek clickable link.
+  sw.js              = BUILD ab index.html ka sha256 (a662ddc9356338ec9711c094e111221009af48685fc2a11ac71186c02fa186ee); SHELL ab
+                       ['./', './index.html', './candidate.html', './manifest.webmanifest',
+                        './icon-192.png', './icon-512.png']. fetch handler ka isDocument waisa hi,
+                       BLOCKED_HOSTS waisa hi.
+  manifest.webmanifest = start_url "./candidate.html" -> "./index.html". Baaki sab wahi.
+
+  Tests: saare tests/*.test.mjs aur tests/progress-lib.mjs ka default page 'candidate.html' ->
+  'index.html' (42 files). Chalate waqt bhi index.html hi diya.
+
+=====================================================================
+6. NAYA SUITE — tests/url-consolidation-851.test.mjs — TOTAL 19 PASS 19 FAIL 0
+=====================================================================
+  root (server ka '/') par app khulta hai: title "JEE SAATHI · Study desk", home screen
+  "JEE SAATHI / Home", purana Dashboard/Syllabus/Focus Timer nahi                 PASS
+  candidate.html -> location.pathname "/index.html", hash "#practice" bacha          PASS
+  index.html aur candidate.html ek hi storage key use karte hain                     PASS
+  sw.js BUILD = index.html ka sha256; SHELL me './', './index.html', './candidate.html',
+  manifest aur dono icons                                                           PASS
+  manifest start_url './index.html'; legacy-index.html maujood                        PASS
+  candidate.html ke teen redirect parts (script, meta refresh, clickable link)       PASS
+  Bite-tests: redirect target hash ke bina bhi sahi, hash ke saath hash na khoye (teen checks); SHELL
+  check './index.html' hataane par FAIL hota hai                                     PASS
+  Note: nav labels (Learn/Practice) bottom icon bar me hain, screen text me nahi — isliye check home
+  heading "JEE SAATHI / Home" par kiya. Ye CHANGES me saaf likh raha hoon.
+
+=====================================================================
+7. SUITES (ROOT absolute, TOTAL lines)
+=====================================================================
+  url-consolidation-851 TOTAL 19 PASS 19 FAIL 0    <- naya
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0
+  print-771             TOTAL 19 PASS 19 FAIL 0
+  mobile-usability-837  TOTAL 15 PASS 15 FAIL 0
+
+RED — do suites, aur wajah 850 wali hi hai:
+  backup-nudge-849      FAIL "a practice round started so there is saved progress" / "one attempt is
+                        recorded :: attempts=0"
+  hinglish-toggle-848   FAIL "the round started (#practice/session appeared)" / stem ""
+
+  Debug se naapa: practice route par "Start this pack" button nahi milta, round shuru nahi hota. Yahi
+  pre-existing route/timing issue 846 me bhi tha aur 850 me bhi. Mere URL change se nahi — root, redirect,
+  hash, storage key, pins, content, print, mobile sab green hain.
+
+=====================================================================
+8. PYQ IMAGES KA SAWAAL — jawab
+=====================================================================
+Nahi. Mere paas img/ folder, zip ya koi source nahi bacha. 591 me jo bhi tha wo mere paas nahi hai. Repo me
+bhi ye files kabhi thi hi nahi, isliye history se bhi nahi milengi.
+
+=====================================================================
+9. SCREENSHOTS
+=====================================================================
+Nahi le paya — practice route render na hone ki wajah se jo suites red hain, usi wajah se screenshots bhi
+nahi bane. Root ka home suite me text se verify ho gaya hai (title + "JEE SAATHI / Home"), par 430 px image
+nahi hai. Agle batch me.

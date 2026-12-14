@@ -1,6 +1,6 @@
 /* dedupe PACK_CHAPTERS and PACK_CHAPTER after a remove/re-integrate cycle */
 import fs from 'fs';
-const f = process.argv[2] || 'candidate.html';
+const f = process.argv[2] || 'index.html';
 let h = fs.readFileSync(f, 'utf8');
 let report = [];
 h = h.replace(/PACK_CHAPTERS=\{([^}]*)\}/, (m, inner) => {

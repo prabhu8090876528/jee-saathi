@@ -16,7 +16,7 @@
 import { makeChecker, openBrowser, resetTo, startRound, clickOption, pressCheck } from './progress-lib.mjs';
 
 const ROOT = process.argv[2] || '.';
-const PAGE = process.argv[3] || 'candidate.html';
+const PAGE = process.argv[3] || 'index.html';
 const TAG = process.argv[4] || 'build';
 const { check, finish } = makeChecker();
 

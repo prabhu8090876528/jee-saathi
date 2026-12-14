@@ -2,7 +2,7 @@
 import puppeteer from 'puppeteer-core';
 import { serve } from './server.mjs';
 import fs from 'fs'; import os from 'os'; import path from 'path';
-const ROOT = process.argv[2]; const PAGE = process.argv[3] || 'candidate.html'; const TAG = process.argv[4] || 'build';
+const ROOT = process.argv[2]; const PAGE = process.argv[3] || 'index.html'; const TAG = process.argv[4] || 'build';
 const { srv, port } = await serve(ROOT);
 const b = await puppeteer.launch({ executablePath: '/usr/local/bin/chromium', headless: true,
   userDataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'nb680-')), args: ['--no-sandbox', '--disable-dev-shm-usage'] });

@@ -6,7 +6,7 @@ import path from 'path';
 import crypto from 'crypto';
 
 const ROOT = process.argv[2] || '.';
-const PAGE = process.argv[3] || 'candidate.html';
+const PAGE = process.argv[3] || 'index.html';
 const TAG = process.argv[4] || 'build';
 let pass = 0, fail = 0;
 const check = (ok, label, detail) => {

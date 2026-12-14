@@ -19,7 +19,7 @@ import fs from 'fs';
 import path from 'path';
 
 const ROOT = process.argv[2] || '.';
-const PAGE = process.argv[3] || 'candidate.html';
+const PAGE = process.argv[3] || 'index.html';
 const TAG = process.argv[4] || 'build';
 
 let pass = 0, fail = 0;

@@ -2,7 +2,7 @@
   "name": "JEE SAATHI - study desk",
   "short_name": "JEE Saathi",
   "description": "A focused JEE foundation study desk: checked packs, notes, formulas and practice.",
-  "start_url": "./candidate.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",

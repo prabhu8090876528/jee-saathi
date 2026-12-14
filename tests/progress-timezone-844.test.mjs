@@ -11,7 +11,7 @@ import puppeteer from 'puppeteer-core';
 import { serve } from './server.mjs';
 
 const ROOT = process.argv[2] || '.';
-const PAGE = process.argv[3] || 'candidate.html';
+const PAGE = process.argv[3] || 'index.html';
 const TAG = process.argv[4] || 'build';
 const KEY = 'aaroh-integrated-coach-reader-private-v1';
 const TZ = 'UTC';
