@@ -567,6 +567,18 @@ body.pdf-reading .topbar{position:relative}body.pdf-reading #content{max-width:n
 .hm-card{margin:0 0 12px;padding:16px 18px}
 .hm-card h3{margin:0;font:700 19px Arial;color:#21473b}
 </style>
+<style data-tools-collapse="1">
+@media (max-width:640px){
+  .tools-collapse{border:1px solid var(--card-border,#dfe5ee);border-radius:12px;background:#fff;margin:18px 0 12px}
+  .tools-collapse>summary{display:flex;align-items:center;min-height:60px;padding:0 16px;cursor:pointer;list-style:none;font:700 17px Arial;color:#21473b}
+  .tools-collapse>summary::-webkit-details-marker{display:none}
+  .tools-collapse>summary::after{content:'\203A';margin-left:auto;transform:rotate(90deg);color:#5b6b66}
+  .tools-collapse[open]>summary{border-bottom:1px solid #eef1f4}
+  .tools-collapse[open]>summary::after{transform:rotate(-90deg)}
+  .tools-collapse .card{border:0;border-radius:0;margin:0;border-bottom:1px solid #f0f2f4}
+}
+@media (min-width:641px){ .tools-collapse{border:0} .tools-collapse>summary{display:none} }
+</style>
 </head><body><script data-resume769="1">
   /* ---- batch 769: the reading-position store ------------------------------------------------
      One store, one key (aaroh-chapter-resume-v1), one versioned payload, exposed as
@@ -29029,6 +29041,34 @@ document.addEventListener('click', function (e) {
     if (tries++ < 30) setTimeout(go, 120);
   })();
 }, true);
+</script>
+<script data-tools-collapse="1">
+/* Phone: the whole tools block becomes one collapsed row. The sixteen cards are untouched and stay
+   inside; repaint() still finds [data-h583-wrap] because the wrap itself is only re-parented. */
+(function () {
+  function phone(){ return window.matchMedia('(max-width: 640px)').matches; }
+  function build(){
+    if (document.querySelector('[data-tools-collapse-built]')) return;
+    var w1 = document.querySelector('[data-h583-wrap]'), w2 = document.querySelector('[data-h584-wrap]');
+    if (!w1) return;
+    var head = null;
+    var hs = document.querySelectorAll('h2.fd-sec, h3.fd-sec');
+    for (var i = 0; i < hs.length; i++) { if (/^\s*Tools for this chapter\s*$/i.test(hs[i].textContent || '')) { head = hs[i]; break; } }
+    var host = document.createElement('details');
+    host.className = 'tools-collapse';
+    host.setAttribute('data-tools-collapse-built', '1');
+    if (!phone()) host.setAttribute('open', '');
+    var s = document.createElement('summary');
+    s.textContent = 'Tools for this chapter';
+    host.appendChild(s);
+    if (head && head.parentNode) { head.parentNode.insertBefore(host, head); head.parentNode.removeChild(head); }
+    else if (w1.parentNode) w1.parentNode.insertBefore(host, w1);
+    host.appendChild(w1);
+    if (w2) host.appendChild(w2);
+  }
+  window.__toolsCollapseBuild = build;
+  [800,1600,2800,3800,5000].forEach(function(t){ setTimeout(build,t); });
+})();
 </script>
 </body></html>
 
