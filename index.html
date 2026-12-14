@@ -25034,6 +25034,11 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
     if (!readable) {
       return '<div class="fd-page" data-pyq-browser="1" data-pyq-adv-empty="1">' +
         '<h2 class="fd-sec">PYQ browser</h2>' +
+        /* the Section toggle must be here too, or picking Advanced is a one-way door */
+        '<h3 class="fd-sec" style="margin-top:14px">Section</h3>' +
+        '<div class="fd-row" style="gap:8px">' +
+        '<button class="' + (T.section === 'main' ? 'fd-cta' : 'fd-check') + '" data-pyq-section="main" style="min-height:44px">Main</button>' +
+        '<button class="' + (T.section === 'adv' ? 'fd-cta' : 'fd-check') + '" data-pyq-section="adv" style="min-height:44px">Advanced</button></div>' +
         '<div class="card" data-adv-notice="1" style="margin-top:10px">' +
           '<b style="font:700 16px Arial;color:#21473b">JEE Advanced papers - not readable yet</b>' +
           '<p class="small" style="color:#5b6b66;margin:6px 0 0">JEE Advanced 2022-2025: ' + ADV.length + ' questions are listed in the source packs, ' +
