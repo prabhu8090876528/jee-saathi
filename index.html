@@ -21907,7 +21907,8 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
     return (s.slice(0, start) + s.slice(end + 'Choose the correct answer from the options given below:'.length)).trim();
   }
   function media(v, cls) {
-    if (isImg(v)) return '<img class="' + (cls || 'pyq-img') + '" src="pyq/' + esc(v) + '" alt="Question image" loading="lazy">';
+    if (isImg(v)) return '<img class="' + (cls || 'pyq-img') + '" src="pyq/' + esc(v) + '" alt="Question image" loading="lazy"' +
+      ' onerror="this.replaceWith(Object.assign(document.createElement(\'p\'),{className:\'small\',style:\'color:#5b6b66\',textContent:\'This question image is not in the app yet.\'}))">';
     return '<span class="' + (cls || '') + '">' + esc(v) + '</span>';
   }
   function shifts() { var s = []; RAW.forEach(function (q) { if (s.indexOf(q.shift) < 0) s.push(q.shift); }); return s; }
@@ -21939,6 +21940,11 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
   }
   function key(q) { return q.shift + '#' + q.n; }
   function card(q) {
+    /* 2022 has no crops and none are coming in this pass: say so, never a broken image icon */
+    if (/^2022/.test(String(q.shift || ''))) {
+      return '<div class="card" data-adv-unreadable="1"><b style="font:700 15px Arial;color:#21473b">2022 - not readable yet</b>' +
+        '<p class="small" style="color:#5b6b66;margin:6px 0 0">The 2022 Advanced questions are listed, but their question images are not in the app, so they cannot be shown.</p></div>';
+    }
     var a = T.ans[key(q)];
     var marked = a && a.checked;
     var head = '<p class="small" style="color:#5b6b82;margin:0 0 8px"><b>' + esc(q.shift) + '</b> · Q' + q.n + ' · ' + esc(q.subj) +
@@ -22138,6 +22144,10 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
     var list = ADV.filter(function (q) { return q.shift === cur; });
     if (T.subj !== 'all') list = list.filter(function (q) { return q.subj === T.subj; });
     var papers = advPapers().map(function (s) {
+      /* a paper whose images are not in the app says so on its own row */
+      if (/^2022/.test(String(s))) {
+        return '<button class="fd-check" data-pyq-adv="' + esc(s) + '" style="width:100%;text-align:left;font:inherit;min-height:44px">2022 - not readable yet</button>';
+      }
       return '<button class="' + (s === cur ? 'fd-cta' : 'fd-check') + '" data-pyq-adv="' + esc(s) + '" style="width:100%;text-align:left;font:inherit;min-height:44px">' +
         esc(s) + ' · ' + advCount(s) + ' questions</button>';
     }).join('');
