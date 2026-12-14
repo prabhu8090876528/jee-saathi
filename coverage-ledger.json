@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 715,
-  "formulaEntries": 1144,
-  "questions": 1609,
+  "notesSections": 724,
+  "formulaEntries": 1157,
+  "questions": 1628,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -23,14 +23,14 @@
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
   "chaptersPartial": 13,
-  "packsTotal": 70,
+  "packsTotal": 71,
   "packsMappedByOverride": 6,
-  "packsMappedByTitle": 42,
+  "packsMappedByTitle": 43,
   "packsMappedByChapterId": 22,
   "packsUnmapped": 0,
-  "questionsInLedger": 1609,
+  "questionsInLedger": 1628,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1609
+  "questionsInPacks": 1628
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -56,9 +56,17 @@
      "notesSections": 12,
      "formulaEntries": 18,
      "questions": 25
+    },
+    {
+     "id": "unitsnotes",
+     "level": "Foundation",
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 13,
+     "questions": 19
     }
    ],
-   "notesSections": 12,
+   "notesSections": 21,
    "noteSectionTitles": [
     "Seven base units",
     "Derived units come from equations",
@@ -73,10 +81,10 @@
     "Dimensions and dimensional formulae",
     "What dimensional analysis can and cannot do"
    ],
-   "formulaEntries": 18,
-   "questions": 25,
+   "formulaEntries": 31,
+   "questions": 44,
    "questionsByLevel": {
-    "Foundation": 0,
+    "Foundation": 19,
     "Extension": 25,
     "JEE-level": 0
    },
