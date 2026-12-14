@@ -1,0 +1,68 @@
+BATCH 848 — ulta label theek, aur Hinglish toggle ka guard. Dono green.
+
+Base: s847 / 13bb8adf. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Sirf tests. Ek commit.
+
+App me kuch nahi badla.
+
+=====================================================================
+1. ULTA LABEL THEEK — progress-lib.mjs
+=====================================================================
+PEHLE: check(!died, 'the browser died during the run')  -> healthy run par chhapta tha
+       "PASS the browser died during the run" — label jhoot bol raha tha.
+
+AB:    check(!died, 'the browser did not die during the run', 'the browser died during the run')
+       PASS par sach, FAIL par bhi sach.
+
+=====================================================================
+2. NAYA SUITE — tests/hinglish-toggle-848.test.mjs (17/17)
+=====================================================================
+Live DOM par naapa, aaj aisa chalta hai:
+
+(a) English stem .quiz-q se padha, PACKS se key match ki:
+    stem "The dimensional formula of force is:" -> units key 0
+    options ["A[M L T⁻²]","B[M L² T⁻²]","C[M L⁻¹ T⁻²]","D[M L T⁻¹]"]          PASS
+
+(b) "Hinglish" button click ->
+    stem "Force ka dimensional formula kya hai?"  (badal gaya)
+    options ["A[M L T⁻²]","B[M L² T⁻²]","C[M L⁻¹ T⁻²]","D[M L T⁻¹]"]  (bilkul wahi, wahi order)
+    PASS + PASS
+
+(c) toggle ka label ab "English" ho gaya.                                          PASS
+
+(d) Hinglish hi me asli key wala option click, Check answer ->
+    {"total":1,"correct":1,"lastCorrect":true,"interval":1,"due":"2026-12-15","choice":0,"streak":1}
+    choice === key (0), lastCorrect true — matlab language badalne se jawab nahi khisakta.
+    PASS + PASS
+
+(e) "English" click -> stem wapas "The dimensional formula of force is:"           PASS
+
+BITE-TESTS (browser ke bina, data par) — paanch, sab green:
+  - do identical stems "badla" nahi maane jaate
+  - asli badla hua stem pass hota hai
+  - chaar options same order me pass hote hain
+  - ek option ka text badal do -> FAIL
+  - options ka order badal do -> FAIL
+
+Guard wahi: browser.on('disconnected'), try/catch/finally, TOTAL line.
+Is run me: "PASS the browser did not die during the run" — label ab sach bolta hai.
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  hinglish-toggle-848   TOTAL 17 PASS 17 FAIL 0    <- naya, GREEN
+  progress-refusal-846  TOTAL 11 PASS 11 FAIL 0
+  progress-record-846   TOTAL 11 PASS 11 FAIL 0
+  progress-retry-846    TOTAL 15 PASS 15 FAIL 0
+  progress-timezone-844 TOTAL 7  PASS 7  FAIL 0
+  mobile-usability-837  TOTAL 15 PASS 15 FAIL 0
+  solutions-working-835 TOTAL 8  PASS 8  FAIL 0
+  draft-832             TOTAL 20 PASS 20 FAIL 0
+  deeper-831            TOTAL 9  PASS 9  FAIL 0
+  render-830            TOTAL 11 PASS 11 FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0
+  answerkey-820         TOTAL 14 PASS 14 FAIL 0
+  print-771             TOTAL 19 PASS 19 FAIL 0
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+
+PACKS 715 / 1,144 / 1,609 — byte-identical.

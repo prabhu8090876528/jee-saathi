@@ -93,7 +93,7 @@ export async function openBrowser(root, pageFile, check) {
     srv, browser, page, wait, url,
     died: () => died,
     close: async () => { try { await browser.close(); } catch (e) {} try { srv.close(); } catch (e) {} },
-    checkDeath: () => check(!died, 'the browser died during the run')
+    checkDeath: () => check(!died, 'the browser did not die during the run', 'the browser died during the run')
   };
 }
 
