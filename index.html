@@ -555,6 +555,18 @@ body.pdf-reading .topbar{position:relative}body.pdf-reading #content{max-width:n
 <style data-pyq-img="1">
 .pyq-img{display:block;max-width:100%;height:auto;margin:8px 0 0;border-radius:10px}
 </style>
+<style data-home-approved="1">
+.hm-hero{background:linear-gradient(180deg,#2a5a4b 0%,#21473b 100%);border-radius:22px;padding:20px;color:#f4f1e8;margin:6px 0 12px}
+.hm-hi{font:600 15px Arial;opacity:.9;margin:0 0 8px}
+.hm-count{font:15px Arial;margin:0;display:flex;align-items:baseline;gap:9px}
+.hm-count b{font:800 34px Arial;color:#e8a33d;line-height:1}
+.hm-count span{font:15px Arial;opacity:.88}
+.hm-bar{height:8px;border-radius:6px;background:rgba(255,255,255,.22);margin:14px 0 16px;overflow:hidden}
+.hm-bar i{display:block;height:100%;background:#e8a33d;border-radius:6px}
+.hm-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:14px;background:#fff;color:#21473b;font:800 17px Arial;border:0}
+.hm-card{margin:0 0 12px;padding:16px 18px}
+.hm-card h3{margin:0;font:700 19px Arial;color:#21473b}
+</style>
 </head><body><script data-resume769="1">
   /* ---- batch 769: the reading-position store ------------------------------------------------
      One store, one key (aaroh-chapter-resume-v1), one versioned payload, exposed as
@@ -7832,35 +7844,32 @@ setInterval(dayCheck,1000);window.addEventListener('focus',dayCheck);document.ad
     var count = dl === null ? '<p class="small" style="color:#5b6b82">No exam date set. Add one and the days left appear here.</p>'
       : '<p><b>' + dl + '</b> day' + (dl === 1 ? '' : 's') + ' left until ' + esc(T.examDate) + '.</p>';
     return '<div class="fd-page" data-fd-screen="today">' +
-      '<div data-hero="1" style="background:linear-gradient(180deg,#2a5a4b 0%,#21473b 100%);border-radius:22px;padding:20px;color:#fff;margin:6px 0 18px;box-shadow:0 8px 24px rgba(33,71,59,.18)">' +
-      '<div style="font:600 14px Arial;opacity:.9">' + (window.__userName ? esc(window.__userName) : 'Hi') + '</div>' +
-      '<div style="display:flex;align-items:baseline;gap:8px;margin-top:6px">' +
-      '<span data-hero-count="1" style="font:700 34px Arial;color:#e8a33d;line-height:1">' + done + ' / ' + T.plan.tasks.length + '</span>' +
-      '<span style="font:13px Arial;opacity:.85">tasks done today</span></div>' +
-      '<div style="height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:12px;overflow:hidden">' +
-      '<div data-hero-bar="1" style="height:100%;width:' + (T.plan.tasks.length ? Math.round(done / T.plan.tasks.length * 100) : 0) + '%;background:#e8a33d;border-radius:3px"></div></div>' +
-      '<button data-hero-practise="1" class="btn" data-p563-practise="' + np.id + '" style="margin-top:14px;min-height:52px;background:#fff !important;color:#21473b !important;border:0;border-radius:14px;font-weight:700;width:100%">Practise 5 questions</button>' +
-      '</div>' +
-      (window.__shell643 ? window.__shell643.fallbackCard() : '') +
-      (window.__shell643 ? window.__shell643.backupCard() : '') +
+      /* approved Home: hero, this week, one focus block, today. Everything else the screen already
+         carried stays below, so nothing the owner has is dropped. */
+      '<section class="hm-hero" data-hero="1">' +
+        '<p class="hm-hi">' + (window.__userName ? esc(window.__userName) : 'Hi there') + '</p>' +
+        '<p class="hm-count"><b data-hero-count="1">' + done + '</b> / ' + T.plan.tasks.length + ' <span>tasks done today</span></p>' +
+        '<div class="hm-bar"><i data-hero-bar="1" style="width:' + (T.plan.tasks.length ? Math.round(done / T.plan.tasks.length * 100) : 0) + '%"></i></div>' +
+        '<button data-hero-practise="1" class="hm-cta" data-p563-practise="' + np.id + '">Practise 5 questions</button>' +
+      '</section>' +
       (window.__weekly635 ? window.__weekly635.html() : '') +
-      /* batch 726: the study timer was only ever rendered by todayPage(), which this composition replaced.
-         Put the SAME card here so a learner can actually start a block. */
-      '<section class="card" data-today-timer="1" style="margin:6px 0 18px">' + timerHTML() + '</section>' +
-      '<div class="card" data-mock-today="1" style="margin:6px 0 18px"><div class="row between"><b>Mock test</b><span class="small" style="color:#5b6b82">timed · +4 / -1</span></div>' +
-        '<p class="small" style="color:#5b6b82;margin:6px 0 10px">Build a timed test from the banks on this device.</p>' +
-        '<a class="btn" href="#mocktest" style="min-height:44px;display:flex;align-items:center;justify-content:center">Open the mock test builder</a></div>' +
+      '<section class="card hm-card" data-today-timer="1">' + timerHTML() + '</section>' +
+      '<section class="card hm-card" data-today-tasks="1"><h3>Today</h3>' +
+        '<div class="fd-rows" style="margin-top:8px">' + planRows + '</div></section>' +
+      (window.__shell643 ? window.__shell643.backupCard() : '') +
+      (window.__shell643 ? window.__shell643.fallbackCard() : '') +
       '<h2 class="fd-sec">Study next</h2>' +
       '<div class="card"><b>' + esc(np.title) + '</b><p class="small" style="color:#5b6b82">' + np.questions.length + ' questions' + '</p>' +
-        '<a class="btn secondary" href="#learn/' + np.id + '" style="min-height:44px">Open chapter</a></div>' + '' +
+        '<a class="btn secondary" href="#learn/' + np.id + '" style="min-height:44px">Open chapter</a></div>' +
       '<h2 class="fd-sec" style="margin-top:18px">Revise what went wrong</h2>' +
       '<div class="fd-rows">' + (revise || '<div class="fd-row"><span class="small" style="color:#5b6b82">No wrong answers recorded yet.</span></div>') + '</div>' +
-      '<h2 class="fd-sec" style="margin-top:18px">Your plan</h2>' +
-      '<div class="fd-rows">' + planRows + '</div>' +
       '<h2 class="fd-sec" style="margin-top:18px">Exam countdown</h2>' +
       '<div class="card">' + count +
-        '<label class="small" style="color:#5b6b82">Exam date<input type="date" id="p563-exam" value="' + esc(T.examDate) + '" style="display:block;width:100%;min-height:44px;font:inherit;border:0;background:transparent;font-weight:700"></div>' +
+        '<label class="small" style="color:#5b6b82">Exam date<input type="date" id="p563-exam" value="' + esc(T.examDate) + '" style="display:block;width:100%;min-height:44px;font:inherit;border:0;background:transparent;font-weight:700"></label>' +
         '<p class="small" style="color:#5b6b82;margin:6px 0 0">Works without AI. Stored on this device only.</p></div>' +
+      '<div class="card" data-mock-today="1" style="margin:12px 0 18px"><div class="row between"><b>Mock test</b><span class="small" style="color:#5b6b82">timed · +4 / -1</span></div>' +
+        '<p class="small" style="color:#5b6b82;margin:6px 0 10px">Build a timed test from the banks on this device.</p>' +
+        '<a class="btn" href="#mocktest" style="min-height:44px;display:flex;align-items:center;justify-content:center">Open the mock test builder</a></div>' +
       '<div class="fd-note"><b style="display:block;margin-bottom:4px">Not connected</b>The coach is not connected to any model. Nothing here is generated text.</div>' +
       '</div>';
   }
