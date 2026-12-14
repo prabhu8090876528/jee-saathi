@@ -1,0 +1,30 @@
+COMMIT B — the three fixes confirmed on the live page.
+
+1. FALSE LINE IN THE PYQ BROWSER
+   Was: "Official NTA JEE Main 2025 and 2026 B.E./B.Tech question papers, shipped inside this app
+   (754 + 668 = 1422 questions). Marking: +4 for a correct answer, −1 for a wrong one, 0 if you skip. ..."
+   Now: "Nine NTA April 2026 papers, 672 questions. Marking: +4 for a correct answer, −1 for a wrong one,
+   0 if you skip. No solutions are shown because the source pack carries none."
+   Both numbers were wrong: the app holds 672 question objects, all nine April 2026 papers, zero 2025.
+   A stale code comment ("2026 + 2025 Main = 1422 records") said the same wrong thing and is fixed too.
+   No mention of 2025, 1422, 754 or 668 remains in the browser's code or on its screen.
+
+2. THE YEAR FILTER
+   The options were ['all','2026','2025']; picking 2025 gave "No question matches these filters".
+   They are now ['all','2026']. Picking 2026 would also have come up empty, because the shipped rows
+   carried no year field — each of the 672 rows now carries year:"2026", so the remaining filter works.
+
+3. FIGURE WIDTH
+   There was no .pyq-img rule at all, so the crops rendered at natural size. Added:
+     .pyq-img{display:block;max-width:100%;height:auto;margin:8px 0 0;border-radius:10px}
+   Checked in the real app at 430 px: fig-69112132 is 1375 px wide and now renders 335 px, right edge
+   375, document.scrollWidth 430 — no horizontal scroll. The widest crop in the set is 1385 px, covered
+   by the same rule.
+
+VERIFIED LOCALLY, 430 px, fresh profile
+   Sentence on screen reads "Nine NTA April 2026 papers, 672 questions."
+   Stale mentions on screen: none.
+   Year options: ["all","2026"]; picking 2026 does not empty the list.
+   .pyq-img rule present; no overflow.
+
+Crops untouched — that pass is the owner's.
