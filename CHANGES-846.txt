@@ -1,0 +1,77 @@
+BATCH 846 — ek badi suite ki jagah teen chhoti. Do green, ek red — saaf likh raha hoon.
+
+Base: s845 / 95a32c80. candidate.html fb30ddaf4c65... (BADALNA NAHI). PACKS, pins, pack-content.json,
+PACK_PIN untouched. Sirf tests. Ek commit.
+
+App me kuch nahi badla.
+
+=====================================================================
+SPLIT KI WAJAH — aap sahi the
+=====================================================================
+845 ka run mere sandbox me 24/24 green tha, par ~110 s lamba. Aapke chhote box par wahi suite browser death
+se marti thi (EVENT browser disconnected -> FAIL the browser died during the run). Aisa suite chhoti machine
+par jhoota red deta hai, isliye toda.
+
+=====================================================================
+TEEN FILES
+=====================================================================
+1. tests/progress-refusal-846.test.mjs  — fresh profile -> practice desk -> "Retry missed questions"
+   -> "no questions were selected". Sabse chhota.
+2. tests/progress-record-846.test.mjs   — round 1: SAHI jawab (PACKS se key) -> strict record
+   (lastCorrect true, correct>=1, streak>=1, interval>=1, due = page local today + 1) -> round note
+   -> reload ke baad record bacha -> saat fields.
+3. tests/progress-retry-846.test.mjs    — round 2: GALAT jawab -> strict record (lastCorrect false,
+   correct 0, interval 0, due = local today + 1) -> recall line -> Retry missed -> 1/1, wahi origin,
+   wahi stem -> usi question par SAHI jawab -> interval 0 -> 1, total 2, correct 1, streak 1.
+
+Saath me tests/progress-lib.mjs — shared helpers (browser launch env TZ ke saath, death guard,
+resetTo, startRound, retryMissed, stemOf, optionsOf, clickOption, pressCheck, strict rules).
+
+purana tests/progress-persist-839.test.mjs ab sirf ek header comment hai jo in teenon ki taraf bhejta hai —
+warna wahi bhaari run dobara chalta.
+
+Har file me apne rule ka bite-test:
+  refusal : refusal line ke bina FAIL
+  record  : lastCorrect ke bina FAIL
+  retry   : interval 0 se 1 na badle to FAIL
+Har file me wahi guard: browser.on('disconnected'), try/catch/finally, TOTAL line.
+
+=====================================================================
+NATIJA
+=====================================================================
+  progress-record-846   TOTAL 11 PASS 11 FAIL 0    <- GREEN
+  progress-retry-846    TOTAL 15 PASS 15 FAIL 0    <- GREEN
+  progress-refusal-846  TOTAL 5  PASS 4  FAIL 1    <- RED
+
+REFUSAL KA FAIL — chhupaya nahi:
+  FAIL with a fresh profile the retry button refuses with "no questions were selected"
+  screen par jo mila: "JEE SAATHI / Learn Study library PHYSICS / P01 / EXTENSION Units and measurements:
+  extension Photo question (M..."
+  Matlab #learn/units/practice par jaane ke baad screen practice desk par nahi, chapter page par land kar
+  rahi hai — cold load par route render nahi hota. Maine reload guard bhi jod kar dekha (agar "Retry missed
+  questions" na mile to reload), phir bhi wahi. 845 me yahi path chal gaya tha, isliye ye timing/route ka
+  issue lagta hai, app ka nahi — par main claim nahi kar raha jab tak chal na jaye.
+
+Agle batch ka kaam: refusal suite me practice desk ko pakka render karana (jaise pehle #today par jaakar
+phir hash change se practice par jaana, ya #practice route seedha kholna), phir wo bhi green.
+
+Baaki do suites chhoti hain aur green hain — record 11 checks, retry 15 checks.
+
+=====================================================================
+TESTS (ROOT absolute, TOTAL lines)
+=====================================================================
+  progress-refusal-846  TOTAL 5  PASS 4  FAIL 1    <- RED, wajah upar
+  progress-record-846   TOTAL 11 PASS 11 FAIL 0
+  progress-retry-846    TOTAL 15 PASS 15 FAIL 0
+  progress-timezone-844 TOTAL 7  PASS 7  FAIL 0
+  mobile-usability-837  TOTAL 15 PASS 15 FAIL 0
+  solutions-working-835 TOTAL 8  PASS 8  FAIL 0
+  draft-832             TOTAL 20 PASS 20 FAIL 0
+  deeper-831            TOTAL 9  PASS 9  FAIL 0
+  render-830            TOTAL 11 PASS 11 FAIL 0
+  content-823           TOTAL 18 PASS 18 FAIL 0
+  answerkey-820         TOTAL 14 PASS 14 FAIL 0
+  print-771             TOTAL 19 PASS 19 FAIL 0
+  pins-810              TOTAL 8  PASS 8  FAIL 0
+
+PACKS 715 / 1,144 / 1,609 — byte-identical.
