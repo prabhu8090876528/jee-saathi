@@ -2582,7 +2582,7 @@ function applyPinGuard(){
   }).observe(box,{childList:true});
 })();
 function blockedNotice(message){return '<div class="card"><h2>Practice unavailable</h2><p>'+esc(message)+'</p><a class="btn secondary" href="#practice">Back to Practice</a></div>'}
-function startQuiz(ids,title){var __fp=fullPinsMissing();if(__fp){toast('Blocked: '+__fp);return}if(!ids.length){toast('No missed questions in this selection. Try a fresh pack.');return}quiz={ids,title,index:0,selected:null,checked:false,hint:false,solution:false,results:[]};location.hash='practice/session';render();}
+function startQuiz(ids,title){var __fp=fullPinsMissing();if(__fp){try{console.warn('[start]',__fp)}catch(e){}toast('Practice cannot start right now.');return}if(!ids.length){toast('No missed questions in this selection. Try a fresh pack.');return}quiz={ids,title,index:0,selected:null,checked:false,hint:false,solution:false,results:[]};location.hash='practice/session';render();}
 let quizOrigins=null,quizTopicNames=null;
 function originOf(id){
   if(!id)return '';
