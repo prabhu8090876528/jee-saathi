@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 751,
-  "formulaEntries": 1189,
-  "questions": 1682,
+  "notesSections": 760,
+  "formulaEntries": 1201,
+  "questions": 1700,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -23,14 +23,14 @@
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
   "chaptersPartial": 13,
-  "packsTotal": 74,
+  "packsTotal": 75,
   "packsMappedByOverride": 6,
-  "packsMappedByTitle": 46,
+  "packsMappedByTitle": 47,
   "packsMappedByChapterId": 22,
   "packsUnmapped": 0,
-  "questionsInLedger": 1682,
+  "questionsInLedger": 1700,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1682
+  "questionsInPacks": 1700
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -1393,9 +1393,17 @@
      "notesSections": 12,
      "formulaEntries": 19,
      "questions": 27
+    },
+    {
+     "id": "atomnotes",
+     "level": "Foundation",
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 12,
+     "questions": 18
     }
    ],
-   "notesSections": 26,
+   "notesSections": 35,
    "noteSectionTitles": [
     "Atomic number fixes the element",
     "Mass number counts nucleons",
@@ -1424,10 +1432,10 @@
     "Shapes of s, p and d orbitals",
     "How the wave function and its square vary with r, for 1s and 2s"
    ],
-   "formulaEntries": 39,
-   "questions": 54,
+   "formulaEntries": 51,
+   "questions": 72,
    "questionsByLevel": {
-    "Foundation": 6,
+    "Foundation": 24,
     "Extension": 21,
     "JEE-level": 27
    },
