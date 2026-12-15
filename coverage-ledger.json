@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 769,
-  "formulaEntries": 1213,
-  "questions": 1718,
+  "notesSections": 778,
+  "formulaEntries": 1225,
+  "questions": 1736,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -23,14 +23,14 @@
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
   "chaptersPartial": 13,
-  "packsTotal": 76,
+  "packsTotal": 77,
   "packsMappedByOverride": 6,
-  "packsMappedByTitle": 48,
+  "packsMappedByTitle": 49,
   "packsMappedByChapterId": 22,
   "packsUnmapped": 0,
-  "questionsInLedger": 1718,
+  "questionsInLedger": 1736,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1718
+  "questionsInPacks": 1736
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -181,9 +181,17 @@
      "notesSections": 9,
      "formulaEntries": 16,
      "questions": 21
+    },
+    {
+     "id": "planenotes",
+     "level": "Foundation",
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 12,
+     "questions": 18
     }
    ],
-   "notesSections": 21,
+   "notesSections": 30,
    "noteSectionTitles": [
     "Relative velocity is a subtraction",
     "Crossing a river",
@@ -207,10 +215,10 @@
     "Average speed and average velocity",
     "Rotational kinematics of a wheel"
    ],
-   "formulaEntries": 34,
-   "questions": 46,
+   "formulaEntries": 46,
+   "questions": 64,
    "questionsByLevel": {
-    "Foundation": 0,
+    "Foundation": 18,
     "Extension": 25,
     "JEE-level": 21
    },
