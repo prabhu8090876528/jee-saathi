@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 760,
-  "formulaEntries": 1201,
-  "questions": 1700,
+  "notesSections": 769,
+  "formulaEntries": 1213,
+  "questions": 1718,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -23,14 +23,14 @@
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
   "chaptersPartial": 13,
-  "packsTotal": 75,
+  "packsTotal": 76,
   "packsMappedByOverride": 6,
-  "packsMappedByTitle": 47,
+  "packsMappedByTitle": 48,
   "packsMappedByChapterId": 22,
   "packsUnmapped": 0,
-  "questionsInLedger": 1700,
+  "questionsInLedger": 1718,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1700
+  "questionsInPacks": 1718
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -2310,9 +2310,17 @@
      "notesSections": 9,
      "formulaEntries": 16,
      "questions": 21
+    },
+    {
+     "id": "relnotes",
+     "level": "Foundation",
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 12,
+     "questions": 18
     }
    ],
-   "notesSections": 20,
+   "notesSections": 29,
    "noteSectionTitles": [
     "Ordered pairs and the Cartesian product",
     "Relations: domain, codomain and range",
@@ -2335,10 +2343,10 @@
     "One to one and onto",
     "Equality of functions"
    ],
-   "formulaEntries": 34,
-   "questions": 54,
+   "formulaEntries": 46,
+   "questions": 72,
    "questionsByLevel": {
-    "Foundation": 0,
+    "Foundation": 18,
     "Extension": 33,
     "JEE-level": 21
    },
