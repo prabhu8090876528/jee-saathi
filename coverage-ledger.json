@@ -9,9 +9,9 @@
   "chaptersWithFormulas": 52,
   "chaptersWithQuestions": 52,
   "chaptersWithPyq": 72,
-  "notesSections": 742,
-  "formulaEntries": 1177,
-  "questions": 1664,
+  "notesSections": 751,
+  "formulaEntries": 1189,
+  "questions": 1682,
   "pyqRecords": 1155,
   "pyq2026": 662,
   "pyq2025": 376,
@@ -23,14 +23,14 @@
   "pyqRecordsOutsideScope": 6,
   "chaptersWithAPack": 52,
   "chaptersPartial": 13,
-  "packsTotal": 73,
+  "packsTotal": 74,
   "packsMappedByOverride": 6,
-  "packsMappedByTitle": 45,
+  "packsMappedByTitle": 46,
   "packsMappedByChapterId": 22,
   "packsUnmapped": 0,
-  "questionsInLedger": 1664,
+  "questionsInLedger": 1682,
   "questionsUnmapped": 0,
-  "questionsInPacks": 1664
+  "questionsInPacks": 1682
  },
  "mappingRule": "override table, then the pack title against the COVERAGE chapter titles, then the pack chapterId without its -ext/-plus suffix, otherwise unmapped",
  "overrides": {
@@ -113,9 +113,17 @@
      "notesSections": 14,
      "formulaEntries": 20,
      "questions": 50
+    },
+    {
+     "id": "motionlinenotes",
+     "level": "Foundation",
+     "mappedBy": "title",
+     "notesSections": 9,
+     "formulaEntries": 12,
+     "questions": 18
     }
    ],
-   "notesSections": 14,
+   "notesSections": 23,
    "noteSectionTitles": [
     "Position is an address, not a journey",
     "A slope tells you how fast position changes",
@@ -132,10 +140,10 @@
     "The frame of reference",
     "Relative velocity and the choice of frame"
    ],
-   "formulaEntries": 20,
-   "questions": 50,
+   "formulaEntries": 32,
+   "questions": 68,
    "questionsByLevel": {
-    "Foundation": 50,
+    "Foundation": 68,
     "Extension": 0,
     "JEE-level": 0
    },
